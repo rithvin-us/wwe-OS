@@ -23,3 +23,4 @@ pypdf>=6.16.1           # auditor: merges PDFs into one package
 boto3>=1.43.78
 docxtpl==0.20.2
 pywebpush>=2.4.0      # notifications: Web Push delivery + VAPID signing
+sentry-sdk[django]>=3.0.2  # error tracking; inert unless SENTRY_DSN is set

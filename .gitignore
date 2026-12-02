@@ -32,6 +32,9 @@ venv/
 database/backups/*
 !database/backups/.gitkeep
 !database/backups/README.md
+!database/backups/backup.sh
+!database/backups/restore.sh
+!database/backups/upload_backup.py
 *.dump
 *.sql.gz
 
@@ -53,6 +56,7 @@ logs/
 
 .vercel
 .env*
+!*.example
 
 # Local pre-change safety copies (never committed).
 .backups/

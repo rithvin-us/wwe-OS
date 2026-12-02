@@ -1,0 +1,132 @@
+# Production stack for one VPS or office machine.
+#
+#   cp infrastructure/docker/.env.prod.example infrastructure/docker/.env.prod
+#   docker compose -f infrastructure/docker/compose.prod.yml --env-file infrastructure/docker/.env.prod up -d
+#
+# Nothing listens on a public port. Cloudflare Tunnel (`cloudflared`) is the
+# only way in: it routes api.<domain> to backend:8000 and, if used, the
+# face-ai hostname to face-ai:9000. The database is managed (Supabase), and
+# files live in Cloudflare R2, so this host holds no state except Redis.
+# See docs/deployment/self-host.md.
+
+name: wwe-os
+
+x-backend-env: &backend-env
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set in .env.prod}
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?set in .env.prod}
+  DATABASE_URL: ${DATABASE_URL:?set in .env.prod}
+  REDIS_URL: redis://redis:6379/0
+  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?set in .env.prod}
+  # cloudflared is the one proxy hop in front of Gunicorn.
+  TRUSTED_PROXY_COUNT: "1"
+  REGISTRATION_ENABLED: ${REGISTRATION_ENABLED:-0}
+  INGESTION_SERVICE_TOKENS: ${INGESTION_SERVICE_TOKENS:?set in .env.prod}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  COMPANY_GSTIN: ${COMPANY_GSTIN:-}
+  FACE_AI_URL: http://face-ai:9000
+  FACE_AI_API_KEY: ${FACE_AI_API_KEY:?set in .env.prod}
+  STORAGE_BACKEND: ${STORAGE_BACKEND:-r2}
+  STORAGE_S3_BUCKET: ${STORAGE_S3_BUCKET:-}
+  STORAGE_S3_ENDPOINT_URL: ${STORAGE_S3_ENDPOINT_URL:-}
+  STORAGE_S3_REGION: auto
+  STORAGE_S3_ACCESS_KEY_ID: ${STORAGE_S3_ACCESS_KEY_ID:-}
+  STORAGE_S3_SECRET_ACCESS_KEY: ${STORAGE_S3_SECRET_ACCESS_KEY:-}
+  METRICS_TOKEN: ${METRICS_TOKEN:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  SENTRY_ENVIRONMENT: production
+  LOG_FORMAT: json
+  TZ: Asia/Kolkata
+
+services:
+  backend:
+    image: ${REGISTRY:-ghcr.io/rithvin-us}/wwe-os-backend:${IMAGE_TAG:-latest}
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    environment:
+      <<: *backend-env
+      # Redis holds lockout and rate-limit state, so workers can be > 1.
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-3}
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  scheduler:
+    # Same image, no web server: the continuous workflow tick plus the
+    # crontab (automations, alerts, contract scan, nightly backup).
+    image: ${REGISTRY:-ghcr.io/rithvin-us}/wwe-os-backend:${IMAGE_TAG:-latest}
+    entrypoint: ["sh", "-c"]
+    command:
+      - python manage.py pipeline_tick --loop & exec supercronic -passthrough-logs /etc/wwe-os/crontab
+    environment:
+      <<: *backend-env
+      BACKUP_DATABASE_URL: ${BACKUP_DATABASE_URL:-}
+      BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      HC_PING_BACKUP: ${HC_PING_BACKUP:-}
+      HC_PING_AUTOMATION: ${HC_PING_AUTOMATION:-}
+      HC_PING_ALERTS: ${HC_PING_ALERTS:-}
+      HC_PING_CONTRACTS: ${HC_PING_CONTRACTS:-}
+    volumes:
+      - backups:/var/backups/wwe-os
+    healthcheck:
+      disable: true
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  telegram-bot:
+    image: ${REGISTRY:-ghcr.io/rithvin-us}/wwe-os-telegram-bot:${IMAGE_TAG:-latest}
+    build:
+      context: ../../services/telegram-bot
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?set in .env.prod}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PLATFORM_API_URL: http://backend:8000
+      PLATFORM_SERVICE_TOKEN: ${PLATFORM_SERVICE_TOKEN:?set in .env.prod}
+      TZ: Asia/Kolkata
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  face-ai:
+    image: ${REGISTRY:-ghcr.io/rithvin-us}/wwe-os-face-ai:${IMAGE_TAG:-latest}
+    build:
+      context: ../../services/face-ai
+    environment:
+      FACE_AI_API_KEY: ${FACE_AI_API_KEY:?set in .env.prod}
+    volumes:
+      # Model weights download on first start; keep them across restarts.
+      - face-models:/root/.insightface
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set in .env.prod}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  backups:
+  face-models:

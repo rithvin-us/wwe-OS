@@ -164,7 +164,7 @@ Business logic lives only in `modules/`, and modules never import each other; th
 
 ## Documentation
 
-- [Backend deployment](docs/deployment/backend.md) and [Cloudflare Tunnel setup](docs/deployment/cloudflare-tunnel-setup.md)
+- [Self-hosting the backend](docs/deployment/self-host.md) (Docker Compose, Cloudflare Tunnel, backups, monitoring), [Render deployment](docs/deployment/backend.md) and [Cloudflare Tunnel setup](docs/deployment/cloudflare-tunnel-setup.md)
 - [Production readiness checklist](docs/roadmap/development-roadmap.md#7-production-readiness-checklist)
 - [Platform kernel](docs/architecture/platform-kernel.md) and [architecture series](docs/architecture/01-project-overview.md)
 - [Module blueprints](docs/modules/) and [engineering specs](docs/specs/)
