@@ -142,10 +142,6 @@ export async function getPurchaseInsights(): Promise<PurchaseInsights> {
   };
 }
 
-export async function getRecentPurchaseActivity() {
-  return djangoFetch<PurchaseBill[]>("/api/v1/purchase/bills/recent/");
-}
-
 export async function getRecentTelegramBills() {
   return djangoFetch<PurchaseBill[]>(
     "/api/v1/purchase/bills/?source_channel=telegram&ordering=-created_at&page_size=20",

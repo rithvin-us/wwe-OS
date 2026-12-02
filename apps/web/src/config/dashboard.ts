@@ -298,13 +298,6 @@ export interface Insight {
   text: string;
 }
 
-/** Wraps the AI-generated business summary (or nothing, if the call failed
- * or hasn't run yet) into the dashboard's insight list — an honest empty
- * state rather than a placeholder sentence. */
-export function buildAiInsights(summary: string | null): Insight[] {
-  return summary ? [{ id: "business-summary", text: summary }] : [];
-}
-
 export interface QuickAction {
   label: string;
   href: string;

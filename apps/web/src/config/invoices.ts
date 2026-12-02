@@ -8,25 +8,6 @@ export type InvoiceStatus = "issued" | "approved" | "on_hold" | "declined" | "ca
 export type PaymentStatus = "unpaid" | "paid";
 export type LifecycleStage = "generated" | "sent" | "paid" | "overdue" | "cancelled";
 
-export const LIFECYCLE_LABELS: Record<LifecycleStage, string> = {
-  generated: "Generated",
-  sent: "Sent",
-  paid: "Paid",
-  overdue: "Overdue",
-  cancelled: "Cancelled",
-};
-
-export const LIFECYCLE_BADGE_VARIANT: Record<
-  LifecycleStage,
-  "secondary" | "outline" | "success" | "destructive"
-> = {
-  generated: "outline",
-  sent: "secondary",
-  paid: "success",
-  overdue: "destructive",
-  cancelled: "secondary",
-};
-
 export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
   issued: "Issued",
   approved: "Approved",

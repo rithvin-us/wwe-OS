@@ -11,7 +11,6 @@ import { Easing, FadeIn, FadeInDown } from "react-native-reanimated";
 export const DURATION = duration;
 
 export const EASE_OUT_QUART = Easing.bezier(...easing.outQuart);
-export const EASE_OUT_EXPO = Easing.bezier(...easing.outExpo);
 
 /** Screen/section entrance — mirrors web's `animate-in fade-in duration-(--duration-slow) ease-out-quart`. */
 export function screenEntrance() {

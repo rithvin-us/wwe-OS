@@ -9,7 +9,3 @@ export async function getNotifications(params: { status?: NotificationStatus } =
   if (params.status) query.set("status", params.status);
   return djangoFetch<NotificationRecord[]>(`/api/v1/notifications/?${query.toString()}`);
 }
-
-export async function getUnreadCount() {
-  return djangoFetch<{ unread: number }>("/api/v1/notifications/unread-count/");
-}

@@ -36,10 +36,6 @@ export const OPERATOR_LABELS: Record<AlertOperator, string> = {
   lte: "is at most",
 };
 
-export const CHANNEL_LABELS: Record<AlertChannel, string> = {
-  telegram: "Telegram",
-};
-
 export interface AlertRule {
   id: string;
   name: string;

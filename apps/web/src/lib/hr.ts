@@ -70,16 +70,6 @@ export interface HRMSUploadStatus {
   files: string[];
 }
 
-export async function getHRMSUploadStatus(
-  year: number,
-  month: number,
-  establishmentId = "167948248",
-): Promise<HRMSUploadStatus> {
-  return djangoFetch<HRMSUploadStatus>(
-    `/api/v1/hr/compliance/${establishmentId}/${year}/${month}/hrms-upload/`,
-  );
-}
-
 // -------------------------------------------------------------------- leave
 
 export async function getLeaveTypes(): Promise<LeaveType[]> {

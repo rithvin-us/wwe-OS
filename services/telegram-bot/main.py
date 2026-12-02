@@ -550,7 +550,6 @@ def main() -> None:
 
         while True:
             time.sleep(3600)
-        return
 
     try:
         application = Application.builder().token(token).build()
