@@ -2,7 +2,7 @@
 
 # WWE OS
 
-**One operating system for a whole company: HR, purchasing, invoicing, documents, contracts and delivery challans on a shared multi-tenant kernel, with an AI co-pilot and face-recognition attendance.**
+**Business operations platform for Water Works Engineering: HR and payroll, purchasing, invoicing, documents, contracts and delivery challans on one Django kernel, with a Gemini-backed assistant and face-recognition attendance.**
 
 [![CI](https://github.com/rithvin-us/wwe-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/rithvin-us/wwe-OS/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/rithvin-us/wwe-OS/actions/workflows/codeql.yml/badge.svg)](https://github.com/rithvin-us/wwe-OS/actions/workflows/codeql.yml)
@@ -10,171 +10,168 @@
 ![Django](https://img.shields.io/badge/Django-6-092E20?logo=django&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)
 
-[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Quality gates](#quality-gates) · [Docs](#documentation)
+[Modules](#modules) · [Production topology](#production-topology) · [Configuration](#configuration) · [Operations](#operations) · [Security](#security) · [Local development](#local-development) · [Docs](#documentation)
 
 </div>
 
----
+## Modules
 
-## Overview
+The company is run by one operator who covers HR, IT and accounts, so the app has one account (email and password, or face login for the Owner) and no role gates in the UI. The RBAC and multi-tenant backend exists but stays dormant until a second user joins.
 
-WWE OS (Water Works Engineering OS) replaces the usual pile of spreadsheets, paper challans and single-purpose tools with one platform. A small Django **kernel** provides the shared capabilities (auth, tenancy, workflow, audit, storage, search, AI gateway). Business **modules** plug into it and add the domain logic.
+| Area | Status | Scope |
+| --- | --- | --- |
+| HR | Built | Employees, attendance, payroll, statutory registers, leave, onboarding, expenses, face check-in |
+| Purchases | Built | Bill photos and PDFs sent to the Telegram bot, OCR'd through the AI gateway and posted to the API |
+| Invoices | Built | Invoice generation, correction and status tracking, customers |
+| Delivery Challans | Built | Word templates rendered to PDF with a SHA-256 verification hash |
+| Documents | Built | Document vault on `platform/storage` (local or S3/R2) with full-text search |
+| Contracts | Built | Contract records and expiry scanning |
+| Automation | Built | Scheduled collection of tagged records into packages, reports and auditor folders |
+| Workspace | Built | Briefing, assistant, approvals and deadlines across all modules |
+| Inventory, maintenance, vendors, visitors, chatbot, reports | Not built | Blueprints only, in [`docs/modules/`](docs/modules/) |
 
-It is built for a company run by one person who is HR, IT and accounts at once:
+**Rithu AI** answers questions about company data from the chat widget and `/assistant`. All model calls go through the `platform/ai` gateway, which defaults to Google Gemini.
+**Face-AI** (`services/face-ai`) is a FastAPI service that matches faces with ArcFace and MTCNN, with anti-spoofing and liveness checks, for attendance and Owner login.
 
-- **Task cockpit, not silos.** The dashboard answers "what needs my attention today?" across every area.
-- **Automation first.** Modules ship self-service and scheduled paths first. The operator handles exceptions.
-- **Mobile-first.** Same API and design tokens for the web app, a Capacitor Android wrapper and an Expo app.
-- **Ready to grow.** Multi-tenancy and RBAC are built in but dormant. Switch them on when a second person joins.
-
-Two capabilities front the product:
-
-| | |
-| --- | --- |
-| **Rithu AI** | Contextual business co-pilot. Ask questions about company data, use slash commands and `@`-mentions. Runs on Google Gemini through the platform AI gateway. |
-| **Face-AI** | Face-recognition check-in for attendance. ArcFace and MTCNN with anti-spoofing and liveness checks, as a standalone FastAPI service. |
-
-## Features
-
-| Area | What it does |
-| --- | --- |
-| **HR** | Employees, attendance, payroll, statutory registers, leave, onboarding, expenses, face check-in. |
-| **Purchases** | Bill ingestion over Telegram with OCR and AI extraction. |
-| **Invoices / Finance** | Invoicing and financial summaries. |
-| **Delivery Challans** | Challans from Word templates to PDF, with a SHA-256 verification hash. |
-| **Documents** | Document vault with storage abstraction and full-text search. |
-| **Contracts** | Contract lifecycle tracking. |
-| **Automation** | Scheduled collection of tagged records into packages, reports and auditor folders. |
-| **Workspace** | Daily briefing, assistant, approvals and deadlines in one cockpit. |
-
-Modules still in progress (inventory, maintenance, vendors, visitors, chatbot, reports) are listed in [`modules/`](modules/) and marked as such in the app.
-
-## Architecture
+## Production topology
 
 ```mermaid
 flowchart LR
-    subgraph Clients
-        WEB[Next.js web app]
-        MOB[Capacitor / Expo mobile]
-        TG[Telegram bot]
-    end
-
-    subgraph Kernel["platform/ - Django 6 + DRF"]
-        CORE[Auth - Tenancy - RBAC - Audit - Workflow]
-        CAP[Storage - Search - Reporting - Automation - AI gateway]
-    end
-
-    subgraph Modules["modules/ - business logic"]
-        M[HR - Purchase - Finance - Documents - Contracts - Assets]
-    end
-
-    FACE[services/face-ai - FastAPI]
-    DB[(PostgreSQL)]
-    GEM[Google Gemini]
-
-    WEB --> Kernel
-    MOB --> Kernel
-    TG --> Kernel
-    WEB -.-> FACE
-    Modules --> Kernel
-    Kernel --> DB
-    CAP --> GEM
+    U[Browser / Android app] --> WEB[Vercel: Next.js web]
+    WEB --> API[Render: wwe-os-backend<br/>Django + Gunicorn]
+    API --> FACE[Face-AI via Cloudflare Tunnel]
+    TG[Telegram] --> BOT[Render worker: wwe-os-telegram-bot]
+    BOT --> API
+    SCH[Render worker: wwe-os-scheduler<br/>pipeline_tick --loop] --> DB
+    API --> DB[(PostgreSQL)]
+    API --> GEM[Google Gemini]
+    BOT --> GEM
+    SCH --> GEM
 ```
 
-Rules that keep it maintainable:
+| Component | Host | Defined in |
+| --- | --- | --- |
+| Web app (`apps/web`) | Vercel | `infrastructure/vercel/` |
+| API (`platform/`) | Render web service, Singapore, `gunicorn config.wsgi --workers 2` | `render.yaml` |
+| Telegram ingestion bot (`services/telegram-bot`) | Render worker | `render.yaml` |
+| Workflow scheduler (`manage.py pipeline_tick --loop`) | Render worker, same database as the API | `render.yaml` |
+| Database | Managed PostgreSQL through `DATABASE_URL` (Supabase transaction pooler in the current setup) | — |
+| Face-AI (`services/face-ai`) | On-site machine, exposed to the API through Cloudflare Tunnel; the tunnel must run as a service, since the API has no fallback when it is down | `docs/deployment/cloudflare-tunnel-setup.md` |
+| Android app | Capacitor wrapper of the web app, built in CI | `.github/workflows/android-build.yml` |
 
-1. Business logic lives only in `modules/`. The kernel provides capabilities, never business models.
-2. Modules never import each other. They talk through platform contracts and domain events.
-3. No module calls an AI provider. Everything goes through the `platform/ai` gateway.
-4. Tenant-owned data is tenant-scoped from day one.
-5. `services/` are deployment-isolated and integrate over API or queue only.
+The API is stateless (JWT per request), so it scales horizontally. PostgreSQL holds all state; Redis is used for cache, throttling and lockout when `REDIS_URL` is set, and falls back to in-process memory otherwise, which is only safe with a single process.
 
-### Repository layout
+## Configuration
 
+Every service reads its configuration from the environment. [`.env.example`](.env.example) lists every variable with comments. These must be set before a production deploy:
+
+| Variable | Service | Notes |
+| --- | --- | --- |
+| `DJANGO_SECRET_KEY` | API, scheduler | Long random value |
+| `DJANGO_DEBUG` | API, scheduler | `0`. Turns on HTTPS redirect, HSTS and secure cookies |
+| `DJANGO_ALLOWED_HOSTS` | API | Include the Render host and any custom domain |
+| `DATABASE_URL` | API, scheduler | Same database for both |
+| `CORS_ALLOWED_ORIGINS` | API | The Vercel URL |
+| `GEMINI_API_KEY` | API, bot, scheduler | Without it, OCR and PO parsing fall back to a low-confidence stub |
+| `INGESTION_SERVICE_TOKENS` | API | `telegram-bot:<secret>`. Entries without a `name:` prefix are ignored |
+| `PLATFORM_SERVICE_TOKEN` | Bot | The `<secret>` half of the entry above |
+| `PLATFORM_API_URL` | Bot | Full `https://` URL of the API, not a bare host |
+| `TELEGRAM_BOT_TOKEN` | Bot | From BotFather |
+| `REGISTRATION_ENABLED` | API | `1` only while creating the first account, then back to `0` |
+| `REDIS_URL` | API | Required for more than one Gunicorn worker to share lockout state |
+| `METRICS_TOKEN` | API | Enables `/metrics`; scraper sends `Authorization: Bearer <token>` |
+
+## Operations
+
+**Deploys.** The Render build only installs dependencies. Migrations are deliberately left out of it, so an unreachable database cannot fail a good build (the cause of the 2026-11-02 outage). Run them as a separate step from a machine that can reach the database:
+
+```bash
+cd platform && DATABASE_URL='<pooler-url>' python manage.py migrate
 ```
-apps/        web (Next.js) - mobile (Expo) - admin - employee
-platform/    Django kernel: auth, tenancy, permissions, audit, workflow, ai, storage, search ...
-modules/     hr - purchase - finance - documents - contracts - assets - ...
-services/    face-ai - telegram-bot - ocr - email-service - scheduler - ai-engine
-packages/    design-system - ui - icons - charts - theme - sdk - shared-types - utils
-database/  infrastructure/  scripts/  docs/
-```
 
-### Stack
+On a paid Render plan, move this into `preDeployCommand`.
 
-| Layer | Technology |
+**Health checks.**
+
+| Endpoint | Meaning |
 | --- | --- |
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind v4, shadcn-based `@bop/ui`, TanStack Query, React Hook Form, Zod |
-| Mobile | Capacitor (Android), Expo / React Native |
-| Backend | Python, Django 6, Django REST Framework, JWT |
-| Face-AI | FastAPI, ArcFace, MTCNN, OpenCV |
-| AI | Google Gemini via the platform gateway |
-| Data | PostgreSQL, Redis |
-| Tooling | pnpm workspaces, Biome, Ruff, Vitest, Pytest, pre-commit, Gitleaks |
-| Deploy | Vercel (frontend), Render (backend and services), Cloudflare Tunnel (Face-AI) |
+| `GET /healthz` | Liveness. Use as the Render health check path |
+| `GET /readyz` | Database and cache reachable. Check this first when the API answers but requests fail |
+| `GET /metrics` | Prometheus metrics. Returns 404 until `METRICS_TOKEN` is set |
 
-## Quickstart
+Requests slower than `SLOW_REQUEST_MS` (default 1000) are logged at WARNING.
 
-**Needs:** Node.js 20+, pnpm, Python 3.12, Docker.
+**Backups.** Rely on the database provider's snapshots plus an independent `pg_dump` copy stored off the host. The procedure and quarterly restore drill are in [`database/backups/README.md`](database/backups/README.md). The `backup.sh` and `restore.sh` scripts it refers to are git-ignored and must be supplied on the machine that runs them.
+
+**Scheduled jobs.** Only `pipeline_tick` runs continuously (the scheduler worker). `automation_run_due`, `alerts_check_due`, `contracts_expiry_scan` and `backup_record` are management commands with no schedule in `render.yaml`; run them from cron or a Render cron job.
+
+## Security
+
+- Before any deploy, `python manage.py check --deploy` must report no issues.
+- [`SECURITY.md`](SECURITY.md) lists credentials that were once committed in `docker-compose.yml`. Rotate them before relying on a deployment.
+- Auth lockout uses exponential backoff, capped at `AUTH_LOCKOUT_MAX_BACKOFF_SECONDS` (default 24 hours), so an account is never locked permanently.
+- Gitleaks, CodeQL and dependency audits run in CI.
+
+## Local development
+
+Requires Node.js 20+, pnpm, Python 3.12 and Docker.
 
 ```bash
 git clone https://github.com/rithvin-us/wwe-OS.git
 cd wwe-OS
-cp .env.example .env            # set DJANGO_SECRET_KEY, GEMINI_API_KEY, ...
+cp .env.example .env            # set DJANGO_SECRET_KEY, GEMINI_API_KEY
 
-docker compose up -d            # Postgres, Redis, Mailpit
-
+docker compose up -d            # Postgres 5432, Redis 6379, Mailpit 8025
 pnpm install
 pip install -r platform/requirements.txt -r platform/requirements-dev.txt
-
 cd platform && python manage.py migrate && cd ..
 
-pnpm dev                        # web + Django + Face-AI
+pnpm dev                        # web :3000, API :8000, Face-AI :9000
 ```
 
-| Service | URL |
-| --- | --- |
-| Web app | http://localhost:3000 |
-| API | http://localhost:8000/api/v1/ |
-| Face-AI | http://localhost:9000 |
-| Mailpit | http://localhost:8025 |
+API docs are served at http://localhost:8000/api/v1/docs/. Face-AI also needs `services/face-ai/requirements-ml.txt`.
 
-Face-AI needs its ML dependencies from `services/face-ai/requirements-ml.txt`.
+### Quality gates
 
-## Quality gates
-
-These are what CI runs. Run them before opening a PR.
+CI runs these on every push and pull request. Run them before opening a PR:
 
 ```bash
-# Frontend
 pnpm exec biome ci .
 pnpm --filter web lint
 pnpm exec tsc --noEmit -p apps/web/tsconfig.json
 pnpm --filter web test
 pnpm --filter web build
 
-# Backend
 python -m ruff check . && python -m ruff format --check .
 cd platform && python manage.py check && pytest
 ```
 
-Pre-commit runs Ruff, Biome, Gitleaks and hygiene hooks: `python -m pre_commit run --all-files`.
+`python -m pre_commit run --all-files` runs Ruff, Biome, Gitleaks and the hygiene hooks locally.
+
+### Repository layout
+
+```
+apps/        web (Next.js), mobile (Expo); admin and employee are placeholders
+platform/    Django kernel: auth, tenancy, permissions, audit, workflow, ai, storage, search, ...
+modules/     hr, purchase, finance, documents, contracts, assets, inventory (+ unbuilt shells)
+services/    face-ai, telegram-bot; ocr, email-service, scheduler, ai-engine are scaffolds
+packages/    design-system, ui, icons, charts, theme, sdk, shared-types, utils
+database/    infrastructure/    scripts/    docs/
+```
+
+Business logic lives only in `modules/`, and modules never import each other; they use platform contracts and domain events. No module calls an AI provider directly. Tenant-owned data is tenant-scoped. Each service in `services/` deploys on its own and talks to the API over HTTP or a queue.
 
 ## Documentation
 
-- [Architecture overview](docs/architecture/01-project-overview.md)
-- [Platform kernel](docs/architecture/platform-kernel.md)
-- [Design Bible](docs/design/design-bible.md) - the UI rules
+- [Backend deployment](docs/deployment/backend.md) and [Cloudflare Tunnel setup](docs/deployment/cloudflare-tunnel-setup.md)
+- [Production readiness checklist](docs/roadmap/development-roadmap.md#7-production-readiness-checklist)
+- [Platform kernel](docs/architecture/platform-kernel.md) and [architecture series](docs/architecture/01-project-overview.md)
 - [Module blueprints](docs/modules/) and [engineering specs](docs/specs/)
-- [HR migration](docs/specs/hr-migration.md)
-- [Roadmap](docs/roadmap/development-roadmap.md)
+- [Design Bible](docs/design/design-bible.md)
 - [Security policy](SECURITY.md)
 
-## Contributing
-
-Use Conventional Commits (`feat(hr): ...`, `fix(platform/auth): ...`). Record architectural decisions as an ADR in [`docs/adr/`](docs/adr/).
+Commits follow Conventional Commits (`feat(hr): ...`). Architectural decisions are recorded in [`docs/adr/`](docs/adr/).
 
 ## License
 
