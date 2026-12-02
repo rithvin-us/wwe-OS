@@ -410,3 +410,40 @@ def test_the_api_refuses_to_delete_a_cancelled_bill(owner, auth_client, customer
 
     assert response.status_code == 409
     assert Invoice.objects.filter(id=invoice_id).exists()
+
+
+# --------------------------------------------------------------------------- #
+# Place of supply, through the service
+# --------------------------------------------------------------------------- #
+def test_an_other_state_customer_makes_the_invoice_igst(tenant, customer, line_items, settings):
+    settings.COMPANY_GSTIN = "33AABFW6153H1Z8"
+    customer.gstin = "29AABCK5678B1Z2"
+    customer.save(update_fields=["gstin"])
+
+    invoice = InvoiceService().generate(
+        tenant=tenant,
+        invoice_type=InvoiceType.SALES,
+        invoice_date=date(2026, 7, 26),
+        customer=customer,
+        lines=line_items(),
+    )
+
+    assert invoice.tax_mode == TaxMode.IGST
+    assert invoice.igst_amount == Decimal("1800.00")
+    assert invoice.cgst_amount == invoice.sgst_amount == Decimal("0.00")
+
+
+def test_a_tenant_gstin_overrides_the_platform_setting(tenant, customer, line_items, settings):
+    settings.COMPANY_GSTIN = "29AABCK5678B1Z2"
+    tenant.config = {"gstin": "33AABFW6153H1Z8"}
+    tenant.save(update_fields=["config"])
+
+    invoice = InvoiceService().generate(
+        tenant=tenant,
+        invoice_type=InvoiceType.SALES,
+        invoice_date=date(2026, 7, 26),
+        customer=customer,
+        lines=line_items(),
+    )
+
+    assert invoice.tax_mode == TaxMode.CGST_SGST

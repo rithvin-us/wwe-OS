@@ -511,8 +511,23 @@ class PurchaseBillService(BaseService):
                 data={"bill_id": str(bill.id)},
             )
 
+    def _assert_period_open(self, *, tenant, on: datetime.date | None) -> None:
+        """A bill belongs to the month of its purchase date. Once that month is
+        locked (figures submitted), the bill stops changing, the same rule
+        finance applies to invoices."""
+        if on is not None:
+            PeriodService().assert_open(tenant=tenant, year=on.year, month=on.month)
+
     def update_bill(self, *, bill: PurchaseBill, actor, data: dict[str, Any]) -> PurchaseBill:
         """Update/correct a Purchase record (e.g. for NEEDS_ATTENTION items)."""
+        self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
+        new_date = data.get("purchase_date")
+        if isinstance(new_date, str):
+            new_date = datetime.date.fromisoformat(new_date)
+        if isinstance(new_date, datetime.date):
+            # Moving a bill into a locked month is as much a change to that
+            # month as editing a bill already filed there.
+            self._assert_period_open(tenant=bill.tenant, on=new_date)
         vendor_name = data.pop("vendor_name", None)
         if vendor_name:
             vendor, _ = Vendor.objects.get_or_create(tenant=bill.tenant, name=vendor_name.strip())
@@ -531,6 +546,7 @@ class PurchaseBillService(BaseService):
     def mark_paid(self, *, bill: PurchaseBill, actor) -> PurchaseBill:
         if bill.payment_status == PaymentStatus.PAID:
             raise ConflictError("Bill is already marked paid.")
+        self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
 
         bill.payment_status = PaymentStatus.PAID
         bill.paid_at = timezone.now()
@@ -544,6 +560,7 @@ class PurchaseBillService(BaseService):
         it had never been marked paid."""
         if bill.payment_status == PaymentStatus.UNPAID:
             raise ConflictError("Bill is already unpaid.")
+        self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
 
         bill.payment_status = PaymentStatus.UNPAID
         bill.paid_at = None
@@ -555,8 +572,14 @@ class PurchaseBillService(BaseService):
         """Delete a purchase bill record and record audit."""
         from purchase.backend.events.registry import PURCHASE_BILL_DELETED
 
-        publish(PURCHASE_BILL_DELETED, instance=bill, actor=actor)
-        bill.delete()
+        self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
+        # The event is published first because its audit subscriber reads the
+        # bill's fields; the shared transaction means a delete that fails also
+        # rolls back the audit row, so the log never records a delete that did
+        # not happen.
+        with transaction.atomic():
+            publish(PURCHASE_BILL_DELETED, instance=bill, actor=actor)
+            bill.delete()
 
     # ------------------------------------------------------------------ #
     # Reporting

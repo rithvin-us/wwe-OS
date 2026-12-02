@@ -53,7 +53,7 @@ flowchart LR
 | Component | Host | Defined in |
 | --- | --- | --- |
 | Web app (`apps/web`) | Vercel | `infrastructure/vercel/` |
-| API (`platform/`) | Render web service, Singapore, `gunicorn config.wsgi --workers 2` | `render.yaml` |
+| API (`platform/`) | Render web service, Singapore, `gunicorn config.wsgi --workers 1 --threads 4` (one worker until Redis is set) | `render.yaml` |
 | Telegram ingestion bot (`services/telegram-bot`) | Render worker | `render.yaml` |
 | Workflow scheduler (`manage.py pipeline_tick --loop`) | Render worker, same database as the API | `render.yaml` |
 | Database | Managed PostgreSQL through `DATABASE_URL` (Supabase transaction pooler in the current setup) | — |

@@ -110,7 +110,12 @@ class InvoiceService(BaseService):
             raise ValidationError(detail={"lines": ["At least one line item is required."]})
 
         sez = customer.is_sez if is_sez is None and customer else bool(is_sez)
-        tax_mode = computation.tax_mode_for(is_sez=sez)
+        recipient_gstin = (gstin or (customer.gstin if customer else "")).strip()
+        tax_mode = computation.tax_mode_for(
+            is_sez=sez,
+            supplier_gstin=computation.company_gstin(tenant),
+            recipient_gstin=recipient_gstin,
+        )
         rate = Decimal(str(gst_rate)) if gst_rate is not None else computation.DEFAULT_GST_RATE
         totals = computation.compute_totals(computed_lines, tax_mode=tax_mode, gst_rate=rate)
 

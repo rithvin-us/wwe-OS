@@ -31,6 +31,16 @@ def liveness(_request) -> Response:
     return Response({"status": "ok"})
 
 
+def _cache_state() -> str:
+    """ "ok" for a shared cache (Redis), "local" for the in-process fallback.
+
+    "local" still counts as ready, since the process can serve, but it tells the
+    operator that login lockout and rate limits are per process, so only one
+    Gunicorn worker is safe until REDIS_URL is set."""
+    backend = settings.CACHES.get("default", {}).get("BACKEND", "")
+    return "local" if backend.endswith("LocMemCache") else "ok"
+
+
 @extend_schema(
     tags=["health"],
     responses={
@@ -54,11 +64,11 @@ def readiness(_request) -> Response:
 
     try:
         cache.set("readyz", "1", timeout=5)
-        checks["cache"] = "ok" if cache.get("readyz") == "1" else "error"
+        checks["cache"] = _cache_state() if cache.get("readyz") == "1" else "error"
     except Exception:  # noqa: BLE001 - readiness must never raise
         checks["cache"] = "error"
 
-    ready = all(value == "ok" for value in checks.values())
+    ready = all(value in ("ok", "local") for value in checks.values())
     return Response(
         {"status": "ready" if ready else "not-ready", "checks": checks},
         status=200 if ready else 503,
@@ -93,7 +103,7 @@ def runtime_status(request) -> Response:
         checks["database"] = "error"
     try:
         cache.set("readyz", "1", timeout=5)
-        checks["cache"] = "ok" if cache.get("readyz") == "1" else "error"
+        checks["cache"] = _cache_state() if cache.get("readyz") == "1" else "error"
     except Exception:  # noqa: BLE001 - status must never raise
         checks["cache"] = "error"
 

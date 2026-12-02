@@ -8,6 +8,8 @@ import tempfile
 
 from assets.backend.models.dc import ChallanType, DeliveryChallan, Site
 from docxtpl import DocxTemplate
+from rest_framework.exceptions import ValidationError
+from shared.exceptions import ConflictError
 from storage.services import StorageService
 
 
@@ -27,9 +29,18 @@ class DeliveryChallanService:
         if tenant is None and actor:
             tenant = getattr(actor, "tenant", None)
         if tenant is None:
-            from tenancy.models import Tenant
+            # Never guess a tenant: falling back to "the first one" would file
+            # this challan, and its PDF, under another company.
+            raise ValidationError({"detail": "No company is linked to this account."})
 
-            tenant = Tenant.objects.first()
+        dc_number = (dc_number or "").strip()
+        if not dc_number:
+            raise ValidationError({"dc_number": ["DC number is required."]})
+        if DeliveryChallan.objects.filter(tenant=tenant, dc_number=dc_number).exists():
+            # Checked before the PDF is rendered and stored, so a duplicate
+            # number leaves no orphan file behind. The unique constraint still
+            # catches a race between two requests.
+            raise ConflictError(f"DC number {dc_number} is already used.")
 
         site = None
         if site_id:

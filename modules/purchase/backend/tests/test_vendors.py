@@ -68,3 +68,27 @@ def test_vendor_name_unique_per_tenant(auth_client, owner, tenant):
         "/api/v1/purchase/vendors/", {"name": "Acme Supplies"}, format="json"
     )
     assert resp.status_code == 409
+
+
+def test_a_user_without_a_tenant_sees_no_vendors(db, tenant, auth_client):
+    from django.contrib.auth import get_user_model
+    from roles.models import Role
+    from roles.services import RoleService
+
+    from purchase.backend.models import Vendor
+
+    Vendor.objects.create(tenant=tenant, name="Acme Pipes")
+    stray = get_user_model().objects.create_user(
+        email="stray@nowhere.test", username="stray", password="x-Password-123", tenant=None
+    )
+    RoleService().assign_role(user=stray, role=Role.objects.get(slug="owner"))
+
+    resp = auth_client(stray).get("/api/v1/purchase/vendors/")
+
+    assert resp.status_code in (200, 403)
+    if resp.status_code == 200:
+        body = resp.json()
+        rows = body.get("data", body)
+        if isinstance(rows, dict):
+            rows = rows.get("results", [])
+        assert rows == []

@@ -129,3 +129,38 @@ def test_rupees_in_words_includes_paise_when_there_are_any():
 
 def test_rupees_in_words_omits_paise_on_a_whole_amount():
     assert rupees_in_words(Decimal("11800.00")) == ("Rupees Eleven Thousand Eight Hundred Only")
+
+
+# --------------------------------------------------------------------------- #
+# Place of supply: CGST+SGST within a state, IGST across states
+# --------------------------------------------------------------------------- #
+TN_GSTIN = "33AAACW1234A1Z5"  # Tamil Nadu (33)
+KA_GSTIN = "29AABCK5678B1Z2"  # Karnataka (29)
+
+
+def test_state_code_comes_from_the_first_two_digits_of_a_gstin():
+    assert computation.state_code_from_gstin(TN_GSTIN) == "33"
+    assert computation.state_code_from_gstin(" 29aabck5678b1z2 ") == "29"
+    assert computation.state_code_from_gstin("not-a-gstin") == ""
+    assert computation.state_code_from_gstin(None) == ""
+
+
+def test_a_same_state_customer_is_charged_cgst_plus_sgst():
+    mode = computation.tax_mode_for(
+        is_sez=False, supplier_gstin=TN_GSTIN, recipient_gstin="33AAFCB9999C1Z1"
+    )
+    assert mode == TaxMode.CGST_SGST
+
+
+def test_an_other_state_customer_is_charged_igst():
+    mode = computation.tax_mode_for(is_sez=False, supplier_gstin=TN_GSTIN, recipient_gstin=KA_GSTIN)
+    assert mode == TaxMode.IGST
+
+
+def test_an_sez_customer_is_igst_even_in_the_same_state():
+    mode = computation.tax_mode_for(is_sez=True, supplier_gstin=TN_GSTIN, recipient_gstin=TN_GSTIN)
+    assert mode == TaxMode.IGST
+
+
+def test_without_a_company_gstin_the_old_rule_applies():
+    assert computation.tax_mode_for(is_sez=False, recipient_gstin=KA_GSTIN) == TaxMode.CGST_SGST

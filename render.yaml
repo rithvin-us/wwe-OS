@@ -21,7 +21,9 @@ services:
     # `preDeployCommand` is the native home for this, but it requires a paid
     # instance type; revisit this if the service leaves the free plan.
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    # One worker until REDIS_URL is set: login lockout and rate limits live in
+    # process memory, so a second worker would keep its own separate counts.
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0

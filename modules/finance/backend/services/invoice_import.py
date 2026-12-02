@@ -195,7 +195,12 @@ class InvoiceImportService(BaseService):
         customer = self._resolve_customer(tenant, draft.get("customer_id"))
         sez_raw = draft.get("is_sez")
         is_sez = customer.is_sez if sez_raw is None and customer else bool(sez_raw)
-        tax_mode = computation.tax_mode_for(is_sez=is_sez)
+        recipient_gstin = (draft.get("gstin") or (customer.gstin if customer else "")).strip()
+        tax_mode = computation.tax_mode_for(
+            is_sez=is_sez,
+            supplier_gstin=computation.company_gstin(tenant),
+            recipient_gstin=recipient_gstin,
+        )
         gst_rate = _decimal(draft.get("gst_rate"), computation.DEFAULT_GST_RATE)
         lines = computation.compute_lines(draft.get("lines") or [])
         totals = computation.compute_totals(lines, tax_mode=tax_mode, gst_rate=gst_rate)

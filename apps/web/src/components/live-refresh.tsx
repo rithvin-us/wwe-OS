@@ -3,54 +3,57 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-const LIVE_REFRESH_INTERVAL_MS = 5000; // 5 seconds live data polling
+/** Never refresh more often than this, whatever triggers it. */
+const MIN_GAP_MS = 30_000;
+
+function isInputActive(): boolean {
+  const active = document.activeElement;
+  if (!active) return false;
+  const tag = active.tagName.toUpperCase();
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return "isContentEditable" in active && (active as HTMLElement).isContentEditable;
+}
+
+function isDialogOpen(): boolean {
+  return document.querySelector('[role="dialog"], [role="alertdialog"]') !== null;
+}
 
 /**
- * Live 5-second auto-refresh component.
- * Automatically refreshes Next.js Server Components data every 5 seconds so
- * background uploads, OCR extractions, and status updates appear live.
+ * Re-renders the current page's server components so data that changed
+ * elsewhere (a bill sent to the Telegram bot, an approval decided on the phone)
+ * shows up without a manual reload.
  *
- * Includes smart safeguards:
- * - Pauses when the tab/window is hidden.
- * - Pauses when the user is actively typing in an input, textarea, or select field.
- * - Pauses while a modal dialog or popup form is open.
+ * - Always: once when the tab becomes visible again after being hidden.
+ * - With `intervalMs`: also on that interval while the tab is visible. Only
+ *   pages that receive data from outside the browser should pass one.
+ *
+ * Refreshes are skipped while the operator is typing or a dialog is open, and
+ * are never closer together than 30 seconds. Each refresh re-runs every
+ * server fetch on the page, so this is deliberately slow; it replaces a
+ * 5-second loop that cost about 100 backend calls a minute per open tab.
  */
-export function LiveRefresh() {
+export function LiveRefresh({ intervalMs }: { intervalMs?: number }) {
   const router = useRouter();
 
   useEffect(() => {
-    function isInputActive(): boolean {
-      const active = document.activeElement;
-      if (!active) return false;
-      const tag = active.tagName.toUpperCase();
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
-      if ("isContentEditable" in active && (active as HTMLElement).isContentEditable) return true;
-      return false;
-    }
+    let last = Date.now();
 
-    function isDialogOpen(): boolean {
-      return (
-        document.querySelector('[role="dialog"]') !== null ||
-        document.querySelector('[role="alertdialog"]') !== null
-      );
-    }
-
-    const interval = setInterval(() => {
-      // 1. Check tab visibility
-      if (document.hidden || document.visibilityState !== "visible") return;
-
-      // 2. Pause if user is typing or interacting with an input
-      if (isInputActive()) return;
-
-      // 3. Pause if a modal dialog is open
-      if (isDialogOpen()) return;
-
-      // Execute silent server component data refresh
+    function refresh() {
+      if (document.visibilityState !== "visible") return;
+      if (isInputActive() || isDialogOpen()) return;
+      if (Date.now() - last < MIN_GAP_MS) return;
+      last = Date.now();
       router.refresh();
-    }, LIVE_REFRESH_INTERVAL_MS);
+    }
 
-    return () => clearInterval(interval);
-  }, [router]);
+    document.addEventListener("visibilitychange", refresh);
+    const timer = intervalMs ? setInterval(refresh, Math.max(intervalMs, MIN_GAP_MS)) : undefined;
+
+    return () => {
+      document.removeEventListener("visibilitychange", refresh);
+      if (timer) clearInterval(timer);
+    };
+  }, [router, intervalMs]);
 
   return null;
 }

@@ -102,6 +102,10 @@ class PurchaseBill(TenantOwnedModel):
         indexes = [
             models.Index(fields=["tenant", "status"]),
             models.Index(fields=["tenant", "payment_status"]),
+            # The bill list sorts by these; without them every page scans
+            # all of a tenant's bills.
+            models.Index(fields=["tenant", "purchase_date"]),
+            models.Index(fields=["tenant", "created_at"]),
         ]
         constraints = [
             models.UniqueConstraint(
