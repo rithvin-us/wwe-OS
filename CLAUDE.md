@@ -95,8 +95,8 @@ ruff, biome, gitleaks, and the standard hygiene hooks. Biome ignores `platform/`
 Layout: `apps/` (Next.js `web` + Expo `mobile` frontends) · `platform/` (Django
 kernel: capability apps) · `modules/` (business modules: `backend/` layered
 api→controllers→services→repositories, plus `frontend/`, `config/`, `docs/`) ·
-`services/` (telegram-bot, email-service, webhook-engine, ocr, **face-ai**,
-scheduler, worker, ai-engine — deployment-isolated) · `packages/` (TS packages:
+`services/` (telegram-bot, email-service, ocr, **face-ai**,
+scheduler, ai-engine — deployment-isolated) · `packages/` (TS packages:
 `design-system`, `ui`, `icons`, `charts`, `theme`, `sdk`, `shared-types`,
 `config`, `utils`) · `database/` · `infrastructure/` · `docs/`.
 

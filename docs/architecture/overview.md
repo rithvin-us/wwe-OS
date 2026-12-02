@@ -26,7 +26,7 @@ services
 - **Clean Architecture per module** — api → controllers → services →
   repositories; dependencies point inward, domain logic in services.
 - **Event-driven where appropriate** — cross-module reactions via domain
-  events (`modules/*/backend/events`), executed by `services/worker`.
+  events (`modules/*/backend/events`), executed by a queue worker service (planned, not built yet).
 - **Multi-tenant** — tenant resolution and isolation contract in
   `platform/tenancy`; every tenant-owned table is tenant-scoped.
 

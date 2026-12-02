@@ -97,7 +97,7 @@ Rules that keep it maintainable:
 apps/        web (Next.js) - mobile (Expo) - admin - employee
 platform/    Django kernel: auth, tenancy, permissions, audit, workflow, ai, storage, search ...
 modules/     hr - purchase - finance - documents - contracts - assets - ...
-services/    face-ai - telegram-bot - ocr - email-service - scheduler - worker - webhook-engine - ai-engine
+services/    face-ai - telegram-bot - ocr - email-service - scheduler - ai-engine
 packages/    design-system - ui - icons - charts - theme - sdk - shared-types - utils
 database/  infrastructure/  scripts/  docs/
 ```

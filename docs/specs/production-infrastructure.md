@@ -69,7 +69,8 @@ N/A.
 
 ## 11. Background jobs
 
-`services/worker` and `services/scheduler` are scaffolded, unimplemented —
+`services/scheduler` is scaffolded, unimplemented, and a queue worker is not
+built yet (the empty `services/worker` scaffold was removed) — both are
 needed once Reports/DMS's queued jobs (§ `reports.md`, `document-
 management.md`) exist. No production job runner is deployed yet because
 nothing needs one yet.

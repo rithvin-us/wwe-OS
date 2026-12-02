@@ -249,7 +249,7 @@ nothing to manage, plain-language descriptions only.
 | Service                                                                      | Status                                                                                                                                                         |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `telegram-bot`                                                               | **Implemented.** Receives purchase-bill photos/documents, runs OCR (Gemini/OpenAI Vision), posts structured data to the platform via the service-token scheme. |
-| `ai-engine`, `email-service`, `ocr`, `scheduler`, `webhook-engine`, `worker` | **Scaffolding only** — a `Dockerfile` and empty `src/`/`tests/` per service. No code, no tests, because there's nothing to test yet.                           |
+| `ai-engine`, `email-service`, `ocr`, `scheduler`                             | **Scaffolding only** — a `Dockerfile` and README per service. No code, no tests, because there's nothing to test yet.                                          |
 
 Platform-side capabilities that back these (and are already built,
 independent of whether the standalone service exists yet): `platform/ai`
