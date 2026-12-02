@@ -149,7 +149,7 @@ class PurchaseBillViewSet(BaseModelViewSet):
         if getattr(self, "swagger_fake_view", False):
             return PurchaseBill.objects.none()
         user = self.request.user
-        qs = PurchaseBill.objects.all()
+        qs = PurchaseBill.objects.select_related("vendor")
         if not user.is_superuser:
             if user.tenant_id is None:
                 return qs.none()
@@ -291,7 +291,10 @@ class VendorViewSet(BaseModelViewSet):
             return Vendor.objects.none()
         user = self.request.user
         qs = Vendor.objects.all()
-        if not user.is_superuser and user.tenant_id is not None:
+        if not user.is_superuser:
+            # Fail closed, like the bill list: no tenant means no vendors.
+            if user.tenant_id is None:
+                return qs.none()
             qs = qs.filter(tenant_id=user.tenant_id)
         return qs
 
