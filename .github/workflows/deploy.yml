@@ -107,7 +107,7 @@ jobs:
           API_URL: ${{ vars.API_URL }}
         run: |
           [ -n "$API_URL" ] || { echo "API_URL variable not set; skipping check"; exit 0; }
-          for i in $(seq 1 30); do
+          for _ in $(seq 1 30); do
             if curl -fsS -m 5 "$API_URL/readyz" | grep -q '"ready"'; then echo "ready"; exit 0; fi
             sleep 10
           done
