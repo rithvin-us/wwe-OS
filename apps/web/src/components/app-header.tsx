@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { PanelLeft, PanelLeftClose, Search } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 
@@ -9,6 +9,8 @@ import { NotificationCenter } from "@/components/notification-center";
 import { QuickActionsMenu } from "@/components/quick-actions-menu";
 import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
+
+const noopSubscribe = () => () => {};
 
 /**
  * The one header. Fixed height from the design system; hosts search,
@@ -28,11 +30,13 @@ export function AppHeader({
   accountName: string | null;
 }) {
   const [timeString, setTimeString] = useState<string>("");
-  const [paletteKey, setPaletteKey] = useState("Ctrl K");
-
-  useEffect(() => {
-    if (/Mac|iPhone|iPad/.test(navigator.userAgent)) setPaletteKey("⌘K");
-  }, []);
+  // The platform never changes during a session: no subscription needed. The
+  // server snapshot is "Ctrl K"; Apple devices switch to ⌘K after hydration.
+  const paletteKey = useSyncExternalStore(
+    noopSubscribe,
+    () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘K" : "Ctrl K"),
+    () => "Ctrl K",
+  );
 
   useEffect(() => {
     function updateClock() {
