@@ -1,5 +1,5 @@
 import { AppShell } from "@/components/app-shell";
-import { isAuthenticated } from "@/lib/api/server";
+import { djangoFetch, isAuthenticated } from "@/lib/api/server";
 import { redirect } from "next/navigation";
 
 export default async function PlatformLayout({
@@ -11,5 +11,11 @@ export default async function PlatformLayout({
     redirect("/login");
   }
 
-  return <AppShell>{children}</AppShell>;
+  // The header shows who is signed in. A failed lookup hides the name rather
+  // than blocking the page; the session itself was already checked above.
+  const accountName = await djangoFetch<{ user: { username: string } }>("/api/v1/auth/me/")
+    .then((me) => me.user.username)
+    .catch(() => null);
+
+  return <AppShell accountName={accountName}>{children}</AppShell>;
 }

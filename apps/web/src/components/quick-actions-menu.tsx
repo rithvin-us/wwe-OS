@@ -13,34 +13,31 @@ import {
 } from "@bop/ui/components/dropdown-menu";
 
 const QUICK_ACTIONS = [
-  { name: "Upload Bill", href: "/purchase?action=upload", icon: Receipt, module: "Purchases" },
-  { name: "Generate Invoice", href: "/invoices?action=new", icon: FileText, module: "Invoices" },
-  { name: "Add Employee", href: "/hr/employees?action=new", icon: UserPlus, module: "HR" },
+  { name: "Upload bill", href: "/purchase?action=upload", icon: Receipt, module: "Purchases" },
+  { name: "Generate invoice", href: "/invoices?action=new", icon: FileText, module: "Invoices" },
+  { name: "Add employee", href: "/hr/employees?action=new", icon: UserPlus, module: "HR" },
   {
-    name: "Generate Report",
+    name: "Generate report",
     href: "/reports?action=new",
     icon: FileSpreadsheet,
     module: "Reports",
   },
-  { name: "Create Delivery Challan", href: "/assets?action=new", icon: Truck, module: "Logistics" },
-  { name: "Run Automation", href: "/automation?action=new", icon: Zap, module: "Automation" },
+  { name: "Create delivery challan", href: "/assets?action=new", icon: Truck, module: "Logistics" },
+  { name: "Run automation", href: "/automation?action=new", icon: Zap, module: "Automation" },
 ];
 
 export function QuickActionsMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          size="sm"
-          className="gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-xs"
-        >
-          <PlusCircle className="size-3.5" />
-          <span className="hidden sm:inline">Quick Action</span>
+        <Button size="sm" className="gap-1.5" aria-label="New">
+          <PlusCircle aria-hidden className="size-4" />
+          <span className="hidden sm:inline">New</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="text-xs font-mono uppercase text-muted-foreground">
-          Platform Actions
+        <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
+          Create or run
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {QUICK_ACTIONS.map((action) => (
@@ -50,12 +47,10 @@ export function QuickActionsMenu() {
               className="flex items-center justify-between cursor-pointer text-xs"
             >
               <div className="flex items-center gap-2">
-                <action.icon className="size-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                <action.icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                 <span>{action.name}</span>
               </div>
-              <span className="font-mono text-[9px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
-                {action.module}
-              </span>
+              <span className="text-xs text-muted-foreground">{action.module}</span>
             </Link>
           </DropdownMenuItem>
         ))}

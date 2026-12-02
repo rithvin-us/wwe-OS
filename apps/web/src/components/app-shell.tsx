@@ -30,7 +30,13 @@ const MAX_SIDEBAR_WIDTH = 480;
  * The platform shell: one sidebar, one header, one command palette.
  * Every routed page renders inside this frame — modules never build their own.
  */
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  accountName,
+}: {
+  children: React.ReactNode;
+  accountName: string | null;
+}) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -217,20 +223,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="relative min-h-svh">
       {/* Global Drag & Drop Overlay Zone */}
       {isDraggingOver && (
-        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center border-4 border-dashed border-blue-500 bg-background/90 backdrop-blur-xl animate-in fade-in duration-(--duration-fast) ease-out-quart">
-          <div className="flex flex-col items-center gap-4 rounded-3xl border border-blue-500/40 bg-card p-10 shadow-2xl text-center max-w-md mx-4">
-            <div className="flex size-16 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg animate-bounce">
-              <UploadCloud className="size-8" />
-            </div>
-            <div>
-              <h2 className="font-display text-xl font-bold text-foreground">Drop File Anywhere</h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Rithu AI will immediately inspect, analyze, and explain this document for you.
-              </p>
-            </div>
-            <span className="font-mono text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400 bg-blue-500/15 px-3 py-1 rounded-full border border-blue-500/30">
-              Agent Ready
-            </span>
+        <div className="fixed inset-0 z-(--z-modal) flex items-center justify-center bg-background/90 animate-in fade-in duration-(--duration-fast) ease-out-quart">
+          <div className="mx-4 flex max-w-sm flex-col items-center gap-3 rounded-lg border-2 border-dashed border-primary bg-card px-8 py-10 text-center">
+            <UploadCloud aria-hidden className="size-6 text-primary" />
+            <h2 className="font-display text-lg font-medium text-foreground">
+              Drop to send to Rithu AI
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              The file opens in the assistant, which reads it and replies
+            </p>
           </div>
         </div>
       )}
@@ -259,13 +260,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               localStorage.setItem(SIDEBAR_WIDTH_KEY, String(DEFAULT_SIDEBAR_WIDTH));
             }}
             className={cn(
-              "absolute top-0 right-0 bottom-0 w-2 cursor-col-resize group z-30 transition-colors",
+              "group absolute top-0 right-0 bottom-0 z-(--z-dropdown) w-2 cursor-col-resize transition-colors",
               "hover:bg-primary/40 active:bg-primary",
               isResizingSidebar && "bg-primary",
             )}
             title="Drag to resize sidebar width (Double-click to reset width)"
           >
-            <div className="absolute top-1/2 right-0.5 -translate-y-1/2 w-1 h-8 rounded-full bg-muted-foreground/40 group-hover:bg-primary group-hover:scale-y-125 transition-all" />
+            <div className="absolute top-1/2 right-0.5 h-8 w-1 -translate-y-1/2 rounded-full bg-muted-foreground/40 transition-colors group-hover:bg-primary" />
           </div>
         )}
       </aside>
@@ -286,6 +287,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onOpenMobileNav={() => setMobileNavOpen(true)}
             onToggleSidebar={() => setSidebarCollapsed((c) => !c)}
             sidebarCollapsed={sidebarCollapsed}
+            accountName={accountName}
           />
           <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 md:px-6 lg:px-8">
             <div

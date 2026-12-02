@@ -70,7 +70,7 @@ export function NotificationCenter() {
           {unread > 0 ? (
             <span
               aria-label={`${unread} unread`}
-              className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[9px] font-semibold text-white tabular-nums"
+              className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground tabular-nums"
             >
               {unread > 9 ? "9+" : unread}
             </span>

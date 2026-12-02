@@ -47,10 +47,7 @@ export function ActivityTicker() {
       href={notificationHref(latest) ?? "/timeline"}
       className="hidden min-w-0 max-w-[15rem] items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1 text-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none xl:flex"
     >
-      <span className="relative flex size-1.5 shrink-0">
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
-        <span className="relative inline-flex size-1.5 rounded-full bg-success" />
-      </span>
+      <span aria-hidden className="size-1.5 shrink-0 bg-success" />
       <span className="truncate text-muted-foreground">
         <span className="font-medium text-foreground">{latest.title}</span>
         {" · "}

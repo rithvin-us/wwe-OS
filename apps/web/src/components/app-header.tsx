@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock, PanelLeft, PanelLeftClose, Search, User } from "@bop/icons";
+import { PanelLeft, PanelLeftClose, Search } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 
 import { ActivityTicker } from "@/components/activity-ticker";
@@ -19,13 +19,20 @@ export function AppHeader({
   onOpenMobileNav,
   onToggleSidebar,
   sidebarCollapsed,
+  accountName,
 }: {
   onOpenPalette: () => void;
   onOpenMobileNav: () => void;
   onToggleSidebar?: () => void;
   sidebarCollapsed?: boolean;
+  accountName: string | null;
 }) {
   const [timeString, setTimeString] = useState<string>("");
+  const [paletteKey, setPaletteKey] = useState("Ctrl K");
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.userAgent)) setPaletteKey("⌘K");
+  }, []);
 
   useEffect(() => {
     function updateClock() {
@@ -39,13 +46,13 @@ export function AppHeader({
       const timePart = d.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: true,
       });
-      setTimeString(`${datePart}  ${timePart}`);
+      setTimeString(`${datePart}, ${timePart}`);
     }
     updateClock();
-    const interval = setInterval(updateClock, 1000);
+    // Minute precision, so a 15s tick is enough to stay on time.
+    const interval = setInterval(updateClock, 15_000);
     return () => clearInterval(interval);
   }, []);
 
@@ -91,42 +98,37 @@ export function AppHeader({
         className="flex h-8 w-full max-w-xs items-center gap-2 rounded-md border border-input bg-card px-3 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <Search aria-hidden className="size-3.5" />
-        <span className="flex-1 text-left">Search…</span>
-        <kbd className="pointer-events-none hidden rounded-sm border border-border bg-muted px-1.5 font-mono text-[10px] font-semibold text-foreground/80 sm:inline-block">
-          ⌘K
+        <span className="flex-1 text-left">Search</span>
+        <kbd className="pointer-events-none hidden rounded-sm border border-border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
+          {paletteKey}
         </kbd>
       </button>
 
-      <div
-        className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-[10px] font-mono font-medium text-blue-600 dark:text-blue-400"
-        title="5-second live data auto-refresh active across all modules"
+      <span
+        className="hidden items-center gap-2 font-mono text-xs text-muted-foreground sm:flex"
+        title="Data on every page refreshes every 5 seconds"
       >
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue-400 opacity-75" />
-          <span className="relative inline-flex size-2 rounded-full bg-blue-500" />
-        </span>
-        <span>Live (5s)</span>
-      </div>
+        <span aria-hidden className="size-1.5 bg-success" />
+        Live
+      </span>
 
       <div className="ml-auto flex items-center gap-2">
         <ActivityTicker />
 
-        {/* Live Date / Time Clock Pill */}
         {timeString && (
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-md border border-border bg-card text-xs font-mono tabular-nums text-foreground">
-            <Clock className="size-3.5 text-blue-600 dark:text-blue-400" />
-            <span>{timeString}</span>
-          </div>
+          <time className="hidden px-2 font-mono text-xs text-muted-foreground tabular-nums lg:block">
+            {timeString}
+          </time>
         )}
 
-        {/* Signed in user badge */}
-        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md border border-border bg-card text-xs">
-          <User className="size-3.5 text-muted-foreground" />
-          <div className="flex flex-col text-[11px] leading-tight">
-            <span className="font-semibold text-foreground">LAKSHMANAN</span>
-            <span className="text-[9px] text-muted-foreground font-mono">Signed in</span>
-          </div>
-        </div>
+        {accountName && (
+          <span
+            className="hidden max-w-40 truncate px-2 text-sm text-foreground sm:block"
+            title={`Signed in as ${accountName}`}
+          >
+            {accountName}
+          </span>
+        )}
 
         <QuickActionsMenu />
         <NotificationCenter />
