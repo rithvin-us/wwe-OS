@@ -66,6 +66,11 @@ class DeliveryChallan(TenantOwnedModel):
     class Meta(TenantOwnedModel.Meta):
         db_table = "assets_delivery_challan"
         ordering = ("-created_at",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "dc_number"], name="uniq_assets_dc_number_per_tenant"
+            )
+        ]
 
     def __str__(self) -> str:
         site_name = self.site.name if self.site else "N/A"
