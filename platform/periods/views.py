@@ -8,6 +8,7 @@ by PeriodService, called by modules after they store a file."""
 from __future__ import annotations
 
 from django.db.models import Count
+from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -38,6 +39,7 @@ class PeriodViewSet(ReadOnlyModelViewSet):
             qs = qs.filter(tenant_id=user.tenant_id)
         return qs
 
+    @extend_schema(operation_id="periods_by_month_retrieve")
     @action(detail=False, methods=["get"], url_path=r"(?P<year>\d{4})/(?P<month>\d{1,2})")
     def by_month(self, request: Request, year: str = "", month: str = "") -> Response:
         period = self.get_queryset().filter(year=int(year), month=int(month)).first()

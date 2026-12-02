@@ -23,6 +23,7 @@ import { Input } from "@bop/ui/components/input";
 import { cn } from "@bop/ui/lib/utils";
 import { toast } from "sonner";
 
+import { saveAssistantPreferencesAction } from "@/app/(platform)/chatbot/actions";
 import type { ChatMessage } from "@/app/api/ai/chatbot/route";
 
 interface SeasonPreset {
@@ -87,24 +88,47 @@ function renderMarkdownText(text: string) {
   });
 }
 
-export function HelpdeskWorkspace() {
-  const [selectedSeason, setSelectedSeason] = useState<string>("peak_season");
+interface SavedAIPrefs {
+  season_mode?: string;
+  custom_rules?: string;
+  model?: string;
+  temperature?: number;
+  auto_email_drafts?: boolean;
+  auto_file_inspection?: boolean;
+  anomaly_detection?: boolean;
+}
+
+const DEFAULT_SYSTEM_RULES =
+  "You are Rithu, an intelligent, helpful AI assistant for operations.\n\n" +
+  "Custom Rules:\n" +
+  "1. Always format responses in clean markdown.\n" +
+  "2. Provide direct, actionable business solutions.\n" +
+  "3. When inspecting uploaded files, extract key figures and propose automated next steps.";
+
+export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<string, unknown> }) {
+  const saved = (initialConfig?.ai_preferences ?? {}) as SavedAIPrefs;
+  const [selectedSeason, setSelectedSeason] = useState<string>(saved.season_mode || "peak_season");
   const [activeTab, setActiveTab] = useState<"seasons" | "persona" | "model" | "sandbox">(
     "seasons",
   );
-  const [selectedModel, setSelectedModel] = useState<string>("gemini-2.5-flash");
-  const [temperature, setTemperature] = useState<number>(0.7);
+  const [selectedModel, setSelectedModel] = useState<string>(saved.model || "gemini-flash-latest");
+  const [temperature, setTemperature] = useState<number>(
+    typeof saved.temperature === "number" ? saved.temperature : 0.7,
+  );
   const [systemRules, setSystemRules] = useState<string>(
-    "You are Rithu, an intelligent, warm, friendly AI assistant for Water Works Engineering (WWE OS).\n\n" +
-      "Custom Rules:\n" +
-      "1. Always format responses in clean markdown.\n" +
-      "2. Provide direct, actionable business solutions.\n" +
-      "3. When inspecting uploaded files, extract key figures and propose automated next steps.",
+    saved.custom_rules || DEFAULT_SYSTEM_RULES,
   );
 
-  const [autoEmailDrafts, setAutoEmailDrafts] = useState<boolean>(true);
-  const [autoFileInspection, setAutoFileInspection] = useState<boolean>(true);
-  const [anomalyDetection, setAnomalyDetection] = useState<boolean>(true);
+  const [autoEmailDrafts, setAutoEmailDrafts] = useState<boolean>(
+    typeof saved.auto_email_drafts === "boolean" ? saved.auto_email_drafts : true,
+  );
+  const [autoFileInspection, setAutoFileInspection] = useState<boolean>(
+    typeof saved.auto_file_inspection === "boolean" ? saved.auto_file_inspection : true,
+  );
+  const [anomalyDetection, setAnomalyDetection] = useState<boolean>(
+    typeof saved.anomaly_detection === "boolean" ? saved.anomaly_detection : true,
+  );
+  const [saving, setSaving] = useState<boolean>(false);
 
   // Live Test Sandbox Chat
   const [sandboxMessages, setSandboxMessages] = useState<ChatMessage[]>([
@@ -118,8 +142,23 @@ export function HelpdeskWorkspace() {
   const [sandboxInput, setSandboxInput] = useState<string>("");
   const [busy, setBusy] = useState<boolean>(false);
 
-  function handleSaveSettings() {
-    toast.success("Assistant Settings & Seasonal Mode applied successfully!");
+  async function handleSaveSettings() {
+    setSaving(true);
+    const res = await saveAssistantPreferencesAction({
+      season_mode: selectedSeason,
+      custom_rules: systemRules,
+      model: selectedModel,
+      temperature,
+      auto_email_drafts: autoEmailDrafts,
+      auto_file_inspection: autoFileInspection,
+      anomaly_detection: anomalyDetection,
+    });
+    setSaving(false);
+    if (res.ok) {
+      toast.success(res.message);
+    } else {
+      toast.error(res.message);
+    }
   }
 
   async function handleSendSandbox() {
@@ -143,7 +182,11 @@ export function HelpdeskWorkspace() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: text }),
       });
-      const data: ChatMessage = await res.json();
+      const data = (await res.json()) as ChatMessage & { error?: string };
+      if (!res.ok) {
+        toast.error(data.error || data.text || "Rithu AI request failed.");
+        return;
+      }
       data.timestamp = new Date().toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
@@ -324,10 +367,10 @@ export function HelpdeskWorkspace() {
               <div className="rounded-xl border border-border/80 bg-muted/40 p-3 text-xs">
                 <p className="font-semibold text-foreground">Knowledge Base Coverage</p>
                 <p className="mt-1 font-mono text-[11px] text-foreground">
-                  4 Knowledge Documents Indexed
+                  Live DMS Document Index
                 </p>
                 <p className="mt-0.5 text-[10px] text-muted-foreground">
-                  Contracts, Finance Audits, HR Handbook, DMS
+                  Contracts, Finance Audits, HR Records, DMS
                 </p>
               </div>
             </div>
@@ -336,10 +379,11 @@ export function HelpdeskWorkspace() {
               <Button
                 size="sm"
                 onClick={handleSaveSettings}
+                disabled={saving}
                 className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
               >
                 <Save className="size-4" />
-                <span>Save Rules</span>
+                <span>{saving ? "Saving..." : "Save Rules"}</span>
               </Button>
             </div>
           </div>
@@ -372,31 +416,31 @@ export function HelpdeskWorkspace() {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => setSelectedModel("gemini-2.5-flash")}
+                    onClick={() => setSelectedModel("gemini-flash-latest")}
                     className={cn(
                       "rounded-xl border p-3 text-left text-xs transition",
-                      selectedModel === "gemini-2.5-flash"
+                      selectedModel === "gemini-flash-latest"
                         ? "border-blue-500 bg-blue-500/10 font-bold text-blue-600 dark:text-blue-400"
                         : "border-border bg-background text-muted-foreground hover:bg-muted/40",
                     )}
                   >
-                    <p className="font-mono text-sm">Gemini 2.5 Flash</p>
+                    <p className="font-mono text-sm">Gemini Flash Latest</p>
                     <p className="text-[9px] font-normal text-muted-foreground">
-                      Ultra Fast & Multimodal
+                      Fast &amp; Multimodal (Default)
                     </p>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setSelectedModel("gemini-2.5-pro")}
+                    onClick={() => setSelectedModel("claude-sonnet-4-5")}
                     className={cn(
                       "rounded-xl border p-3 text-left text-xs transition",
-                      selectedModel === "gemini-2.5-pro"
+                      selectedModel === "claude-sonnet-4-5"
                         ? "border-blue-500 bg-blue-500/10 font-bold text-blue-600 dark:text-blue-400"
                         : "border-border bg-background text-muted-foreground hover:bg-muted/40",
                     )}
                   >
-                    <p className="font-mono text-sm">Gemini 2.5 Pro</p>
+                    <p className="font-mono text-sm">Claude Sonnet 4.5</p>
                     <p className="text-[9px] font-normal text-muted-foreground">
                       Complex Reasoning
                     </p>

@@ -204,3 +204,18 @@ def test_api_usage_prompts_health(tenant, owner, auth_client):
     health = client.get("/api/v1/ai/health/")
     assert health.data["providers"]["mock"] is True
     assert health.data["providers"]["gemini"] is False
+
+
+def test_api_generate_accepts_temperature_and_images(tenant, owner, auth_client):
+    response = auth_client(owner).post(
+        "/api/v1/ai/generate/",
+        {
+            "system": "Be concise",
+            "user": "Describe the attached scan",
+            "temperature": 0.4,
+            "images": [{"data": "iVBORw0KGgo=", "mime_type": "image/png"}],
+        },
+        format="json",
+    )
+    assert response.status_code == 200
+    assert response.data["provider"] == "mock"

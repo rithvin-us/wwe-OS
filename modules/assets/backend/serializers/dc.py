@@ -25,12 +25,12 @@ class DeliveryChallanSerializer(serializers.ModelSerializer):
         model = DeliveryChallan
         fields = ("id", "dc_number", "dc_type", "site", "generated_by", "pdf_url", "created_at")
 
-    def get_generated_by(self, obj):
+    def get_generated_by(self, obj) -> str | None:
         if obj.generated_by:
             return obj.generated_by.email
         return None
 
-    def get_pdf_url(self, obj):
+    def get_pdf_url(self, obj) -> str | None:
         if obj.file:
             return f"/api/assets/dcs/{obj.id}/download/"
         return None

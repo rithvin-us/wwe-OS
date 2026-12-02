@@ -120,9 +120,9 @@ jobs:
       - run: python manage.py check --deploy --fail-level WARNING
         env:
           DJANGO_SETTINGS_MODULE: config.settings
+          DJANGO_SECRET_KEY: ci-deploy-check-placeholder-key-that-is-over-fifty-characters-long-0123456789
           APP_ENV: production
           ALLOWED_HOSTS: example.com
-        continue-on-error: true
       - run: pytest
 
   security:

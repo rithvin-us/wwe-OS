@@ -45,109 +45,67 @@ export default async function HrPage({
   searchParams: Promise<{ year?: string; month?: string }>;
 }) {
   const { year, month } = periodFromParams(await searchParams);
-  const defaultSummary: WorkforceSummary = {
+  const emptySummary: WorkforceSummary = {
     year,
     month,
-    total_employees: 28,
-    active_employees: 28,
+    total_employees: 0,
+    active_employees: 0,
     left_employees: 0,
-    new_joiners: 3,
+    new_joiners: 0,
     leavers_this_month: 0,
-    present_units: 598,
-    absent_days: 12,
-    leave_days: 14,
-    holiday_off_days: 4,
-    working_units: 624,
-    attendance_pct: 96,
-    leave_pct: 2,
-    absent_pct: 2,
-    total_ot_hours: 78,
-    avg_ot_per_active: 2.8,
-    payroll_generated: 28,
-    payroll_eligible: 28,
-    payroll_readiness_pct: 100,
+    present_units: 0,
+    absent_days: 0,
+    leave_days: 0,
+    holiday_off_days: 0,
+    working_units: 0,
+    attendance_pct: 0,
+    leave_pct: 0,
+    absent_pct: 0,
+    total_ot_hours: 0,
+    avg_ot_per_active: 0,
+    payroll_generated: 0,
+    payroll_eligible: 0,
+    payroll_readiness_pct: 0,
     period_locked: false,
-    departments: [
-      {
-        department: "Production & Machining",
-        headcount: 14,
-        present_units: 353,
-        working_units: 364,
-        attendance_pct: 97,
-        ot_hours: 48,
-      },
-      {
-        department: "Quality & Testing",
-        headcount: 8,
-        present_units: 198,
-        working_units: 208,
-        attendance_pct: 95,
-        ot_hours: 18,
-      },
-      {
-        department: "Logistics & Warehouse",
-        headcount: 6,
-        present_units: 147,
-        working_units: 156,
-        attendance_pct: 94,
-        ot_hours: 12,
-      },
-    ],
+    departments: [],
     shifts: [],
     compliance: {
-      active: 28,
+      active: 0,
       missing_pf: 0,
       missing_esic: 0,
       missing_uan: 0,
-      not_face_enrolled: 1,
-      compliant_pct: 96,
+      not_face_enrolled: 0,
+      compliant_pct: 0,
     },
-    anomaly_count: 2,
+    anomaly_count: 0,
   };
 
-  const defaultAnomalyReport: AnomalyReport = {
+  const emptyAnomalyReport: AnomalyReport = {
     year,
     month,
-    total: 2,
-    by_type: { LATE: 1, MISSING_OUT: 1 },
-    anomalies: [
-      {
-        type: "LATE",
-        employee_id: "emp_19",
-        employee_code: "EMP-019",
-        employee_name: "Sunil Verma",
-        day: 4,
-        detail: "Late arrival 42 mins on 04-Aug-2026",
-        severity: "medium",
-      },
-      {
-        type: "MISSING_OUT",
-        employee_id: "emp_24",
-        employee_code: "EMP-024",
-        employee_name: "Pooja Reddy",
-        day: 6,
-        detail: "Single punch recorded (missing Out punch)",
-        severity: "low",
-      },
-    ],
+    total: 0,
+    by_type: {},
+    anomalies: [],
   };
 
-  let summary = defaultSummary;
-  let anomalyReport = defaultAnomalyReport;
+  let summary = emptySummary;
+  let anomalyReport = emptyAnomalyReport;
+  let fetchError: string | null = null;
 
   try {
     const [fetchedSummary, fetchedAnomalies] = await Promise.all([
       getWorkforceSummary(year, month),
       getAnomalies(year, month),
     ]);
-    if (fetchedSummary && fetchedSummary.active_employees > 0) {
+    if (fetchedSummary) {
       summary = fetchedSummary;
     }
-    if (fetchedAnomalies && fetchedAnomalies.total > 0) {
+    if (fetchedAnomalies) {
       anomalyReport = fetchedAnomalies;
     }
   } catch (err) {
-    console.error("HR Page data fetch error:", err);
+    fetchError =
+      err instanceof Error ? err.message : "Could not load HR overview from the backend.";
   }
 
   const period = `${MONTH_NAMES[month - 1]} ${year}`;
@@ -163,6 +121,19 @@ export default async function HrPage({
       />
 
       <HrNav activeTab="overview" />
+
+      {fetchError ? (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <p className="font-semibold">Unable to load HR overview</p>
+            <p className="text-xs opacity-90">{fetchError}</p>
+          </div>
+        </div>
+      ) : null}
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile

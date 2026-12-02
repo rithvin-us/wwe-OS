@@ -17,7 +17,7 @@ export default async function DmsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Documents"
-        description="Outside incoming files, contracts, policies, and email attachments from waterworksengineering@gmail.com."
+        description="Outside incoming files, contracts, policies, and email attachments."
         actions={<UploadDialog />}
       />
 

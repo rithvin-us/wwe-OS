@@ -104,4 +104,4 @@ class UpdateDocumentSerializer(serializers.Serializer):
 
 
 class ExportDocumentsSerializer(serializers.Serializer):
-    format = serializers.ChoiceField(choices=["csv", "xlsx", "pdf", "html"], default="csv")
+    format = serializers.ChoiceField(choices=["csv", "xlsx", "html", "pdf"], default="csv")

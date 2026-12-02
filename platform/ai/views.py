@@ -16,6 +16,7 @@ from tenancy.services import TenancyService
 from ai import prompts
 from ai.assistant import AssistantService
 from ai.models import AIUsage
+from ai.providers import AIImage
 from ai.services import AIService
 
 
@@ -41,6 +42,11 @@ class AssistantView(APIView):
         return Response(answer)
 
 
+class AIImageSerializer(serializers.Serializer):
+    data = serializers.CharField()
+    mime_type = serializers.CharField(required=False, default="image/jpeg", max_length=120)
+
+
 class GenerateSerializer(serializers.Serializer):
     prompt_key = serializers.CharField(required=False, allow_blank=True, default="")
     variables = serializers.DictField(child=serializers.CharField(), required=False, default=dict)
@@ -49,7 +55,11 @@ class GenerateSerializer(serializers.Serializer):
     model = serializers.CharField(required=False, allow_blank=True, default="")
     use_case = serializers.SlugField(required=False, allow_blank=True, default="")
     max_tokens = serializers.IntegerField(required=False, default=1024, min_value=1, max_value=8192)
+    temperature = serializers.FloatField(
+        required=False, allow_null=True, default=None, min_value=0.0, max_value=2.0
+    )
     cache_ttl = serializers.IntegerField(required=False, default=0, min_value=0, max_value=86400)
+    images = AIImageSerializer(many=True, required=False, default=list)
 
     def validate(self, attrs):
         if not attrs.get("prompt_key") and not attrs.get("user"):
@@ -75,6 +85,7 @@ class GenerateView(APIView):
         # mode has exactly one company, so resolve it the same way
         # purchase ingestion does rather than failing every AI call.
         tenant = request.user.tenant or TenancyService().resolve_existing_default_tenant()
+        images = tuple(AIImage(data=img["data"], mime_type=img["mime_type"]) for img in v["images"])
         result = AIService().generate(
             module="api",
             prompt_key=v["prompt_key"] or None,
@@ -86,7 +97,9 @@ class GenerateView(APIView):
             tenant=tenant,
             requested_by=request.user,
             max_tokens=v["max_tokens"],
+            temperature=v["temperature"],
             cache_ttl=v["cache_ttl"],
+            images=images,
         )
         return Response(
             {

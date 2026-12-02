@@ -8,6 +8,8 @@ period, rounding) lives in the service layer.
 from __future__ import annotations
 
 from django.http import HttpResponse
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from finance.backend.models.invoice import (
     Customer,
     InvoiceStatus,
@@ -39,13 +41,14 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.exceptions import NotFoundError, ValidationError
 from shared.permissions import HasPlatformPermission
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 
-def _tenant_id(user):
-    """`None` means "not scoped to one tenant" — superusers and the
-    single-operator setup where the platform runs untenanted."""
-    return None if (user.is_superuser or user.tenant_id is None) else user.tenant_id
+def _for_user(repository, user):
+    """The repository's queryset, scoped by the platform's fail-closed rule:
+    superusers see every tenant, a user without a tenant sees nothing, and
+    everyone else sees only their own tenant (shared.views)."""
+    return tenant_scoped_queryset(repository.for_tenant(None), user)
 
 
 class CustomerViewSet(BaseModelViewSet):
@@ -67,7 +70,7 @@ class CustomerViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return Customer.objects.none()
-        return CustomerRepository().for_tenant(_tenant_id(self.request.user))
+        return _for_user(CustomerRepository(), self.request.user)
 
     def perform_create(self, serializer):
         serializer.save(tenant=getattr(self.request.user, "tenant", None))
@@ -89,10 +92,12 @@ class SiteViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated, HasPlatformPermission]
     required_permissions = "finance.invoice.read"
 
+    @extend_schema(tags=["finance"], responses={200: OpenApiTypes.OBJECT})
     def list(self, request: Request) -> Response:
         tenant = _tenant_from(request.user)
         return Response(SiteDirectoryService().list_sites(tenant=tenant))
 
+    @extend_schema(tags=["finance"], responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"])
     def overview(self, request: Request) -> Response:
         tenant = _tenant_from(request.user)
@@ -151,7 +156,7 @@ class InvoiceViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return InvoiceRepository().for_tenant(None).none()
-        return InvoiceRepository().for_tenant(_tenant_id(self.request.user))
+        return _for_user(InvoiceRepository(), self.request.user)
 
     @action(detail=False, methods=["get"])
     def stats(self, request: Request) -> Response:
@@ -359,12 +364,7 @@ class InvoiceViewSet(BaseModelViewSet):
         customer = None
         customer_id = data.get("customer_id")
         if customer_id:
-            customer = (
-                CustomerRepository()
-                .for_tenant(_tenant_id(request.user))
-                .filter(id=customer_id)
-                .first()
-            )
+            customer = _for_user(CustomerRepository(), request.user).filter(id=customer_id).first()
             if customer is None:
                 raise NotFoundError("That customer no longer exists.")
             tenant = tenant or customer.tenant

@@ -1,4 +1,4 @@
-"""Email Ingestion View for incoming mails to waterworksengineering@gmail.com.
+"""Email Ingestion View for incoming mails.
 
 Ingests email payloads via ServiceTokenAuthentication.
 - Attachments classified as Purchase Bills/Receipts -> routed to Purchase module.
@@ -12,6 +12,8 @@ import logging
 
 from documents.backend.models import DocumentCategory
 from documents.backend.services.document import DocumentService
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
@@ -35,6 +37,11 @@ class EmailIngestView(APIView):
     max_attachment_bytes = 20 * 1024 * 1024
     max_total_attachment_bytes = 25 * 1024 * 1024
 
+    @extend_schema(
+        tags=["documents"],
+        request=OpenApiTypes.OBJECT,
+        responses={200: OpenApiTypes.OBJECT, 201: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request) -> Response:
         payload = request.data
         if not isinstance(payload, dict):
@@ -56,6 +63,29 @@ class EmailIngestView(APIView):
         tenant = Tenant.objects.first()
         if tenant is None:
             tenant, _ = Tenant.objects.get_or_create(name="WWE OS", slug="wwe-os")
+
+        email_cfg = (tenant.config or {}).get("email_ingestion")
+        if isinstance(email_cfg, dict):
+            if email_cfg.get("enabled") is False:
+                return Response(
+                    {"detail": "Email ingestion is disabled for this tenant."},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            allowed_senders = email_cfg.get("allowed_senders")
+            if isinstance(allowed_senders, list) and allowed_senders:
+                normalized_allowed = [
+                    entry.strip().lower()
+                    for entry in allowed_senders
+                    if isinstance(entry, str) and entry.strip()
+                ]
+                if normalized_allowed and not any(
+                    sender == entry or (entry.startswith("@") and sender.endswith(entry))
+                    for entry in normalized_allowed
+                ):
+                    return Response(
+                        {"detail": "Sender is not on the tenant email ingestion allowlist."},
+                        status=status.HTTP_403_FORBIDDEN,
+                    )
 
         created_docs = []
         encoded_attachment_bytes = 0
@@ -184,7 +214,7 @@ class EmailIngestView(APIView):
                 }
             )
 
-        sender_email = sender or "waterworksengineering@gmail.com"
+        sender_email = sender or "unknown"
         msg = f"Processed {len(created_docs)} attachment(s) from {sender_email}."
         return Response(
             {

@@ -18,6 +18,7 @@ export interface CompanyBasics {
   currency: string;
   locale: string;
   status: string;
+  config?: Record<string, unknown>;
 }
 
 export interface CompanyProfile {

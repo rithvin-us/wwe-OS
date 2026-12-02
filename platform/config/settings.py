@@ -369,6 +369,11 @@ SPECTACULAR_SETTINGS = {
         "NotificationStatusEnum": "notifications.models.Status",
         "NotificationChannelEnum": "notifications.models.Channel",
         "NotificationPriorityEnum": "notifications.models.Priority",
+        "InvoiceImportBatchStatusEnum": "finance.backend.models.InvoiceImportBatchStatus",
+        "ReviewableStatusEnum": "hr.backend.models.LeaveStatus",
+        "ApprovalDecisionStatusEnum": (("approved", "approved"), ("rejected", "rejected")),
+        "ExportFormatEnum": "reporting.models.ExportFormat",
+        "ExportChoiceEnum": (("csv", "csv"), ("xlsx", "xlsx"), ("html", "html"), ("pdf", "pdf")),
     },
 }
 

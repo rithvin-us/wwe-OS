@@ -121,4 +121,4 @@ class AttachFileSerializer(serializers.Serializer):
 
 
 class ExportAssetsSerializer(serializers.Serializer):
-    format = serializers.ChoiceField(choices=["csv", "xlsx", "pdf", "html"], default="csv")
+    format = serializers.ChoiceField(choices=["csv", "xlsx", "html", "pdf"], default="csv")

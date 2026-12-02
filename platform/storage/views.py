@@ -20,7 +20,7 @@ from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.exceptions import NotFoundError
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 from storage.models import StoredFile
 from storage.providers import DOWNLOAD_TOKEN_SALT
@@ -46,11 +46,7 @@ class StoredFileViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return StoredFile.objects.none()
-        user = self.request.user
-        qs = StoredFile.objects.all()
-        if not user.is_superuser and user.tenant_id is not None:
-            qs = qs.filter(tenant_id=user.tenant_id)
-        return qs
+        return tenant_scoped_queryset(StoredFile.objects.all(), self.request.user)
 
     def create(self, request: Request, *args, **kwargs) -> Response:
         data = UploadSerializer(data=request.data)

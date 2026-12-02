@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import action
 from rest_framework.parsers import MultiPartParser
 from rest_framework.permissions import IsAuthenticated
@@ -71,6 +73,11 @@ class VoiceNoteView(APIView):
     required_permissions = "audit.write"
     parser_classes = [MultiPartParser]
 
+    @extend_schema(
+        tags=["audit"],
+        request=OpenApiTypes.BINARY,
+        responses={201: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request) -> Response:
         audio = request.FILES.get("audio")
         if not audio:

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -18,6 +20,7 @@ class StoredFileMetadataView(APIView):
     permission_classes = [IsAuthenticated, HasPlatformPermission]
     required_permissions = "metadata.view"
 
+    @extend_schema(tags=["metadata"], responses={200: OpenApiTypes.OBJECT})
     def get(self, request: Request, file_id: str) -> Response:
         try:
             stored_file = StoredFile.objects.get(pk=file_id)

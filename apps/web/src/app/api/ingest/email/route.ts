@@ -24,7 +24,7 @@ export async function POST(request: Request) {
         Authorization: `Service ${serviceToken}`,
       },
       body: JSON.stringify({
-        sender: body.sender || body.from || "waterworksengineering@gmail.com",
+        sender: body.sender || body.from || "",
         subject: body.subject || "",
         body: body.body || body.text || "",
         tags: body.tags || body.labels || [],

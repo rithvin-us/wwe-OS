@@ -10,7 +10,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.permissions import HasPlatformPermission
-from shared.views import ReadOnlyModelViewSet
+from shared.views import ReadOnlyModelViewSet, tenant_scoped_queryset
 
 from workflow.models import PipelineRun
 from workflow.serializers import PipelineRunSerializer
@@ -50,11 +50,9 @@ class PipelineRunViewSet(ReadOnlyModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return PipelineRun.objects.none()
-        user = self.request.user
-        qs = PipelineRun.objects.prefetch_related("steps")
-        if not user.is_superuser and user.tenant_id is not None:
-            qs = qs.filter(tenant_id=user.tenant_id)
-        return qs
+        return tenant_scoped_queryset(
+            PipelineRun.objects.prefetch_related("steps"), self.request.user
+        )
 
     @extend_schema(
         tags=["workflow"],

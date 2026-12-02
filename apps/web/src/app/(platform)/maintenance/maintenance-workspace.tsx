@@ -596,13 +596,17 @@ export function MaintenanceWorkspace({
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <Key className="h-4 w-4 text-blue-400" />
-                  Subscriptions &amp; API Keys
+                  Integrations &amp; Delivery Settings
                 </CardTitle>
-                <CardDescription>Manage third-party integrations and billing.</CardDescription>
+                <CardDescription>
+                  API keys and tokens are managed via server environment variables. Configure
+                  non-secret model and delivery preferences below.
+                </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
                 <ConfigForm
                   config={tenantConfig || {}}
+                  integrations={runtime.reachable ? runtime.data.config.integrations : undefined}
                   telegramBillsCount={telegramBillsCount}
                   notificationsSentCount={notificationsSentCount}
                 />

@@ -73,6 +73,45 @@ class IngestBillView(APIView):
         )
 
 
+@extend_schema(
+    tags=["purchase"],
+    responses={200: OpenApiResponse(description="Recent purchase bills for a Telegram user.")},
+)
+class IngestBillStatusView(APIView):
+    """GET /api/v1/purchase/bills/ingest/status/?telegram_user_id=... — bot status read."""
+
+    authentication_classes = [ServiceTokenAuthentication]
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [IngestionRateThrottle]
+    serializer_class = PurchaseBillSerializer
+
+    def get(self, request: Request) -> Response:
+        raw_user_id = request.query_params.get("telegram_user_id", "").strip()
+        if not raw_user_id:
+            raise ValidationError({"telegram_user_id": ["This query parameter is required."]})
+        try:
+            tg_user_id = int(raw_user_id)
+        except ValueError as exc:
+            raise ValidationError({"telegram_user_id": ["Must be an integer."]}) from exc
+
+        bills = PurchaseBill.objects.filter(telegram_user_id=tg_user_id).order_by("-created_at")[
+            :10
+        ]
+        return Response(
+            [
+                {
+                    "id": str(b.id),
+                    "status": b.status,
+                    "seller_name": b.seller_name,
+                    "currency": b.currency,
+                    "total_rate": str(b.total_rate),
+                    "created_at": b.created_at.isoformat(),
+                }
+                for b in bills
+            ]
+        )
+
+
 class PurchaseBillViewSet(BaseModelViewSet):
     """Digitized purchase records & AI procurement insights."""
 

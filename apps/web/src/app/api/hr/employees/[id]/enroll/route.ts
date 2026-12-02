@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isValidResourceId } from "@/lib/api/proxy";
 import { getAccessToken, internalApiUrl, isAuthenticated } from "@/lib/api/server";
 
 /**
@@ -13,8 +14,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   const { id } = await params;
-  if (!id) {
-    return NextResponse.json({ ok: false, message: "Missing employee ID." }, { status: 400 });
+  if (!id || !isValidResourceId(id)) {
+    return NextResponse.json({ ok: false, message: "Invalid employee ID." }, { status: 400 });
   }
 
   let form: FormData;

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
 /**
  * Cheap, edge-level gate: no session cookie at all means "never signed in"
@@ -12,17 +12,26 @@ import { NextResponse } from "next/server";
  * proxy isn't a full session/authorization solution. Real authorization
  * happens on every Django call regardless of what this function decides.
  */
-export function proxy() {
+export function proxy(request: NextRequest) {
+  const hasAccess = request.cookies.has("access_token");
+  const hasRefresh = request.cookies.has("refresh_token");
+  if (!hasAccess && !hasRefresh) {
+    const loginUrl = new URL("/login", request.url);
+    const { pathname, search } = request.nextUrl;
+    if (pathname !== "/") {
+      loginUrl.searchParams.set("next", `${pathname}${search}`);
+    }
+    return NextResponse.redirect(loginUrl);
+  }
   return NextResponse.next();
 }
 
 export const config = {
   matcher: [
     /*
-     * Every route except: /login, /api/*, and Next.js internals/static
-     * assets. This protects the whole (platform) route group in one place
-     * instead of per-page checks.
+     * Every route except public pages (/login, /checkin, /privacy), /api/*,
+     * PWA/manifest/static assets, and Next.js internals.
      */
-    "/((?!login|api|_next/static|_next/image|favicon.ico).*)",
+    "/((?!login|checkin|privacy|api|_next/static|_next/image|favicon\\.ico|sw\\.js|manifest\\.webmanifest|robots\\.txt|.*\\.png$).*)",
   ],
 };

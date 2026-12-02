@@ -22,7 +22,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from shared.exceptions import NotFoundError
 from shared.permissions import HasPlatformPermission
-from shared.views import BaseModelViewSet, ReadOnlyModelViewSet
+from shared.views import BaseModelViewSet, ReadOnlyModelViewSet, tenant_scoped_queryset
 
 from hr.backend.models import (
     Deduction,
@@ -70,11 +70,7 @@ def _scoped(model, view):
     """
     if getattr(view, "swagger_fake_view", False):
         return model.objects.none()
-    user = view.request.user
-    qs = model.objects.all()
-    if not user.is_superuser and user.tenant_id is not None:
-        qs = qs.filter(tenant_id=user.tenant_id)
-    return qs
+    return tenant_scoped_queryset(model.objects.all(), view.request.user)
 
 
 @extend_schema(tags=["hr"])
@@ -172,7 +168,7 @@ class EmployeeViewSet(BaseModelViewSet):
     @action(detail=False, methods=["post"], url_path="reset-all-biometrics")
     def reset_all_biometrics(self, request: Request) -> Response:
         """Clear all face templates to allow fresh model re-enrollment."""
-        count = Employee.objects.all().update(face_embedding="", enrolled_at=None)
+        count = _scoped(Employee, self).update(face_embedding="", enrolled_at=None)
         return Response(
             {
                 "cleared_count": count,
@@ -373,10 +369,10 @@ class RegisterViewSet(ReadOnlyModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return GenerationLog.objects.none()
-        user = self.request.user
-        qs = GenerationLog.objects.select_related("stored_file", "generated_by")
-        if not user.is_superuser and user.tenant_id is not None:
-            qs = qs.filter(tenant_id=user.tenant_id)
+        qs = tenant_scoped_queryset(
+            GenerationLog.objects.select_related("stored_file", "generated_by"),
+            self.request.user,
+        )
         return qs.order_by("-year", "-month", "-version")
 
     @extend_schema(request=GenerateRegisterSerializer, responses={201: GenerationLogSerializer})
@@ -432,7 +428,10 @@ class HRMSUploadGenerateView(APIView):
     permission_classes = [IsAuthenticated, HasPlatformPermission]
     required_permissions = "hr.register.generate"
 
-    @extend_schema(responses={200: OpenApiResponse(description="Generated HRMS Upload Package")})
+    @extend_schema(
+        request=None,
+        responses={200: OpenApiResponse(description="Generated HRMS Upload Package")},
+    )
     def post(self, request: Request, establishment_id: str, year: int, month: int) -> Response:
         service = HRMSUploadService()
         log = service.generate(

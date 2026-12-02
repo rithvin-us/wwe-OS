@@ -1,14 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Mail, CheckCircle2, Copy, Send, Plus, Trash2, ShieldAlert, Sparkles } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@bop/ui/components/card";
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { toast } from "sonner";
-
-const STORAGE_KEY = "wwe_email_ingestion_settings";
+import { saveEmailIngestionAction, testEmailIngestAction } from "./actions";
 
 export interface EmailIngestionSettings {
   enabled: boolean;
@@ -16,41 +15,49 @@ export interface EmailIngestionSettings {
   autoClassifyBills: boolean;
 }
 
-export function EmailIngestionCard() {
+function parseInitialSettings(initialConfig?: Record<string, unknown>): EmailIngestionSettings {
+  const raw = initialConfig?.email_ingestion;
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const obj = raw as Record<string, unknown>;
+    const allowed = Array.isArray(obj.allowed_senders)
+      ? obj.allowed_senders.filter((v): v is string => typeof v === "string")
+      : [];
+    return {
+      enabled: typeof obj.enabled === "boolean" ? obj.enabled : false,
+      allowedSenders: allowed,
+      autoClassifyBills:
+        typeof obj.auto_classify_bills === "boolean" ? obj.auto_classify_bills : true,
+    };
+  }
+  return {
+    enabled: false,
+    allowedSenders: [],
+    autoClassifyBills: true,
+  };
+}
+
+export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<string, unknown> }) {
   const [copied, setCopied] = useState(false);
   const [newSender, setNewSender] = useState("");
+  const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
 
-  const [settings, setSettings] = useState<EmailIngestionSettings>({
-    enabled: true,
-    allowedSenders: [
-      "clients@cognizant.com",
-      "accounting@vendor.com",
-      "@waterworksengineering.com",
-    ],
-    autoClassifyBills: true,
-  });
+  const [settings, setSettings] = useState<EmailIngestionSettings>(() =>
+    parseInitialSettings(initialConfig),
+  );
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is unavailable during render and on the server
-        setSettings(JSON.parse(saved));
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const saveSettings = (updated: EmailIngestionSettings) => {
+  const saveSettings = async (updated: EmailIngestionSettings) => {
+    const prev = settings;
     setSettings(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // ignore
+    setSaving(true);
+    const res = await saveEmailIngestionAction(updated);
+    setSaving(false);
+    if (res.ok) {
+      toast.success(res.message);
+    } else {
+      setSettings(prev);
+      toast.error(res.message);
     }
-    toast.success("Email Ingestion rules updated.");
   };
 
   const handleAddSender = () => {
@@ -64,8 +71,8 @@ export function EmailIngestionCard() {
       ...settings,
       allowedSenders: [...settings.allowedSenders, trimmed],
     };
-    saveSettings(updated);
     setNewSender("");
+    void saveSettings(updated);
   };
 
   const handleRemoveSender = (senderToRemove: string) => {
@@ -73,7 +80,7 @@ export function EmailIngestionCard() {
       ...settings,
       allowedSenders: settings.allowedSenders.filter((s) => s !== senderToRemove),
     };
-    saveSettings(updated);
+    void saveSettings(updated);
   };
 
   const webhookUrl =
@@ -90,43 +97,13 @@ export function EmailIngestionCard() {
 
   const handleTestIngest = async () => {
     setTesting(true);
-    try {
-      // Drives the REAL ingest webhook end to end. Every field is labelled
-      // as a connection test so the resulting document can never be mistaken
-      // for a genuine contract sitting in the document store.
-      const samplePdfBase64 =
-        "JVBERi0xLjQKJcOkw7zDtsOfCjEgMCBvYmoKPDwvTGVuZ3RoIDQ2Pj5zdHJlYW0KQlQKL0YxIDEyIFRmCjcwIDczMCBUZCAoV1dFIE9TIFRlc3QgRG9jdW1lbnQgQXR0YWNobWVudCkgVGoKRUQKZW5kc3RyZWFtCmVuZG9iaiB0cmFpbGVyCjw8L1Jvb3QgMSAwIFI+PgolJUVPRgo=";
-
-      const testSender = settings.allowedSenders[0] || "connection-test@wwe-os.local";
-
-      const res = await fetch("/api/ingest/email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sender: testSender,
-          subject: "WWE OS ingestion connection test",
-          body: "Automated connection test sent from Settings. Safe to delete.",
-          attachments: [
-            {
-              filename: "WWE-OS-connection-test.pdf",
-              content_type: "application/pdf",
-              content_b64: samplePdfBase64,
-            },
-          ],
-        }),
-      });
-
-      const data = await res.json().catch(() => null);
-      setTesting(false);
-
-      if (res.ok && data?.success) {
-        toast.success(`Email Webhook Test Passed! Attachment saved to Document Management (DMS).`);
-      } else {
-        toast.error(data?.message || "Email Webhook test failed.");
-      }
-    } catch {
-      setTesting(false);
-      toast.error("Network error testing email webhook.");
+    const testSender = settings.allowedSenders[0] || "connection-test@wwe-os.local";
+    const res = await testEmailIngestAction(testSender);
+    setTesting(false);
+    if (res.ok) {
+      toast.success(res.message);
+    } else {
+      toast.error(res.message);
     }
   };
 
@@ -157,8 +134,9 @@ export function EmailIngestionCard() {
           </div>
           <button
             type="button"
+            disabled={saving}
             onClick={() => saveSettings({ ...settings, enabled: !settings.enabled })}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-(--duration-base) ease-in-out focus:outline-none ${
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-(--duration-base) ease-in-out focus:outline-none disabled:opacity-50 ${
               settings.enabled ? "bg-blue-500" : "bg-muted-foreground/30"
             }`}
           >
@@ -186,7 +164,12 @@ export function EmailIngestionCard() {
               onKeyDown={(e) => e.key === "Enter" && handleAddSender()}
               className="h-9 text-xs"
             />
-            <Button size="sm" onClick={handleAddSender} className="gap-1 text-xs shrink-0">
+            <Button
+              size="sm"
+              onClick={handleAddSender}
+              disabled={saving}
+              className="gap-1 text-xs shrink-0"
+            >
               <Plus className="size-3.5" /> Add Email ID
             </Button>
           </div>
@@ -254,7 +237,7 @@ export function EmailIngestionCard() {
           <Button
             size="sm"
             onClick={handleTestIngest}
-            disabled={testing || !settings.enabled}
+            disabled={testing || saving || !settings.enabled}
             className="gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs"
           >
             <Send className="size-3.5" />

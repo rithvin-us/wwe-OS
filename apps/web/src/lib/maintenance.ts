@@ -1,15 +1,11 @@
 import { djangoFetch, djangoFetchPage, internalApiUrl } from "@/lib/api/server";
 
 export interface TenantConfig {
-  gemini_api_key?: string;
-  openai_api_key?: string;
   ocr_model?: string;
-  telegram_bot_token?: string;
   telegram_chat_id?: string;
   smtp_host?: string;
   smtp_port?: string;
   smtp_user?: string;
-  smtp_password?: string;
   smtp_from?: string;
   [key: string]: unknown;
 }
@@ -72,6 +68,7 @@ export interface RuntimeStatus {
     ai_fallback_model: string | null;
     invoice_pdf_engine: string;
     metrics_scrape_configured: boolean;
+    integrations?: Record<string, boolean>;
   };
   checks: { database?: string; cache?: string };
   requests: {

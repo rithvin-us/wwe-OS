@@ -69,6 +69,12 @@ _engine = build_engine(settings)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Warm the models once at startup so the first request pays no load cost."""
+    if not settings.FACE_AI_API_KEY:
+        if settings.FACE_AI_REQUIRE_AUTH:
+            raise RuntimeError("FACE_AI_API_KEY must be set when FACE_AI_REQUIRE_AUTH=true.")
+        logger.warning(
+            "FACE_AI_API_KEY is unset — /enroll-face and /verify-face are running without API key auth."
+        )
     loader = getattr(_engine, "load", None)
     if loader is not None:  # stub engine has none
         try:
