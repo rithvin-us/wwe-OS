@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FileText, Wallet, Send } from "@bop/icons";
-import { AutoRefreshPurchases } from "@/app/(platform)/purchase/auto-refresh";
+import { LiveRefresh } from "@/components/live-refresh";
 import { BillsTable } from "@/app/(platform)/purchase/bills-table";
 import { VendorsPanel } from "@/app/(platform)/purchase/vendors-panel";
 import type { PurchaseBill, Vendor } from "@/lib/purchase";
@@ -60,7 +60,8 @@ export function PurchasesViewToggle({
       {/* Tab 1: Purchase Bills */}
       {activeTab === "bills" && (
         <section className="space-y-3">
-          <AutoRefreshPurchases intervalMs={3000} />
+          {/* Bills arrive from the Telegram bot, outside this browser. */}
+          <LiveRefresh intervalMs={30_000} />
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <div className="flex items-center gap-2 text-xs">
               <Send aria-hidden className="size-3.5" />
