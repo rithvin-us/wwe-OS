@@ -17,6 +17,13 @@ def test_readiness(api):
     assert resp.json()["data"]["status"] == "ready"
 
 
+def test_readiness_reports_an_in_process_cache_as_local(api, settings):
+    settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    resp = api.get("/readyz")
+    assert resp.status_code == 200
+    assert resp.json()["data"]["checks"]["cache"] == "local"
+
+
 def test_unauthenticated_requests_are_rejected(api):
     assert api.get("/api/v1/users/").status_code == 401
 
