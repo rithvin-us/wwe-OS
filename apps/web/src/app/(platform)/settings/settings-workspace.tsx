@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { User, ScanFace, Building2, Lock, Layers, Mail } from "@bop/icons";
+import { User, ScanFace, Building2, Lock, Mail } from "@bop/icons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@bop/ui/components/card";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -11,7 +11,6 @@ import { ProfileForm } from "@/app/(platform)/settings/profile-form";
 import { FaceEnrollmentCard } from "@/app/(platform)/settings/face-enrollment-card";
 import { EmailIngestionCard } from "@/app/(platform)/settings/email-ingestion-card";
 import { PushNotificationsCard } from "@/app/(platform)/settings/push-notifications-card";
-import { SettingsTopologyDiagram } from "@/app/(platform)/settings/settings-topology-diagram";
 import type { CompanyBasics, CompanyProfile, MyProfile } from "@/lib/settings";
 
 interface SettingsWorkspaceProps {
@@ -21,7 +20,7 @@ interface SettingsWorkspaceProps {
 
 export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<
-    "profile" | "face_id" | "email_ingest" | "company" | "security" | "topology"
+    "profile" | "face_id" | "email_ingest" | "company" | "security"
   >("profile");
 
   const tabs = [
@@ -59,13 +58,6 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
       description: "Account authentication rules",
       icon: Lock,
       badge: null,
-    },
-    {
-      id: "topology",
-      label: "System Topology",
-      description: "Architecture & live node telemetry",
-      icon: Layers,
-      badge: "TELEMETRY",
     },
   ];
 
@@ -171,7 +163,7 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
           >
-            <EmailIngestionCard />
+            <EmailIngestionCard initialConfig={company?.basics?.config} />
           </motion.div>
         )}
 
@@ -230,18 +222,6 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
                 <PasswordForm />
               </CardContent>
             </Card>
-          </motion.div>
-        )}
-
-        {activeTab === "topology" && (
-          <motion.div
-            key="topology"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-          >
-            <SettingsTopologyDiagram />
           </motion.div>
         )}
       </AnimatePresence>

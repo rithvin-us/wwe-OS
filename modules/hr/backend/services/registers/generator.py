@@ -11,6 +11,7 @@ import shutil
 from calendar import monthrange
 from copy import copy
 from datetime import datetime, time
+from uuid import uuid4
 
 import openpyxl
 from openpyxl.cell.cell import MergedCell
@@ -84,7 +85,7 @@ class ExcelGenerator:
             raise FileNotFoundError(f"Template not found at {template_path}")
 
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = f"HR_Register_{year}_{month:02d}_{timestamp}.xlsx"
+        filename = f"HR_Register_{year}_{month:02d}_{timestamp}_{uuid4().hex[:8]}.xlsx"
         output_path = self.settings.generated_full_path / filename
 
         # Copy template

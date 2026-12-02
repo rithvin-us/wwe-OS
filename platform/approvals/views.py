@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import serializers
 from rest_framework.permissions import IsAuthenticated
@@ -35,7 +36,11 @@ class ApprovalListView(APIView):
 class ApprovalDecideView(APIView):
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(tags=["approvals"], request=DecideSerializer)
+    @extend_schema(
+        tags=["approvals"],
+        request=DecideSerializer,
+        responses={200: OpenApiTypes.OBJECT},
+    )
     def post(self, request: Request) -> Response:
         payload = DecideSerializer(data=request.data)
         payload.is_valid(raise_exception=True)

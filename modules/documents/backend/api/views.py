@@ -27,7 +27,7 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.exceptions import PermissionDeniedError
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 
 class DocumentViewSet(BaseModelViewSet):
@@ -58,11 +58,9 @@ class DocumentViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return Document.objects.none()
-        user = self.request.user
-        qs = Document.objects.select_related("file", "owner")
-        if user and user.is_authenticated and not user.is_superuser and user.tenant_id is not None:
-            qs = qs.filter(tenant_id=user.tenant_id)
-        return qs
+        return tenant_scoped_queryset(
+            Document.objects.select_related("file", "owner"), self.request.user
+        )
 
     def create(self, request: Request, *args, **kwargs) -> Response:
         req_data = request.data.copy() if hasattr(request.data, "copy") else dict(request.data)

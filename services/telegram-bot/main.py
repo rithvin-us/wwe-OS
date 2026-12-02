@@ -81,79 +81,86 @@ async def purchase_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     )
 
 
-async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Check the processing status of your recent purchase uploads."""
-    user_id = update.effective_user.id
-    url = f"{PLATFORM_API_URL.rstrip('/')}/api/v1/purchase/bills/?telegram_user_id={user_id}"
+async def _fetch_recent_bills(user_id: int) -> list[dict] | None:
+    """Fetch recent ingested bills for a Telegram user via the service-token status endpoint."""
+    base_url = PLATFORM_API_URL.rstrip("/")
+    url = f"{base_url}/api/v1/purchase/bills/ingest/status/?telegram_user_id={user_id}"
     headers = {}
     if PLATFORM_SERVICE_TOKEN:
         headers["Authorization"] = f"Service {PLATFORM_SERVICE_TOKEN}"
 
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        response = await client.get(url, headers=headers)
+        if response.status_code != 200:
+            logger.warning(
+                "Platform status check failed (%s): %s",
+                response.status_code,
+                response.text[:150],
+            )
+            return None
+        payload = response.json()
+        data = payload.get("data", payload) if isinstance(payload, dict) else payload
+        return data if isinstance(data, list) else []
+
+
+async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Check the processing status of your recent purchase uploads."""
+    user_id = update.effective_user.id
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get(url, headers=headers)
-            if response.status_code == 200:
-                data = response.json()
-                results = data.get("results", data) if isinstance(data, dict) else data
-                if not results:
-                    await update.message.reply_text("ℹ️ No purchase uploads found for your account.")
-                    return
-
-                recent = results[0]
-                status_str = recent.get("status", "pending_review").replace("_", " ").title()
-                seller = recent.get("seller_name", "Unknown")
-                total = f"{recent.get('currency', 'USD')} {recent.get('total_rate', '0.00')}"
-
-                await update.message.reply_html(
-                    f"📊 <b>Latest Upload Status</b>\n\n"
-                    f"<b>Status:</b> {status_str}\n"
-                    f"<b>Seller:</b> {seller}\n"
-                    f"<b>Total:</b> {total}\n"
-                    f"<b>Reference:</b> {str(recent.get('id', 'N/A'))[:8]}..."
-                )
-                return
+        results = await _fetch_recent_bills(user_id)
     except Exception as exc:
         logger.warning("Failed to fetch status from platform: %s", exc)
+        results = None
 
-    await update.message.reply_text(
-        "ℹ️ System active. Purchase bill processing pipeline is operational."
+    if results is None:
+        await update.message.reply_text(
+            "⚠️ Unable to reach WWE OS or authenticate the bot status check. Please try again later."
+        )
+        return
+    if not results:
+        await update.message.reply_text("ℹ️ No purchase uploads found for your account.")
+        return
+
+    recent = results[0]
+    status_str = recent.get("status", "pending_review").replace("_", " ").title()
+    seller = recent.get("seller_name", "Unknown")
+    total = f"{recent.get('currency', 'USD')} {recent.get('total_rate', '0.00')}"
+
+    await update.message.reply_html(
+        f"📊 <b>Latest Upload Status</b>\n\n"
+        f"<b>Status:</b> {status_str}\n"
+        f"<b>Seller:</b> {seller}\n"
+        f"<b>Total:</b> {total}\n"
+        f"<b>Reference:</b> {str(recent.get('id', 'N/A'))[:8]}..."
     )
 
 
 async def history_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """View your recently submitted purchase bills."""
     user_id = update.effective_user.id
-    url = f"{PLATFORM_API_URL.rstrip('/')}/api/v1/purchase/bills/?telegram_user_id={user_id}"
-    headers = {}
-    if PLATFORM_SERVICE_TOKEN:
-        headers["Authorization"] = f"Service {PLATFORM_SERVICE_TOKEN}"
-
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            response = await client.get(url, headers=headers)
-            if response.status_code == 200:
-                data = response.json()
-                results = data.get("results", data) if isinstance(data, dict) else data
-                if not results:
-                    await update.message.reply_text("ℹ️ No recently submitted purchase bills found.")
-                    return
-
-                lines = ["📜 <b>Recently Submitted Purchase Bills</b>\n"]
-                for bill in results[:5]:
-                    seller = bill.get("seller_name", "Unknown")
-                    total = f"{bill.get('currency', 'USD')} {bill.get('total_rate', '0.00')}"
-                    status = bill.get("status", "pending").replace("_", " ").title()
-                    lines.append(f"• <b>{seller}</b> — {total} ({status})")
-
-                await update.message.reply_html("\n".join(lines))
-                return
+        results = await _fetch_recent_bills(user_id)
     except Exception as exc:
         logger.warning("Failed to fetch history from platform: %s", exc)
+        results = None
 
-    await update.message.reply_html(
-        "📜 <b>Recent History</b>\n\n"
-        "Your uploaded purchase bills are safely stored in WWE OS under the Purchases section."
-    )
+    if results is None:
+        await update.message.reply_text(
+            "⚠️ Unable to retrieve upload history from WWE OS right now. Please try again later."
+        )
+        return
+    if not results:
+        await update.message.reply_text("ℹ️ No recently submitted purchase bills found.")
+        return
+
+    lines = ["📜 <b>Recently Submitted Purchase Bills</b>\n"]
+    for bill in results[:5]:
+        seller = bill.get("seller_name", "Unknown")
+        total = f"{bill.get('currency', 'USD')} {bill.get('total_rate', '0.00')}"
+        status = bill.get("status", "pending").replace("_", " ").title()
+        lines.append(f"• <b>{seller}</b> — {total} ({status})")
+
+    await update.message.reply_html("\n".join(lines))
 
 
 async def cancel_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -563,9 +570,6 @@ def main() -> None:
 
         msg_filter = filters.Document.ALL | filters.PHOTO
         application.add_handler(MessageHandler(msg_filter, handle_document))
-
-        # Always start background HTTP health server for readiness probes
-        _start_health_server(port)
 
         if webhook_url:
             secret_token = os.getenv("WEBHOOK_SECRET")

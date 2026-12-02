@@ -20,9 +20,9 @@ business co-pilot) and **Face-AI** (biometric attendance/check-in).
 
 The company is run by **one person who is HR + IT + Accounts**. Build for that:
 
-- **Single sign-in, both methods**: Google Workspace SSO ("Sign in with Google")
-  **and** email + password. No multi-user login flows. Face-AI check-in is a
-  third path for attendance, not account login.
+- **Single sign-in**: Email + password with JWT cookies and passwordless
+  Biometric Face-AI sign-in. Face-AI check-in is a separate path for
+  attendance, not account login.
 - **No role gates in the UI.** The operator is the "Owner" and sees everything.
   Users/Roles/Permissions/Audit screens are **hidden** from the menu (see the
   commented `ADMIN_PAGES` in `navigation.ts`); the RBAC + multi-tenant backend
@@ -94,11 +94,10 @@ ruff, biome, gitleaks, and the standard hygiene hooks. Biome ignores `platform/`
 
 Layout: `apps/` (Next.js `web` + Expo `mobile` frontends) · `platform/` (Django
 kernel: capability apps) · `modules/` (business modules: `backend/` layered
-api→controllers→services→repositories, plus `frontend/`, `config/`, `docs/`) ·
-`services/` (telegram-bot, email-service, ocr, **face-ai**,
-scheduler, ai-engine — deployment-isolated) · `packages/` (TS packages:
+api→controllers→services→repositories, plus `docs/`) ·
+`services/` (`telegram-bot`, **face-ai** — deployment-isolated) · `packages/` (TS packages:
 `design-system`, `ui`, `icons`, `charts`, `theme`, `sdk`, `shared-types`,
-`config`, `utils`) · `database/` · `infrastructure/` · `docs/`.
+`config`, `utils`) · `database/` · `docs/`.
 
 Stack: Next.js 16 / TypeScript / Tailwind v4 / shadcn / TanStack Query /
 RHF+Zod frontend; Django 6 + DRF + PostgreSQL backend; Python/FastAPI for
@@ -123,9 +122,7 @@ grown well past the original Stage 1: ~25 capability apps are installed
   **after** all modules. If Owner-role coverage looks wrong, check this order first.
 - **Business modules are installed as `<module>.backend` in `MODULE_APPS`** —
   currently `hr`, `purchase`, `documents`, `contracts`, `inventory`, `assets`,
-  `finance`. A module is added there only once its backend is actually built;
-  `chatbot`, `dms`, `maintenance`, `reports`, `vendors`, `visitors` are still
-  shells / frontend-only.
+  `finance`. A module is added there only once its backend is built.
 - Run everything from **inside `platform/`** (apps import as top-level packages:
   `config.settings`, `users`, `auth`, …). The `auth` app uses Django label
   `platform_auth` to avoid clashing with `django.contrib.auth`.

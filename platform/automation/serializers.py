@@ -44,7 +44,7 @@ class AutomationRuleWriteSerializer(serializers.Serializer):
     )
     report_key = serializers.CharField(required=False, allow_blank=True, default="")
     export_format = serializers.ChoiceField(
-        choices=["csv", "xlsx", "pdf", "html"], required=False, default="csv"
+        choices=["csv", "xlsx", "html", "pdf"], required=False, default="csv"
     )
     cadence = serializers.ChoiceField(
         choices=AutomationRule._meta.get_field("cadence").choices, required=False, default="once"

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isValidResourceId } from "@/lib/api/proxy";
 import { getAccessToken, internalApiUrl, isAuthenticated } from "@/lib/api/server";
 
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
@@ -19,8 +20,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   const { id } = await params;
-  if (!id) {
-    return NextResponse.json({ ok: false, message: "Missing contract ID." }, { status: 400 });
+  if (!id || !isValidResourceId(id)) {
+    return NextResponse.json({ ok: false, message: "Invalid contract ID." }, { status: 400 });
   }
 
   let form: FormData;

@@ -1,4 +1,4 @@
-import { getAccessToken, internalApiUrl } from "@/lib/api/server";
+import { isValidResourceId, proxyToDjango } from "@/lib/api/proxy";
 
 /**
  * Authenticated file download proxy. The browser has no API token (it lives
@@ -11,24 +11,13 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
   const { id } = await params;
-  const inline = new URL(request.url).searchParams.get("inline");
-  const token = await getAccessToken();
-  const upstream = await fetch(
-    `${internalApiUrl()}/api/v1/documents/documents/${id}/download/${inline ? "?inline=1" : ""}`,
-    {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      cache: "no-store",
-    },
-  );
-
-  if (!upstream.ok) {
-    return new Response("Unable to download this document.", { status: upstream.status });
+  if (!isValidResourceId(id)) {
+    return new Response("Not found.", { status: 404 });
   }
-
-  const headers = new Headers();
-  const contentType = upstream.headers.get("content-type");
-  const disposition = upstream.headers.get("content-disposition");
-  if (contentType) headers.set("content-type", contentType);
-  if (disposition) headers.set("content-disposition", disposition);
-  return new Response(upstream.body, { status: 200, headers });
+  const inline = new URL(request.url).searchParams.get("inline");
+  return proxyToDjango(
+    `/api/v1/documents/documents/${id}/download/${inline ? "?inline=1" : ""}`,
+    {},
+    { requireAuth: true },
+  );
 }

@@ -19,7 +19,7 @@ from shared.exceptions import NotFoundError, PermissionDeniedError
 from shared.permissions import HasPlatformPermission
 from shared.views import ReadOnlyModelViewSet
 
-from reporting.models import ReportExport
+from reporting.models import ExportFormat, ReportExport
 from reporting.registry import all_reports, get_report
 from reporting.serializers import ReportExportSerializer
 
@@ -52,7 +52,7 @@ class ReportCatalogView(APIView):
 
 class RunReportSerializer(serializers.Serializer):
     key = serializers.CharField()
-    format = serializers.ChoiceField(choices=["csv", "xlsx", "pdf", "html"], default="csv")
+    format = serializers.ChoiceField(choices=ExportFormat.choices, default=ExportFormat.CSV)
     date_from = serializers.DateField(required=False, allow_null=True, default=None)
     date_to = serializers.DateField(required=False, allow_null=True, default=None)
     vendor = serializers.CharField(required=False, allow_blank=True, default="")

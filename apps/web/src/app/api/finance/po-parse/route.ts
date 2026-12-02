@@ -24,8 +24,7 @@ export interface ParsedPoResult {
  * Read a PO/invoice document into the fields the "convert to invoice" dialog
  * needs. The OCR call itself runs on the backend through the platform AI
  * gateway (`/finance/invoices/parse-document/`) — the web tier never calls a
- * provider directly. This handler only forwards the file and shapes the result
- * into `ParsedPoResult`, with a filename-based fallback when OCR reads nothing.
+ * provider directly.
  */
 export async function POST(request: Request) {
   if (!(await isAuthenticated())) {
@@ -63,35 +62,44 @@ export async function POST(request: Request) {
       const extraction = json?.data ?? json;
       const lineCount = Array.isArray(extraction?.lines) ? extraction.lines.length : 0;
       if (extraction && (extraction.number || extraction.consignee_name || lineCount > 0)) {
-        return NextResponse.json({ ok: true, data: mapExtraction(extraction, file.name) });
+        return NextResponse.json({ ok: true, data: mapExtraction(extraction) });
       }
+      return NextResponse.json(
+        { ok: false, error: "Could not extract purchase order fields from this document." },
+        { status: 422 },
+      );
     }
+
+    const errJson = await res.json().catch(() => null);
+    return NextResponse.json(
+      { ok: false, error: errJson?.detail || errJson?.message || "Document parsing failed." },
+      { status: res.status || 502 },
+    );
   } catch (err) {
     console.error("[/api/finance/po-parse] backend OCR error:", err);
+    return NextResponse.json(
+      { ok: false, error: "Document OCR service is unreachable." },
+      { status: 503 },
+    );
   }
-
-  return NextResponse.json({ ok: true, data: fallbackResult(file.name) });
 }
 
-function mapExtraction(extraction: Record<string, unknown>, filename: string): ParsedPoResult {
+function mapExtraction(extraction: Record<string, unknown>): ParsedPoResult {
   const invoiceType = extraction.invoice_type === "amc" ? "amc" : "sales";
   const rawLines = Array.isArray(extraction.lines)
     ? (extraction.lines as Array<Record<string, unknown>>)
     : [];
 
-  const lines =
-    rawLines.length > 0
-      ? rawLines.map((line) => {
-          const description = String(line.description || "Supply item");
-          return {
-            description,
-            hsn: String(line.hsn || defaultHsn(description, invoiceType)),
-            quantity: String(line.quantity ?? "1"),
-            uom: String(line.uom || "Nos"),
-            rate: String(line.rate ?? "0"),
-          };
-        })
-      : fallbackResult(filename).lines;
+  const lines = rawLines.map((line) => {
+    const description = String(line.description || "Supply item");
+    return {
+      description,
+      hsn: String(line.hsn || defaultHsn(description, invoiceType)),
+      quantity: String(line.quantity ?? "1"),
+      uom: String(line.uom || "Nos"),
+      rate: String(line.rate ?? "0"),
+    };
+  });
 
   return {
     customer_name: String(extraction.consignee_name || ""),
@@ -117,25 +125,4 @@ function defaultHsn(description: string, invoiceType: "sales" | "amc"): string {
 function normalizeGstRate(value: unknown): string {
   const rounded = String(Math.round(Number.parseFloat(String(value ?? "18")) || 18));
   return ALLOWED_GST_RATES.includes(rounded) ? rounded : "18";
-}
-
-function fallbackResult(filename: string): ParsedPoResult {
-  const nameClean = filename.replace(/\.[^/.]+$/, "").replace(/[_-]/g, " ");
-  return {
-    customer_name: "",
-    customer_gstin: "",
-    po_number: nameClean,
-    po_date: new Date().toISOString().slice(0, 10),
-    gst_rate: "18",
-    invoice_type: "sales",
-    lines: [
-      {
-        description: `Items as per PO (${filename})`,
-        hsn: "8421",
-        quantity: "1",
-        uom: "Nos",
-        rate: "0",
-      },
-    ],
-  };
 }

@@ -17,7 +17,7 @@ export default async function SettingsPage() {
     <div className="space-y-8 max-w-6xl">
       <PageHeader
         title="Settings & Governance"
-        description="Manage your account profile, biometric face enrollment, organization details, security rules, and platform architecture topology."
+        description="Manage your account profile, biometric face enrollment, email ingestion, organization details, and security rules."
       />
 
       {/* Tabbed Executive Settings Workspace */}

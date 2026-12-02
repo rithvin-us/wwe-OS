@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import action
@@ -156,7 +157,7 @@ class ExpenseClaimViewSet(BaseModelViewSet):
         return Response({"url": url})
 
 
-@extend_schema(tags=["hr"])
+@extend_schema(tags=["hr"], responses={200: OpenApiTypes.OBJECT})
 class WorkforceAnalyticsView(APIView):
     """GET /api/v1/hr/analytics/summary/ — headcount, attendance, OT,
     compliance and payroll readiness for a month, plus the anomaly count."""
@@ -171,7 +172,7 @@ class WorkforceAnalyticsView(APIView):
         return Response(analytics.workforce_summary(year, month))
 
 
-@extend_schema(tags=["hr"])
+@extend_schema(tags=["hr"], responses={200: OpenApiTypes.OBJECT})
 class AttendanceTrendsView(APIView):
     """GET /api/v1/hr/analytics/trends/ — attendance and OT over recent months."""
 
@@ -186,7 +187,7 @@ class AttendanceTrendsView(APIView):
         return Response(analytics.attendance_trends(year, month, months))
 
 
-@extend_schema(tags=["hr"])
+@extend_schema(tags=["hr"], responses={200: OpenApiTypes.OBJECT})
 class AnomaliesView(APIView):
     """GET /api/v1/hr/analytics/anomalies/ — the things that need a human look:
     missing punches, excessive OT, missing attendance, flagged check-ins,

@@ -1,4 +1,4 @@
-import { getAccessToken, internalApiUrl } from "@/lib/api/server";
+import { isValidResourceId, proxyToDjango } from "@/lib/api/proxy";
 
 /**
  * Authenticated inline preview proxy. Same idea as the download route, but
@@ -11,21 +11,12 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Response> {
   const { id } = await params;
-  const token = await getAccessToken();
-  const upstream = await fetch(`${internalApiUrl()}/api/v1/documents/documents/${id}/preview/`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-    cache: "no-store",
-  });
-
-  if (!upstream.ok) {
-    return new Response("Unable to preview this document.", { status: upstream.status });
+  if (!isValidResourceId(id)) {
+    return new Response("Not found.", { status: 404 });
   }
-
-  const headers = new Headers();
-  const contentType = upstream.headers.get("content-type");
-  const disposition = upstream.headers.get("content-disposition");
-  if (contentType) headers.set("content-type", contentType);
-  if (disposition) headers.set("content-disposition", disposition);
-  headers.set("x-content-type-options", "nosniff");
-  return new Response(upstream.body, { status: 200, headers });
+  return proxyToDjango(
+    `/api/v1/documents/documents/${id}/preview/`,
+    {},
+    { requireAuth: true, extraHeaders: { "x-content-type-options": "nosniff" } },
+  );
 }

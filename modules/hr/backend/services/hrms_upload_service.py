@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import logging
+import os
 import zipfile
 from datetime import datetime
 from typing import Any
@@ -37,21 +38,16 @@ logger = logging.getLogger(__name__)
 MODULE = "hr"
 HRMS_UPLOAD_CATEGORY = "hrms_upload"
 XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-DEFAULT_CLIENT_CODE = "167948248"
+DEFAULT_CLIENT_CODE = os.environ.get("HR_CLIENT_CODE", "")
 
 ESTABLISHMENT_CONFIG = {
     "client_code": DEFAULT_CLIENT_CODE,
-    "establishment_name": "WATER WORKS ENGINEERING",
-    "establishment_address": (
-        "#65-B, Gurusamy Nagar, Thanneerpandal, Peelamedu, Coimbatore - 641004"
-    ),
-    "location_of_work": (
-        "Bosch Global Software Technologies Pvt Ltd, KGISL Infrastructure Pvt Ltd - SEZ, "
-        "Keeranatham Village, Saravanampatti, Coimbatore - 641035"
-    ),
-    "state": "Tamil Nadu",
-    "tenure": "Contract",
-    "nature_of_work": "Operation & Maintenance (STP)",
+    "establishment_name": os.environ.get("HR_CONTRACTOR_NAME", ""),
+    "establishment_address": os.environ.get("HR_CONTRACTOR_ADDRESS", ""),
+    "location_of_work": os.environ.get("HR_WORK_LOCATION", ""),
+    "state": os.environ.get("HR_STATE", ""),
+    "tenure": os.environ.get("HR_TENURE", ""),
+    "nature_of_work": os.environ.get("HR_NATURE_OF_WORK", ""),
 }
 
 
@@ -232,7 +228,7 @@ class HRMSUploadService:
         ) + 1
 
         mon_yy = datetime(year, month, 1).strftime("%b-%y")  # e.g., Jun-26
-        code = DEFAULT_CLIENT_CODE
+        code = establishment_id or DEFAULT_CLIENT_CODE or "hrms"
 
         hrms_fname = f"{code}_hrms_file_{mon_yy}.xlsx"
         att_fname = f"{code}_attendance_file_{mon_yy}.xlsx"

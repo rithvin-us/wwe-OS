@@ -10,7 +10,7 @@ from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 
 class SiteViewSet(BaseModelViewSet):
@@ -29,10 +29,7 @@ class SiteViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return Site.objects.none()
-        user = self.request.user
-        if user.is_superuser or user.tenant_id is None:
-            return Site.objects.all()
-        return Site.objects.filter(tenant_id=user.tenant_id)
+        return tenant_scoped_queryset(Site.objects.all(), self.request.user)
 
 
 class DeliveryChallanViewSet(BaseModelViewSet):
@@ -51,11 +48,9 @@ class DeliveryChallanViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return DeliveryChallan.objects.none()
-        user = self.request.user
-        if user.is_superuser or user.tenant_id is None:
-            return DeliveryChallan.objects.select_related("site", "generated_by", "file").all()
-        return DeliveryChallan.objects.select_related("site", "generated_by", "file").filter(
-            tenant_id=user.tenant_id
+        return tenant_scoped_queryset(
+            DeliveryChallan.objects.select_related("site", "generated_by", "file").all(),
+            self.request.user,
         )
 
     def create(self, request: Request, *args, **kwargs) -> Response:

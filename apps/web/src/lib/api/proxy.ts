@@ -2,6 +2,13 @@ import "server-only";
 
 import { getAccessToken, internalApiUrl } from "@/lib/api/server";
 
+const RESOURCE_ID_PATTERN = /^[0-9a-fA-F-]{1,64}$/;
+
+/** Guard dynamic `[id]` parameters before interpolating into backend URLs. */
+export function isValidResourceId(id: string): boolean {
+  return RESOURCE_ID_PATTERN.test(id);
+}
+
 /**
  * Forward a request to the Django API with the session's access token attached,
  * streaming the upstream response straight back — status, body envelope and all.
@@ -16,8 +23,21 @@ import { getAccessToken, internalApiUrl } from "@/lib/api/server";
  * which call Django. For a multipart upload, pass the `FormData` as `body` and
  * leave `Content-Type` unset so `fetch` writes the correct boundary.
  */
-export async function proxyToDjango(path: string, init: RequestInit = {}): Promise<Response> {
+export async function proxyToDjango(
+  path: string,
+  init: RequestInit = {},
+  options: { requireAuth?: boolean; extraHeaders?: HeadersInit } = {},
+): Promise<Response> {
   const token = await getAccessToken();
+  if (options.requireAuth && !token) {
+    return Response.json(
+      {
+        success: false,
+        error: { code: "not_authenticated", message: "Authentication required." },
+      },
+      { status: 401 },
+    );
+  }
   const headers = new Headers(init.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
@@ -34,7 +54,7 @@ export async function proxyToDjango(path: string, init: RequestInit = {}): Promi
     );
   }
 
-  const out = new Headers();
+  const out = new Headers(options.extraHeaders);
   const contentType = upstream.headers.get("content-type");
   const disposition = upstream.headers.get("content-disposition");
   if (contentType) out.set("content-type", contentType);

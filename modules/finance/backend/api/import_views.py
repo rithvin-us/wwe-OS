@@ -8,7 +8,6 @@ OCR, numbering, the commit — lives in the service layer.
 from __future__ import annotations
 
 from django.http import HttpResponse
-from finance.backend.api.views import _tenant_id
 from finance.backend.models import InvoiceImportBatch, InvoiceImportItem
 from finance.backend.serializers.invoice_import import (
     ImportDraftSerializer,
@@ -22,7 +21,7 @@ from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.exceptions import NotFoundError, ValidationError
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 
 class InvoiceImportBatchViewSet(BaseModelViewSet):
@@ -41,9 +40,10 @@ class InvoiceImportBatchViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return InvoiceImportBatch.objects.none()
-        tenant_id = _tenant_id(self.request.user)
-        queryset = InvoiceImportBatch.objects.all().prefetch_related("items")
-        return queryset if tenant_id is None else queryset.filter(tenant_id=tenant_id)
+        return tenant_scoped_queryset(
+            InvoiceImportBatch.objects.all().prefetch_related("items"),
+            self.request.user,
+        )
 
     def get_serializer_class(self):
         if self.action == "retrieve":
@@ -101,9 +101,10 @@ class InvoiceImportItemViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return InvoiceImportItem.objects.none()
-        tenant_id = _tenant_id(self.request.user)
-        queryset = InvoiceImportItem.objects.all().select_related("source_file", "invoice")
-        return queryset.none() if tenant_id is None else queryset.filter(tenant_id=tenant_id)
+        return tenant_scoped_queryset(
+            InvoiceImportItem.objects.all().select_related("source_file", "invoice"),
+            self.request.user,
+        )
 
     def partial_update(self, request: Request, *args, **kwargs) -> Response:
         """Save an operator edit to the draft; totals recompute on read."""

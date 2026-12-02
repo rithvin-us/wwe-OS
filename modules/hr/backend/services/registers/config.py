@@ -35,45 +35,31 @@ class RegisterSettings:
     # ---- Company details written into the form headers -------------------- #
     @property
     def CONTRACTOR_NAME(self) -> str:  # noqa: N802 — legacy attribute name
-        return _env("HR_CONTRACTOR_NAME", "WATER WORKS ENGINEERING")
+        return _env("HR_CONTRACTOR_NAME", "")
 
     @property
     def CONTRACTOR_ADDRESS(self) -> str:  # noqa: N802
-        return _env(
-            "HR_CONTRACTOR_ADDRESS",
-            "#65-B, GURUSAMY NAGAR, THANNEERPANDAL, PEELAMEDU, COIMBATORE-641 004.",
-        )
+        return _env("HR_CONTRACTOR_ADDRESS", "")
 
     @property
     def PRINCIPAL_EMPLOYER(self) -> str:  # noqa: N802
-        return _env(
-            "HR_PRINCIPAL_EMPLOYER",
-            "Bosch Global Software Technologies Private Limited",
-        )
+        return _env("HR_PRINCIPAL_EMPLOYER", "")
 
     @property
     def WORK_LOCATION(self) -> str:  # noqa: N802
-        return _env(
-            "HR_WORK_LOCATION",
-            "KGISL Infrastructure Private Limited - SEZ, Keeranatham, "
-            "Saravanampatti, Coimbatore-641035",
-        )
+        return _env("HR_WORK_LOCATION", "")
 
     @property
     def MAIN_CONTRACTOR(self) -> str:  # noqa: N802
-        return _env(
-            "HR_MAIN_CONTRACTOR",
-            "CBRE Inc,Building, G/F, Press Trust Of India, 4, Sansad Marg, "
-            "Sansad Marg Area, New Delhi, Delhi 110001",
-        )
+        return _env("HR_MAIN_CONTRACTOR", "")
 
     @property
     def ESIC_CODE(self) -> str:  # noqa: N802
-        return _env("HR_ESIC_CODE", "56001274280000999")
+        return _env("HR_ESIC_CODE", "")
 
     @property
     def EPF_CODE(self) -> str:  # noqa: N802
-        return _env("HR_EPF_CODE", "CBCBE3191011000")
+        return _env("HR_EPF_CODE", "")
 
     # ---- Paths ------------------------------------------------------------ #
     @property

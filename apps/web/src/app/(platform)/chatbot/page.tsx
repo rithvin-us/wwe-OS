@@ -4,6 +4,7 @@ import { PageHeader } from "@bop/ui/components/page-header";
 
 import { HelpdeskWorkspace } from "@/components/chatbot/helpdesk-workspace";
 import { COMPANY } from "@/config/company";
+import { djangoFetch } from "@/lib/api/server";
 import { getRuntimeStatus } from "@/lib/maintenance";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default async function ChatbotPage() {
   // Google retired gemini-2.5-flash (see commit c9f71cb) — and the
   // "connected" claim was never checked. Read the effective model and
   // reachability off the kernel instead.
-  const { data, reachable } = await getRuntimeStatus();
+  const [{ data, reachable }, tenant] = await Promise.all([
+    getRuntimeStatus(),
+    djangoFetch<{ config?: Record<string, unknown> }>("/api/v1/tenancy/current/").catch(() => null),
+  ]);
   const model = reachable ? data.config.ai_default_model : null;
 
   return (
@@ -68,7 +72,7 @@ export default async function ChatbotPage() {
         </div>
       </div>
 
-      <HelpdeskWorkspace />
+      <HelpdeskWorkspace initialConfig={tenant?.config} />
     </div>
   );
 }

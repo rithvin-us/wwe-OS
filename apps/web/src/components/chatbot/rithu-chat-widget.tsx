@@ -99,7 +99,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "init_1",
     sender: "rithu",
-    text: "Hey Lakshmanan! 👋 I'm **Rithu**.\n\nDrag & drop any file anywhere on screen, or type `/` for commands and `@` to mention context!",
+    text: "Hello! I'm **Rithu**.\n\nDrag & drop any file anywhere on screen, or type `/` for commands and `@` to mention context.",
     timestamp: "Just now",
   },
 ];
@@ -152,7 +152,11 @@ export function RithuChatWidget() {
             history,
           }),
         });
-        const data: ChatMessage = await res.json();
+        const data = (await res.json()) as ChatMessage & { error?: string };
+        if (!res.ok) {
+          toast.error(data.error || data.text || "Rithu AI request failed.");
+          return;
+        }
         data.timestamp = new Date().toLocaleTimeString("en-US", {
           hour: "2-digit",
           minute: "2-digit",

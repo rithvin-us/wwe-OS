@@ -112,6 +112,17 @@ def runtime_status(request) -> Response:
                 "ai_fallback_model": settings.AI_FALLBACK_MODEL or None,
                 "invoice_pdf_engine": settings.INVOICE_PDF_ENGINE,
                 "metrics_scrape_configured": bool(getattr(settings, "METRICS_TOKEN", "")),
+                "integrations": {
+                    "gemini": bool(getattr(settings, "GEMINI_API_KEY", "")),
+                    "anthropic": bool(getattr(settings, "ANTHROPIC_API_KEY", "")),
+                    "telegram": bool(
+                        getattr(settings, "TELEGRAM_BOT_TOKEN", "")
+                        and getattr(settings, "TELEGRAM_ALERT_CHAT_ID", "")
+                    ),
+                    "smtp": bool(os.environ.get("SMTP_HOST")),
+                    "email_ingest": bool(getattr(settings, "EMAIL_INGEST_WEBHOOK_SECRET", "")),
+                    "face_ai": bool(getattr(settings, "FACE_AI_URL", "")),
+                },
             },
             "checks": checks,
             "requests": {

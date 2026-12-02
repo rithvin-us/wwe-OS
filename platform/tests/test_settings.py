@@ -66,3 +66,28 @@ def test_company_edit_requires_manage(make_user, tenant, make_role, grant, auth_
 
     assert client.get(CURRENT_TENANT).status_code == 200
     assert client.patch(CURRENT_TENANT, {"name": "Nope"}).status_code == 403
+
+
+def test_tenant_config_rejects_and_scrubs_secrets(
+    make_user, tenant, owner_role, grant, auth_client
+):
+    tenant.config = {"gemini_api_key": "leaked", "ocr_model": "gemini-flash-latest"}
+    tenant.save(update_fields=["config"])
+
+    owner = make_user(email="sec@acme.test", username="sec_owner", tenant=tenant)
+    grant(owner, owner_role)
+    client = auth_client(owner)
+
+    # Reads never expose secrets stored in Tenant.config
+    read = client.get(CURRENT_TENANT)
+    assert read.status_code == 200
+    assert "gemini_api_key" not in read.json()["data"]["config"]
+    assert read.json()["data"]["config"]["ocr_model"] == "gemini-flash-latest"
+
+    # Writes containing secret keys are rejected
+    bad = client.patch(
+        CURRENT_TENANT,
+        {"config": {"telegram_bot_token": "123:secret"}},
+        format="json",
+    )
+    assert bad.status_code == 422

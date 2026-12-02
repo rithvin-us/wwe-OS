@@ -304,3 +304,18 @@ def test_metadata_service_resolves_bill_fields_by_storage_key(service_client, te
     assert metadata["extra"]["vendor"] == "Vendor Inc."
     assert metadata["extra"]["invoice_number"] == bill.invoice_number
     assert metadata["extra"]["source_channel"] == "telegram"
+
+
+def test_ingest_status_endpoint_requires_service_token_and_returns_user_bills(
+    api, service_client, tenant
+):
+    status_url = "/api/v1/purchase/bills/ingest/status/?telegram_user_id=123456789"
+    assert api.get(status_url).status_code == 401
+
+    service_client.post(INGEST_URL, VALID_PAYLOAD, format="json")
+    resp = service_client.get(status_url)
+    assert resp.status_code == 200
+    rows = resp.json()["data"]
+    assert len(rows) == 1
+    assert rows[0]["seller_name"] == "Vendor Inc."
+    assert rows[0]["total_rate"] == "150.00"

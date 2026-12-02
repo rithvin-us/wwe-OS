@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     # there). Provided via env only — never hardcode a real key here (a leaked
     # default in the repo is a public credential).
     FACE_AI_API_KEY: str = ""
+    FACE_AI_REQUIRE_AUTH: bool = False
 
     # CORS: comma-separated browser origins allowed to call the service. Empty
     # (the default) means NO browser origin — the service is called

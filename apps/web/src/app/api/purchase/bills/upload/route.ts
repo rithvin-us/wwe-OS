@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { internalApiUrl, isAuthenticated } from "@/lib/api/server";
+import { getAccessToken, internalApiUrl, isAuthenticated } from "@/lib/api/server";
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
@@ -17,33 +17,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "File is over the 8MB limit." }, { status: 413 });
   }
 
-  // "name:token" per entry (platform/shared/service_auth.py partitions on the
-  // FIRST colon only) — the token itself may contain colons, as the Telegram
-  // bot token does, so a naive split(":")[1] silently truncates it and every
-  // request gets rejected as "Invalid service token."
-  const firstEntry = process.env.INGESTION_SERVICE_TOKENS?.split(",")?.[0] ?? "";
-  const colonIndex = firstEntry.indexOf(":");
-  const serviceToken =
-    colonIndex !== -1 ? firstEntry.slice(colonIndex + 1).trim() : "default-service-token";
+  const token = await getAccessToken();
+  const forward = new FormData();
+  const bytes = await file.arrayBuffer();
+  forward.append(
+    "file",
+    new Blob([bytes], { type: file.type || "application/octet-stream" }),
+    file.name || "bill",
+  );
 
   try {
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const upstream = await fetch(`${internalApiUrl()}/api/v1/purchase/bills/ingest/`, {
+    const upstream = await fetch(`${internalApiUrl()}/api/v1/purchase/bills/upload/`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Service ${serviceToken}`,
-      },
-      body: JSON.stringify({
-        source_channel: "upload",
-        document_base64: buffer.toString("base64"),
-        caption: file.name,
-      }),
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: forward,
       cache: "no-store",
     });
 
-    const data = await upstream.json().catch(() => null);
-    return NextResponse.json(data || { success: upstream.ok }, { status: upstream.status });
+    const json = await upstream.json().catch(() => null);
+    if (!upstream.ok) {
+      const msg = json?.error?.message ?? json?.message ?? "Bill upload failed.";
+      return NextResponse.json({ message: msg }, { status: upstream.status });
+    }
+    return NextResponse.json(json?.data ?? json ?? { success: true }, { status: upstream.status });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Bill upload failed.";
     return NextResponse.json({ message }, { status: 503 });

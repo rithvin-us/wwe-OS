@@ -4,6 +4,7 @@ run is already covered by the existing workflow.views.PipelineRunViewSet
 
 from __future__ import annotations
 
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -25,6 +26,11 @@ class GenerateAuditorPackageView(APIView):
     permission_classes = [IsAuthenticated, HasPlatformPermission]
     required_permissions = "auditor.generate"
 
+    @extend_schema(
+        tags=["auditor"],
+        request=_GeneratePackageSerializer,
+        responses={201: PipelineRunSerializer},
+    )
     def post(self, request: Request) -> Response:
         serializer = _GeneratePackageSerializer(data=request.data)
         if not serializer.is_valid():

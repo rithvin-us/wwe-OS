@@ -28,16 +28,19 @@ export function SessionRefresh() {
       router.refresh();
     }
 
-    window.addEventListener("focus", onFocusOrResume);
-    document.addEventListener("visibilitychange", () => {
+    function onVisibilityChange() {
       if (document.visibilityState === "visible") {
         onFocusOrResume();
       }
-    });
+    }
+
+    window.addEventListener("focus", onFocusOrResume);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       clearInterval(id);
       window.removeEventListener("focus", onFocusOrResume);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [router]);
 

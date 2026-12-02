@@ -28,6 +28,7 @@ from django.conf import settings
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from rest_framework.authentication import BaseAuthentication
 from rest_framework.exceptions import AuthenticationFailed
+from rest_framework.settings import api_settings
 from rest_framework.throttling import ScopedRateThrottle
 
 from shared import context
@@ -108,6 +109,14 @@ class IngestionRateThrottle(ScopedRateThrottle):
     """
 
     scope = "ingestion"
+
+    def get_rate(self) -> str | None:  # type: ignore[override]
+        return api_settings.DEFAULT_THROTTLE_RATES.get(self.scope)
+
+    def allow_request(self, request, view):
+        if not self.get_rate():
+            return True
+        return super().allow_request(request, view)
 
 
 class ServiceTokenScheme(OpenApiAuthenticationExtension):

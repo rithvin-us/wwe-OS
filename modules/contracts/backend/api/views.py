@@ -28,7 +28,7 @@ from rest_framework.decorators import action
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.request import Request
 from rest_framework.response import Response
-from shared.views import BaseModelViewSet
+from shared.views import BaseModelViewSet, tenant_scoped_queryset
 
 
 class ContractViewSet(BaseModelViewSet):
@@ -56,11 +56,9 @@ class ContractViewSet(BaseModelViewSet):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return Contract.objects.none()
-        user = self.request.user
-        qs = Contract.objects.select_related("file", "owner")
-        if not user.is_superuser and user.tenant_id is not None:
-            qs = qs.filter(tenant_id=user.tenant_id)
-        return qs
+        return tenant_scoped_queryset(
+            Contract.objects.select_related("file", "owner"), self.request.user
+        )
 
     def create(self, request: Request, *args, **kwargs) -> Response:
         data = CreateContractSerializer(data=request.data)
