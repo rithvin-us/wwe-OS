@@ -44,11 +44,37 @@ class ComputedTotals:
     total: Decimal
 
 
-def tax_mode_for(*, is_sez: bool) -> str:
-    """The one place SEZ turns into a tax mode. An SEZ site is an inter-state
-    supply for GST purposes, so it carries IGST; everything else is split into
-    CGST + SGST."""
-    return TaxMode.IGST if is_sez else TaxMode.CGST_SGST
+def state_code_from_gstin(gstin: str | None) -> str:
+    """The two-digit GST state code a GSTIN starts with ("33" for Tamil Nadu),
+    or "" when the value is not a well-formed 15-character GSTIN."""
+    value = (gstin or "").strip().upper()
+    return value[:2] if len(value) == 15 and value[:2].isdigit() else ""
+
+
+def tax_mode_for(*, is_sez: bool, supplier_gstin: str = "", recipient_gstin: str = "") -> str:
+    """The one place a supply turns into a tax mode.
+
+    IGST when the supply is inter-state: an SEZ site always counts as
+    inter-state, and so does a registered customer whose GSTIN state differs
+    from the supplier's. Everything else is split into CGST + SGST. When either
+    GSTIN is missing the state comparison is skipped, which keeps the old
+    behaviour until the company GSTIN is configured."""
+    if is_sez:
+        return TaxMode.IGST
+    supplier_state = state_code_from_gstin(supplier_gstin)
+    recipient_state = state_code_from_gstin(recipient_gstin)
+    if supplier_state and recipient_state and supplier_state != recipient_state:
+        return TaxMode.IGST
+    return TaxMode.CGST_SGST
+
+
+def company_gstin(tenant) -> str:
+    """The supplier GSTIN for a tenant: `config["gstin"]` on the tenant, else
+    the platform-wide `COMPANY_GSTIN` setting, else ""."""
+    from django.conf import settings
+
+    configured = ((getattr(tenant, "config", None) or {}).get("gstin") or "").strip()
+    return configured or getattr(settings, "COMPANY_GSTIN", "")
 
 
 def compute_lines(raw_lines: list[dict]) -> list[ComputedLine]:

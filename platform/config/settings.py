@@ -54,6 +54,12 @@ REGISTRATION_ENABLED = env_bool("REGISTRATION_ENABLED", default=DEBUG)
 # Render terminates one hop; direct deployments should set this to 0.
 TRUSTED_PROXY_COUNT = env_int("TRUSTED_PROXY_COUNT", 1)
 
+# The company's own GSTIN. Its first two digits are the supplier state that
+# decides CGST+SGST (same state) versus IGST (inter-state) on every invoice.
+# A tenant's `config["gstin"]` overrides it. Empty keeps the old rule: IGST
+# only for SEZ customers.
+COMPANY_GSTIN = env_str("COMPANY_GSTIN", default="").strip().upper()
+
 # Email relay webhooks are authenticated by the Next.js edge route before it
 # exchanges the request for a service token.  There is deliberately no
 # development default: an unset secret disables that public entry point.
