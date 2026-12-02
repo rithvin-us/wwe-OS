@@ -619,3 +619,28 @@ LOGGING = {
         },
     },
 }
+
+# --------------------------------------------------------------------------- #
+# Error tracking. Inert unless SENTRY_DSN is set. No personal data is sent:
+# request bodies, cookies and user details stay out of the events.
+# --------------------------------------------------------------------------- #
+SENTRY_DSN = env_str("SENTRY_DSN", "")
+if SENTRY_DSN and "pytest" not in sys.modules:
+    import sentry_sdk
+    from sentry_sdk.integrations.django import DjangoIntegration
+
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        integrations=[DjangoIntegration()],
+        environment=env_str("SENTRY_ENVIRONMENT", "production"),
+        release=env_str("RELEASE_SHA", "") or None,
+        # Sentry 3 data controls: no user identity, no request bodies, no
+        # SQL parameters, no local variables (they can hold salaries, PANs).
+        data_collection={
+            "user_info": False,
+            "http_bodies": [],
+            "database_query_data": False,
+            "stack_frame_variables": False,
+        },
+        traces_sample_rate=float(env_str("SENTRY_TRACES_SAMPLE_RATE", "0") or 0),
+    )

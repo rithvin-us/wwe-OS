@@ -7,7 +7,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
-COPY src/ ./src/
-COPY config/ ./config/
+
+RUN useradd --system --uid 10001 bot
+USER bot
 
 CMD ["python", "main.py"]

@@ -1,0 +1,22 @@
+# Build context for infrastructure/docker/backend.Dockerfile (repo root).
+# Only what the backend image copies is sent; everything else stays out.
+*
+!platform/
+!modules/
+!database/backups/backup.sh
+!database/backups/restore.sh
+!database/backups/upload_backup.py
+!infrastructure/docker/crontab
+
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.sqlite3
+**/.pytest_cache/
+**/.ruff_cache/
+**/.storage/
+**/.env
+**/.env.*
+platform/staticfiles/
+modules/**/docs/
+modules/**/tests/

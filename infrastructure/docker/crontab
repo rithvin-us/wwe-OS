@@ -1,0 +1,14 @@
+# Scheduler jobs, run by supercronic in the `scheduler` container
+# (compose.prod.yml). Times are Asia/Kolkata (TZ is set on the container).
+# Each job pings its healthchecks.io check when HC_PING_<JOB> is set, so a
+# job that stops running raises an alert instead of failing silently.
+
+# Every 5 minutes: due automations and alerts.
+*/5 * * * * python manage.py automation_run_due && { [ -z "$HC_PING_AUTOMATION" ] || curl -fsS -m 10 "$HC_PING_AUTOMATION" >/dev/null; }
+*/5 * * * * python manage.py alerts_check_due && { [ -z "$HC_PING_ALERTS" ] || curl -fsS -m 10 "$HC_PING_ALERTS" >/dev/null; }
+
+# 06:30 daily: contract expiry scan, ahead of the operator's morning.
+30 6 * * * python manage.py contracts_expiry_scan && { [ -z "$HC_PING_CONTRACTS" ] || curl -fsS -m 10 "$HC_PING_CONTRACTS" >/dev/null; }
+
+# 02:15 daily: database backup (backup.sh records the result and pings itself).
+15 2 * * * /opt/backups/backup.sh
