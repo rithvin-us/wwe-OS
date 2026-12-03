@@ -22,11 +22,11 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
 - [ ] **Check the first image build** from `deploy.yml`. It ran after
   PR #85 merged and is the first real Docker build: nothing has been built
   locally.
-- [ ] **Answer these** before Phase 2 starts:
-  - Which deductions do customers really make: TDS 194C, GST TDS
-    (section 51), retention?
-  - Which bank's statement CSV should be supported first?
-  - Should the server be a VPS (recommended) or the office PC?
+- [x] **Answered** (2026-12-03):
+  - Customer deductions: GST TDS (section 51) only. No TDS 194C, no
+    retention.
+  - First bank statement CSV: HDFC.
+  - Server: the office PC, behind Cloudflare Tunnel.
 
 ## Leftovers from Phase 0 / 1
 
@@ -60,7 +60,9 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
 
 ## Phase 2: accounting core (the largest piece)
 
-1. **Platform groundwork.**
+1. **Platform groundwork.** Done on branch `feat/phase-2-groundwork`
+   (ADR-0003). Run migrations `sequences 0001` and `finance 0005` in
+   production.
    - Add `critical=True` event subscribers to `platform/shared/events.py`:
      they run inside the caller's transaction and pass errors up instead of
      swallowing them.
@@ -81,11 +83,11 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
 
    Then backfill postings for existing records.
 4. **Receipts and payments.**
-   - Allocations and deductions (as answered above).
+   - Allocations and deductions: GST TDS (section 51) only.
    - Partial payment status.
    - Credit and debit notes.
    - Replace one-click mark-paid with "record full payment".
-5. **Bank reconciliation:** CSV import, automatic matching, a manual match
+5. **Bank reconciliation:** HDFC CSV import first, automatic matching, a manual match
    screen.
 6. **Reports:** trial balance, profit and loss, balance sheet, account
    ledgers, aging, cash flow.

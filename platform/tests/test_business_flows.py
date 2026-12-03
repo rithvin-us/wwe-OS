@@ -33,9 +33,10 @@ from automation.models import (
 from automation.services import AutomationService
 from django.core.management import call_command
 from django.utils import timezone
-from finance.backend.models.invoice import Invoice, InvoiceNumberSequence, InvoiceType
+from finance.backend.models.invoice import Invoice, InvoiceType
 from finance.backend.services.invoice import InvoiceService
 from periods.resolution import DocumentContext, resolve_location
+from sequences.models import Sequence
 from storage.providers import get_provider
 from storage.services import StorageService
 from tagging.services import TagService
@@ -205,13 +206,15 @@ def test_reset_demo_data_clears_invoices_counters_and_files(tenant, settings):
     invoice = _generate_invoice(tenant)
     key = invoice.file.key
     assert get_provider().exists(key)
-    assert InvoiceNumberSequence.objects.filter(tenant=tenant).exists()
+    assert Sequence.objects.filter(tenant=tenant, key__startswith="finance.invoice/").exists()
 
     call_command("reset_demo_data", "--force", "--no-input")
 
     # Invoices and their counter rows are gone → numbering restarts at 1.
     assert Invoice.all_objects.filter(tenant=tenant).count() == 0
-    assert InvoiceNumberSequence.all_objects.filter(tenant=tenant).count() == 0
+    assert (
+        Sequence.all_objects.filter(tenant=tenant, key__startswith="finance.invoice/").count() == 0
+    )
     # The bytes on disk were wiped with the storage root.
     assert not get_provider().exists(key)
     # A fresh invoice starts the sequence over at 1.

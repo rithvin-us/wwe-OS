@@ -92,7 +92,11 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label htmlFor="dc_number">DC Number</Label>
-              <Input id="dc_number" name="dc_number" placeholder="e.g. 28/2026-27" required />
+              <Input
+                id="dc_number"
+                name="dc_number"
+                placeholder="Leave blank for the next number"
+              />
             </div>
 
             <div className="space-y-1.5">

@@ -107,29 +107,6 @@ class Customer(TenantOwnedModel):
         return self.name
 
 
-class InvoiceNumberSequence(TenantOwnedModel):
-    """One counter per (tenant, financial year) — shared by AMC and Sales.
-
-    Only ever moved forward, and only by `InvoiceNumberingService`, which also
-    reconciles it against the highest number actually saved in the register so
-    a back-filled or imported invoice can never be handed out twice.
-    """
-
-    financial_year = models.CharField(max_length=9)  # "2026-27"
-    last_number = models.PositiveIntegerField(default=0)
-
-    class Meta(TenantOwnedModel.Meta):
-        db_table = "finance_invoice_sequence"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["tenant", "financial_year"], name="uniq_finance_sequence_per_year"
-            )
-        ]
-
-    def __str__(self) -> str:
-        return f"{self.financial_year} · {self.last_number}"
-
-
 class Invoice(TenantOwnedModel):
     invoice_type = models.CharField(max_length=10, choices=InvoiceType.choices)
 

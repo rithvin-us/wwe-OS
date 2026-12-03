@@ -2,15 +2,45 @@
 
 from __future__ import annotations
 
+import datetime
 import os
+import re
 import subprocess
 import tempfile
 
 from assets.backend.models.dc import ChallanType, DeliveryChallan, Site
+from django.db import transaction
 from docxtpl import DocxTemplate
 from rest_framework.exceptions import ValidationError
+from sequences.services import SequenceService, financial_year_for
 from shared.exceptions import ConflictError
 from storage.services import StorageService
+
+# "28/2026-27": serial, slash, financial year.
+_DC_NUMBER_RE = re.compile(r"^(\d+)/(\d{4}-\d{2})$")
+
+
+def dc_sequence_key(financial_year: str) -> str:
+    """The platform sequence that numbers challans in `financial_year`."""
+    return f"assets.dc/{financial_year}"
+
+
+def _financial_year_of(raw_date: str) -> str:
+    try:
+        day = datetime.date.fromisoformat(str(raw_date).strip())
+    except ValueError:
+        day = datetime.date.today()
+    return financial_year_for(day)
+
+
+def _highest_saved(tenant, financial_year: str) -> int:
+    """The highest serial already used in `financial_year`, typed or automatic.
+    Soft-deleted challans count: their numbers have been printed."""
+    numbers = DeliveryChallan.all_objects.filter(
+        tenant=tenant, dc_number__endswith=f"/{financial_year}"
+    ).values_list("dc_number", flat=True)
+    serials = [int(m.group(1)) for n in numbers if (m := _DC_NUMBER_RE.match(n))]
+    return max(serials, default=0)
 
 
 class DeliveryChallanService:
@@ -33,9 +63,47 @@ class DeliveryChallanService:
             # this challan, and its PDF, under another company.
             raise ValidationError({"detail": "No company is linked to this account."})
 
-        dc_number = (dc_number or "").strip()
+        with transaction.atomic():
+            # One transaction: an automatic number is given back if rendering
+            # or saving the challan fails.
+            return self._generate(
+                tenant=tenant,
+                actor=actor,
+                site_id=site_id,
+                dc_type=dc_type,
+                dc_number=(dc_number or "").strip(),
+                date=date,
+                deliver_to=deliver_to,
+                items=items,
+            )
+
+    def _generate(
+        self,
+        *,
+        tenant,
+        actor,
+        site_id: str,
+        dc_type: str,
+        dc_number: str,
+        date: str,
+        deliver_to: str,
+        items: list[dict],
+    ) -> DeliveryChallan:
         if not dc_number:
-            raise ValidationError({"dc_number": ["DC number is required."]})
+            # Blank means "the next number": serial/financial year of the
+            # challan date, from the platform sequence.
+            financial_year = _financial_year_of(date)
+            serial = SequenceService().reserve(
+                tenant=tenant,
+                key=dc_sequence_key(financial_year),
+                floor=_highest_saved(tenant, financial_year),
+            )
+            dc_number = f"{serial}/{financial_year}"
+        elif match := _DC_NUMBER_RE.match(dc_number):
+            # A typed number in the standard form moves the series past it.
+            SequenceService().reconcile(
+                tenant=tenant, key=dc_sequence_key(match.group(2)), value=int(match.group(1))
+            )
         if DeliveryChallan.objects.filter(tenant=tenant, dc_number=dc_number).exists():
             # Checked before the PDF is rendered and stored, so a duplicate
             # number leaves no orphan file behind. The unique constraint still

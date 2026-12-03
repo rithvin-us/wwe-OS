@@ -14,18 +14,17 @@ from shared.demo_reset import register_demo_resetter
 
 
 def _reset_finance_demo(tenant=None) -> None:
-    from finance.backend.models.invoice import Invoice, InvoiceNumberSequence
+    from finance.backend.models.invoice import Invoice
+    from sequences.services import SequenceService
 
     invoices = Invoice.all_objects.all()
-    sequences = InvoiceNumberSequence.all_objects.all()
     if tenant is not None:
         invoices = invoices.filter(tenant=tenant)
-        sequences = sequences.filter(tenant=tenant)
 
     # Hard delete: InvoiceLine FKs cascade; the counter rows go so numbering
     # restarts from 1 rather than resuming past the wiped invoices.
     invoices.hard_delete()
-    sequences.hard_delete()
+    SequenceService().reset(key_prefix="finance.invoice/", tenant=tenant)
 
 
 def register_demo_reset() -> None:

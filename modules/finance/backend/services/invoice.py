@@ -227,14 +227,13 @@ class InvoiceService(BaseService):
             )
             self._write_lines(invoice=invoice, lines=prepared["lines"])
             self._attach_documents(invoice=invoice, prepared=prepared, actor=actor)
-
-        self._record(
-            invoice=invoice,
-            actor=actor,
-            action="finance.invoice_generated",
-            event=INVOICE_GENERATED,
-            extra={},
-        )
+            self._record(
+                invoice=invoice,
+                actor=actor,
+                action="finance.invoice_generated",
+                event=INVOICE_GENERATED,
+                extra={},
+            )
         return invoice
 
     # ------------------------------------------------------------------ #
@@ -308,14 +307,13 @@ class InvoiceService(BaseService):
             InvoiceNumberingService().reconcile(
                 tenant=tenant, financial_year=financial_year, sequence_number=sequence_number
             )
-
-        self._record(
-            invoice=invoice,
-            actor=actor,
-            action="finance.invoice_imported",
-            event=INVOICE_IMPORTED,
-            extra={"source": InvoiceSource.IMPORTED, "imported_number": number},
-        )
+            self._record(
+                invoice=invoice,
+                actor=actor,
+                action="finance.invoice_imported",
+                event=INVOICE_IMPORTED,
+                extra={"source": InvoiceSource.IMPORTED, "imported_number": number},
+            )
         return invoice
 
     # ------------------------------------------------------------------ #
@@ -378,14 +376,13 @@ class InvoiceService(BaseService):
             for stored in superseded:
                 if stored is not None:
                     StorageService().delete(stored, actor=actor)
-
-        self._record(
-            invoice=invoice,
-            actor=actor,
-            action="finance.invoice_corrected",
-            event=INVOICE_UPDATED,
-            extra={"revision": invoice.revision, "before": before},
-        )
+            self._record(
+                invoice=invoice,
+                actor=actor,
+                action="finance.invoice_corrected",
+                event=INVOICE_UPDATED,
+                extra={"revision": invoice.revision, "before": before},
+            )
         return invoice
 
     # ------------------------------------------------------------------ #
@@ -398,17 +395,20 @@ class InvoiceService(BaseService):
             raise ValidationError(detail={"reason": ["A cancellation reason is required."]})
         self._assert_period_open(tenant=invoice.tenant, invoice_date=invoice.invoice_date)
 
-        invoice.status = InvoiceStatus.CANCELLED
-        invoice.cancelled_at = timezone.now()
-        invoice.cancellation_reason = reason.strip()
-        invoice.save(update_fields=["status", "cancelled_at", "cancellation_reason", "updated_at"])
-        self._record(
-            invoice=invoice,
-            actor=actor,
-            action="finance.invoice_cancelled",
-            event=INVOICE_CANCELLED,
-            extra={"reason": invoice.cancellation_reason},
-        )
+        with transaction.atomic():
+            invoice.status = InvoiceStatus.CANCELLED
+            invoice.cancelled_at = timezone.now()
+            invoice.cancellation_reason = reason.strip()
+            invoice.save(
+                update_fields=["status", "cancelled_at", "cancellation_reason", "updated_at"]
+            )
+            self._record(
+                invoice=invoice,
+                actor=actor,
+                action="finance.invoice_cancelled",
+                event=INVOICE_CANCELLED,
+                extra={"reason": invoice.cancellation_reason},
+            )
         return invoice
 
     # ------------------------------------------------------------------ #
@@ -693,6 +693,9 @@ class InvoiceService(BaseService):
     def _record(
         self, *, invoice: Invoice, actor, action: str, event: str, extra: dict[str, Any]
     ) -> None:
+        """Audits, indexes and publishes a register change. Call it inside the
+        transaction that made the change: the event's critical subscribers
+        (ledger postings) must commit or roll back with it."""
         from audit.services import AuditService
         from finance.backend.search.adapter import INDEX as SEARCH_INDEX
         from finance.backend.search.adapter import to_document as search_document

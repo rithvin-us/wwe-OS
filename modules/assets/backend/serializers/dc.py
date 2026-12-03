@@ -39,7 +39,8 @@ class DeliveryChallanSerializer(serializers.ModelSerializer):
 class GenerateDCSerializer(serializers.Serializer):
     site_id = serializers.CharField(required=False, allow_blank=True, allow_null=True, default="")
     dc_type = serializers.CharField(required=False, allow_blank=True, default="non_returnable")
-    dc_number = serializers.CharField()
+    # Blank: the service gives the next number in the series.
+    dc_number = serializers.CharField(required=False, allow_blank=True, default="")
     date = serializers.CharField()
     deliver_to = serializers.CharField(required=False, allow_blank=True, default="")
     items = serializers.ListField(

@@ -451,18 +451,22 @@ class PurchaseBillService(BaseService):
 
                 bill.save()
 
+                # Step 5: Platform Events, inside the transaction that saved
+                # the bill so a critical subscriber commits or rolls back with
+                # it. Anything that needs to react to a new bill (e.g.
+                # Documents registering it in the DMS) subscribes to this event
+                # instead of being called directly — see
+                # modules/documents/backend/events/subscribers.py.
+                publish(PURCHASE_BILL_INGESTED, instance=bill)
+                if bill.status == BillStatus.PROCESSED:
+                    publish(PURCHASE_BILL_PROCESSED, instance=bill)
+                else:
+                    publish(PURCHASE_BILL_NEEDS_ATTENTION, instance=bill)
+
         except IntegrityError as exc:
             raise ConflictError("This document was already ingested.") from exc
 
-        # Step 5: Connect to Search Service & Platform Events. Anything that
-        # needs to react to a new bill (e.g. Documents registering it in the
-        # DMS) subscribes to this event instead of being called directly —
-        # see modules/documents/backend/events/subscribers.py.
-        publish(PURCHASE_BILL_INGESTED, instance=bill)
-        if bill.status == BillStatus.PROCESSED:
-            publish(PURCHASE_BILL_PROCESSED, instance=bill)
-        else:
-            publish(PURCHASE_BILL_NEEDS_ATTENTION, instance=bill)
+        if bill.status != BillStatus.PROCESSED:
             self._notify_operator(bill)
 
         self._index_search(bill)
@@ -538,8 +542,9 @@ class PurchaseBillService(BaseService):
                 setattr(bill, field, val)
 
         bill.status = BillStatus.PROCESSED
-        bill.save()
-        publish(PURCHASE_BILL_PROCESSED, instance=bill, actor=actor)
+        with transaction.atomic():
+            bill.save()
+            publish(PURCHASE_BILL_PROCESSED, instance=bill, actor=actor)
         self._index_search(bill)
         return bill
 
@@ -550,8 +555,9 @@ class PurchaseBillService(BaseService):
 
         bill.payment_status = PaymentStatus.PAID
         bill.paid_at = timezone.now()
-        bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
-        publish(PURCHASE_BILL_PAID, instance=bill, actor=actor)
+        with transaction.atomic():
+            bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
+            publish(PURCHASE_BILL_PAID, instance=bill, actor=actor)
         return bill
 
     def unmark_paid(self, *, bill: PurchaseBill, actor) -> PurchaseBill:
@@ -564,8 +570,9 @@ class PurchaseBillService(BaseService):
 
         bill.payment_status = PaymentStatus.UNPAID
         bill.paid_at = None
-        bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
-        publish(PURCHASE_BILL_UNPAID, instance=bill, actor=actor)
+        with transaction.atomic():
+            bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
+            publish(PURCHASE_BILL_UNPAID, instance=bill, actor=actor)
         return bill
 
     def delete_bill(self, *, bill: PurchaseBill, actor) -> None:
