@@ -103,7 +103,7 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
 | 4 | GSTR-1 JSON, GSTR-3B from the ledger, e-way bill capability |
 | 5 | Month-end close checklist, ledger-fed executive dashboard |
 | 6 | Design Bible cleanup and guard, `lib/format.ts`, Zod forms, accessibility, mobile, new navigation |
-| 7 | CI hardening, Playwright E2E, route-handler and server-action tests, Hypothesis ledger tests, coverage, CODEOWNERS and branch protection |
+| 7 | CI hardening, more Playwright flows (signed-in, needs a test backend), route-handler and server-action tests, coverage, CODEOWNERS and branch protection. Done: Playwright smoke suite (`apps/web/e2e`), Hypothesis ledger properties, telegram-bot and face-ai suites in CI |
 
 ## Working notes
 
