@@ -44,8 +44,8 @@ export default async function MaintenancePage() {
   return (
     <div className="space-y-8 max-w-6xl">
       <PageHeader
-        title="Maintenance & Diagnostics"
-        description="Live health, AI gateway operations, and diagnostics — a developer's view of what's actually running."
+        title="Maintenance"
+        description="Whether the server, assistant and face check-in are working, and what changed recently."
       />
 
       <MaintenanceWorkspace

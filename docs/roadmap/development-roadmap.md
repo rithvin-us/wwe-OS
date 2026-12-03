@@ -15,93 +15,59 @@ claimed — a partial build is labeled partial, explicitly.
 
 ## 1. What's actually built, right now
 
-_Last verified 2026-07-24 by a full pipeline run (`ruff check`, `ruff format
---check`, `manage.py check`, `pytest`, `pnpm lint`, `pnpm format:check`,
-`pnpm --filter web build`, `pre-commit run --all-files`) — see § 7._
+_Last updated 2026-12-03. The current work plan is the "WWE OS: from 4.5/10
+to 10/10 ERP" plan; its live hand-off is
+[`next-session.md`](next-session.md), which wins where the two disagree._
 
-| Area                                                                                                                                          | Status                                                                                                                                                                                          |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Platform kernel (auth, users, roles, permissions, tenancy, audit, notifications, storage, search, tagging, reporting, automation, ai)         | **Built.** Cookie-based BFF auth (login/logout/refresh), tenant auto-bootstrap, brute-force lockout, JWT rotation+blacklist.                                                                    |
-| Frontend shell (sidebar, header, command palette, login, executive dashboard)                                                                 | **Built.** Renders, builds clean, KPIs/procurement/approvals/alerts/activity/timeline backed by live data.                                                                                      |
-| Purchase (bill ingestion + review queue + vendor directory + payment tracking)                                                                | **Built.** Telegram OCR ingestion wired end to end.                                                                                                                                             |
-| Documents (DMS: upload, categorize, tag, AI-summarize)                                                                                        | **Built.** Route: `/dms`.                                                                                                                                                                       |
-| Assets — Delivery Challans (generate/track DCs, PDF via Word template, verification hash)                                                     | **Built.** Route: `/assets`. Backend also has a broader generic asset registry (models/services/tests) with no dedicated frontend yet.                                                          |
-| Contracts (backend + `/contracts` route + expiry alerts on the dashboard)                                                                     | **Built**, but **not in the app registry/sidebar** (`apps/web/src/config/modules.ts`) — reachable only by direct URL or dashboard alert link. Flagged for a product decision, not auto-fixed.   |
-| Inventory (backend + `/inventory` route)                                                                                                      | **Built**, but **deliberately excluded from the app registry** (commit `aaee965`: "single-operator, inventory not essential yet"). Its `getItems()`/constants are still used by the DC feature. |
-| Reports (on-demand + scheduled)                                                                                                               | **Built.** Route: `/reports`.                                                                                                                                                                   |
-| Business Timeline (cross-module activity feed)                                                                                                | **Built.** Route: `/timeline`.                                                                                                                                                                  |
-| Automation engine (rules, execution, history)                                                                                                 | **Built.** Route: `/automation`.                                                                                                                                                                |
-| Service-to-service auth (`ServiceTokenAuthentication`)                                                                                        | **Built.** Constant-time token compare, reused by every ingestion channel.                                                                                                                      |
-| Design system (motion tokens, elevation, semantic colors, `DataTable`/`Toaster`/`Avatar`/`StatusChip` primitives)                             | **Built.** Documented in `docs/design/design-bible.md`.                                                                                                                                         |
-| Google/Microsoft SSO                                                                                                                          | **Not built.** Email+password auth is real; social sign-in is still a gap.                                                                                                                      |
-| HR                                                                                                                                            | **Not built here, by design.** A separate HR Automation app is deployed independently; WWE OS integrates with it (`docs/specs/hr-integration-strategy.md`) rather than rebuilding it.           |
-| Analytics                                                                                                                                     | **Not built.** Listed as "coming soon" in the app registry.                                                                                                                                     |
-| Independent services (`services/*`: ai-engine, email-service, ocr, scheduler, telegram-bot's Django-side counterpart, webhook-engine, worker) | **Scaffolding only** — Dockerfile + empty `src/`/`tests/` per service, except `telegram-bot` which is implemented (`main.py`).                                                                  |
-| CI (`​.github/workflows/ci.yml`)                                                                                                              | **Built and green.** Lints frontend + Python, runs `manage.py check` + `pytest` on every push/PR.                                                                                               |
+| Area | Status |
+| --- | --- |
+| Platform kernel (~26 capability apps: auth, users, roles, permissions, tenancy, audit, notifications, storage, search, tagging, reporting, workflow, automation, ai, periods, sequences, …) | **Built.** Cookie-based BFF auth, JWT rotation and blacklist, brute-force lockout. Critical event subscribers and the `sequences` capability added in Phase 2 (ADR-0003). |
+| Frontend shell (sidebar, header, command palette, login, executive dashboard) | **Built.** Dashboard reads live data; unwired areas show honest blanks. |
+| HR | **Built.** Migrated in from the standalone HR Automation app (`docs/specs/hr-migration.md`): employees, attendance, payroll, statutory registers, leave, onboarding, expenses, face check-in. |
+| Purchase | **Built.** Telegram OCR ingestion, review queue, vendors, payment tracking. |
+| Invoices | **Built.** Generation, correction, cancellation, bulk import of historical scans, customers. |
+| Ledger | **In progress (Phase 2).** Models, posting service, reversals and chart of accounts built; automatic postings, receipts, bank reconciliation and reports next. |
+| Documents (`/dms`) | **Built.** |
+| Delivery Challans (`/assets`) | **Built.** Automatic numbering from `sequences`. |
+| Contracts | **Built**, reachable by URL and dashboard alerts, not in the sidebar. |
+| Inventory | **Built**, deliberately dormant (out of scope). |
+| Reports, Business Timeline | **Built.** |
+| Automation | **Backend only.** The web and mobile tab was removed (PR #87); `automation_run_due` still runs saved rules. |
+| Face-AI (`services/face-ai`) | **Built.** ArcFace/MTCNN with liveness. |
+| Telegram bot (`services/telegram-bot`) | **Built.** |
+| Mobile | Capacitor Android wrapper ships; Expo app (`apps/mobile`) in progress. |
+| Self-hosted production (Docker Compose + Cloudflare Tunnel) | **Built (Phase 1)**, not yet switched over from Render. Server: the office PC. |
+| CI | **Built.** Biome, ESLint, Ruff, `tsc`, web build, Vitest, `pytest`, gitleaks, audit, CodeQL. |
 
-200 backend tests passing, 0 failures, as of this verification pass.
-
----
-
-## 2. Dependency graph
-
-```mermaid
-graph TD
-    Kernel[Platform kernel<br/>auth · users · roles · tenancy · audit · notifications] --> Purchase[Purchase ingestion<br/>BUILT]
-    Kernel --> SSO[Google/Microsoft SSO]
-    Kernel --> Dashboard[Dashboard data wiring]
-    Purchase --> DashboardData[Dashboard: procurement panel]
-    Kernel --> DMS[Document Management]
-    Kernel --> Reports[Reports]
-    DMS --> Reports
-    Kernel --> AI[AI Layer]
-    Purchase -.OCR pattern reused.-> AI
-    Kernel --> Mobile[Native mobile app]
-    Dashboard --> Mobile
-    Kernel --> HR[HR integration]
-    HR --> DashboardData
-    Kernel --> Infra[CI/CD + production deploy]
-    Purchase --> Infra
-```
-
-Reading this: the kernel is the one hard dependency everything else has
-(already satisfied — it's built). Beyond that, most modules are
-**independent of each other**, not sequentially blocking — DMS doesn't wait
-on Reports, AI Layer doesn't wait on Mobile. The one soft dependency worth
-respecting: Reports is more valuable once there's a second data-owning
-module besides Purchase to report on.
+About 940 backend tests; web has 10 Vitest files. E2E (Playwright) and
+property-based ledger tests are Phase 7.
 
 ---
 
-## 3. Recommended build order
+## 2. Phases
 
-This reorders the brief's module list by _actual_ dependency and
-single-operator value, not by the order it happened to be listed in.
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Security and correctness fixes | Done (PRs #83, #84) |
+| 1 | Self-hosted production stack | Done (PR #85) |
+| 2 | Accounting core: ledger, postings, receipts and payments, HDFC bank reconciliation, reports, nightly ledger check | In progress: steps 1–2 done (PRs #87, #89) |
+| 3 | Purchase orders, delivery confirmation, bill lines, three-way match, duplicate block, vendor fields | Planned |
+| 4 | GSTR-1 JSON, GSTR-3B from the ledger, e-way bills | Planned |
+| 5 | Month-end close checklist, ledger-fed executive dashboard | Planned |
+| 6 | Design Bible cleanup, forms, accessibility, mobile, navigation | Planned |
+| 7 | CI hardening, Playwright E2E, Hypothesis ledger tests, coverage, CODEOWNERS | Planned |
 
-1. **Purchase ingestion** — done.
-2. ~~Frontend: Purchase review queue UI~~ — **done.** Real `DataTable`
-   review queue, confirm/reject, vendor directory (CRUD + GST number),
-   payment tracking (mark-paid), dashboard activity/alerts wired to it.
-3. ~~Tenant/company bootstrap~~ — **done.** First registration auto-creates
-   the tenant and becomes Owner.
-4. ~~Dashboard data wiring~~ — **done**, wired to Purchase, Contracts,
-   Automation, and the Business Timeline. Financial and People still read
-   honest `—` — no backing module yet (People stays external, per the
-   single-operator plan's HR-integration decision).
-5. **Google/Microsoft SSO** — email+password auth is real and working;
-   social sign-in is the one auth gap left. Smaller now that the auth
-   plumbing (BFF cookies, refresh, route guard) already exists.
-6. **HR integration, Phase 0–1** (discovery + read-only API) — per
-   `docs/specs/hr-integration-strategy.md`; the biggest unknown, start early
-   so its real scope is known before committing to a timeline.
-7. ~~Document Management~~ — **done.** Upload, categorize, tag, AI-summarize.
-8. ~~CI/CD~~ — **done.** `.github/workflows/ci.yml` runs lint (frontend +
-   Python) and backend tests on every push/PR.
-9. **Native mobile app** — start once there's a second real screen (beyond
-   dashboard + purchase) worth putting on a phone. `apps/mobile` is still a
-   README-only placeholder.
-10. **Reports, AI Layer, remaining apps** — as each becomes the next highest
-    real-world value, not in a fixed order.
+Decisions taken: the ledger is built in-app; GSTR-1/3B exports and e-way
+bills, no e-invoicing; customers deduct GST TDS (section 51) only; HDFC is the
+first bank statement format; the server is the office PC.
+
+---
+
+## 3. Build order
+
+Follow [`next-session.md`](next-session.md): operator actions first, then the
+next Phase 2 step. Sections 4–12 below are the original July 2026 planning
+notes, kept for their reasoning; their status claims are historical.
 
 ---
 
