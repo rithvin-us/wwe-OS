@@ -55,7 +55,6 @@ export async function generateInvoiceAction(
       body: JSON.stringify(input),
     });
     revalidatePath("/invoices");
-    revalidatePath("/automation");
     return { ok: true, message: `Invoice ${data.number} generated.`, data };
   } catch (error) {
     return { ok: false, message: errorMessage(error) };
@@ -72,7 +71,6 @@ export async function correctInvoiceAction(
       body: JSON.stringify(input),
     });
     revalidatePath("/invoices");
-    revalidatePath("/automation");
     return {
       ok: true,
       message: `Invoice ${data.number} corrected — revision ${data.revision}.`,
@@ -93,7 +91,6 @@ export async function updateInvoiceStatusAction(
       body: JSON.stringify({ status }),
     });
     revalidatePath("/invoices");
-    revalidatePath("/automation");
     return { ok: true, message: "Invoice status updated.", data };
   } catch (error) {
     // The register persists only `issued`/`cancelled` (the review states
@@ -122,7 +119,6 @@ export async function saveCustomerAction(
       { method: id ? "PATCH" : "POST", body: JSON.stringify(input) },
     );
     revalidatePath("/invoices");
-    revalidatePath("/automation");
     return { ok: true, message: id ? "Customer updated." : "Customer added.", data };
   } catch (error) {
     return { ok: false, message: errorMessage(error) };
@@ -143,7 +139,6 @@ export async function deleteInvoiceAction(id: string): Promise<ActionResult<null
   try {
     await djangoFetch(`${BASE}/invoices/${id}/`, { method: "DELETE" });
     revalidatePath("/invoices");
-    revalidatePath("/automation");
     return { ok: true, message: "Invoice deleted." };
   } catch (error) {
     return { ok: false, message: errorMessage(error) };

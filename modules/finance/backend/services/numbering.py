@@ -12,6 +12,9 @@ never a repeat. Three rules make that hold:
   back-filled straight into the register still pushes the sequence past it.
   Soft-deleted invoices count: a cancelled bill has already been seen by the
   outside world and its number must never be handed out again.
+* **One counter, held by the platform.** The counter lives in the platform
+  `sequences` capability under the key `finance.invoice/<financial year>`,
+  which also locks it for the rest of the caller's transaction.
 * **The database has the last word.** `Invoice`'s unique constraints on
   `(tenant, financial_year, sequence_number)` and `(tenant, number)` mean a
   race that slipped past both of the above still cannot commit.
@@ -20,25 +23,30 @@ never a repeat. Three rules make that hold:
 from __future__ import annotations
 
 import re
-from datetime import date
 
 from django.conf import settings
-from django.db import connection, models, transaction
-from finance.backend.models.invoice import Invoice, InvoiceNumberSequence
+from django.db import models
+from finance.backend.models.invoice import Invoice
+from sequences.services import FY_START_MONTH, SequenceService, financial_year_for
 from shared.exceptions import ValidationError
 from shared.services import BaseService
 
-# Indian financial year: 1 April - 31 March.
-FY_START_MONTH = 4
+__all__ = [
+    "FY_START_MONTH",
+    "InvoiceNumberingService",
+    "financial_year_for",
+    "format_invoice_number",
+    "parse_invoice_number",
+    "sequence_key",
+]
 
 # "2026-27" — four digits, hyphen, two digits.
 _FINANCIAL_YEAR_RE = re.compile(r"^\d{4}-\d{2}$")
 
 
-def financial_year_for(day: date) -> str:
-    """`date(2026, 7, 26)` -> `"2026-27"`; `date(2026, 2, 1)` -> `"2025-26"`."""
-    start = day.year if day.month >= FY_START_MONTH else day.year - 1
-    return f"{start}-{(start + 1) % 100:02d}"
+def sequence_key(financial_year: str) -> str:
+    """The platform sequence that numbers invoices in `financial_year`."""
+    return f"finance.invoice/{financial_year}"
 
 
 def format_invoice_number(sequence_number: int, financial_year: str) -> str:
@@ -91,26 +99,19 @@ class InvoiceNumberingService(BaseService):
     def peek(self, *, tenant, financial_year: str) -> int:
         """The number the next invoice would get. Reserves nothing — this is
         what the preview shows, so opening a preview never burns a number."""
-        row = InvoiceNumberSequence.all_objects.filter(
-            tenant=tenant, financial_year=financial_year
-        ).first()
-        counter = row.last_number if row else 0
-        return max(counter, _highest_saved(tenant, financial_year)) + 1
+        return SequenceService().peek(
+            tenant=tenant,
+            key=sequence_key(financial_year),
+            floor=_highest_saved(tenant, financial_year),
+        )
 
     def reserve(self, *, tenant, financial_year: str) -> int:
         """Claims and returns the next number, atomically."""
-        with transaction.atomic():
-            row, _created = InvoiceNumberSequence.all_objects.get_or_create(
-                tenant=tenant, financial_year=financial_year, defaults={"last_number": 0}
-            )
-            # Lock the counter row for the rest of the transaction where the
-            # database supports it. SQLite (tests) does not, and does not need
-            # to — it serialises writes anyway.
-            if connection.features.has_select_for_update:
-                row = InvoiceNumberSequence.all_objects.select_for_update().filter(pk=row.pk).get()
-            row.last_number = max(row.last_number, _highest_saved(tenant, financial_year)) + 1
-            row.save(update_fields=["last_number", "updated_at"])
-            return row.last_number
+        return SequenceService().reserve(
+            tenant=tenant,
+            key=sequence_key(financial_year),
+            floor=_highest_saved(tenant, financial_year),
+        )
 
     def reconcile(self, *, tenant, financial_year: str, sequence_number: int) -> int:
         """Pulls the counter up to at least `sequence_number`, atomically.
@@ -121,14 +122,6 @@ class InvoiceNumberingService(BaseService):
         number saved, so this is belt-and-braces — but it makes the guarantee
         hold the instant the import commits, independently of that scan and safe
         against a concurrent reserve."""
-        with transaction.atomic():
-            row, _created = InvoiceNumberSequence.all_objects.get_or_create(
-                tenant=tenant, financial_year=financial_year, defaults={"last_number": 0}
-            )
-            if connection.features.has_select_for_update:
-                row = InvoiceNumberSequence.all_objects.select_for_update().filter(pk=row.pk).get()
-            new_value = max(row.last_number, sequence_number)
-            if new_value != row.last_number:
-                row.last_number = new_value
-                row.save(update_fields=["last_number", "updated_at"])
-            return row.last_number
+        return SequenceService().reconcile(
+            tenant=tenant, key=sequence_key(financial_year), value=sequence_number
+        )

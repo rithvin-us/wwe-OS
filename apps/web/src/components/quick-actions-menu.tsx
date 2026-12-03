@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileSpreadsheet, FileText, PlusCircle, Receipt, Truck, UserPlus, Zap } from "@bop/icons";
+import { FileSpreadsheet, FileText, PlusCircle, Receipt, Truck, UserPlus } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import {
   DropdownMenu,
@@ -23,7 +23,6 @@ const QUICK_ACTIONS = [
     module: "Reports",
   },
   { name: "Create delivery challan", href: "/assets?action=new", icon: Truck, module: "Logistics" },
-  { name: "Run automation", href: "/automation?action=new", icon: Zap, module: "Automation" },
 ];
 
 export function QuickActionsMenu() {

@@ -129,6 +129,7 @@ PLATFORM_APPS_BEFORE_MODULES = [
     "permissions",
     "storage",
     "periods",
+    "sequences",
     "identity",
     "metadata",
     "rules",

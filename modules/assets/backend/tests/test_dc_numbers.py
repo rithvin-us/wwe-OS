@@ -57,3 +57,58 @@ def test_the_database_refuses_a_duplicate_number(tenant):
 def test_no_tenant_means_no_challan(db):
     with pytest.raises(ValidationError):
         _generate(None, "DC/26/002")
+
+
+# --------------------------------------------------------------------------- #
+# Automatic numbering: a blank number takes the next serial/financial year
+# --------------------------------------------------------------------------- #
+class _FakeTemplate:
+    def __init__(self, _path):
+        pass
+
+    def render(self, _context):
+        pass
+
+    def save(self, path):
+        with open(path, "wb") as fh:
+            fh.write(b"docx")
+
+
+def _fake_convert(args, check):
+    outdir = args[args.index("--outdir") + 1]
+    with open(f"{outdir}/dc.pdf", "wb") as fh:
+        fh.write(b"%PDF-1.4")
+
+
+@pytest.fixture
+def renderer(monkeypatch):
+    monkeypatch.setattr("assets.backend.services.dc.DocxTemplate", _FakeTemplate)
+    monkeypatch.setattr("assets.backend.services.dc.subprocess.run", _fake_convert)
+
+
+def test_a_blank_number_takes_the_next_in_the_financial_year(tenant, renderer):
+    first = _generate(tenant, "")
+    second = _generate(tenant, "  ")
+    assert [first.dc_number, second.dc_number] == ["1/2026-27", "2/2026-27"]
+
+
+def test_automatic_numbers_continue_past_typed_ones(tenant, renderer):
+    DeliveryChallan.objects.create(tenant=tenant, dc_number="27/2026-27", file=_stored(tenant))
+    assert _generate(tenant, "").dc_number == "28/2026-27"
+
+
+def test_a_typed_standard_number_moves_the_series(tenant, renderer):
+    _generate(tenant, "40/2026-27")
+    assert _generate(tenant, "").dc_number == "41/2026-27"
+
+
+def test_a_failed_render_gives_the_number_back(tenant, renderer, monkeypatch):
+    def broken(args, check):
+        raise RuntimeError("libreoffice missing")
+
+    monkeypatch.setattr("assets.backend.services.dc.subprocess.run", broken)
+    with pytest.raises(RuntimeError):
+        _generate(tenant, "")
+
+    monkeypatch.setattr("assets.backend.services.dc.subprocess.run", _fake_convert)
+    assert _generate(tenant, "").dc_number == "1/2026-27"

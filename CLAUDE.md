@@ -32,8 +32,9 @@ The company is run by **one person who is HR + IT + Accounts**. Build for that:
   attention" surface across all areas + quick actions. The `WORKSPACE` nav group
   (Briefing, Assistant, Approvals, Deadlines) is that cross-cutting cockpit.
 - **Automation first.** Each module ships self-service/automatic paths before
-  manual admin screens; the operator handles exceptions only. The **Automation**
-  app collects tagged records on a schedule (packages, reports, auditor folders).
+  manual admin screens; the operator handles exceptions only. The Automation
+  tab was removed from web and mobile (2026-12-03). The `platform/automation`
+  backend is kept, and `automation_run_due` still runs saved rules.
 - **HR has been migrated in.** The standalone HR Automation app (FastAPI +
   SQLAlchemy) was retired into `modules/hr` — employees, attendance, payroll,
   statutory registers, leave, onboarding, expenses, face check-in. Its
@@ -190,7 +191,7 @@ Hard rules (review fails otherwise):
 `apps/web/src/config/modules.ts` is the single source of truth for `APPS` —
 the user-facing apps the sidebar, launcher, command palette, and pages all
 derive from. Current `APPS`: **HR, Purchases, Invoices, Documents** (slug `dms`),
-**Delivery Challans** (slug `assets`), **Reports, Business Timeline, Automation**.
+**Delivery Challans** (slug `assets`), **Reports, Business Timeline**.
 Inventory is present but commented out (dormant). To surface a new app, add it
 here and write its blueprint in `docs/modules/<slug>.md`.
 
@@ -202,11 +203,11 @@ Other config (all under `apps/web/src/config/`):
 - `dashboard.ts` — the Executive Dashboard data contract (KPIs, summaries,
   approvals, alerts, activity, AI insights, quick actions); the one place a
   backend fills to make the command center live.
-- `company.ts` — company branding. `alerts.ts`, `automation.ts`, `invoices.ts`,
+- `company.ts` — company branding. `invoices.ts`,
   `search.ts` — per-surface client-safe types/constants.
 
 Server-side data fetchers live in `apps/web/src/lib/*` (one module per area:
-`hr.ts`, `purchase.ts`, `invoices.ts`, `dms.ts`, `automation.ts`, `briefing.ts`,
+`hr.ts`, `purchase.ts`, `invoices.ts`, `dms.ts`, `briefing.ts`,
 `approvals.ts`, …). React Server Components read those; client components use
 TanStack Query against the API routes under `apps/web/src/app/api/`.
 

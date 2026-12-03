@@ -17,6 +17,7 @@ foundation they are built on.
 | `roles`         | Enterprise RBAC: system + custom roles, inheritance, assignment.                                                                                                        |
 | `audit`         | Immutable, append-only audit trail, wired to the event bus.                                                                                                             |
 | `notifications` | Generic multi-channel notification engine (in-app, email; Telegram/webhook declared for later).                                                                         |
+| `sequences`     | Gap-free, locked document number series per tenant and key (invoice numbers, DC numbers). See ADR-0003.                                                                 |
 
 ## Layering
 
@@ -43,6 +44,14 @@ AuthService.login()  ── publish(user.logged_in) ──►  audit subscriber 
 UserService.create() ── publish(user.created)   ──►  audit subscriber ──► AuditLog
 RoleService.assign() ── publish(role.assigned)  ──►  audit subscriber ──► AuditLog
 ```
+
+Subscribers come in two kinds (ADR-0003). An **ordinary** subscriber that
+fails is logged and skipped, and inside a transaction it runs in its own
+savepoint. A **critical** subscriber (`subscribe(event, handler,
+critical=True)`) runs first, inside the publisher's transaction, and its
+errors propagate, so the publisher's write rolls back with it. An event with
+a critical subscriber must be published inside `transaction.atomic()`;
+`publish` raises `EventOutsideTransactionError` otherwise.
 
 Dispatch is synchronous today; the publish/subscribe contract lets a Celery/
 Redis transport replace it later without touching publishers or subscribers.

@@ -1,4 +1,3 @@
-import { getActiveRules } from "@/lib/automation";
 import { getPurchaseBillStats } from "@/lib/purchase";
 
 /**
@@ -8,18 +7,9 @@ import { getPurchaseBillStats } from "@/lib/purchase";
  * backend number is left out rather than guessed at.
  */
 export async function GET(): Promise<Response> {
-  const [purchaseStats, rules] = await Promise.all([
-    getPurchaseBillStats().catch(() => null),
-    getActiveRules().catch(() => []),
-  ]);
-
-  const now = Date.now();
-  const automationDue = rules.filter(
-    (rule) => rule.next_run_at && new Date(rule.next_run_at).getTime() <= now,
-  ).length;
+  const purchaseStats = await getPurchaseBillStats().catch(() => null);
 
   return Response.json({
     purchase: purchaseStats?.needs_attention ?? 0,
-    automation: automationDue,
   });
 }

@@ -46,10 +46,6 @@ function RootNavigator() {
         <Stack.Screen name="reports" />
         <Stack.Screen name="assistant" />
         <Stack.Screen name="timeline" />
-        <Stack.Screen name="automation/index" />
-        <Stack.Screen name="automation/new" options={{ presentation: "modal" }} />
-        <Stack.Screen name="automation/[id]/edit" options={{ presentation: "modal" }} />
-        <Stack.Screen name="automation/runs/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={user === null}>
         <Stack.Screen name="login" />

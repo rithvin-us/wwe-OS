@@ -202,18 +202,6 @@ export default function HomeScreen() {
                 Everything that happened
               </ThemedText>
             </AnimatedPressable>
-            <AnimatedPressable
-              onPress={() => router.push("/automation")}
-              style={[
-                styles.quickAction,
-                { borderColor: theme.border, backgroundColor: theme.card },
-              ]}
-            >
-              <ThemedText type="smallBold">Automation</ThemedText>
-              <ThemedText type="small" themeColor="mutedForeground">
-                Collect tagged records
-              </ThemedText>
-            </AnimatedPressable>
           </View>
         </ScrollView>
       </SafeAreaView>

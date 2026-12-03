@@ -4,6 +4,19 @@ The single channel for cross-capability reactions. Capabilities publish events;
 others subscribe. Future modules subscribe the same way and never call each
 other directly. Dispatch is synchronous now; the contract allows an async
 (Celery/Redis) transport later without changing publishers or subscribers.
+
+Two kinds of subscriber (ADR-0003):
+
+* **Ordinary** subscribers react to an event: notify, index, audit. One that
+  fails is logged and skipped; it never breaks the publisher. Inside a
+  transaction each one runs in its own savepoint, so a failed database write
+  in a subscriber cannot poison the publisher's transaction.
+* **Critical** subscribers (`subscribe(..., critical=True)`) are part of the
+  publisher's write, such as a ledger posting for an issued invoice. They run
+  first, inside the caller's transaction, and their errors propagate: the
+  publisher's whole write rolls back with them. An event that has a critical
+  subscriber must therefore be published inside `transaction.atomic()`;
+  `publish` raises if it is not.
 """
 
 from __future__ import annotations
@@ -13,11 +26,18 @@ from collections import defaultdict
 from collections.abc import Callable
 from typing import Any
 
+from django.db import transaction
+
 logger = logging.getLogger("platform.events")
 
 EventHandler = Callable[..., None]
 
 _subscribers: dict[str, list[EventHandler]] = defaultdict(list)
+_critical_subscribers: dict[str, list[EventHandler]] = defaultdict(list)
+
+
+class EventOutsideTransactionError(RuntimeError):
+    """An event with critical subscribers was published outside a transaction."""
 
 
 class Events:
@@ -56,20 +76,65 @@ class Events:
     IDENTITY_MAPPED = "identity.mapped"
 
 
-def subscribe(event: str, handler: EventHandler) -> None:
-    if handler not in _subscribers[event]:
-        _subscribers[event].append(handler)
+def subscribe(event: str, handler: EventHandler, *, critical: bool = False) -> None:
+    """Register `handler` for `event`.
+
+    `critical=True` makes the handler part of the publisher's transaction: it
+    runs before ordinary subscribers and any exception it raises reaches the
+    publisher. Use it only for writes that must commit or fail together with
+    the publisher's own write.
+    """
+    registry = _critical_subscribers if critical else _subscribers
+    other = _subscribers if critical else _critical_subscribers
+    if handler in other[event]:
+        raise ValueError(f"{handler!r} is already subscribed to {event} with another kind")
+    if handler not in registry[event]:
+        registry[event].append(handler)
 
 
 def unsubscribe(event: str, handler: EventHandler) -> None:
-    if handler in _subscribers.get(event, []):
-        _subscribers[event].remove(handler)
+    for registry in (_subscribers, _critical_subscribers):
+        if handler in registry.get(event, []):
+            registry[event].remove(handler)
+
+
+def has_critical_subscribers(event: str) -> bool:
+    return bool(_critical_subscribers.get(event))
+
+
+def _in_caller_transaction(connection) -> bool:
+    """True inside an `atomic()` block opened by application code. The block a
+    test case wraps around every test does not count, so tests catch a
+    publisher that forgot its own transaction."""
+    return any(not getattr(block, "_from_testcase", False) for block in connection.atomic_blocks)
 
 
 def publish(event: str, **payload: Any) -> None:
-    """Notify subscribers. A failing subscriber never breaks the publisher."""
+    """Notify subscribers: critical ones first, then ordinary ones.
+
+    A critical subscriber's exception propagates, so the publisher's
+    transaction rolls back. An ordinary subscriber's exception is logged and
+    swallowed, so it never breaks the publisher.
+    """
+    critical = list(_critical_subscribers.get(event, []))
+    connection = transaction.get_connection()
+    in_transaction = connection.in_atomic_block
+    if critical and not _in_caller_transaction(connection):
+        raise EventOutsideTransactionError(
+            f"{event} has critical subscribers and must be published inside "
+            "transaction.atomic(), so they commit or roll back with the publisher."
+        )
+    for handler in critical:
+        handler(event=event, **payload)
+
     for handler in list(_subscribers.get(event, [])):
         try:
-            handler(event=event, **payload)
+            if in_transaction:
+                # A savepoint: a failed query here rolls back only this
+                # subscriber, not the publisher's transaction.
+                with transaction.atomic():
+                    handler(event=event, **payload)
+            else:
+                handler(event=event, **payload)
         except Exception:  # noqa: BLE001 - one bad subscriber must not cascade
             logger.exception("Event subscriber failed for %s", event)
