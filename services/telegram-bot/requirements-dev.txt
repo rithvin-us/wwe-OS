@@ -1,6 +1,6 @@
 # Test-only: the bot's runtime deps minus the heavy OCR engine (PaddleOCR is
 # optional at runtime and never imported by the tests).
-python-telegram-bot==21.4
+python-telegram-bot==21.11.1
 python-dotenv==1.2.2
 httpx==0.28.1
 pypdf==6.16.1
