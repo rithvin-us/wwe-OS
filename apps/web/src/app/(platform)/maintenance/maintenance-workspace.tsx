@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   BrainCircuit,
   CalendarClock,
-  GitCommit,
   Key,
   ScanFace,
   ScrollText,
@@ -106,14 +105,14 @@ export function MaintenanceWorkspace({
     {
       id: "overview" as const,
       label: "Overview",
-      description: "Deploy, runtime & backend health",
+      description: "Is everything working",
       icon: Activity,
       badge: backendStatus === "operational" ? "HEALTHY" : "ATTENTION",
     },
     {
       id: "ai_gateway" as const,
-      label: "AI Gateway",
-      description: "Success rate, failures & cost",
+      label: "Assistant",
+      description: "Answers, failures and cost",
       icon: BrainCircuit,
       badge:
         aiOps.success_rate === null ? "NO DATA" : `${Math.round(aiOps.success_rate * 100)}% OK`,
@@ -121,23 +120,23 @@ export function MaintenanceWorkspace({
     {
       id: "face_checkin" as const,
       label: "Face Check-in",
-      description: "Engine wiring & live probe",
+      description: "Camera check-in health",
       icon: ScanFace,
       badge: faceDiag ? faceDiag.status.toUpperCase() : "UNREACHABLE",
     },
     {
       id: "activity" as const,
       label: "Activity",
-      description: "Audit trail across every module",
+      description: "Who changed what, everywhere",
       icon: ScrollText,
       badge: String(activity.length),
     },
     {
       id: "integrations" as const,
       label: "Integrations",
-      description: "API keys & AI provider config",
+      description: "Connected services and keys",
       icon: Key,
-      badge: "API KEYS",
+      badge: "KEYS",
     },
   ];
 
@@ -200,13 +199,13 @@ export function MaintenanceWorkspace({
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
-                  <span className="text-sm font-medium">Backend</span>
+                  <span className="text-sm font-medium">Server</span>
                   <StatusChip status={backendStatus} />
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
-                  <span className="text-sm font-medium">AI Gateway</span>
+                  <span className="text-sm font-medium">Assistant</span>
                   <StatusChip status={aiStatus} />
                 </CardContent>
               </Card>
@@ -228,53 +227,31 @@ export function MaintenanceWorkspace({
               <Card>
                 <CardHeader className="border-b border-border/40 pb-4">
                   <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <GitCommit className="h-4 w-4 text-blue-400" />
-                    Deploy &amp; Runtime
+                    <Activity className="h-4 w-4 text-blue-400" />
+                    System health
                   </CardTitle>
-                  <CardDescription>What&apos;s actually live right now.</CardDescription>
+                  <CardDescription>
+                    Whether the services the app relies on are working.
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
                   {!runtime.reachable ? (
                     <p className="text-sm text-destructive">
-                      Backend unreachable — the API server did not respond.
+                      The server is not responding. Data may be out of date until it is back.
                     </p>
                   ) : (
                     <div>
+                      <KV label="Records" value={runtime.data.checks.database ?? "—"} />
+                      <KV label="Speed cache" value={runtime.data.checks.cache ?? "—"} />
+                      <KV label="Assistant model" value={runtime.data.config.ai_default_model} />
                       <KV
-                        label="Commit"
-                        value={
-                          runtime.data.deploy.commit ??
-                          (runtime.data.deploy.on_render ? "—" : "local dev")
-                        }
-                      />
-                      <KV label="Branch" value={runtime.data.deploy.branch ?? "—"} />
-                      <KV label="Database" value={runtime.data.checks.database ?? "—"} />
-                      <KV label="Cache" value={runtime.data.checks.cache ?? "—"} />
-                      <KV label="AI default model" value={runtime.data.config.ai_default_model} />
-                      <KV
-                        label="AI fallback model"
+                        label="Backup assistant model"
                         value={runtime.data.config.ai_fallback_model ?? "none"}
                       />
                       <KV
-                        label="Invoice PDF engine"
-                        value={runtime.data.config.invoice_pdf_engine}
+                        label="Failed requests"
+                        value={String(runtime.data.requests.requests_by_status["5xx"] ?? 0)}
                       />
-                      <KV label="Debug mode" value={runtime.data.config.debug ? "ON" : "off"} />
-                      <KV
-                        label="Requests"
-                        value={`${runtime.data.requests.total_requests} (${runtime.data.requests.requests_by_status["5xx"] ?? 0} 5xx)`}
-                      />
-                      <KV
-                        label="Avg latency"
-                        value={
-                          runtime.data.requests.avg_duration_ms !== null
-                            ? `${runtime.data.requests.avg_duration_ms}ms`
-                            : "—"
-                        }
-                      />
-                      <p className="pt-2 text-[11px] text-muted-foreground">
-                        {runtime.data.requests.note}
-                      </p>
                     </div>
                   )}
                 </CardContent>
@@ -320,11 +297,10 @@ export function MaintenanceWorkspace({
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
                   <BrainCircuit className="h-4 w-4 text-blue-400" />
-                  AI Gateway Operations
+                  Assistant activity
                 </CardTitle>
                 <CardDescription>
-                  Last 24h — every AI call, real success/failure, not just whether a key is
-                  configured.
+                  Every question the assistant answered in the last 24 hours, and how many failed.
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-6">
@@ -459,8 +435,7 @@ export function MaintenanceWorkspace({
                     Face Check-in Diagnostics
                   </CardTitle>
                   <CardDescription>
-                    Engine wiring, enrolled-template health, and a live probe of the face-ai
-                    service.
+                    Who is enrolled for face check-in, and whether the camera service answers.
                   </CardDescription>
                 </div>
                 {faceDiag ? <StatusChip status={faceStatus} /> : null}
@@ -468,35 +443,18 @@ export function MaintenanceWorkspace({
               <CardContent className="pt-6">
                 {faceDiag === null ? (
                   <p className="text-sm text-destructive">
-                    Could not reach the diagnostics endpoint — the HR module or its permissions may
-                    not be set up yet.
+                    Face check-in status is not available. HR may not be set up yet.
                   </p>
                 ) : (
                   <div className="grid gap-6 md:grid-cols-2">
                     <div>
-                      <h4 className="text-sm font-medium border-b pb-2 mb-1">Engine</h4>
-                      {Object.entries(faceDiag.config).map(([k, v]) => (
-                        <KV key={k} label={k} value={String(v)} />
-                      ))}
-                      <h4 className="text-sm font-medium border-b pb-2 mb-1 mt-4">
-                        Enrolled gallery
-                      </h4>
+                      <h4 className="text-sm font-medium border-b pb-2 mb-1">Enrolled faces</h4>
                       <KV label="Employees enrolled" value={faceDiag.gallery.enrolled} />
-                      <KV label="Unreadable templates" value={faceDiag.gallery.unreadable} />
-                      <KV
-                        label="Embedding dimensions"
-                        value={
-                          Object.keys(faceDiag.gallery.dimensions).length > 0
-                            ? Object.entries(faceDiag.gallery.dimensions)
-                                .map(([d, c]) => `${d}d ×${c}`)
-                                .join(", ")
-                            : "—"
-                        }
-                      />
+                      <KV label="Faces to re-enroll" value={faceDiag.gallery.unreadable} />
                       {Object.keys(faceDiag.live).length > 0 ? (
                         <>
                           <h4 className="text-sm font-medium border-b pb-2 mb-1 mt-4">
-                            Live face-ai probe
+                            Camera service
                           </h4>
                           {Object.entries(faceDiag.live).map(([k, v]) => (
                             <KV key={k} label={k} value={v === null ? "—" : String(v)} />

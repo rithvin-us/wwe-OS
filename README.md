@@ -23,11 +23,11 @@ The company is run by one operator who covers HR, IT and accounts, so the app ha
 | --- | --- | --- |
 | HR | Built | Employees, attendance, payroll, statutory registers, leave, onboarding, expenses, face check-in |
 | Purchases | Built | Bill photos and PDFs sent to the Telegram bot, OCR'd through the AI gateway and posted to the API |
-| Invoices | Built | Invoice generation, correction and status tracking, customers |
+| Invoices | Built | Invoice generation, correction and status tracking, customers; double-entry ledger models (postings in progress) |
 | Delivery Challans | Built | Word templates rendered to PDF with a SHA-256 verification hash |
 | Documents | Built | Document vault on `platform/storage` (local or S3/R2) with full-text search |
 | Contracts | Built | Contract records and expiry scanning |
-| Automation | Built | Scheduled collection of tagged records into packages, reports and auditor folders |
+| Automation | Backend only | Scheduled collection of tagged records; the web and mobile tab was removed, saved rules still run from `automation_run_due` |
 | Workspace | Built | Briefing, assistant, approvals and deadlines across all modules |
 | Inventory, maintenance, vendors, visitors, chatbot, reports | Not built | Blueprints only, in [`docs/modules/`](docs/modules/) |
 
