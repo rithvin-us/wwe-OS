@@ -33,7 +33,6 @@ import type { SearchResponse, SearchResultRow } from "@/lib/search";
 
 interface NavBadges {
   purchase: number;
-  automation: number;
 }
 
 const RECENT_SEARCHES_KEY = "wwe-os-recent-searches";

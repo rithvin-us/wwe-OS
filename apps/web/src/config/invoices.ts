@@ -1,6 +1,5 @@
 /** Invoicing types and labels — client-safe (no server-only imports), shared
- * between the Invoices app, the Automation tab's Invoice Generation entry, and
- * the server-only fetchers in @/lib/invoices. */
+ * between the Invoices app and the server-only fetchers in @/lib/invoices. */
 
 export type InvoiceType = "amc" | "sales";
 export type TaxMode = "cgst_sgst" | "igst";

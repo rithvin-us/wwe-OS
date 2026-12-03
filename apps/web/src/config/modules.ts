@@ -6,7 +6,6 @@ import {
   Landmark,
   ShoppingCart,
   Users,
-  Workflow,
   type LucideIcon,
 } from "@bop/icons";
 
@@ -82,13 +81,6 @@ export const APPS: PlatformApp[] = [
     name: "Business Timeline",
     icon: History,
     tagline: "Everything that happened across the company, in one feed.",
-    availability: "ready",
-  },
-  {
-    slug: "automation",
-    name: "Automation",
-    icon: Workflow,
-    tagline: "Collect tagged records on a schedule — packages, reports, auditor folders.",
     availability: "ready",
   },
 ];

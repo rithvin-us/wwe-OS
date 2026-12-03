@@ -11,7 +11,6 @@ import { NAVIGATION } from "@/config/navigation";
 
 interface NavBadges {
   purchase: number;
-  automation: number;
 }
 
 type PlatformState = "operational" | "degraded" | "down";
@@ -29,7 +28,6 @@ const STATUS_PRESENTATION: Record<PlatformState, { label: string; dot: string }>
  * one — no guessed numbers for modules without a backend source yet. */
 const BADGE_BY_NAME: Record<string, keyof NavBadges> = {
   Purchases: "purchase",
-  Automation: "automation",
 };
 
 /**

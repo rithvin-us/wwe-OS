@@ -5,7 +5,6 @@ import {
   History,
   ShoppingCart,
   Wallet,
-  Workflow,
   type LucideIcon,
 } from "@bop/icons";
 import type { AuditLogEntry } from "@/lib/audit";
@@ -198,7 +197,6 @@ export interface AlertItem {
 
 export function operationalAlerts(
   purchase: LivePurchaseStats | null,
-  automationDueCount = 0,
   contractsExpiringCount = 0,
 ): AlertItem[] {
   const alerts: AlertItem[] = [];
@@ -233,17 +231,6 @@ export function operationalAlerts(
       severity: "warning",
       area: "Contracts",
       href: "/contracts",
-    });
-  }
-  if (automationDueCount > 0) {
-    alerts.push({
-      id: "automation-due",
-      message: `${automationDueCount} automation rule${
-        automationDueCount === 1 ? "" : "s"
-      } due to run`,
-      severity: "info",
-      area: "Automation",
-      href: "/automation",
     });
   }
   return alerts;
@@ -307,7 +294,6 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { label: "New purchase", href: "/purchase", icon: ShoppingCart },
   { label: "Upload document", href: "/dms", icon: FilePlus2 },
   { label: "Business timeline", href: "/timeline", icon: History },
-  { label: "Automation", href: "/automation", icon: Workflow },
 ];
 
 // --- Trends -------------------------------------------------------------- //

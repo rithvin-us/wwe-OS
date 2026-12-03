@@ -28,7 +28,6 @@ import {
   spendTrend,
 } from "@/config/dashboard";
 import { activityLabel, getTodayActivity } from "@/lib/audit";
-import { getActiveRules } from "@/lib/automation";
 import { getContracts } from "@/lib/contracts";
 import { getAttendanceTrends } from "@/lib/hr";
 import { getInvoiceStats } from "@/lib/invoices";
@@ -66,17 +65,6 @@ async function loadTelegramCount(): Promise<number | null> {
   }
 }
 
-async function loadAutomationDueCount(): Promise<number> {
-  try {
-    const rules = await getActiveRules();
-    const now = Date.now();
-    return rules.filter((rule) => rule.next_run_at && new Date(rule.next_run_at).getTime() <= now)
-      .length;
-  } catch {
-    return 0;
-  }
-}
-
 async function loadContractsExpiringCount(): Promise<number> {
   try {
     const contracts = await getContracts({ status: "active" });
@@ -106,7 +94,6 @@ export default async function DashboardPage() {
     invoiceStats,
     attendanceTrendPoints,
     telegramCount,
-    automationDueCount,
     contractsExpiringCount,
     activityEntries,
   ] = await Promise.all([
@@ -115,7 +102,6 @@ export default async function DashboardPage() {
     getInvoiceStats(),
     loadAttendanceTrend(),
     loadTelegramCount(),
-    loadAutomationDueCount(),
     loadContractsExpiringCount(),
     getTodayActivity(8),
   ]);
@@ -150,7 +136,7 @@ export default async function DashboardPage() {
 
   const dataAsOf = new Date().toISOString();
   const kpis = buildKpis(purchaseStats, financials, lastMonth);
-  const alerts = operationalAlerts(purchaseStats, automationDueCount, contractsExpiringCount);
+  const alerts = operationalAlerts(purchaseStats, contractsExpiringCount);
   const hasUrgentAlert = alerts.some((item) => item.severity !== "info");
   const activity = recentActivity(activityEntries, activityLabel);
 

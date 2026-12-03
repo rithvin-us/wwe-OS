@@ -50,4 +50,3 @@ export * from "./assets";
 export * from "./reports";
 export * from "./ai";
 export * from "./audit";
-export * from "./automation";
