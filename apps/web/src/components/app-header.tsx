@@ -14,7 +14,7 @@ const noopSubscribe = () => () => {};
 
 /**
  * The one header. Fixed height from the design system; hosts search,
- * notifications, live time, user status, and the theme switch.
+ * notifications, clock, user status, and the theme switch.
  */
 export function AppHeader({
   onOpenPalette,
@@ -107,14 +107,6 @@ export function AppHeader({
           {paletteKey}
         </kbd>
       </button>
-
-      <span
-        className="hidden items-center gap-2 font-mono text-xs text-muted-foreground sm:flex"
-        title="Data on every page refreshes every 5 seconds"
-      >
-        <span aria-hidden className="size-1.5 bg-success" />
-        Live
-      </span>
 
       <div className="ml-auto flex items-center gap-2">
         <ActivityTicker />

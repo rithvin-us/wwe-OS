@@ -137,6 +137,27 @@ def _require_api_key(x_api_key: str | None = Header(default=None)) -> None:
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 
+_UPLOAD_CHUNK_BYTES = 64 * 1024
+
+
+async def _read_upload_bounded(upload: UploadFile, max_bytes: int) -> bytes:
+    """Read an uploaded image in chunks, aborting immediately above `max_bytes`."""
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await upload.read(_UPLOAD_CHUNK_BYTES)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Image upload exceeds {max_bytes // (1024 * 1024)} MB limit",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
 # ── routes ───────────────────────────────────────────────────────────────────
 @app.get("/")
 def root():
@@ -179,7 +200,7 @@ async def enroll_face(
     file: UploadFile = File(..., description="Reference face photo"),
 ):
     """Strict-gate embedding for enrolment (rejects blurry/side/multiple/small)."""
-    image_bytes = await file.read()
+    image_bytes = await _read_upload_bounded(file, settings.MAX_UPLOAD_BYTES)
     if not image_bytes:
         raise HTTPException(status_code=400, detail="Empty image upload")
     engine = _ensure_ready()
@@ -213,10 +234,12 @@ async def verify_face(
     the probe embedding plus the liveness flag; the backend runs the cosine.
     Extra `frames` (capped) feed the micro-movement/blink liveness analysis.
     """
-    image_bytes = await file.read()
+    image_bytes = await _read_upload_bounded(file, settings.MAX_UPLOAD_BYTES)
     if not image_bytes:
         raise HTTPException(status_code=400, detail="Empty image upload")
-    extra_frames = [await f.read() for f in (frames or [])[:4]]
+    extra_frames = [
+        await _read_upload_bounded(f, settings.MAX_UPLOAD_BYTES) for f in (frames or [])[:4]
+    ]
     extra_frames = [f for f in extra_frames if f]
     engine = _ensure_ready()
     try:

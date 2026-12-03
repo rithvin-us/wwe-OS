@@ -131,7 +131,15 @@ def test_a_reversal_returns_every_account_to_zero(ledger, tenant, lines):
 
 
 @PROPERTY
-@given(value=st.decimals(allow_nan=False, allow_infinity=False, places=3, min_value=0))
+@given(
+    value=st.decimals(
+        allow_nan=False,
+        allow_infinity=False,
+        places=3,
+        min_value=0,
+        max_value=Decimal("999999999999.999"),
+    )
+)
 def test_amounts_with_fractions_of_a_paisa_are_refused(ledger, tenant, value):
     if value == value.quantize(PAISA):
         return  # a whole number of paise is a valid amount

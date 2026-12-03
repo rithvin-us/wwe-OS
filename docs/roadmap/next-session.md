@@ -52,14 +52,11 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
   bill by bill (`serializers/purchase_bill.py`, `get_tags`); it needs a
   batch lookup from `tagging`. The timeline's bill lookups
   (`apps/web/src/lib/audit.ts`) also need one batch endpoint.
-- [ ] **Plan items 0.2 and 0.5, not yet verified:**
-  - 0.2: read `CF-Connecting-IP` behind the tunnel, and test that a forged
-    `X-Forwarded-For` doesn't change the throttle key.
-  - 0.5: cap Face-AI uploads at 5 MB.
-- [ ] **Plan item 0.14:** add `.github/dependabot.yml`. The Dependabot PRs
-  #78 and #81 were closed when their branches were deleted; let them reopen.
-- [ ] **The header "Live" indicator** should reflect the new 30-second
-  refresh, or be removed.
+- [x] **Plan items 0.2 and 0.5:**
+  - 0.2: `shared.middleware.get_client_ip` and `shared.throttles` read `CF-Connecting-IP` behind the tunnel (`TRUST_CF_CONNECTING_IP=1` in `compose.prod.yml`), set DRF `NUM_PROXIES=TRUSTED_PROXY_COUNT`, and tests verify forged `X-Forwarded-For` doesn't change the throttle key (`platform/tests/test_client_ip_throttling.py`).
+  - 0.5: Face-AI uploads capped at 5 MB (`MAX_UPLOAD_BYTES` in `services/face-ai`).
+- [x] **Plan item 0.14:** added `.github/dependabot.yml`.
+- [x] **The header "Live" indicator** was removed from `apps/web/src/components/app-header.tsx` (replaced by `LiveRefresh`).
 
 ## Phase 2: accounting core (the largest piece)
 

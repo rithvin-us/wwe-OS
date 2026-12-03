@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     FACE_USE_GPU: bool = False  # use cuda (requires torch+onnxruntime-gpu)
 
     # -- preprocessing / detection gates (mirror the backend defaults) ---
+    MAX_UPLOAD_BYTES: int = 5 * 1024 * 1024  # 5 MB cap per uploaded image
     MAX_FACE_IMAGE_SIZE: int = 1024
     FACE_MIN_SIZE_PX: int = 60
     FACE_DETECT_MIN_CONFIDENCE: float = 0.50

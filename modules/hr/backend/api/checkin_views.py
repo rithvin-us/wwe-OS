@@ -18,10 +18,9 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework.settings import api_settings
-from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from shared.exceptions import ValidationError
+from shared.throttles import OptionalScopedRateThrottle
 from tenancy.models import Tenant
 
 from hr.backend.serializers.checkin import CheckInRequestSerializer, CheckInResponseSerializer
@@ -30,25 +29,12 @@ from hr.backend.services.checkin import CheckInService
 logger = logging.getLogger(__name__)
 
 
-class CheckInThrottle(ScopedRateThrottle):
+class CheckInThrottle(OptionalScopedRateThrottle):
     """Public endpoint doing face matching — throttled in its own pool so a
     hammered check-in link cannot eat into the anonymous budget.
-
-    `get_rate` is overridden because DRF raises on an unconfigured scope, which
-    would turn a missing setting into a 500 on the one endpoint that must stay
-    reachable. An unconfigured rate means "no throttle" instead — that is also
-    what the test settings do (they blank DEFAULT_THROTTLE_RATES).
     """
 
     scope = "hr_checkin"
-
-    def get_rate(self) -> str | None:  # type: ignore[override]
-        return api_settings.DEFAULT_THROTTLE_RATES.get(self.scope)
-
-    def allow_request(self, request, view):
-        if not self.get_rate():
-            return True
-        return super().allow_request(request, view)
 
 
 def _resolve_tenant(slug: str | None) -> Tenant:

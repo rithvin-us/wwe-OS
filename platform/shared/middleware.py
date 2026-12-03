@@ -29,14 +29,34 @@ _REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 QUIET_PATHS = frozenset({"/healthz", "/readyz", "/metrics"})
 
 
-def _client_ip(request: HttpRequest) -> str | None:
+def get_client_ip(request: HttpRequest) -> str | None:
+    """Resolve the real client IP, resisting spoofed forwarding headers.
+
+    When `TRUSTED_PROXY_COUNT` is 0, forwarding headers are ignored completely.
+    Behind Cloudflare Tunnel (`TRUST_CF_CONNECTING_IP=True`), `CF-Connecting-IP`
+    is authoritative because Cloudflare sets/overwrites it at the edge, so a
+    forged `X-Forwarded-For` cannot alter audit logs or throttle keys. Otherwise
+    the rightmost `TRUSTED_PROXY_COUNT` hop in `X-Forwarded-For` is used.
+    """
+    trusted_proxy_count = max(0, getattr(settings, "TRUSTED_PROXY_COUNT", 0))
+    if trusted_proxy_count == 0:
+        return request.META.get("REMOTE_ADDR")
+
+    if getattr(settings, "TRUST_CF_CONNECTING_IP", False):
+        cf_ip = (request.META.get("HTTP_CF_CONNECTING_IP") or "").strip()
+        if cf_ip:
+            return cf_ip
+
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR")
     if forwarded:
         hops = [hop.strip() for hop in forwarded.split(",") if hop.strip()]
-        trusted_proxy_count = max(0, getattr(settings, "TRUSTED_PROXY_COUNT", 0))
-        if trusted_proxy_count and len(hops) > trusted_proxy_count:
-            return hops[-(trusted_proxy_count + 1)]
+        if hops:
+            return hops[-min(trusted_proxy_count, len(hops))]
+
     return request.META.get("REMOTE_ADDR")
+
+
+_client_ip = get_client_ip
 
 
 class RequestContextMiddleware:

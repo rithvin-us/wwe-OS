@@ -51,8 +51,12 @@ DEBUG = env_bool("DJANGO_DEBUG", default=False)
 REGISTRATION_ENABLED = env_bool("REGISTRATION_ENABLED", default=DEBUG)
 
 # The number of reverse-proxy hops that are allowed to supply X-Forwarded-For.
-# Render terminates one hop; direct deployments should set this to 0.
+# Render / cloudflared terminate one hop; direct deployments should set this to 0.
 TRUSTED_PROXY_COUNT = env_int("TRUSTED_PROXY_COUNT", 1)
+# Behind Cloudflare Tunnel, Cloudflare sets CF-Connecting-IP at the edge; read it
+# ahead of X-Forwarded-For so forged X-Forwarded-For values never affect logs or
+# rate-limit keys.
+TRUST_CF_CONNECTING_IP = env_bool("TRUST_CF_CONNECTING_IP", default=False)
 
 # The company's own GSTIN. Its first two digits are the supplier state that
 # decides CGST+SGST (same state) versus IGST (inter-state) on every invoice.
@@ -318,10 +322,11 @@ REST_FRAMEWORK = {
     ),
     "EXCEPTION_HANDLER": "shared.exceptions.standard_exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "NUM_PROXIES": TRUSTED_PROXY_COUNT,
     "DEFAULT_THROTTLE_CLASSES": (
-        "rest_framework.throttling.ScopedRateThrottle",
-        "rest_framework.throttling.UserRateThrottle",
-        "rest_framework.throttling.AnonRateThrottle",
+        "shared.throttles.PlatformScopedRateThrottle",
+        "shared.throttles.PlatformUserRateThrottle",
+        "shared.throttles.PlatformAnonRateThrottle",
     ),
     "DEFAULT_THROTTLE_RATES": {
         "user": env_str("THROTTLE_USER", "1000/hour"),

@@ -95,3 +95,23 @@ def test_the_stub_engine_is_deterministic_and_sized():
     assert len(engine.embed(b"a")) == engine.embedding_dim == 16
     with pytest.raises(NoFaceDetectedError):
         engine.embed(b"")
+
+
+def test_oversized_upload_is_rejected_with_413(monkeypatch):
+    monkeypatch.setattr(main.settings, "MAX_UPLOAD_BYTES", 1024)
+    big = ("big.jpg", b"x" * 1025, "image/jpeg")
+
+    assert client.post("/enroll-face", headers=AUTH, files={"file": big}).status_code == 413
+    assert client.post("/verify-face", headers=AUTH, files={"file": big}).status_code == 413
+    assert (
+        client.post(
+            "/verify-face",
+            headers=AUTH,
+            files=[("file", IMG), ("frames", big)],
+        ).status_code
+        == 413
+    )
+
+
+def test_default_upload_cap_is_5mb():
+    assert main.settings.MAX_UPLOAD_BYTES == 5 * 1024 * 1024

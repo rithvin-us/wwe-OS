@@ -28,10 +28,9 @@ from django.conf import settings
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from rest_framework.authentication import BaseAuthentication
 from rest_framework.exceptions import AuthenticationFailed
-from rest_framework.settings import api_settings
-from rest_framework.throttling import ScopedRateThrottle
 
 from shared import context
+from shared.throttles import OptionalScopedRateThrottle
 
 
 @dataclass(frozen=True)
@@ -102,21 +101,13 @@ class ServiceTokenAuthentication(BaseAuthentication):
         return self.keyword
 
 
-class IngestionRateThrottle(ScopedRateThrottle):
+class IngestionRateThrottle(OptionalScopedRateThrottle):
     """Ingestion channels share one rate-limit pool, separate from human
     users — a misbehaving bot shouldn't be able to eat into a person's
     throttle budget, or vice versa. Views opt in with `scope = "ingestion"`.
     """
 
     scope = "ingestion"
-
-    def get_rate(self) -> str | None:  # type: ignore[override]
-        return api_settings.DEFAULT_THROTTLE_RATES.get(self.scope)
-
-    def allow_request(self, request, view):
-        if not self.get_rate():
-            return True
-        return super().allow_request(request, view)
 
 
 class ServiceTokenScheme(OpenApiAuthenticationExtension):
