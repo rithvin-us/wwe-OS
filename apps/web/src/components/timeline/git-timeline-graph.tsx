@@ -19,59 +19,59 @@ const MODULE_THEMES: Record<
 > = {
   purchase: {
     label: "Purchase",
-    color: "text-blue-500 dark:text-blue-400",
-    border: "border-blue-500/30",
-    bg: "bg-blue-500/10",
-    dot: "bg-blue-500 shadow-blue-500/50",
-    trackColor: "#3b82f6",
+    color: "text-chart-1",
+    border: "border-chart-1/30",
+    bg: "bg-chart-1/10",
+    dot: "bg-chart-1",
+    trackColor: "var(--chart-1)",
   },
   hr: {
     label: "HR & Payroll",
-    color: "text-purple-500 dark:text-purple-400",
-    border: "border-purple-500/30",
-    bg: "bg-purple-500/10",
-    dot: "bg-purple-500 shadow-purple-500/50",
-    trackColor: "#8b5cf6",
+    color: "text-chart-2",
+    border: "border-chart-2/30",
+    bg: "bg-chart-2/10",
+    dot: "bg-chart-2",
+    trackColor: "var(--chart-2)",
   },
   documents: {
     label: "DMS",
-    color: "text-sky-500 dark:text-sky-400",
-    border: "border-sky-500/30",
-    bg: "bg-sky-500/10",
-    dot: "bg-sky-500 shadow-sky-500/50",
-    trackColor: "#0284c7",
+    color: "text-chart-3",
+    border: "border-chart-3/30",
+    bg: "bg-chart-3/10",
+    dot: "bg-chart-3",
+    trackColor: "var(--chart-3)",
   },
   assets: {
     label: "Assets",
-    color: "text-amber-500 dark:text-amber-400",
-    border: "border-amber-500/30",
-    bg: "bg-amber-500/10",
-    dot: "bg-amber-500 shadow-amber-500/50",
-    trackColor: "#f59e0b",
+    color: "text-chart-4",
+    border: "border-chart-4/30",
+    bg: "bg-chart-4/10",
+    dot: "bg-chart-4",
+    trackColor: "var(--chart-4)",
   },
   contracts: {
     label: "Contracts",
-    color: "text-rose-500 dark:text-rose-400",
-    border: "border-rose-500/30",
-    bg: "bg-rose-500/10",
-    dot: "bg-rose-500 shadow-rose-500/50",
-    trackColor: "#f43f5e",
+    color: "text-chart-5",
+    border: "border-chart-5/30",
+    bg: "bg-chart-5/10",
+    dot: "bg-chart-5",
+    trackColor: "var(--chart-5)",
   },
   automation: {
     label: "Automation",
-    color: "text-sky-500 dark:text-sky-400",
-    border: "border-sky-500/30",
-    bg: "bg-sky-500/10",
-    dot: "bg-sky-500 shadow-sky-500/50",
-    trackColor: "#0284c7",
+    color: "text-chart-3",
+    border: "border-chart-3/30",
+    bg: "bg-chart-3/10",
+    dot: "bg-chart-3",
+    trackColor: "var(--chart-3)",
   },
   system: {
     label: "System",
-    color: "text-slate-400",
-    border: "border-slate-500/30",
-    bg: "bg-slate-500/10",
-    dot: "bg-slate-400 shadow-slate-400/50",
-    trackColor: "#64748b",
+    color: "text-muted-foreground",
+    border: "border-border",
+    bg: "bg-muted",
+    dot: "bg-muted-foreground",
+    trackColor: "var(--muted-foreground)",
   },
 };
 
@@ -175,24 +175,23 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
   return (
     <div className="space-y-6">
       {/* Controls & Live Stream Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border/80 bg-card/60 p-4 backdrop-blur-sm shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4">
         {/* Left: Real-time Live Indicator */}
         <div className="flex items-center gap-3">
           <div className="relative flex h-3 w-3 items-center justify-center">
             {isLive ? (
               <>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-500" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
               </>
             ) : (
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-slate-400" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-muted-foreground" />
             )}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold tracking-wide text-foreground uppercase">
-              {isLive ? "Live Stream Active" : "Stream Paused"}
+            <span className="text-xs font-medium text-foreground">
+              {isLive ? "Updating live" : "Paused"}
             </span>
-            <span className="text-xs text-muted-foreground">({pollIntervalSec}s auto-refresh)</span>
+            <span className="text-xs text-muted-foreground">every {pollIntervalSec}s</span>
           </div>
 
           <Button
@@ -228,7 +227,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
               }`}
             >
               <GitBranch className="h-3.5 w-3.5" />
-              Git Graph
+              Graph
             </button>
             <button
               onClick={() => setViewMode("compact")}
@@ -239,7 +238,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
               }`}
             >
               <GitCommit className="h-3.5 w-3.5" />
-              Log Stream
+              List
             </button>
           </div>
         </div>
@@ -250,7 +249,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
         <div className="relative sm:col-span-6">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search commits by hash, title, action, actor..."
+            placeholder="Search by title, action or person"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="h-9 pl-9 text-xs"
@@ -266,11 +265,12 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
             }`}
           >
-            All Modules ({entries.length})
+            All areas ({entries.length})
           </button>
           {Object.entries(MODULE_THEMES).map(([mod, theme]) => {
-            if (mod === "system") return null;
             const count = entries.filter((e) => e.module === mod).length;
+            // Automation was retired; its filter only shows for old events.
+            if (mod === "system" || (mod === "automation" && count === 0)) return null;
             return (
               <button
                 key={mod}
@@ -292,18 +292,18 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
       {filteredEntries.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-12 text-center">
           <GitBranch className="h-10 w-10 text-muted-foreground/50 mb-3" />
-          <p className="font-medium text-foreground">No business commit logs found</p>
+          <p className="font-medium text-foreground">Nothing recorded yet</p>
           <p className="text-xs text-muted-foreground mt-1">
-            Try adjusting your search query or module filters.
+            Clear the search or pick another area to see more.
           </p>
         </div>
       ) : viewMode === "graph" ? (
-        <div className="relative overflow-hidden rounded-xl border border-border bg-card/40 p-4 sm:p-6 backdrop-blur-xs">
+        <div className="relative overflow-hidden rounded-xl border border-border bg-card p-4 sm:p-6">
           {/* Legend */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4 text-xs">
             <div className="flex items-center gap-2 text-muted-foreground font-mono">
               <GitCommit className="h-4 w-4 text-primary" />
-              <span>DAG Execution Tree • Click any commit node for JSON diff</span>
+              <span>Select an event to see what changed</span>
             </div>
             <div className="flex items-center gap-3">
               {Object.entries(MODULE_THEMES).map(([mod, theme]) => (
@@ -317,7 +317,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
 
           {/* Graph Commit Nodes */}
           <div className="relative space-y-4">
-            <div className="absolute left-6 top-3 bottom-3 w-0.5 bg-gradient-to-b from-blue-600 via-sky-500 to-indigo-500 opacity-30" />
+            <div className="absolute left-6 top-3 bottom-3 w-px bg-border" />
 
             {filteredEntries.map((entry, index) => {
               const theme = getModuleTheme(entry.module);
@@ -342,11 +342,9 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                         setSelectedEntry(entry);
                         setDialogOpen(true);
                       }}
-                      className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 transition-transform duration-(--duration-base) ease-out-quart group-hover:scale-115 ${
+                      className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors duration-(--duration-fast) ease-out-quart group-hover:bg-muted ${
                         theme.border
-                      } ${theme.bg} backdrop-blur-md shadow-sm ${
-                        isNew ? "ring-4 ring-blue-500/40 animate-pulse" : ""
-                      }`}
+                      } ${theme.bg} ${isNew ? "ring-2 ring-primary/40" : ""}`}
                     >
                       <span className={`h-3 w-3 rounded-full ${theme.dot}`} />
                     </button>
@@ -372,7 +370,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                       setDialogOpen(true);
                     }}
                     className={`flex-1 cursor-pointer rounded-xl border border-border/70 bg-card p-4 transition duration-(--duration-base) ease-out-quart group-hover:border-primary/40 group-hover:shadow-md ${
-                      isNew ? "border-blue-500/60 bg-blue-500/5 shadow-blue-500/10" : ""
+                      isNew ? "border-primary/60 bg-primary/5" : ""
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">

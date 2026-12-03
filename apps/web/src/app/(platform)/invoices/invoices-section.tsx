@@ -236,7 +236,7 @@ export function InvoicesSection({
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="text-blue-600 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950"
+                            className="text-primary hover:bg-primary/10 hover:text-primary"
                             title="Mark Approved / Received"
                             disabled={busyId === invoice.id}
                             onClick={() => handleStatusChange(invoice.id, "approved")}
@@ -248,7 +248,7 @@ export function InvoicesSection({
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="text-amber-600 hover:bg-amber-50 hover:text-amber-700 dark:hover:bg-amber-950"
+                            className="text-warning hover:bg-warning/10 hover:text-warning"
                             title="Put On Hold"
                             disabled={busyId === invoice.id}
                             onClick={() => handleStatusChange(invoice.id, "on_hold")}
@@ -260,7 +260,7 @@ export function InvoicesSection({
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950"
+                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                             title="Decline / Reject"
                             disabled={busyId === invoice.id}
                             onClick={() => handleStatusChange(invoice.id, "declined")}
@@ -383,11 +383,11 @@ function TabButton({
         className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
           active
             ? variant === "success"
-              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400"
+              ? "bg-primary/15 text-primary"
               : variant === "warning"
-                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                ? "bg-warning/15 text-warning"
                 : variant === "destructive"
-                  ? "bg-red-500/15 text-red-600 dark:text-red-400"
+                  ? "bg-destructive/15 text-destructive"
                   : "bg-primary/15 text-primary"
             : "bg-muted text-muted-foreground"
         }`}

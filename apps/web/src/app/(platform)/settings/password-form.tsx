@@ -53,8 +53,8 @@ export function PasswordForm() {
 
   return (
     <form ref={formRef} onSubmit={submit} className="space-y-6">
-      <div className="p-4 rounded-xl border border-indigo-500/20 bg-indigo-500/5 flex items-start gap-3">
-        <ShieldCheck className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex items-start gap-3">
+        <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1 text-xs">
           <h4 className="font-semibold text-foreground">Password Security Policy</h4>
           <p className="text-muted-foreground leading-relaxed">
@@ -129,20 +129,20 @@ export function PasswordForm() {
       {/* Password Strength Checks */}
       {newPassword ? (
         <div className="flex flex-wrap gap-3 text-[11px] font-mono p-3 rounded-lg border border-border/40 bg-muted/20">
-          <span className={hasMinLength ? "text-blue-400 font-semibold" : "text-muted-foreground"}>
+          <span className={hasMinLength ? "text-primary font-semibold" : "text-muted-foreground"}>
             {hasMinLength ? "✓ 8+ Characters" : "○ 8+ Characters"}
           </span>
-          <span className={hasNumber ? "text-blue-400 font-semibold" : "text-muted-foreground"}>
+          <span className={hasNumber ? "text-primary font-semibold" : "text-muted-foreground"}>
             {hasNumber ? "✓ Number Included" : "○ Number Included"}
           </span>
-          <span className={hasSpecial ? "text-blue-400 font-semibold" : "text-muted-foreground"}>
+          <span className={hasSpecial ? "text-primary font-semibold" : "text-muted-foreground"}>
             {hasSpecial ? "✓ Special Symbol" : "○ Special Symbol"}
           </span>
         </div>
       ) : null}
 
       {error ? (
-        <p className="text-xs text-rose-400 font-semibold bg-rose-500/10 p-2.5 rounded-lg border border-rose-500/20">
+        <p className="text-xs text-destructive font-semibold bg-destructive/10 p-2.5 rounded-lg border border-destructive/20">
           {error}
         </p>
       ) : null}
@@ -151,7 +151,7 @@ export function PasswordForm() {
         <Button
           type="submit"
           disabled={pending}
-          className="gap-2 bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs"
+          className="gap-2 bg-primary hover:bg-primary text-primary-foreground font-medium text-xs"
         >
           <Save className="h-3.5 w-3.5" />
           {pending ? "Updating..." : "Update Account Password"}

@@ -1,5 +1,7 @@
 "use client";
 
+import { TileTab, TileTabs } from "@bop/ui/components/tile-tabs";
+
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -107,90 +109,47 @@ export function MaintenanceWorkspace({
       label: "Overview",
       description: "Is everything working",
       icon: Activity,
-      badge: backendStatus === "operational" ? "HEALTHY" : "ATTENTION",
     },
     {
       id: "ai_gateway" as const,
       label: "Assistant",
       description: "Answers, failures and cost",
       icon: BrainCircuit,
-      badge:
-        aiOps.success_rate === null ? "NO DATA" : `${Math.round(aiOps.success_rate * 100)}% OK`,
     },
     {
       id: "face_checkin" as const,
       label: "Face Check-in",
       description: "Camera check-in health",
       icon: ScanFace,
-      badge: faceDiag ? faceDiag.status.toUpperCase() : "UNREACHABLE",
     },
     {
       id: "activity" as const,
       label: "Activity",
       description: "Who changed what, everywhere",
       icon: ScrollText,
-      badge: String(activity.length),
     },
     {
       id: "integrations" as const,
       label: "Integrations",
       description: "Connected services and keys",
       icon: Key,
-      badge: "KEYS",
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Maintenance Tab Selector Header Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-1.5 rounded-2xl bg-muted/40 border border-border/60 backdrop-blur-md">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-start p-3 rounded-xl transition duration-(--duration-base) ease-out-quart text-left relative overflow-hidden group ${
-                isActive
-                  ? "bg-background text-foreground shadow-md border border-border/80 ring-1 ring-blue-500/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-background/40"
-              }`}
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <div
-                  className={`p-1.5 rounded-lg ${
-                    isActive
-                      ? "bg-blue-500/15 text-blue-400"
-                      : "bg-muted text-muted-foreground group-hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                </div>
-                {tab.badge && (
-                  <span
-                    className={`text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded ${
-                      isActive
-                        ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                        : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
-                )}
-              </div>
-
-              <span className="font-bold text-xs tracking-tight block truncate w-full">
-                {tab.label}
-              </span>
-              <span className="text-[10px] text-muted-foreground truncate w-full block font-normal">
-                {tab.description}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <TileTabs>
+        {tabs.map((tab) => (
+          <TileTab
+            key={tab.id}
+            active={activeTab === tab.id}
+            icon={tab.icon}
+            label={tab.label}
+            description={tab.description}
+            onClick={() => setActiveTab(tab.id)}
+          />
+        ))}
+      </TileTabs>
 
       {/* Active Tab Workspace Content */}
       <AnimatePresence mode="wait">
@@ -227,7 +186,7 @@ export function MaintenanceWorkspace({
               <Card>
                 <CardHeader className="border-b border-border/40 pb-4">
                   <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <Activity className="h-4 w-4 text-blue-400" />
+                    <Activity className="h-4 w-4 text-primary" />
                     System health
                   </CardTitle>
                   <CardDescription>
@@ -260,7 +219,7 @@ export function MaintenanceWorkspace({
               <Card>
                 <CardHeader className="border-b border-border/40 pb-4">
                   <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <CalendarClock className="h-4 w-4 text-blue-400" />
+                    <CalendarClock className="h-4 w-4 text-primary" />
                     Current Business Period
                   </CardTitle>
                   <CardDescription>
@@ -296,7 +255,7 @@ export function MaintenanceWorkspace({
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <BrainCircuit className="h-4 w-4 text-blue-400" />
+                  <BrainCircuit className="h-4 w-4 text-primary" />
                   Assistant activity
                 </CardTitle>
                 <CardDescription>
@@ -307,19 +266,19 @@ export function MaintenanceWorkspace({
                 <div className="grid grid-cols-1 gap-4 mb-6 sm:grid-cols-3">
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Calls (24h)</p>
-                    <p className="text-2xl font-bold">{aiOps.calls}</p>
+                    <p className="text-2xl font-semibold">{aiOps.calls}</p>
                   </div>
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Failures (24h)</p>
                     <p
-                      className={`text-2xl font-bold ${aiOps.failures > 0 ? "text-destructive" : ""}`}
+                      className={`text-2xl font-semibold ${aiOps.failures > 0 ? "text-destructive" : ""}`}
                     >
                       {aiOps.failures}
                     </p>
                   </div>
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Success rate</p>
-                    <p className="text-2xl font-bold">
+                    <p className="text-2xl font-semibold">
                       {aiOps.success_rate === null
                         ? "—"
                         : `${Math.round(aiOps.success_rate * 100)}%`}
@@ -378,7 +337,7 @@ export function MaintenanceWorkspace({
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-blue-400" />
+                  <Activity className="h-4 w-4 text-primary" />
                   AI Usage &amp; Cost Analytics
                 </CardTitle>
                 <CardDescription>All-time usage and cost across the platform.</CardDescription>
@@ -387,17 +346,17 @@ export function MaintenanceWorkspace({
                 <div className="grid grid-cols-1 gap-4 mb-6 sm:grid-cols-3">
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Total API Calls</p>
-                    <p className="text-2xl font-bold">{aiUsage.totals?.calls || 0}</p>
+                    <p className="text-2xl font-semibold">{aiUsage.totals?.calls || 0}</p>
                   </div>
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Total Tokens</p>
-                    <p className="text-2xl font-bold">
+                    <p className="text-2xl font-semibold">
                       {(aiUsage.totals?.input_tokens || 0) + (aiUsage.totals?.output_tokens || 0)}
                     </p>
                   </div>
                   <div className="rounded-lg border p-3">
                     <p className="text-xs font-medium text-muted-foreground">Total Cost</p>
-                    <p className="text-2xl font-bold">
+                    <p className="text-2xl font-semibold">
                       ${Number(aiUsage.totals?.cost_usd || 0).toFixed(4)}
                     </p>
                   </div>
@@ -431,7 +390,7 @@ export function MaintenanceWorkspace({
               <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-border/40 pb-4">
                 <div>
                   <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <ScanFace className="h-4 w-4 text-blue-400" />
+                    <ScanFace className="h-4 w-4 text-primary" />
                     Face Check-in Diagnostics
                   </CardTitle>
                   <CardDescription>
@@ -517,7 +476,7 @@ export function MaintenanceWorkspace({
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <ScrollText className="h-4 w-4 text-blue-400" />
+                  <ScrollText className="h-4 w-4 text-primary" />
                   Recent Activity
                 </CardTitle>
                 <CardDescription>What changed most recently, across every module.</CardDescription>
@@ -553,7 +512,7 @@ export function MaintenanceWorkspace({
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Key className="h-4 w-4 text-blue-400" />
+                  <Key className="h-4 w-4 text-primary" />
                   Integrations &amp; Delivery Settings
                 </CardTitle>
                 <CardDescription>

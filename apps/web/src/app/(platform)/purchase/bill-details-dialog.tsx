@@ -173,7 +173,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
             </div>
           </div>
 
-          <SheetTitle className="pt-1 font-display text-2xl font-bold tracking-tight text-foreground">
+          <SheetTitle className="pt-1 font-display text-2xl font-semibold tracking-tight text-foreground">
             {bill.seller_name || "Purchase Record"}
           </SheetTitle>
           <SheetDescription className="text-xs text-muted-foreground">
@@ -187,7 +187,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
             <div className="space-y-3 lg:sticky lg:top-0">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <FileText className="size-4 text-blue-500" />
+                  <FileText className="size-4 text-primary" />
                   Original Document Copy
                 </div>
 
@@ -309,7 +309,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                   <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
                     Grand Total
                   </p>
-                  <p className="mt-1 font-display text-xl font-bold tabular-nums text-foreground">
+                  <p className="mt-1 font-display text-xl font-semibold tabular-nums text-foreground">
                     {formatMoney(bill.total_rate, bill.currency)}
                   </p>
                 </div>

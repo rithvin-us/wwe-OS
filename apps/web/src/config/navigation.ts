@@ -1,12 +1,8 @@
 import {
   Bot,
-  CalendarClock,
   DatabaseBackup,
-  Inbox,
   LayoutDashboard,
   Settings,
-  Sparkles,
-  Target,
   Wrench,
   type LucideIcon,
 } from "@bop/icons";
@@ -15,7 +11,9 @@ import { APPS } from "@/config/modules";
 
 /**
  * The one sidebar. Deliberately simple for a single-operator company: Home,
- * the apps, and System (Settings). App entries resolve from the registry so
+ * the apps, and System (Settings). Focus, Approvals, Deadlines and Assistant
+ * are not listed here: they open from the dashboard, the command palette and
+ * the tab row on each of those pages (`WorkspaceHeaderTabs`). App entries resolve from the registry so
  * name and icon never drift between nav, launcher, pages.
  *
  * Multi-user administration (Users, Roles, Permissions, Audit) is intentionally
@@ -71,17 +69,6 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { name: "Dashboard", href: "/", icon: LayoutDashboard },
       ...APPS.map((app) => ({ name: app.name, href: `/${app.slug}`, icon: app.icon })),
-    ],
-  },
-  {
-    // Cross-cutting operator surfaces — the "task cockpit" the whole company is
-    // run from, aggregating across the apps above rather than being one of them.
-    label: "Workspace",
-    items: [
-      { name: "Focus", href: "/briefing", icon: Target },
-      { name: "Approvals", href: "/approvals", icon: Inbox },
-      { name: "Deadlines", href: "/deadlines", icon: CalendarClock },
-      { name: "Assistant", href: "/assistant", icon: Sparkles },
     ],
   },
   {

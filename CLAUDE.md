@@ -29,8 +29,11 @@ The company is run by **one person who is HR + IT + Accounts**. Build for that:
   stays **dormant** (do not delete — re-enable when a second person joins).
   Don't add access-gating UI unless asked.
 - **Task cockpit, not silos.** The dashboard leads with one "needs your
-  attention" surface across all areas + quick actions. The `WORKSPACE` nav group
-  (Briefing, Assistant, Approvals, Deadlines) is that cross-cutting cockpit.
+  attention" surface across all areas + quick actions. Focus (`/briefing`),
+  Approvals, Deadlines and Assistant are that cross-cutting cockpit. They are
+  not in the sidebar (removed 2026-12-04): they open from the dashboard's
+  "Today's focus" quick action, the command palette, and the shared tab row
+  (`WorkspaceHeaderTabs`).
 - **Automation first.** Each module ships self-service/automatic paths before
   manual admin screens; the operator handles exceptions only. The Automation
   tab was removed from web and mobile (2026-12-03). The `platform/automation`
@@ -197,8 +200,7 @@ here and write its blueprint in `docs/modules/<slug>.md`.
 
 Other config (all under `apps/web/src/config/`):
 
-- `navigation.ts` — the one sidebar (`CORE MODULES` = apps, `WORKSPACE` =
-  Briefing/Assistant/Approvals/Deadlines, `SYSTEM` = Assistant Settings/Backups/
+- `navigation.ts` — the one sidebar (`CORE MODULES` = apps, `SYSTEM` = Assistant Settings/Backups/
   Maintenance/Settings) and the dormant `ADMIN_PAGES`.
 - `dashboard.ts` — the Executive Dashboard data contract (KPIs, summaries,
   approvals, alerts, activity, AI insights, quick actions); the one place a

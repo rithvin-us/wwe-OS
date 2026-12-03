@@ -42,9 +42,9 @@ function StatusChip({
   children: React.ReactNode;
 }) {
   const toneClasses = {
-    success: "bg-blue-500/10 text-blue-700 ring-blue-600/30",
-    warning: "bg-amber-500/10 text-amber-700 ring-amber-600/30",
-    error: "bg-rose-500/10 text-rose-700 ring-rose-600/30",
+    success: "bg-primary/10 text-primary ring-primary/30",
+    warning: "bg-warning/10 text-warning ring-warning/30",
+    error: "bg-destructive/10 text-destructive ring-destructive/30",
   }[tone];
   return (
     <span
@@ -57,11 +57,11 @@ function StatusChip({
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-100 py-2.5 last:border-b-0">
-      <span className="font-mono text-[11px] tracking-[0.06em] text-slate-500 uppercase">
+    <div className="flex items-center justify-between border-b border-border py-2.5 last:border-b-0">
+      <span className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
         {label}
       </span>
-      <span className="text-sm font-semibold text-slate-900">{value}</span>
+      <span className="text-sm font-semibold text-foreground">{value}</span>
     </div>
   );
 }
@@ -146,11 +146,13 @@ export function PublicMobileCheckIn() {
   const showResult = Boolean(result || errorMessage);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center p-4 sm:p-6 font-sans">
+    <div className="min-h-screen bg-muted text-foreground flex flex-col items-center p-4 sm:p-6 font-sans">
       <main className="w-full max-w-md mx-auto space-y-4 py-6">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Attendance check-in</h1>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Attendance check-in
+          </h1>
+          <p className="text-sm text-muted-foreground leading-relaxed">
             Face the camera and stay at the work site, then tap check-in. No login needed.
           </p>
         </div>
@@ -160,11 +162,11 @@ export function PublicMobileCheckIn() {
           // page with it — a banner squeezed above the viewfinder could end up
           // scrolled out of view on a short mobile screen with no way to tell
           // it had ever appeared. This can't be missed.
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div className="rounded-2xl border border-border bg-white shadow-sm overflow-hidden">
             {result?.decision === "auto_approved" ? (
               <div className="p-6 text-center space-y-4">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-blue-500/10">
-                  <CheckCircle2 className="size-8 text-blue-600" />
+                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
+                  <CheckCircle2 className="size-8 text-primary" />
                 </div>
                 <div className="space-y-1">
                   <StatusChip tone="success">
@@ -175,10 +177,12 @@ export function PublicMobileCheckIn() {
                     )}
                     Checked {result.direction}
                   </StatusChip>
-                  <p className="pt-2 text-xl font-bold text-slate-900">{result.employee_name}</p>
-                  <p className="font-mono text-xs text-slate-500">{result.employee_code}</p>
+                  <p className="pt-2 text-xl font-semibold text-foreground">
+                    {result.employee_name}
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground">{result.employee_code}</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 px-4 text-left">
+                <div className="rounded-xl bg-muted px-4 text-left">
                   <DetailRow label="Attendance" value="Marked" />
                   <DetailRow label="Direction" value={result.direction === "in" ? "In" : "Out"} />
                   <DetailRow label="Shift" value={formatShift(result.shift)} />
@@ -191,41 +195,43 @@ export function PublicMobileCheckIn() {
               // the punch was NOT recorded. Distinct from "no match at all":
               // this person is enrolled and needs to retry, not re-enroll.
               <div className="p-6 text-center space-y-4">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-amber-500/10">
-                  <ShieldAlert className="size-8 text-amber-600" />
+                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-warning/10">
+                  <ShieldAlert className="size-8 text-warning" />
                 </div>
                 <div className="space-y-1">
                   <StatusChip tone="warning">Flagged for review</StatusChip>
-                  <p className="pt-2 text-xl font-bold text-slate-900">{result.employee_name}</p>
-                  <p className="font-mono text-xs text-slate-500">{result.employee_code}</p>
+                  <p className="pt-2 text-xl font-semibold text-foreground">
+                    {result.employee_name}
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground">{result.employee_code}</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 px-4 text-left">
+                <div className="rounded-xl bg-muted px-4 text-left">
                   <DetailRow label="Attendance" value="Not recorded" />
                   <DetailRow label="Shift" value={formatShift(result.shift)} />
                   <DetailRow label="Match confidence" value={`${result.confidence.toFixed(0)}%`} />
                 </div>
-                <p className="text-sm text-amber-800 leading-relaxed">{result.message}</p>
+                <p className="text-sm text-warning leading-relaxed">{result.message}</p>
               </div>
             ) : (
               <div className="p-6 text-center space-y-4">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-rose-500/10">
-                  <AlertCircle className="size-8 text-rose-600" />
+                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-destructive/10">
+                  <AlertCircle className="size-8 text-destructive" />
                 </div>
                 <StatusChip tone="error">Not verified</StatusChip>
-                <p className="text-sm text-slate-700 leading-relaxed">{errorMessage}</p>
+                <p className="text-sm text-foreground leading-relaxed">{errorMessage}</p>
               </div>
             )}
 
             <button
               onClick={reset}
-              className="w-full border-t border-slate-100 py-3.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="w-full border-t border-border py-3.5 text-sm font-semibold text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               Scan again
             </button>
           </div>
         ) : (
           <>
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm aspect-[3/4] flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-muted shadow-sm aspect-[3/4] flex items-center justify-center">
               <video
                 ref={videoRef}
                 autoPlay
@@ -236,11 +242,11 @@ export function PublicMobileCheckIn() {
               />
 
               {!cameraActive ? (
-                <div className="flex flex-col items-center justify-center p-8 text-center text-slate-300 space-y-3">
-                  <p className="text-xs text-slate-400">Camera feed initializing...</p>
+                <div className="flex flex-col items-center justify-center p-8 text-center text-muted-foreground space-y-3">
+                  <p className="text-xs text-muted-foreground">Camera feed initializing...</p>
                   <button
                     onClick={startCamera}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-muted hover:bg-muted-foreground text-white text-xs font-medium transition-colors cursor-pointer"
                   >
                     <RefreshCw className="size-3.5" /> Enable Camera
                   </button>
@@ -248,8 +254,8 @@ export function PublicMobileCheckIn() {
               ) : null}
 
               {scanning ? (
-                <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-2">
-                  <RefreshCw className="size-8 animate-spin text-blue-400" />
+                <div className="absolute inset-0 bg-overlay-scrim/70 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-2">
+                  <RefreshCw className="size-8 animate-spin text-primary" />
                   <span className="text-sm font-semibold tracking-wide">
                     Hold still, checking in...
                   </span>
@@ -268,9 +274,9 @@ export function PublicMobileCheckIn() {
           </>
         )}
 
-        <p className="text-center text-xs text-slate-500 pt-1">
+        <p className="text-center text-xs text-muted-foreground pt-1">
           Your photo is used only to verify identity and is not stored.{" "}
-          <Link href="/privacy" className="underline hover:text-slate-700">
+          <Link href="/privacy" className="underline hover:text-foreground">
             Privacy policy
           </Link>
         </p>
