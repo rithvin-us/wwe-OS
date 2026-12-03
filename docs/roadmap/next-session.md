@@ -70,7 +70,8 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
    - Create a `platform/sequences` capability: move finance's locked
      numbering there, and use it for DC auto-numbering.
    - Write an ADR for both.
-2. **Ledger models** in `modules/finance/backend/ledger/`:
+2. **Ledger models** in `modules/finance/backend/ledger/`. Done on branch
+   `feat/phase-2-ledger`; run migration `finance 0006` in production.
    - `Account`, `JournalEntry` and `JournalLine`.
    - Debits must equal credits.
    - Corrections are reversal entries, never edits.
