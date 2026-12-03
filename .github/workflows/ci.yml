@@ -125,6 +125,31 @@ jobs:
           ALLOWED_HOSTS: example.com
       - run: pytest
 
+  test-services:
+    name: Test (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Face-AI tests use the stub engine: no ML deps needed.
+          - service: face-ai
+            requirements: requirements.txt
+          - service: telegram-bot
+            requirements: requirements-dev.txt
+    defaults:
+      run:
+        working-directory: services/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: services/${{ matrix.service }}/${{ matrix.requirements }}
+      - run: pip install -r ${{ matrix.requirements }} pytest
+      - run: python -m pytest -q tests
+
   security:
     name: Security scan
     runs-on: ubuntu-latest
