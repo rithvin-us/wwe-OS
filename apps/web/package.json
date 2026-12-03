@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@bop/charts": "workspace:*",
@@ -40,6 +41,7 @@
     "@capacitor/android": "^8.6.0",
     "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^8.6.0",
+    "@playwright/test": "^1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.1.0",
