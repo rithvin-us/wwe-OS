@@ -1,3 +1,9 @@
+from finance.backend.ledger.models import (
+    Account,
+    AccountType,
+    JournalEntry,
+    JournalLine,
+)
 from finance.backend.models.invoice import (
     Customer,
     Invoice,
@@ -17,6 +23,10 @@ from finance.backend.models.invoice_import import (
 )
 
 __all__ = [
+    "Account",
+    "AccountType",
+    "JournalEntry",
+    "JournalLine",
     "IMPORT_ITEM_REVIEWABLE",
     "IMPORT_ITEM_TERMINAL",
     "Customer",

@@ -170,3 +170,42 @@ month, line items, check figures, preview the document, generate). The
 register and the customer/site master live at `/invoices/register`, where each
 row can be opened as a PDF, downloaded as a workbook, corrected, or cancelled
 with a reason.
+
+## 14. Ledger — **Built (models and service; postings, APIs and reports to come)**
+
+Double-entry ledger in `modules/finance/backend/ledger/`. Phase 2 of the ERP
+plan builds on it: automatic postings, receipts and payments, bank
+reconciliation, reports.
+
+### Entities
+
+- **Account**: code, name, type (asset, liability, equity, income,
+  expense), `is_system`, `is_active`. Unique code per company.
+- **JournalEntry**: `JV/<n>/<financial year>` number from the platform
+  `sequences` capability, entry date, narration, source (`source_type`,
+  `source_id`, such as `finance.invoice` and the invoice id), total,
+  `reverses` (the entry it corrects).
+- **JournalLine**: entry, account, line number, debit or credit, memo.
+
+### Rules
+
+- Every line is one positive debit or one positive credit (database check).
+- Total debits equal total credits, to the paisa.
+- Accounts must belong to the entry's company and be active.
+- The entry date's period must be open.
+- Posted entries and lines are never edited or deleted. A mistake is
+  corrected by `LedgerService.reverse`, which posts the mirror image. An
+  entry is reversed at most once, and a reversal is never reversed. A
+  correction for a locked month is a reversal dated in an open month.
+- `LedgerService.post` runs inside the caller's transaction, so a critical
+  event subscriber's posting commits or rolls back with the invoice or bill
+  (ADR-0003).
+
+### Chart of accounts
+
+`ledger/chart.py` holds the default chart for an Indian works contractor:
+cash, bank, receivables, GST TDS receivable (section 51), input and output
+CGST/SGST/IGST, payables, payroll liabilities, AMC and sales income, and the
+usual expenses including round-off. Every company gets it: existing ones from
+migration `finance 0006`, new ones from the `tenant.created` subscriber.
+Seeding never renames or removes an account.

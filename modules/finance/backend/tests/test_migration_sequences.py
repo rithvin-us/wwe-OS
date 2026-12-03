@@ -1,5 +1,5 @@
-"""Migration finance 0005 moves the invoice counters into platform sequences
-without losing a number, and moves them back on rollback."""
+"""Finance data migrations: invoice counters move to platform sequences
+(0005) and existing companies get the chart of accounts (0006)."""
 
 from __future__ import annotations
 
@@ -37,4 +37,19 @@ def test_counters_move_to_sequences_and_back():
     assert list(Old.objects.values_list("financial_year", "last_number")) == [("2026-27", 57)]
 
     # Leave the database fully migrated for the tests that follow.
+    _migrate(MigrationExecutor(connection).loader.graph.leaf_nodes())
+
+
+@pytest.mark.django_db(transaction=True)
+def test_ledger_migration_seeds_existing_companies():
+    from finance.backend.ledger.chart import DEFAULT_CHART
+
+    apps = _migrate(AFTER)
+    Tenant = apps.get_model("tenancy", "Tenant")
+    Tenant.objects.create(name="Existing", slug="existing")
+
+    apps = _migrate([("finance", "0006_ledger")])
+    Account = apps.get_model("finance", "Account")
+    assert Account.objects.count() == len(DEFAULT_CHART)
+
     _migrate(MigrationExecutor(connection).loader.graph.leaf_nodes())
