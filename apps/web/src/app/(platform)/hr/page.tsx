@@ -120,7 +120,7 @@ export default async function HrPage({
         actions={<PeriodSelector year={year} month={month} />}
       />
 
-      <HrNav activeTab="overview" />
+      <HrNav />
 
       {fetchError ? (
         <div

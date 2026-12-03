@@ -342,6 +342,27 @@ REST_FRAMEWORK = {
 # --------------------------------------------------------------------------- #
 # JWT (rotation + blacklist; designed so SSO/OAuth can be added later)
 # --------------------------------------------------------------------------- #
+# Token signing. Production sets JWT_PRIVATE_KEY (an RSA private key, PEM) and
+# signs with RS256, so the web edge can verify tokens with the public key alone
+# (JWT_PUBLIC_KEY on Vercel) and never holds a secret that can mint tokens.
+# Without it (local dev, tests) tokens are HS256-signed with SECRET_KEY.
+JWT_PRIVATE_KEY = (env_str("JWT_PRIVATE_KEY", "") or "").replace("\\n", "\n").strip()
+if JWT_PRIVATE_KEY:
+    from cryptography.hazmat.primitives import serialization
+
+    _jwt_private = serialization.load_pem_private_key(JWT_PRIVATE_KEY.encode(), password=None)
+    JWT_ALGORITHM = "RS256"
+    JWT_SIGNING_KEY = JWT_PRIVATE_KEY
+    JWT_VERIFYING_KEY = (
+        _jwt_private.public_key()
+        .public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo)
+        .decode()
+    )
+else:
+    JWT_ALGORITHM = "HS256"
+    JWT_SIGNING_KEY = SECRET_KEY
+    JWT_VERIFYING_KEY = None
+
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=env_int("JWT_ACCESS_MINUTES", 15)),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=env_int("JWT_REFRESH_DAYS", 7)),
@@ -349,8 +370,9 @@ SIMPLE_JWT = {
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
     "UPDATE_LAST_LOGIN": False,
-    "ALGORITHM": "HS256",
-    "SIGNING_KEY": SECRET_KEY,
+    "ALGORITHM": JWT_ALGORITHM,
+    "SIGNING_KEY": JWT_SIGNING_KEY,
+    "VERIFYING_KEY": JWT_VERIFYING_KEY,
     "AUTH_HEADER_TYPES": ("Bearer",),
     "USER_ID_FIELD": "id",
     "USER_ID_CLAIM": "user_id",
@@ -406,15 +428,23 @@ else:
 # --------------------------------------------------------------------------- #
 # Email (Mailpit in local dev; console fallback)
 # --------------------------------------------------------------------------- #
+# Django 6.1 `MAILERS` (replaces the EMAIL_BACKEND / EMAIL_HOST_* settings,
+# removed in Django 2028). Same environment variables as before.
 if env_str("SMTP_HOST"):
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-    EMAIL_HOST = env_str("SMTP_HOST", "localhost")
-    EMAIL_PORT = env_int("SMTP_PORT", 1025)
-    EMAIL_HOST_USER = env_str("SMTP_USER", "") or ""
-    EMAIL_HOST_PASSWORD = env_str("SMTP_PASSWORD", "") or ""
-    EMAIL_USE_TLS = env_bool("SMTP_USE_TLS", default=False)
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": env_str("SMTP_HOST", "localhost"),
+                "port": env_int("SMTP_PORT", 1025),
+                "username": env_str("SMTP_USER", "") or "",
+                "password": env_str("SMTP_PASSWORD", "") or "",
+                "use_tls": env_bool("SMTP_USE_TLS", default=False),
+            },
+        }
+    }
 else:
-    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 DEFAULT_FROM_EMAIL = env_str("SMTP_FROM", "noreply@wwe-os.local")
 
 # --------------------------------------------------------------------------- #

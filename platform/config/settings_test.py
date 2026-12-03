@@ -20,13 +20,15 @@ SECURE_HSTS_SECONDS = 0
 
 # A 32+ byte signing key keeps JWT HMAC happy and quiet.
 SECRET_KEY = "test-secret-key-that-is-sufficiently-long-1234567890"
-SIMPLE_JWT = {**SIMPLE_JWT, "SIGNING_KEY": SECRET_KEY}  # noqa: F405
+# Only for HS256: with JWT_PRIVATE_KEY set, the RSA key pair stays in place.
+if SIMPLE_JWT["ALGORITHM"] == "HS256":  # noqa: F405
+    SIMPLE_JWT = {**SIMPLE_JWT, "SIGNING_KEY": SECRET_KEY}  # noqa: F405
 
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
-EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
 
 # The test suite must never call a real AI provider — deterministic, no
 # external services, no quota burn — regardless of what a developer's local

@@ -6,7 +6,8 @@ from typing import Any
 
 import httpx
 from django.conf import settings
-from django.core.mail import EmailMessage, get_connection
+from django.core.mail import EmailMessage
+from django.core.mail.backends.smtp import EmailBackend as SMTPBackend
 from django.utils import timezone
 from pywebpush import WebPushException, webpush
 from shared.events import Events, publish
@@ -67,34 +68,32 @@ class NotificationService(BaseService):
 
     def _send_email(self, notification: Notification) -> None:
         """Tenant SMTP config (set via Maintenance > Integrations) takes
-        priority over the process-wide EMAIL_HOST_* settings, so an operator
+        priority over the process-wide `MAILERS["default"]`, so an operator
         can turn email on without a redeploy. Best-effort — a delivery
         failure never breaks the caller that created the notification."""
         cfg = self._tenant_config(notification.tenant)
         smtp_host = cfg.get("smtp_host") or ""
 
-        connection = (
-            get_connection(
-                backend="django.core.mail.backends.smtp.EmailBackend",
-                host=smtp_host,
-                port=int(cfg.get("smtp_port") or 587),
-                username=cfg.get("smtp_user") or "",
-                password=cfg.get("smtp_password") or "",
-                use_tls=bool(cfg.get("smtp_use_tls", True)),
-            )
-            if smtp_host
-            else None  # falls back to Django's configured EMAIL_BACKEND
-        )
         from_email = cfg.get("smtp_from") or settings.DEFAULT_FROM_EMAIL
+        message = EmailMessage(
+            subject=notification.title,
+            body=notification.body,
+            from_email=from_email,
+            to=[notification.recipient.email],
+        )
 
         try:
-            EmailMessage(
-                subject=notification.title,
-                body=notification.body,
-                from_email=from_email,
-                to=[notification.recipient.email],
-                connection=connection,
-            ).send(fail_silently=False)
+            if smtp_host:
+                SMTPBackend(
+                    alias="tenant-smtp",
+                    host=smtp_host,
+                    port=int(cfg.get("smtp_port") or 587),
+                    username=cfg.get("smtp_user") or "",
+                    password=cfg.get("smtp_password") or "",
+                    use_tls=bool(cfg.get("smtp_use_tls", True)),
+                ).send_messages([message])
+            else:
+                message.send()  # MAILERS["default"]
         except Exception:  # noqa: BLE001 - best-effort delivery, never raise
             logger.exception("Failed to deliver email notification %s.", notification.id)
 

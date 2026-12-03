@@ -25,7 +25,7 @@ export default async function ExpensesPage() {
         description="An approved claim is reimbursed with that month's salary, after deductions — it never enters gross, so PF and ESI are unaffected."
       />
 
-      <HrNav activeTab="expenses" />
+      <HrNav />
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold">

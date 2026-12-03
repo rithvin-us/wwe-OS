@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import mimetypes
+import uuid
 
 from django.db import IntegrityError
 from django.db.models import Count
@@ -35,6 +36,8 @@ from purchase.backend.serializers.purchase_bill import (
 )
 from purchase.backend.services.purchase_bill import PurchaseBillService
 from purchase.backend.services.purchase_insights import PurchaseInsightsService
+
+VENDOR_NAMES_MAX_IDS = 200
 
 
 @extend_schema(
@@ -129,6 +132,7 @@ class PurchaseBillViewSet(BaseModelViewSet):
         "stats": "purchase.bill.read",
         "insights": "purchase.bill.read",
         "recent": "purchase.bill.read",
+        "vendor_names": "purchase.bill.read",
         "update_bill": "purchase.bill.review",
         "mark_paid": "purchase.bill.review",
         "unmark_paid": "purchase.bill.review",
@@ -188,6 +192,25 @@ class PurchaseBillViewSet(BaseModelViewSet):
         """Latest digitized purchases."""
         qs = self.get_queryset().order_by("-created_at")[:8]
         return Response(PurchaseBillSerializer(qs, many=True).data)
+
+    @action(detail=False, methods=["get"], url_path="vendor-names")
+    def vendor_names(self, request: Request) -> Response:
+        """`?ids=<uuid>,<uuid>,...` -> `{bill_id: vendor name}` in one query.
+        For the Business Timeline, which labels many bills at once. Unknown or
+        invalid ids are skipped; at most 200 ids per call."""
+        raw = [part.strip() for part in request.query_params.get("ids", "").split(",")]
+        ids = []
+        for part in raw:
+            try:
+                ids.append(uuid.UUID(part))
+            except ValueError:
+                continue
+        if len(ids) > VENDOR_NAMES_MAX_IDS:
+            raise ValidationError({"ids": [f"At most {VENDOR_NAMES_MAX_IDS} ids per request."]})
+        bills = self.get_queryset().filter(id__in=ids).values("id", "vendor__name", "seller_name")
+        return Response(
+            {str(bill["id"]): bill["vendor__name"] or bill["seller_name"] or "" for bill in bills}
+        )
 
     @action(detail=False, methods=["post"])
     def upload(self, request: Request) -> Response:

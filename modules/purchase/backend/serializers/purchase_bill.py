@@ -80,6 +80,37 @@ class VendorSerializer(serializers.ModelSerializer):
         extra_kwargs = {"name": {"allow_blank": False}}
 
 
+class PurchaseBillListSerializer(serializers.ListSerializer):
+    """Loads the tags of every bill in the list with one query, instead of one
+    query per bill."""
+
+    def to_representation(self, data):
+        from tagging.services import TagService
+
+        bills = list(data.all() if hasattr(data, "all") else data)
+        ids_by_tenant: dict = {}
+        for bill in bills:
+            ids_by_tenant.setdefault(bill.tenant_id, []).append(bill.id)
+        tags_by_id: dict = {}
+        try:
+            for tenant_id, ids in ids_by_tenant.items():
+                tags_by_id.update(
+                    TagService().tags_for_objects(
+                        tenant=tenant_id,
+                        module="purchase",
+                        object_type="PurchaseBill",
+                        object_ids=ids,
+                    )
+                )
+        except Exception:
+            tags_by_id = {}
+        self.child._tags_by_id = tags_by_id
+        try:
+            return super().to_representation(bills)
+        finally:
+            del self.child._tags_by_id
+
+
 class PurchaseBillSerializer(serializers.ModelSerializer):
     vendor = VendorSerializer(read_only=True)
     tags = serializers.SerializerMethodField()
@@ -115,18 +146,25 @@ class PurchaseBillSerializer(serializers.ModelSerializer):
             "updated_at",
         )
         read_only_fields = fields
+        list_serializer_class = PurchaseBillListSerializer
 
     def get_tags(self, obj: PurchaseBill) -> list[dict]:
         try:
             from tagging.services import TagService
 
-            tags_qs = TagService().tags_for_object(
-                tenant=obj.tenant,
-                module="purchase",
-                object_type="PurchaseBill",
-                object_id=str(obj.id),
-            )
-            return [{"id": str(t.id), "name": t.name, "color": t.color} for t in tags_qs]
+            # A list loads every bill's tags in one query first
+            # (PurchaseBillListSerializer); a single bill looks up its own.
+            batch = getattr(self, "_tags_by_id", None)
+            if batch is not None:
+                tags = batch.get(str(obj.id), [])
+            else:
+                tags = TagService().tags_for_object(
+                    tenant=obj.tenant,
+                    module="purchase",
+                    object_type="PurchaseBill",
+                    object_id=str(obj.id),
+                )
+            return [{"id": str(t.id), "name": t.name, "color": t.color} for t in tags]
         except Exception:
             return []
 

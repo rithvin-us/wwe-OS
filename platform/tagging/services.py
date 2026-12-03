@@ -76,6 +76,27 @@ class TagService(BaseService):
             tagged_items__object_id=str(object_id),
         ).order_by("name")
 
+    def tags_for_objects(
+        self, *, tenant, module: str, object_type: str, object_ids
+    ) -> dict[str, list[Tag]]:
+        """Tags of many objects in one query: `{object_id: [Tag, ...]}`, each
+        list sorted by name. Objects without tags are absent."""
+        ids = [str(object_id) for object_id in object_ids]
+        result: dict[str, list[Tag]] = {}
+        if not ids:
+            return result
+        items = (
+            TaggedItem.objects.filter(
+                tenant=tenant, module=module, object_type=object_type, object_id__in=ids
+            )
+            .select_related("tag")
+            .order_by("tag__name")
+        )
+        for item in items:
+            if not item.tag.is_deleted:
+                result.setdefault(item.object_id, []).append(item.tag)
+        return result
+
     def set_tags_for_object(
         self,
         *,

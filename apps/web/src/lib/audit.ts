@@ -102,19 +102,22 @@ export async function getTimeline(filters: TimelineFilters = {}): Promise<Timeli
 }
 
 async function resolveVendorNames(billIds: string[]): Promise<Map<string, string>> {
-  const resolved = await Promise.all(
-    billIds.map(async (id): Promise<[string, string]> => {
-      try {
-        const bill = await djangoFetch<{ vendor: { name: string } | null; seller_name: string }>(
-          `/api/v1/purchase/bills/${id}/`,
-        );
-        return [id, bill.vendor?.name || bill.seller_name || ""];
-      } catch {
-        return [id, ""];
+  // One request for every bill on the page (the backend caps a call at 200).
+  const names = new Map<string, string>();
+  for (let start = 0; start < billIds.length; start += 200) {
+    const chunk = billIds.slice(start, start + 200);
+    try {
+      const resolved = await djangoFetch<Record<string, string>>(
+        `/api/v1/purchase/bills/vendor-names/?ids=${chunk.map(encodeURIComponent).join(",")}`,
+      );
+      for (const [id, name] of Object.entries(resolved)) {
+        if (name) names.set(id, name);
       }
-    }),
-  );
-  return new Map(resolved.filter(([, name]) => name));
+    } catch {
+      // Timeline rows simply show no vendor when the lookup fails.
+    }
+  }
+  return names;
 }
 
 const MODULE_DETAIL_HREF: Partial<Record<TimelineModule, (id: string) => string>> = {

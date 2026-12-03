@@ -1,29 +1,36 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+import { checkSession } from "@/lib/auth/edge-session";
+
 /**
- * Cheap, edge-level gate: no session cookie at all means "never signed in"
- * or "explicitly signed out" — redirect immediately, no need to ask Django.
- * An expired-but-present token is a different case, handled by the pages
- * themselves (a 401 from `djangoFetch` redirects to login) and kept alive
- * transparently in the background by `SessionRefresh` — see
- * `src/components/session-refresh.tsx`.
+ * Edge gate for every page. With `JWT_PUBLIC_KEY` set it verifies the RS256
+ * signature and expiry of the session cookies (`lib/auth/edge-session.ts`);
+ * without it, it only checks the cookies exist. An expired access token with
+ * a valid refresh token still loads the page: `SessionRefresh`
+ * (`src/components/session-refresh.tsx`) renews it in the background.
  *
- * This is deliberately an optimistic check only, per Next's own guidance:
- * proxy isn't a full session/authorization solution. Real authorization
- * happens on every Django call regardless of what this function decides.
+ * Real authorization still happens on every Django call, whatever this
+ * function decides.
  */
-export function proxy(request: NextRequest) {
-  const hasAccess = request.cookies.has("access_token");
-  const hasRefresh = request.cookies.has("refresh_token");
-  if (!hasAccess && !hasRefresh) {
-    const loginUrl = new URL("/login", request.url);
-    const { pathname, search } = request.nextUrl;
-    if (pathname !== "/") {
-      loginUrl.searchParams.set("next", `${pathname}${search}`);
-    }
-    return NextResponse.redirect(loginUrl);
+export async function proxy(request: NextRequest) {
+  const verdict = await checkSession({
+    access: request.cookies.get("access_token")?.value,
+    refresh: request.cookies.get("refresh_token")?.value,
+  });
+  if (verdict !== "none") {
+    return NextResponse.next();
   }
-  return NextResponse.next();
+
+  const loginUrl = new URL("/login", request.url);
+  const { pathname, search } = request.nextUrl;
+  if (pathname !== "/") {
+    loginUrl.searchParams.set("next", `${pathname}${search}`);
+  }
+  const response = NextResponse.redirect(loginUrl);
+  // Forged or expired cookies are dropped, so /login starts clean.
+  if (request.cookies.has("access_token")) response.cookies.delete("access_token");
+  if (request.cookies.has("refresh_token")) response.cookies.delete("refresh_token");
+  return response;
 }
 
 export const config = {

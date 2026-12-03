@@ -7,6 +7,7 @@ everywhere, password reset, email verification, and password change.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from django.conf import settings
@@ -38,6 +39,15 @@ from auth.models import (
     PasswordResetToken,
     UserSession,
 )
+
+
+def _send_quietly(**kwargs) -> None:
+    """Sends a mail; a delivery failure is logged, never raised. (Replaces
+    `send_mail(fail_silently=True)`, deprecated in Django 6.1.)"""
+    try:
+        send_mail(**kwargs)
+    except Exception:  # noqa: BLE001 - mail is best-effort here
+        logging.getLogger("platform.auth").exception("Failed to send %r.", kwargs.get("subject"))
 
 
 class AuthService(BaseService):
@@ -232,12 +242,11 @@ class AuthService(BaseService):
         if user is None:
             return
         _, raw = PasswordResetToken.issue(user, settings.PASSWORD_RESET_TOKEN_TTL_SECONDS)
-        send_mail(
+        _send_quietly(
             subject="Reset your password",
             message=f"Use this token to reset your password: {raw}",
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],
-            fail_silently=True,
         )
 
     def reset_password(self, *, token: str, new_password: str) -> None:
@@ -253,12 +262,11 @@ class AuthService(BaseService):
     # ------------------------------------------------------------ verify email
     def send_email_verification(self, user: User) -> None:
         _, raw = EmailVerificationToken.issue(user, settings.EMAIL_VERIFICATION_TTL_SECONDS)
-        send_mail(
+        _send_quietly(
             subject="Verify your email",
             message=f"Use this token to verify your email: {raw}",
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],
-            fail_silently=True,
         )
 
     def verify_email(self, *, token: str) -> User:

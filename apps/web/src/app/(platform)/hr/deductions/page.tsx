@@ -62,7 +62,7 @@ export default async function DeductionsPage({
         }
       />
 
-      <HrNav activeTab="deductions" />
+      <HrNav />
 
       {deductions.length === 0 ? (
         <EmptyState

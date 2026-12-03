@@ -23,7 +23,7 @@ const HR_TABS = [
   { name: "Statutory Registers", href: "/hr/registers", icon: FileSpreadsheet },
 ];
 
-export function HrNav({ activeTab: _activeTab }: { activeTab?: string }) {
+export function HrNav() {
   const pathname = usePathname();
 
   return (

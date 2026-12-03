@@ -216,6 +216,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
               <div className="flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-card/40 p-2">
                 {bill.document_url ? (
                   isImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- private, cookie-authenticated file the Next image optimizer cannot fetch
                     <img
                       src={`/api/purchase/bills/${bill.id}/file`}
                       alt="Receipt Copy"

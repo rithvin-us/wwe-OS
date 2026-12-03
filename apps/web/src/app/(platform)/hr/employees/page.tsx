@@ -34,7 +34,7 @@ export default async function EmployeesPage() {
         }
       />
 
-      <HrNav activeTab="employees" />
+      <HrNav />
 
       {employees.length === 0 ? (
         <EmptyState

@@ -10,6 +10,8 @@ All runtime parameters are configured through environment variables (defined in 
 | :--------------------- | :------------------------------------------------------- | :---------------------------- |
 | `APP_ENV`              | Application environment (`development` / `production`).  | `development`                 |
 | `DJANGO_SECRET_KEY`    | Secret key for Django cryptographic signing (32+ chars). | `insecure-dev-key...`         |
+| `JWT_PRIVATE_KEY`      | RSA private key (PEM) that signs login tokens with RS256. Unset: HS256 with the secret key. | empty |
+| `JWT_PUBLIC_KEY`       | Web app only: the matching public key; the edge verifies tokens with it. | empty |
 | `DJANGO_DEBUG`         | Enable Django debug mode (`1` for dev, `0` for prod).    | `1`                           |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated list of allowed host header domains.     | `localhost,127.0.0.1,backend` |
 | `BACKEND_PORT`         | Port exposed by the Django backend server.               | `8000`                        |

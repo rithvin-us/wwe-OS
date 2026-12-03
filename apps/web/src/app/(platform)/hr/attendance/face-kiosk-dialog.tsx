@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Camera, ScanFace, CheckCircle2, AlertCircle, RefreshCw } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import {
@@ -35,16 +35,24 @@ export function FaceKioskDialog() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { cameraActive, geo, startCamera, stopCamera, captureBurst } = useFaceCapture(videoRef);
 
-  // Start webcam when modal opens
-  useEffect(() => {
-    if (open) {
+  // Start the webcam when the modal opens, stop it when it closes.
+  const syncCamera = useEffectEvent((on: boolean) => {
+    if (on) {
       startCamera();
     } else {
       stopCamera();
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- camera/device lifecycle side effect
+    }
+  });
+
+  function changeOpen(next: boolean) {
+    setOpen(next);
+    if (!next) {
       setResult(null);
       setErrorMessage(null);
     }
+  }
+  useEffect(() => {
+    syncCamera(open);
   }, [open]);
 
   async function captureAndPunch() {
@@ -100,7 +108,7 @@ export function FaceKioskDialog() {
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger asChild>
         <Button
           size="sm"
@@ -178,7 +186,7 @@ export function FaceKioskDialog() {
 
           {/* Action Buttons */}
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-border/60">
-            <Button variant="outline" size="sm" onClick={() => setOpen(false)}>
+            <Button variant="outline" size="sm" onClick={() => changeOpen(false)}>
               Close
             </Button>
             <Button

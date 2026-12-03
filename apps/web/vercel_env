@@ -6,3 +6,6 @@
 INTERNAL_API_URL=https://wwe-os-backend.onrender.com
 NEXT_PUBLIC_APP_URL=https://web-vert-six-63.vercel.app
 GEMINI_API_KEY=
+# Public half of the backend's JWT_PRIVATE_KEY (PEM, newlines as \n). With it
+# set, the edge verifies login tokens instead of only checking they exist.
+JWT_PUBLIC_KEY=

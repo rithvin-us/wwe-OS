@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -79,10 +79,12 @@ export function PublicMobileCheckIn() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { cameraActive, geo, startCamera, stopCamera, captureBurst } = useFaceCapture(videoRef);
 
+  const startOnMount = useEffectEvent(startCamera);
+  const stopOnUnmount = useEffectEvent(stopCamera);
   useEffect(() => {
-    startCamera();
+    startOnMount();
     return () => {
-      stopCamera();
+      stopOnUnmount();
     };
   }, []);
 

@@ -34,18 +34,21 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
   `docs/deployment/self-host.md` § First setup. Set `DEPLOY_ENABLED=true`
   and the deploy secrets. After a week of traffic, remove `render.yaml` and
   `render-deploy.yml`.
-- [ ] **Verify JWTs at the edge.** `apps/web/src/proxy.ts` only checks that
+- [x] **Verify JWTs at the edge.** Done: set `JWT_PRIVATE_KEY` (backend) and
+  `JWT_PUBLIC_KEY` (Vercel) per `docs/security/jwt-keys.md`. Original note: `apps/web/src/proxy.ts` only checks that
   the tokens exist. Move Django to RS256 signing and verify the signature and
   `exp` at the edge with `jose` and the public key. Never share the HS256
   secret with Vercel.
-- [ ] **Clear the audit exceptions and warnings:**
+- [x] **Clear the audit exceptions and warnings.** Done except 3 advisories
+  that no Expo release fixes yet (`image-size` x2, `decode-uri-component`,
+  dev tooling only); they stay in `ignoreGhsas`. Original note:
   - 5 high advisories sit in `ignoreGhsas`: Expo `image-size` in
     `apps/mobile`, zod, `decode-uri-component`, and the dev-only vite one.
     Upgrade until each entry can be removed.
   - Fix the 6 ESLint warnings, then make CI fail on warnings.
   - Fix the Django 2028 deprecation and the naive `DateTimeField` warnings in
     `modules/hr/backend/tests/test_people_ops.py`.
-- [ ] **Load tags in one query.** The purchase bill list still loads tags
+- [x] **Load tags in one query.** Done. Original note: The purchase bill list still loads tags
   bill by bill (`serializers/purchase_bill.py`, `get_tags`); it needs a
   batch lookup from `tagging`. The timeline's bill lookups
   (`apps/web/src/lib/audit.ts`) also need one batch endpoint.

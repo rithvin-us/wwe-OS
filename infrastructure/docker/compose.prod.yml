@@ -13,6 +13,7 @@ name: wwe-os
 
 x-backend-env: &backend-env
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set in .env.prod}
+  JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:-}
   DJANGO_DEBUG: "0"
   DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?set in .env.prod}
   DATABASE_URL: ${DATABASE_URL:?set in .env.prod}

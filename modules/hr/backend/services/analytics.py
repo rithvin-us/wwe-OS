@@ -22,9 +22,10 @@ from __future__ import annotations
 
 from calendar import monthrange
 from collections.abc import Iterable
-from datetime import date
+from datetime import date, datetime
 
 from django.db.models import Q
+from django.utils import timezone
 from periods.services import PeriodService
 from shared import context
 
@@ -299,8 +300,12 @@ def detect_anomalies(year: int, month: int) -> dict:
 
     punches = list(
         PunchLog.objects.filter(
-            captured_at__gte=date(year, month, 1),
-            captured_at__lt=date(year + (month == 12), (month % 12) + 1, 1),
+            # Midnight in the configured time zone, as Django already read the
+            # naive dates; aware values stop the RuntimeWarning.
+            captured_at__gte=timezone.make_aware(datetime(year, month, 1)),
+            captured_at__lt=timezone.make_aware(
+                datetime(year + (month == 12), (month % 12) + 1, 1)
+            ),
         )
     )
 

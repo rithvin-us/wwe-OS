@@ -42,7 +42,7 @@ export default async function PayrollPage({
         }
       />
 
-      <HrNav activeTab="payroll" />
+      <HrNav />
 
       {payroll.records.length === 0 ? (
         <EmptyState

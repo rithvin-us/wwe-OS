@@ -75,6 +75,7 @@ function PreviewDialog({
         <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-border bg-muted/20">
           {!document ? null : document.content_type.startsWith("image/") ? (
             <div className="flex h-full items-center justify-center overflow-auto p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element -- private, cookie-authenticated file the Next image optimizer cannot fetch */}
               <img
                 src={previewUrl}
                 alt={document.title}

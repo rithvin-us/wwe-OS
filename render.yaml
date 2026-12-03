@@ -33,6 +33,10 @@ services:
         value: "0"
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      # RSA private key (PEM) for RS256 login tokens; the public half goes in
+      # JWT_PUBLIC_KEY on Vercel. See docs/security/jwt-keys.md.
+      - key: JWT_PRIVATE_KEY
+        sync: false
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com,localhost,127.0.0.1"
       - key: DATABASE_URL

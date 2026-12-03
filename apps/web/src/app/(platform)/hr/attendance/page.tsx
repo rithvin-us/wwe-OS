@@ -49,7 +49,7 @@ export default async function AttendancePage({
           }
         />
 
-        <HrNav activeTab="attendance" />
+        <HrNav />
 
         {grid.rows.length === 0 ? (
           <EmptyState

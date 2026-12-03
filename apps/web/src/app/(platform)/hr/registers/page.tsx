@@ -46,7 +46,7 @@ export default async function RegistersPage({
         }
       />
 
-      <HrNav activeTab="registers" />
+      <HrNav />
 
       <section className="rounded-lg border border-border bg-card p-4 text-sm shadow-xs">
         <h2 className="mb-2 font-semibold">

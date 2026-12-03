@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useRef, useEffect, KeyboardEvent } from "react";
+import { KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Loader2,
   Eye,
@@ -74,15 +74,15 @@ export function LoginForm() {
   });
 
   // Start/Stop camera when switching login methods
-  useEffect(() => {
-    if (loginMethod === "face_id") {
+  const syncCamera = useEffectEvent((faceLogin: boolean) => {
+    if (faceLogin) {
       startCamera();
     } else {
       stopCamera();
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- camera start/stop is a real side effect; the message reset belongs with it
-      setFaceSuccessMessage(null);
-      setFaceErrorMessage(null);
     }
+  });
+  useEffect(() => {
+    syncCamera(loginMethod === "face_id");
   }, [loginMethod]);
 
   const handleKeyDownPassword = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -201,7 +201,11 @@ export function LoginForm() {
       <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-muted p-1 text-sm">
         <button
           type="button"
-          onClick={() => setLoginMethod("password")}
+          onClick={() => {
+            setLoginMethod("password");
+            setFaceSuccessMessage(null);
+            setFaceErrorMessage(null);
+          }}
           className={`flex h-8 items-center justify-center gap-2 rounded-sm transition-colors duration-(--duration-fast) ease-out-quart ${
             loginMethod === "password"
               ? "bg-background font-medium text-foreground"
