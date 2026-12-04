@@ -26,7 +26,11 @@ export async function GET() {
 
   // "operational" only when the backend answered AND its own dependency
   // checks passed. Anything else is degraded or down — never optimistic.
-  const degraded = (database !== null && database !== "ok") || (cache !== null && cache !== "ok");
+  // The kernel reports an in-process cache as "local" and still counts itself
+  // ready (see config/health.py), so "local" is healthy here too.
+  const degraded =
+    (database !== null && database !== "ok") ||
+    (cache !== null && cache !== "ok" && cache !== "local");
   const state: "operational" | "degraded" | "down" = !reachable
     ? "down"
     : degraded

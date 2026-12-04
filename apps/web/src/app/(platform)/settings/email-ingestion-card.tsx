@@ -108,10 +108,10 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
   };
 
   return (
-    <Card className="border border-blue-500/20 shadow-sm">
+    <Card className="border border-primary/20 shadow-sm">
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
-          <Mail className="size-5 text-blue-500" />
+          <Mail className="size-5 text-primary" />
           Email Ingestion & VIP Sender Rules
         </CardTitle>
         <CardDescription>
@@ -137,7 +137,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             disabled={saving}
             onClick={() => saveSettings({ ...settings, enabled: !settings.enabled })}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-(--duration-base) ease-in-out focus:outline-none disabled:opacity-50 ${
-              settings.enabled ? "bg-blue-500" : "bg-muted-foreground/30"
+              settings.enabled ? "bg-primary" : "bg-muted-foreground/30"
             }`}
           >
             <span
@@ -178,7 +178,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             {settings.allowedSenders.map((sender) => (
               <span
                 key={sender}
-                className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-mono font-medium text-blue-600 dark:text-blue-400"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-mono font-medium text-primary"
               >
                 <span>{sender}</span>
                 <button
@@ -218,7 +218,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
               className="gap-1 text-xs shrink-0"
             >
               {copied ? (
-                <CheckCircle2 className="size-3.5 text-blue-500" />
+                <CheckCircle2 className="size-3.5 text-primary" />
               ) : (
                 <Copy className="size-3.5" />
               )}
@@ -230,7 +230,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
         {/* Action: Test Webhook Button */}
         <div className="flex items-center justify-between pt-4 border-t border-border">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldAlert className="size-4 text-blue-500" />
+            <ShieldAlert className="size-4 text-primary" />
             <span>Webhook Status: Active & Secured</span>
           </div>
 
@@ -238,7 +238,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             size="sm"
             onClick={handleTestIngest}
             disabled={testing || saving || !settings.enabled}
-            className="gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs"
+            className="gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs"
           >
             <Send className="size-3.5" />
             {testing ? "Testing Ingestion…" : "Test Ingest Sample Attachment"}

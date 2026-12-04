@@ -46,7 +46,17 @@ export function StatusDot({ status, className }: { status: PlatformStatus; class
   );
 }
 
-export function StatusChip({ status, className }: { status: PlatformStatus; className?: string }) {
+/** `label` overrides the default status word when the generic one would
+ * mislead (e.g. "No requests today" rather than "In development"). */
+export function StatusChip({
+  status,
+  label,
+  className,
+}: {
+  status: PlatformStatus;
+  label?: string;
+  className?: string;
+}) {
   const meta = STATUS_META[status];
   return (
     <span
@@ -57,7 +67,7 @@ export function StatusChip({ status, className }: { status: PlatformStatus; clas
       )}
     >
       <StatusDot status={status} />
-      {meta.label}
+      {label ?? meta.label}
     </span>
   );
 }

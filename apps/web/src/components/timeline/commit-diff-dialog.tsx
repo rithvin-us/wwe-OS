@@ -70,11 +70,7 @@ export function CommitDiffDialog({ entry, open, onOpenChange }: CommitDiffDialog
                 className="inline-flex items-center gap-1 rounded bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 title="Copy commit hash"
               >
-                {copied ? (
-                  <Check className="h-3 w-3 text-blue-500" />
-                ) : (
-                  <Copy className="h-3 w-3" />
-                )}
+                {copied ? <Check className="h-3 w-3 text-primary" /> : <Copy className="h-3 w-3" />}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
             </div>
@@ -118,36 +114,36 @@ export function CommitDiffDialog({ entry, open, onOpenChange }: CommitDiffDialog
               <span className="font-mono">Payload Diff Inspection</span>
               <span>JSON Audit State</span>
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border bg-slate-950 p-4 text-xs font-mono text-slate-100 shadow-inner dark:bg-black">
-              <div className="text-slate-500">commit {entry.id}</div>
-              <div className="text-slate-500">
+            <div className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-xs font-mono text-muted-foreground shadow-inner dark:bg-black">
+              <div className="text-muted-foreground">commit {entry.id}</div>
+              <div className="text-muted-foreground">
                 Author: {entry.actor || "Operator"} &lt;operator@wwe-os.local&gt;
               </div>
-              <div className="text-slate-500">Date: {formattedDate}</div>
-              <div className="my-2 border-b border-slate-800" />
-              <div className="text-sky-400">
+              <div className="text-muted-foreground">Date: {formattedDate}</div>
+              <div className="my-2 border-b border-border" />
+              <div className="text-primary">
                 diff --git a/module/{entry.module}/{entry.object_type} b/module/{entry.module}/
                 {entry.object_type}
               </div>
-              <div className="text-slate-400">
+              <div className="text-muted-foreground">
                 index {commitHash}..{commitHash.slice(0, 6)}0 100644
               </div>
-              <div className="text-slate-400">--- a/{entry.object_type}</div>
-              <div className="text-slate-400">+++ b/{entry.object_type}</div>
-              <div className="text-amber-400 font-bold">
+              <div className="text-muted-foreground">--- a/{entry.object_type}</div>
+              <div className="text-muted-foreground">+++ b/{entry.object_type}</div>
+              <div className="text-warning font-semibold">
                 @@ -1,4 +1,{Object.keys(entry.changes || {}).length + 2} @@
               </div>
-              <div className="text-slate-300"> module: &quot;{entry.module}&quot;</div>
-              <div className="text-slate-300"> action: &quot;{entry.action}&quot;</div>
+              <div className="text-muted-foreground"> module: &quot;{entry.module}&quot;</div>
+              <div className="text-muted-foreground"> action: &quot;{entry.action}&quot;</div>
 
               {entry.changes && Object.keys(entry.changes).length > 0 ? (
                 Object.entries(entry.changes).map(([key, val]) => (
-                  <div key={key} className="text-blue-400 bg-blue-950/30 px-1 py-0.5">
+                  <div key={key} className="text-primary bg-primary/30 px-1 py-0.5">
                     + {key}: {typeof val === "object" ? JSON.stringify(val) : String(val)}
                   </div>
                 ))
               ) : (
-                <div className="text-slate-500 italic">+ (No state mutation payload captured)</div>
+                <div className="text-muted-foreground">No changes were recorded for this event</div>
               )}
             </div>
           </div>

@@ -51,15 +51,13 @@ export function DCAnalytics({
             <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Returnable
             </span>
-            <RotateCcw className="h-4 w-4 text-blue-500" />
+            <RotateCcw className="h-4 w-4 text-primary" />
           </div>
           <div className="flex items-baseline justify-between">
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {returnable}
             </span>
-            <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-              {returnablePct}%
-            </span>
+            <span className="text-[11px] font-medium text-primary">{returnablePct}%</span>
           </div>
         </div>
 
@@ -69,15 +67,13 @@ export function DCAnalytics({
             <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Non-Returnable
             </span>
-            <Send className="h-4 w-4 text-blue-500" />
+            <Send className="h-4 w-4 text-primary" />
           </div>
           <div className="flex items-baseline justify-between">
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {nonReturnable}
             </span>
-            <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-              {nonReturnablePct}%
-            </span>
+            <span className="text-[11px] font-medium text-primary">{nonReturnablePct}%</span>
           </div>
         </div>
 
@@ -87,7 +83,7 @@ export function DCAnalytics({
             <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Issued This Month
             </span>
-            <Calendar className="h-4 w-4 text-amber-500" />
+            <Calendar className="h-4 w-4 text-warning" />
           </div>
           <div className="flex items-baseline justify-between">
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
@@ -104,23 +100,23 @@ export function DCAnalytics({
           <div className="flex items-center justify-between text-xs font-medium">
             <span className="text-muted-foreground">Type Breakdown</span>
             <div className="flex items-center gap-4 text-[11px]">
-              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
+              <span className="flex items-center gap-1.5 text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary" />
                 Returnable ({returnable})
               </span>
-              <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-                <span className="h-2 w-2 rounded-full bg-blue-500" />
+              <span className="flex items-center gap-1.5 text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary" />
                 Non-Returnable ({nonReturnable})
               </span>
             </div>
           </div>
           <div className="flex h-2 w-full overflow-hidden rounded-full bg-secondary">
             <div
-              className="bg-blue-500 transition-[width] duration-(--duration-slow) ease-out-quart"
+              className="bg-primary transition-[width] duration-(--duration-slow) ease-out-quart"
               style={{ width: `${returnablePct}%` }}
             />
             <div
-              className="bg-blue-500 transition-[width] duration-(--duration-slow) ease-out-quart"
+              className="bg-primary transition-[width] duration-(--duration-slow) ease-out-quart"
               style={{ width: `${nonReturnablePct}%` }}
             />
           </div>

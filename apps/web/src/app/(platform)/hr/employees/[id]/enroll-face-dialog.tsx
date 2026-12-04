@@ -200,7 +200,7 @@ export function EnrollFaceDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ScanFace className="size-5 text-blue-600" />
+            <ScanFace className="size-5 text-primary" />
             Enroll Face Biometrics — {employeeName}
           </DialogTitle>
           <DialogDescription>
@@ -212,7 +212,7 @@ export function EnrollFaceDialog({
           {imageObj ? (
             <div className="flex flex-col items-center gap-3">
               {/* Interactive Canvas Viewfinder */}
-              <div className="relative group rounded-xl overflow-hidden border border-border bg-slate-950 p-2 shadow-inner">
+              <div className="relative group rounded-xl overflow-hidden border border-border bg-muted p-2 shadow-inner">
                 <canvas
                   ref={canvasRef}
                   width={CANVAS_SIZE}
@@ -221,7 +221,7 @@ export function EnrollFaceDialog({
                   onMouseMove={handleMouseMove}
                   onMouseUp={handleMouseUp}
                   onMouseLeave={handleMouseUp}
-                  className="rounded-full cursor-grab active:cursor-grabbing border-2 border-blue-500 shadow-lg"
+                  className="rounded-full cursor-grab active:cursor-grabbing border-2 border-primary shadow-lg"
                 />
 
                 {/* Overlay Instruction */}
@@ -268,7 +268,7 @@ export function EnrollFaceDialog({
                   >
                     <RefreshCw className="size-3" /> Reset View
                   </Button>
-                  <label className="text-xs text-blue-600 hover:underline cursor-pointer font-medium">
+                  <label className="text-xs text-primary hover:underline cursor-pointer font-medium">
                     Change Photo
                     <input
                       type="file"
@@ -318,7 +318,7 @@ export function EnrollFaceDialog({
                 size="sm"
                 onClick={handleUpload}
                 disabled={loading || !imageObj}
-                className="bg-blue-600 hover:bg-blue-700 text-white cursor-pointer"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
               >
                 {loading ? "Processing AI Embedding..." : "Enroll Face Photo"}
               </Button>

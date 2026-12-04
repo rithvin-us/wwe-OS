@@ -137,7 +137,7 @@ class HttpFaceService(FaceRecognitionService):
         try:
             self._client.close()
         except Exception:  # noqa: BLE001 - shutdown best-effort
-            pass
+            logger.debug("Face client close failed during shutdown", exc_info=True)
 
     # -- cache helpers ----------------------------------------------------
     @staticmethod

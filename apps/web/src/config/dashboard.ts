@@ -4,6 +4,7 @@ import {
   FilePlus2,
   History,
   ShoppingCart,
+  Target,
   Wallet,
   type LucideIcon,
 } from "@bop/icons";
@@ -294,6 +295,7 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { label: "New purchase", href: "/purchase", icon: ShoppingCart },
   { label: "Upload document", href: "/dms", icon: FilePlus2 },
   { label: "Business timeline", href: "/timeline", icon: History },
+  { label: "Today's focus", href: "/briefing", icon: Target },
 ];
 
 // --- Trends -------------------------------------------------------------- //

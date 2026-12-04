@@ -589,10 +589,4 @@ class PayrollEngine:
             result.days.present,
             result.days.total_paid,
         )
-        logger.debug(
-            "  employee id=%s: gross=%.2f, net=%.2f",
-            employee.pk,
-            result.wages.gross,
-            result.net_salary,
-        )
         return payroll

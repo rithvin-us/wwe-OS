@@ -22,7 +22,6 @@ import { LiveRefresh } from "@/components/live-refresh";
 
 const SIDEBAR_HINT_SEEN_KEY = "wwe-os-sidebar-collapse-hint-seen";
 const SIDEBAR_WIDTH_KEY = "wwe-os-sidebar-custom-width";
-const DEFAULT_SIDEBAR_WIDTH = 240;
 const MIN_SIDEBAR_WIDTH = 180;
 const MAX_SIDEBAR_WIDTH = 480;
 
@@ -40,7 +39,9 @@ export function AppShell({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [sidebarWidthPx, setSidebarWidthPx] = useState(DEFAULT_SIDEBAR_WIDTH);
+  // null = the design token width (--layout-sidebar-width); a number is the
+  // operator's own width from dragging the handle.
+  const [sidebarWidthPx, setSidebarWidthPx] = useState<number | null>(null);
   const [isResizingSidebar, setIsResizingSidebar] = useState(false);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const pathname = usePathname();
@@ -217,7 +218,11 @@ export function AppShell({
     };
   }, []);
 
-  const sidebarWidth = sidebarCollapsed ? "4rem" : `${sidebarWidthPx}px`;
+  const sidebarWidth = sidebarCollapsed
+    ? "4rem"
+    : sidebarWidthPx === null
+      ? "var(--layout-sidebar-width)"
+      : `${sidebarWidthPx}px`;
 
   return (
     <div className="relative min-h-svh">
@@ -256,18 +261,16 @@ export function AppShell({
               setIsResizingSidebar(true);
             }}
             onDoubleClick={() => {
-              setSidebarWidthPx(DEFAULT_SIDEBAR_WIDTH);
-              localStorage.setItem(SIDEBAR_WIDTH_KEY, String(DEFAULT_SIDEBAR_WIDTH));
+              setSidebarWidthPx(null);
+              localStorage.removeItem(SIDEBAR_WIDTH_KEY);
             }}
             className={cn(
-              "group absolute top-0 right-0 bottom-0 z-(--z-dropdown) w-2 cursor-col-resize transition-colors",
-              "hover:bg-primary/40 active:bg-primary",
-              isResizingSidebar && "bg-primary",
+              "absolute top-0 right-0 bottom-0 z-(--z-dropdown) w-1 cursor-col-resize transition-colors duration-(--duration-fast)",
+              "hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-none active:bg-primary/60",
+              isResizingSidebar && "bg-primary/60",
             )}
-            title="Drag to resize sidebar width (Double-click to reset width)"
-          >
-            <div className="absolute top-1/2 right-0.5 h-8 w-1 -translate-y-1/2 rounded-full bg-muted-foreground/40 transition-colors group-hover:bg-primary" />
-          </div>
+            title="Drag to resize, double-click to reset"
+          />
         )}
       </aside>
 

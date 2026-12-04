@@ -14,7 +14,7 @@ export default async function FocusPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Workspace · Focus"
+        title="Focus"
         description="Everything that needs you, most urgent first — approvals to decide and dates coming due, actionable in one place."
       />
       <WorkspaceHeaderTabs />

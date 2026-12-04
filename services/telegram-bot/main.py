@@ -528,7 +528,8 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 def _start_health_server(port: int) -> None:
     try:
-        server = HTTPServer(("0.0.0.0", port), HealthHandler)
+        # Container port: must listen on every interface to be reachable.
+        server = HTTPServer(("0.0.0.0", port), HealthHandler)  # noqa: S104
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         logger.info("Telegram Bot HTTP health endpoint listening on http://0.0.0.0:%d/health", port)
@@ -585,7 +586,7 @@ def main() -> None:
                 "Starting Telegram bot Webhook listener on 0.0.0.0:%d -> %s", port, webhook_url
             )
             application.run_webhook(
-                listen="0.0.0.0",
+                listen="0.0.0.0",  # noqa: S104 - container port, see above
                 port=port,
                 url_path="telegram",
                 webhook_url=f"{webhook_url}/telegram",
