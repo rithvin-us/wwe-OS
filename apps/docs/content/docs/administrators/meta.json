@@ -1,0 +1,13 @@
+{
+  "title": "Administrators",
+  "pages": [
+    "index",
+    "run-locally",
+    "health-and-logs",
+    "database",
+    "face-check-in",
+    "telegram-bot",
+    "background-jobs",
+    "backups-and-restore"
+  ]
+}

@@ -1,0 +1,26 @@
+---
+title: Purchase order to invoice
+description: Turn a customer's purchase order into an invoice without retyping it.
+---
+
+<Mermaid chart={`
+flowchart LR
+  PO[Upload PO: PDF or image] --> READ[Customer, scope, rates, HSN codes and lines read]
+  READ --> M{Customer matched?}
+  M -- yes --> T[Tick line items]
+  M -- no --> CH[Choose the customer] --> T
+  T --> E[Edit or add lines]
+  E --> G[Generate: next number from the bill register]
+`} />
+
+1. On **Invoices**, select **Upload PO to convert**.
+2. Drop the AMC or sales purchase order. You see "Reading Purchase Order…" while it
+   reads.
+3. If the customer is recognised you see "PO parsed & customer matched". Otherwise
+   choose the customer or site yourself.
+4. Tick the line items to include. Use **Custom Edit / Add Lines** to change them.
+5. Generate. The invoice takes the next number from the bill register and is filed
+   under this month's folder.
+
+The tax type follows the same rule as every invoice. See
+[Invoice tax rules](/docs/how-it-works/invoice-tax).

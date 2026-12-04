@@ -1,0 +1,29 @@
+---
+title: Invoice tax rules
+description: How each invoice decides between IGST and CGST + SGST, and how numbering works.
+---
+
+There is exactly one place in the system that decides the tax type for a supply, so
+every invoice, correction and import follows the same rule.
+
+<Mermaid chart={`
+flowchart TD
+  S{Is the site SEZ?} -- yes --> I[IGST]
+  S -- no --> G{Do both the company and the customer have a GSTIN?}
+  G -- no --> C[CGST + SGST]
+  G -- yes --> ST{Same state? First 2 digits of each GSTIN}
+  ST -- different --> I
+  ST -- same --> C
+`} />
+
+- An **SEZ** site always counts as inter-state, so it is always IGST.
+- A GSTIN's first two digits are the state code. Different states mean IGST.
+- If either GSTIN is missing, the state comparison is skipped and the invoice uses
+  CGST + SGST.
+
+## Numbering and corrections
+
+- Every AMC and sales invoice shares **one numbering sequence**, taken from the bill
+  register when the invoice is generated. The preview takes no number.
+- **Correct this invoice** recomputes the invoice and regenerates its documents under
+  the **same number**, with a higher revision number.

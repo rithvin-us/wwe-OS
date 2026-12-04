@@ -1,0 +1,44 @@
+---
+title: Administrators
+description: Run, check and repair the WWE OS servers. Commands only, no secrets.
+---
+
+<Callout type="warn">
+  This section is for the person who runs the servers. Never paste a key, password or
+  token into a ticket, a chat or a page. Every command here works without showing one.
+</Callout>
+
+## The pieces
+
+<Mermaid chart={`
+flowchart LR
+  B[Browser / Android app] --> W[Web app, Next.js]
+  W --> API[Main server, Django]
+  API --> DB[(PostgreSQL)]
+  API --> C[(Redis cache)]
+  API --> ST[(File storage)]
+  API --> FA[Face service, FastAPI]
+  TG[Telegram] --> BOT[Telegram bot]
+  BOT --> API
+  SCH[Scheduler] --> DB
+`} />
+
+| Piece | What it does | Local port |
+| --- | --- | --- |
+| Web app | Everything users see | 3000 |
+| Main server | All business data and rules, `/api/v1/` | 8000 |
+| Face service | Turns photos into face templates and checks liveness | 9000 |
+| Telegram bot | Receives bills, reads them, sends them to the server | 9001 (health only) |
+| Scheduler | Advances background jobs and runs timed tasks | — |
+| PostgreSQL | The database | 5432 |
+| Redis | Shared cache, login lockout counts, rate limits | 6379 |
+
+<Cards>
+  <Card title="Run it locally" href="/docs/administrators/run-locally" />
+  <Card title="Health checks and logs" href="/docs/administrators/health-and-logs" />
+  <Card title="Database and migrations" href="/docs/administrators/database" />
+  <Card title="Face check-in" href="/docs/administrators/face-check-in" />
+  <Card title="Telegram bot" href="/docs/administrators/telegram-bot" />
+  <Card title="Background jobs" href="/docs/administrators/background-jobs" />
+  <Card title="Backups and restore" href="/docs/administrators/backups-and-restore" />
+</Cards>

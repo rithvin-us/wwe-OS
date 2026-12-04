@@ -1,0 +1,87 @@
+---
+title: Security and privacy
+description: What protects your company's data in WWE OS, checked against the product itself.
+---
+
+Every statement on this page describes what the product does today. Defaults are
+marked as defaults.
+
+## Sign-in and accounts
+
+- **Passwords are hashed with Argon2**, a modern hashing algorithm built to resist
+  brute-force cracking. Passwords are never stored in readable form.
+- **New passwords need at least 10 characters** by default.
+- **Brute-force protection.** After 5 failed attempts within 15 minutes, sign-in for
+  that email pauses for 15 minutes (defaults). Face sign-in has its own separate
+  limit per network address.
+- **Short-lived sessions.** The access token lasts 15 minutes. The refresh token lasts
+  7 days, or 30 days if you tick **Remember this device** (defaults).
+- **Tokens are kept in HttpOnly cookies**, which scripts in the page cannot read, and
+  are sent only over HTTPS in production.
+- **Login tokens can be signed with RS256**, a public/private key pair, so the web
+  app can check a token without holding the key that signs it.
+
+## Biometric data
+
+- **Enrolled faces never leave the HR database.** The face service stores no photos
+  and no gallery; it only turns an image into numbers.
+- **No raw face image is logged.** Only the match confidence is recorded.
+- **Liveness checks** look for texture, natural movement and a blink across a burst of
+  frames, so a held-up photo or screen is meant to fail.
+- **Ambiguous matches are rejected.** The best match must beat the next person by a
+  margin, so a face is never given to the wrong employee on a coin toss.
+- Doubtful check-ins are **flagged for review**, never approved automatically.
+
+## The web connection
+
+In production the server:
+
+- redirects plain HTTP to HTTPS;
+- sends **HSTS** for one year, including subdomains, so browsers refuse insecure
+  connections;
+- marks cookies **Secure**, **HttpOnly** and **SameSite=Lax**;
+- forbids the app being framed by other sites (`X-Frame-Options: DENY`);
+- disables content-type guessing (`nosniff`) and limits referrer leakage.
+
+The server also **refuses to start in production** with a placeholder secret key or
+with debug mode on.
+
+## Files you upload
+
+- Uploads are checked by their **actual bytes**, not just their name or declared type.
+- **Executable files are refused outright**, even when renamed to look like a PDF
+  (content checking is on by default).
+- Document share links **expire after 1 hour**.
+
+## Integrations
+
+- The Telegram bot authenticates to the server with its own service credential.
+- In webhook mode the bot **refuses to start without a secret token**, which stops
+  forged Telegram updates.
+- Inside the main server, every AI call goes through **one gateway**, with a
+  per-company limit of 200 requests an hour by default. No business module talks to an
+  AI provider directly.
+
+## Accountability
+
+- **Audit trail:** Maintenance shows who changed what, everywhere.
+- **Statutory registers are fingerprinted** (SHA-256) and the month is locked after
+  generation, so submitted figures cannot change silently.
+- **Rejections need a reason**, recorded and shown to the requester.
+
+## How the software is built
+
+Every change to WWE OS passes automated checks before it ships:
+
+- **Secret scanning** (gitleaks) on every push and on the full code tree, so a
+  password or key cannot be committed by accident. A private-key check runs on every
+  commit too.
+- **Dependency audits** for both the JavaScript and Python dependencies.
+- Linting, type checks, and the full test suites for the web app and the server.
+
+## Backups
+
+Each backup run is checked to be restorable before it counts, is stored separately,
+and is only marked **verified** after a real restore test. A failed run is recorded as
+a failure. See
+[Reliability and backups](/docs/how-it-works/reliability#backups-you-can-trust).

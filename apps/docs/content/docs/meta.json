@@ -1,4 +1,14 @@
 {
   "title": "WWE OS Help",
-  "pages": ["index", "getting-started", "apps", "system", "troubleshooting"]
+  "pages": [
+    "index",
+    "getting-started",
+    "apps",
+    "workflows",
+    "how-it-works",
+    "security",
+    "system",
+    "troubleshooting",
+    "administrators"
+  ]
 }
