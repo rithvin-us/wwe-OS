@@ -25,7 +25,7 @@ jobs:
     name: Mark and sweep stale items
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/stale@v9
+      - uses: actions/stale@v11
         with:
           days-before-stale: 60
           days-before-close: 21
