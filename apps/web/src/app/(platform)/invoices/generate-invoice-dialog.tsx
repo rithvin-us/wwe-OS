@@ -523,10 +523,10 @@ export function GenerateInvoiceDialog({
                     </div>
 
                     {highValue ? (
-                      <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-foreground dark:border-amber-500/30 dark:bg-amber-500/15">
-                        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <div className="flex items-start gap-2.5 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs text-foreground">
+                        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
                         <div className="space-y-1">
-                          <p className="font-semibold text-amber-700 dark:text-amber-400">
+                          <p className="font-semibold text-warning">
                             High Invoice Amount Alert ({formatRupees(currentSubtotal)})
                           </p>
                           <p className="text-muted-foreground">

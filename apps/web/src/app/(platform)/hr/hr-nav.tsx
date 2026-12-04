@@ -42,14 +42,14 @@ export function HrNav() {
               className={cn(
                 "flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition whitespace-nowrap shrink-0",
                 isActive
-                  ? "bg-blue-500/10 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400 font-semibold border-b-2 border-blue-600 shadow-xs"
+                  ? "bg-primary/10 text-primary font-semibold border-b-2 border-primary shadow-xs"
                   : "text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
             >
               <tab.icon
                 className={cn(
                   "size-3.5 shrink-0",
-                  isActive ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground",
+                  isActive ? "text-primary" : "text-muted-foreground",
                 )}
               />
               <span>{tab.name}</span>

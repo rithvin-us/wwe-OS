@@ -129,6 +129,10 @@ DropdownMenu, Tooltip) manage their own stacking correctly by portaling to
   (status.tsx), `PageHeader`, `EmptyState`, `DataTable` (data-table.tsx —
   sticky header, sortable, empty-state-first; the one table component).
   Use them — never re-implement.
+- **Section tabs**: `TileTabs`/`TileTab` (tile-tabs.tsx) for a page that
+  switches between a few sections (Settings, Maintenance, the Focus /
+  Approvals / Deadlines / Assistant row). Icon, label, one-line description;
+  the active tab is a card surface on a hairline. No badges, glass or glow.
 - **Tags**: `TagPill`/`TagDot`/`TagPicker` (tag-pill.tsx, tag-picker.tsx) are
   the one tagging UI for the whole platform — Purchase, Documents, Assets,
   Contracts, and anything added later all render and edit tags through these,
@@ -237,7 +241,7 @@ come from tokens (§2, §3), never from literal colours.
    - **Brand:** the company mark in a solid `--sidebar-primary` tile beside the
      company name in the display face. No gradient, glow or terminal subtitle.
    - **Section grouping:** navigation is grouped under quiet sentence-case
-     labels (`Core modules`, `Workspace`, `System`) — `text-xs
+     labels (`Core modules`, `System`) — `text-xs
      text-muted-foreground`, not uppercase mono. Mono is reserved for status,
      IDs and figures (§4).
    - **Rows:** one height (`h-9`) and one icon column for every entry. The

@@ -40,13 +40,13 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
             Active Files
           </span>
-          <CheckCircle2 className="h-4 w-4 text-blue-500" />
+          <CheckCircle2 className="h-4 w-4 text-primary" />
         </div>
         <div className="flex items-baseline justify-between">
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {active}
           </span>
-          <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
+          <span className="text-[11px] font-medium text-primary">
             {total > 0 ? Math.round((active / total) * 100) : 0}% active
           </span>
         </div>
@@ -58,13 +58,13 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
             AI Summarized
           </span>
-          <Sparkles className="h-4 w-4 text-amber-500" />
+          <Sparkles className="h-4 w-4 text-warning" />
         </div>
         <div className="flex items-baseline justify-between">
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {summarized}
           </span>
-          <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
+          <span className="text-[11px] font-medium text-warning">
             {total > 0 ? Math.round((summarized / total) * 100) : 0}% processed
           </span>
         </div>
@@ -76,7 +76,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
             Archived
           </span>
-          <Archive className="h-4 w-4 text-slate-500" />
+          <Archive className="h-4 w-4 text-muted-foreground" />
         </div>
         <div className="flex items-baseline justify-between">
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">

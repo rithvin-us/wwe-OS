@@ -99,7 +99,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "init_1",
     sender: "rithu",
-    text: "Hello! I'm **Rithu**.\n\nDrag & drop any file anywhere on screen, or type `/` for commands and `@` to mention context.",
+    text: "Ask about invoices, bills, payroll or documents.\n\nDrop a file anywhere on the screen to file it, type `/` for commands, or `@` to point at a record.",
     timestamp: "Just now",
   },
 ];
@@ -267,7 +267,7 @@ export function RithuChatWidget() {
   function handleCopyEmail(bodyText: string, id: string) {
     navigator.clipboard.writeText(bodyText);
     setCopiedId(id);
-    toast.success("Email text copied to clipboard!");
+    toast.success("Email text copied");
     setTimeout(() => setCopiedId(null), 2000);
   }
 
@@ -288,41 +288,35 @@ export function RithuChatWidget() {
 
       {/* Floating Action Trigger Button - Compact & Non-Intrusive */}
       <div className="fixed right-4 bottom-4 z-30">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-blue-500/30 blur-md animate-pulse"
-        />
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           className={cn(
-            "group flex size-11 items-center justify-center rounded-full border border-blue-500/40 bg-card text-foreground shadow-lg backdrop-blur-md transition duration-(--duration-base) ease-out-quart hover:scale-105 hover:border-blue-500 hover:shadow-blue-500/30 focus-visible:ring-[3px] focus-visible:ring-blue-500/50 focus-visible:outline-none",
-            open && "ring-2 ring-blue-500 border-blue-500 bg-blue-950/80 text-white",
+            "group flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-colors duration-(--duration-fast) ease-out-quart hover:border-primary/60 focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:outline-none",
+            open && "border-primary bg-primary text-primary-foreground",
           )}
-          title="Rithu AI Assistant (Click to open)"
+          title="Rithu assistant"
+          aria-label={open ? "Close the assistant" : "Open the assistant"}
         >
-          <div className="relative flex size-7 items-center justify-center rounded-full bg-blue-600 text-white shadow-xs shrink-0">
+          <div className="relative flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs shrink-0">
             {open ? <X className="size-4" /> : <Bot className="size-4" />}
-            {!open && (
-              <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-blue-400 ring-2 ring-card animate-pulse" />
-            )}
           </div>
         </button>
       </div>
 
-      {/* Floating Chat Window Drawer - Sleek Circular Rounded Design */}
+      {/* Floating chat window */}
       {open && (
-        <div className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex h-[520px] max-h-[calc(100svh-7rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col rounded-[28px] border border-blue-500/30 bg-card/95 shadow-2xl backdrop-blur-xl max-md:bg-card max-md:backdrop-blur-none animate-in slide-in-from-bottom-4 duration-(--duration-base) ease-out-quart overflow-hidden">
+        <div className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex h-[520px] max-h-[calc(100svh-7rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-border bg-card shadow-xl animate-in slide-in-from-bottom-4 duration-(--duration-base) ease-out-quart overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-border/80 px-4 py-3 bg-muted/40 backdrop-blur-md">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-7 items-center justify-center rounded-full bg-blue-600 text-white font-bold text-xs shrink-0 shadow-xs">
+              <div className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground font-semibold text-xs shrink-0 shadow-xs">
                 <Sparkles className="size-3.5" />
               </div>
               <div>
-                <h3 className="font-display text-xs font-bold tracking-tight text-foreground flex items-center gap-1.5">
+                <h3 className="font-display text-xs font-semibold tracking-tight text-foreground flex items-center gap-1.5">
                   <span>Rithu AI</span>
-                  <span className="size-1.5 rounded-full bg-blue-500" />
+                  <span className="size-1.5 rounded-full bg-primary" />
                 </h3>
                 <p className="text-[9px] text-muted-foreground font-mono">Agent Connected</p>
               </div>
@@ -362,11 +356,11 @@ export function RithuChatWidget() {
 
                 {/* User Attachment Badge in Thread */}
                 {msg.fileAttachment && (
-                  <div className="flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs text-foreground font-mono max-w-[85%]">
+                  <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs text-foreground font-mono max-w-[85%]">
                     {msg.fileAttachment.type.startsWith("image/") ? (
-                      <ImageIcon className="size-3.5 text-blue-600 shrink-0" />
+                      <ImageIcon className="size-3.5 text-primary shrink-0" />
                     ) : (
-                      <FileText className="size-3.5 text-blue-600 shrink-0" />
+                      <FileText className="size-3.5 text-primary shrink-0" />
                     )}
                     <span className="truncate font-semibold text-[11px]">
                       {msg.fileAttachment.name}
@@ -381,7 +375,7 @@ export function RithuChatWidget() {
                   className={cn(
                     "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-xs",
                     msg.sender === "user"
-                      ? "bg-blue-600 text-white rounded-br-xs"
+                      ? "bg-primary text-primary-foreground rounded-br-xs"
                       : "bg-muted/70 text-foreground border border-border/70 rounded-bl-xs",
                   )}
                 >
@@ -390,13 +384,13 @@ export function RithuChatWidget() {
 
                 {/* Email Draft Card */}
                 {msg.emailDraft && (
-                  <div className="mt-1 w-full max-w-[94%] space-y-2 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-3 text-xs dark:bg-blue-500/10">
-                    <div className="flex items-center justify-between border-b border-blue-500/20 pb-1.5">
-                      <div className="flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-400">
+                  <div className="mt-1 w-full max-w-[94%] space-y-2 rounded-2xl border border-primary/30 bg-primary/5 p-3 text-xs">
+                    <div className="flex items-center justify-between border-b border-primary/20 pb-1.5">
+                      <div className="flex items-center gap-1.5 font-semibold text-primary">
                         <Mail className="size-3.5" />
                         <span>Generated Email Draft</span>
                       </div>
-                      <span className="font-mono text-[9px] bg-blue-500/20 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded">
+                      <span className="font-mono text-[9px] bg-primary/20 text-primary px-1.5 py-0.5 rounded">
                         Ready
                       </span>
                     </div>
@@ -431,7 +425,7 @@ export function RithuChatWidget() {
                       </Button>
                       <Button
                         size="sm"
-                        className="h-6 text-[10px] gap-1 px-2 bg-blue-600 hover:bg-blue-700 text-white"
+                        className="h-6 text-[10px] gap-1 px-2 bg-primary hover:bg-primary/90 text-primary-foreground"
                         onClick={() => handleSendEmail(msg.emailDraft!.to)}
                       >
                         <Send className="size-3" />
@@ -445,7 +439,7 @@ export function RithuChatWidget() {
                 {msg.relatedDocs && (
                   <div className="mt-1 w-full max-w-[94%] space-y-1.5 rounded-2xl border border-border bg-card p-2.5 text-xs">
                     <div className="flex items-center gap-1.5 font-semibold text-foreground border-b border-border pb-1">
-                      <FileText className="size-3 text-blue-600 dark:text-blue-400" />
+                      <FileText className="size-3 text-primary" />
                       <span>Rithu Knowledge Files</span>
                     </div>
 
@@ -462,7 +456,7 @@ export function RithuChatWidget() {
                               {doc.title}
                             </p>
                           </div>
-                          <span className="font-mono text-[9px] text-blue-600 dark:text-blue-400 font-bold uppercase shrink-0">
+                          <span className="font-mono text-[9px] text-primary font-semibold uppercase shrink-0">
                             View
                           </span>
                         </Link>
@@ -475,7 +469,7 @@ export function RithuChatWidget() {
 
             {busy && (
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Bot className="size-4 animate-spin text-blue-600" />
+                <Bot className="size-4 animate-spin text-primary" />
                 <span>Rithu is analyzing context…</span>
               </div>
             )}
@@ -484,10 +478,10 @@ export function RithuChatWidget() {
 
           {/* Autocomplete Menu Popover for / and @ */}
           {showCommandMenu && (
-            <div className="mx-3 mb-1 rounded-2xl border border-blue-500/40 bg-card p-1.5 shadow-xl backdrop-blur-md animate-in slide-in-from-bottom-2 duration-(--duration-fast) ease-out-quart">
+            <div className="mx-3 mb-1 rounded-xl border border-border bg-popover p-1.5 shadow-md animate-in slide-in-from-bottom-2 duration-(--duration-fast) ease-out-quart">
               <div className="flex items-center gap-1 border-b border-border/60 pb-1 px-2 text-[9px] font-mono font-semibold text-muted-foreground uppercase">
-                <Command className="size-3 text-blue-500" />
-                <span>Commands & Context Mentions</span>
+                <Command className="size-3 text-primary" />
+                <span>Commands and mentions</span>
               </div>
               <div className="max-h-36 overflow-y-auto space-y-0.5 pt-1">
                 {filteredSlashCommands.map((cmd) => (
@@ -495,11 +489,11 @@ export function RithuChatWidget() {
                     key={cmd.key}
                     type="button"
                     onClick={() => selectCommand(cmd)}
-                    className="w-full flex items-center justify-between rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400"
+                    className="w-full flex items-center justify-between rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-primary/10 hover:text-primary"
                   >
                     <div className="flex items-center gap-1.5">
-                      <Terminal className="size-3 text-blue-500 shrink-0" />
-                      <span className="font-mono font-bold">{cmd.key}</span>
+                      <Terminal className="size-3 text-primary shrink-0" />
+                      <span className="font-mono font-semibold">{cmd.key}</span>
                     </div>
                     <span className="text-[9px] text-muted-foreground truncate max-w-[170px]">
                       {cmd.desc}
@@ -511,11 +505,11 @@ export function RithuChatWidget() {
                     key={cmd.key}
                     type="button"
                     onClick={() => selectCommand(cmd)}
-                    className="w-full flex items-center justify-between rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400"
+                    className="w-full flex items-center justify-between rounded-lg px-2 py-1 text-left text-xs transition-colors hover:bg-primary/10 hover:text-primary"
                   >
                     <div className="flex items-center gap-1.5">
-                      <AtSign className="size-3 text-blue-500 shrink-0" />
-                      <span className="font-mono font-bold">{cmd.key}</span>
+                      <AtSign className="size-3 text-primary shrink-0" />
+                      <span className="font-mono font-semibold">{cmd.key}</span>
                     </div>
                     <span className="text-[9px] text-muted-foreground truncate max-w-[170px]">
                       {cmd.desc}
@@ -528,9 +522,9 @@ export function RithuChatWidget() {
 
           {/* Attached File Bar Preview */}
           {attachedFile && (
-            <div className="mx-3 mb-1 flex items-center justify-between rounded-xl border border-blue-500/40 bg-blue-500/10 px-2.5 py-1.5 text-xs text-foreground font-mono">
+            <div className="mx-3 mb-1 flex items-center justify-between rounded-xl border border-primary/40 bg-primary/10 px-2.5 py-1.5 text-xs text-foreground font-mono">
               <div className="flex items-center gap-2 min-w-0">
-                <Paperclip className="size-3.5 text-blue-500 shrink-0" />
+                <Paperclip className="size-3.5 text-primary shrink-0" />
                 <span className="truncate font-semibold text-[11px]">{attachedFile.name}</span>
                 <span className="text-[9px] text-muted-foreground shrink-0">
                   ({(attachedFile.size / 1024).toFixed(0)}KB)
@@ -561,7 +555,7 @@ export function RithuChatWidget() {
                 variant="ghost"
                 onClick={() => fileInputRef.current?.click()}
                 title="Attach file"
-                className="shrink-0 text-muted-foreground hover:text-blue-500"
+                className="shrink-0 text-muted-foreground hover:text-primary"
               >
                 <Paperclip className="size-3.5" />
               </Button>
@@ -578,7 +572,7 @@ export function RithuChatWidget() {
                 type="submit"
                 size="icon-xs"
                 disabled={(!input.trim() && !attachedFile) || busy}
-                className="size-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shrink-0"
+                className="size-8 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
               >
                 <Send className="size-3.5" />
               </Button>

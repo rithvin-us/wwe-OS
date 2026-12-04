@@ -80,7 +80,10 @@ export function AddEmployeeDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" className="gap-1.5 bg-blue-600 hover:bg-blue-700 text-white">
+        <Button
+          size="sm"
+          className="gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground"
+        >
           <UserPlus className="size-3.5" />
           Add Employee
         </Button>
@@ -213,7 +216,7 @@ export function AddEmployeeDialog() {
             <Button
               type="submit"
               disabled={loading}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {loading ? "Saving..." : "Add Employee"}
             </Button>

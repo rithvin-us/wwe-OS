@@ -45,7 +45,7 @@ export default async function DeadlinesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Workspace · Deadlines"
+        title="Deadlines"
         description="Everything with a date coming up — invoice due dates, contract renewals — in one place, soonest first."
       />
       <WorkspaceHeaderTabs />

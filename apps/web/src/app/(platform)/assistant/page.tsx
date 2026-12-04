@@ -10,7 +10,7 @@ export default function AssistantPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeader
-        title="Workspace · Assistant"
+        title="Assistant"
         description="Ask about your company's data. Answers come only from your WWE OS records — invoices, customers, sites, contracts, documents — with links to the sources."
       />
       <WorkspaceHeaderTabs />

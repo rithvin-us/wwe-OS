@@ -41,7 +41,7 @@ function ConfidenceRing({ score }: { score: number }) {
           className="transition-[stroke-dashoffset] duration-(--duration-slow) ease-out-expo"
         />
       </svg>
-      <span className="absolute font-mono text-[11px] font-bold tabular-nums text-foreground">
+      <span className="absolute font-mono text-[11px] font-semibold tabular-nums text-foreground">
         {pct}%
       </span>
     </div>

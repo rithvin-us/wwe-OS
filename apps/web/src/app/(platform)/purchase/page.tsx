@@ -43,7 +43,7 @@ function StatTile({
         </p>
         {Icon && <Icon aria-hidden className="size-4 text-muted-foreground" />}
       </div>
-      <p className="mt-2 font-display text-2xl font-bold tabular-nums">{value}</p>
+      <p className="mt-2 font-display text-2xl font-semibold tabular-nums">{value}</p>
       {subtext && <p className="mt-0.5 text-xs text-muted-foreground">{subtext}</p>}
     </div>
   );
