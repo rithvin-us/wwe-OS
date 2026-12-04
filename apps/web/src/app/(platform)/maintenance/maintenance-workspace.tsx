@@ -2,7 +2,8 @@
 
 import { TileTab, TileTabs } from "@bop/ui/components/tile-tabs";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -78,12 +79,26 @@ export function MaintenanceWorkspace({
   telegramBillsCount,
   notificationsSentCount,
 }: MaintenanceWorkspaceProps) {
+  const router = useRouter();
+
+  // The page reads its data once on the server. Re-run that read every
+  // minute while the tab is visible, so the status cards follow reality
+  // instead of freezing at whatever was true when the page opened.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 60_000);
+    return () => clearInterval(timer);
+  }, [router]);
+
   const [activeTab, setActiveTab] = useState<
     "overview" | "ai_gateway" | "face_checkin" | "activity" | "integrations"
   >("overview");
 
+  // "local" = in-process cache fallback; the kernel counts that as ready.
   const backendOk =
-    runtime.reachable && Object.values(runtime.data.checks).every((v) => v === "ok");
+    runtime.reachable &&
+    Object.values(runtime.data.checks).every((v) => v === "ok" || v === "local");
   const backendStatus: PlatformStatus = runtime.reachable
     ? backendOk
       ? "operational"
@@ -159,25 +174,37 @@ export function MaintenanceWorkspace({
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
                   <span className="text-sm font-medium">Server</span>
-                  <StatusChip status={backendStatus} />
+                  <StatusChip
+                    status={backendStatus}
+                    label={runtime.reachable ? undefined : "Unreachable"}
+                  />
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
                   <span className="text-sm font-medium">Assistant</span>
-                  <StatusChip status={aiStatus} />
+                  <StatusChip
+                    status={aiStatus}
+                    label={aiOps.success_rate === null ? "No requests today" : undefined}
+                  />
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
                   <span className="text-sm font-medium">Face Check-in</span>
-                  <StatusChip status={faceStatus} />
+                  <StatusChip
+                    status={faceStatus}
+                    label={faceDiag === null ? "Unreachable" : undefined}
+                  />
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
                   <span className="text-sm font-medium">Current Period</span>
-                  <StatusChip status={periodStatus} />
+                  <StatusChip
+                    status={periodStatus}
+                    label={period === null ? "Not opened" : period.is_locked ? "Locked" : "Open"}
+                  />
                 </CardContent>
               </Card>
             </div>
