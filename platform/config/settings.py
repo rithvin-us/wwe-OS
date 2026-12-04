@@ -41,7 +41,8 @@ if str(REPO_ROOT / "modules") not in sys.path:
 # --------------------------------------------------------------------------- #
 # Core
 # --------------------------------------------------------------------------- #
-_INSECURE_SECRET_KEY = "django-insecure-development-placeholder-key-change-in-production-12345"
+# Dev-only placeholder; the production check below refuses to boot with it.
+_INSECURE_SECRET_KEY = "django-insecure-development-placeholder-key-change-in-production-12345"  # noqa: S105
 SECRET_KEY = env_str("DJANGO_SECRET_KEY") or env_str("SECRET_KEY", default=_INSECURE_SECRET_KEY)
 DEBUG = env_bool("DJANGO_DEBUG", default=False)
 

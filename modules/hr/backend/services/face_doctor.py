@@ -12,10 +12,13 @@ See docs/specs/hr-migration.md and services/face-ai for the two-pipeline design.
 from __future__ import annotations
 
 import json
+import logging
 from collections import Counter
 from typing import Any
 
 from hr.backend.services.face_config import FaceSettings, get_settings
+
+logger = logging.getLogger(__name__)
 
 STATUS_HEALTHY = "healthy"
 STATUS_WARNING = "warning"
@@ -157,4 +160,22 @@ def _probe_face_ai(
         }
         return (int(dim) if dim else None), None, meta
     except Exception as exc:  # noqa: BLE001 - diagnostics must never raise
-        return None, f"{type(exc).__name__}: {exc}", {}
+        # The raw exception can name internal hosts and ports; it goes to the
+        # server log, and the report (shown in the browser) gets a plain reason.
+        logger.warning("face-ai /version probe failed: %s", exc)
+        return None, _probe_error_reason(exc), {}
+
+
+def _probe_error_reason(exc: Exception) -> str:
+    """A safe, plain-language reason for a failed face-ai probe."""
+    name = type(exc).__name__
+    if "Timeout" in name:
+        return "the face service did not answer in time"
+    if "Connect" in name:
+        return "the face service could not be reached"
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is not None:
+        return f"the face service answered with HTTP {int(status)}"
+    if isinstance(exc, (ValueError, TypeError)):
+        return "the face service sent a reply that could not be read"
+    return "the face service check failed"
