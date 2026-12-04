@@ -57,7 +57,7 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
       </Link>
 
       {/* Employee Profile Hero Card with Photo Avatar */}
-      <div className="relative overflow-hidden rounded-xl border border-border bg-gradient-to-br from-card via-card to-muted/20 p-6 shadow-xs">
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-5">
             {/* Photo Avatar */}
@@ -70,13 +70,13 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
                     className="object-cover"
                   />
                 ) : null}
-                <AvatarFallback className="bg-primary/10 text-primary text-xl font-bold font-mono">
+                <AvatarFallback className="bg-primary/10 text-primary text-xl font-semibold font-mono">
                   {getInitials(employee.employee_name)}
                 </AvatarFallback>
               </Avatar>
               {employee.enrolled_at ? (
                 <div
-                  className="absolute -bottom-1 -right-1 rounded-full bg-blue-600 p-1 text-white shadow-md ring-2 ring-background"
+                  className="absolute -bottom-1 -right-1 rounded-full bg-primary p-1 text-primary-foreground shadow-md ring-2 ring-background"
                   title="AI Face Biometrics Enrolled"
                 >
                   <CheckCircle2 className="size-4" />
@@ -87,7 +87,7 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
             {/* Employee Meta Info */}
             <div className="space-y-1.5">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                <h1 className="text-2xl font-semibold tracking-tight text-foreground">
                   {employee.employee_name}
                 </h1>
                 <Badge variant="outline" className="font-mono text-xs font-semibold">
@@ -169,7 +169,7 @@ export default async function EmployeeProfilePage({ params }: { params: Promise<
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ScanFace className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <ScanFace className="h-4 w-4 text-primary" />
               <h2 className="text-sm font-semibold">AI Face Recognition & Photo Check-in</h2>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">

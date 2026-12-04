@@ -212,7 +212,7 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
       accessorKey: "total_rate",
       header: "Grand Total",
       cell: ({ row }) => (
-        <span className="font-bold tabular-nums text-foreground text-sm">
+        <span className="font-semibold tabular-nums text-foreground text-sm">
           {formatMoney(row.original.total_rate, row.original.currency)}
         </span>
       ),

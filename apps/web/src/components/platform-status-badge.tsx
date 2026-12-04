@@ -22,7 +22,8 @@ const PRESENTATION: Record<
  * backend runs on a plan that cold-starts in tens of seconds. Awaiting it
  * during render would block the login page — the one page that must stay
  * fast — behind a sleeping API. So the page ships static and this badge
- * fills in once the probe answers, showing nothing definite until then.
+ * fills in once the probe answers, showing nothing definite until then,
+ * then keeps re-probing so it follows the backend up and down.
  */
 export function PlatformStatusBadge({
   variant = "full",
@@ -35,7 +36,7 @@ export function PlatformStatusBadge({
 
   useEffect(() => {
     let active = true;
-    void (async () => {
+    const probe = async () => {
       try {
         const response = await fetch("/api/platform-status", { cache: "no-store" });
         const data = (await response.json()) as { state: PlatformState };
@@ -43,9 +44,19 @@ export function PlatformStatusBadge({
       } catch {
         if (active) setState("down");
       }
-    })();
+    };
+    // Re-probe on a timer and when the tab regains focus: a backend that was
+    // asleep at first paint must not stay "Offline" until a full reload.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void probe();
+    };
+    void probe();
+    const timer = setInterval(probe, 30_000);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 

@@ -124,9 +124,9 @@ function SummaryCard({
       <p
         className={`mt-1 font-mono text-2xl font-semibold tracking-tight ${
           highlight === "success"
-            ? "text-blue-600 dark:text-blue-400"
+            ? "text-primary"
             : highlight === "warning"
-              ? "text-amber-600 dark:text-amber-400"
+              ? "text-warning"
               : "text-foreground"
         }`}
       >

@@ -191,10 +191,10 @@ class OnboardingService:
         EmployeeTask.objects.bulk_create(tasks)
 
         logger.info(
-            "Generated %d %s tasks for employee %s",
+            "Generated %d %s tasks for employee id=%s",
             len(tasks),
             workflow,
-            employee.employee_code,
+            employee.pk,
         )
         return tasks
 

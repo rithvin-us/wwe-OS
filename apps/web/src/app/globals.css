@@ -7,6 +7,18 @@
 @source "../../../../packages/theme/src";
 @source "../../../../packages/charts/src";
 
+/* Tailwind v4 draws a bare `border` in currentColor. Every border in the
+   product is a token hairline unless a class says otherwise. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+}
+
 html,
 body {
   /* Capacitor's Android WebView is more prone to stray horizontal scroll

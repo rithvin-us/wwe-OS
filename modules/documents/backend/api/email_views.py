@@ -21,6 +21,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from shared.ingest import IngestKind, get_ingest_handler
+from shared.logging_utils import log_safe
 from shared.service_auth import IngestionRateThrottle, ServiceTokenAuthentication
 from tenancy.models import Tenant
 
@@ -172,12 +173,12 @@ class EmailIngestView(APIView):
                     except Exception:
                         logger.exception(
                             "Purchase ingest failed for %s; filing it as a Document instead.",
-                            filename,
+                            log_safe(filename),
                         )
                 else:
                     logger.warning(
                         "No purchase ingest handler registered; filing %s as a Document.",
-                        filename,
+                        log_safe(filename),
                     )
 
             # Determine category for External Document

@@ -26,12 +26,12 @@ export default function CheckInKioskPage() {
       />
 
       <div className="rounded-xl border border-border bg-card p-8 text-center space-y-6 shadow-sm">
-        <div className="size-20 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto border border-blue-500/30">
+        <div className="size-20 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto border border-primary/30">
           <ScanFace className="size-10" />
         </div>
 
         <div className="space-y-2 max-w-md mx-auto">
-          <h2 className="text-xl font-bold">Biometric Attendance Check-In</h2>
+          <h2 className="text-xl font-semibold">Biometric Attendance Check-In</h2>
           <p className="text-sm text-muted-foreground">
             Click the button below to launch the camera kiosk. The system matches your live face
             against enrolled templates to punch your attendance.

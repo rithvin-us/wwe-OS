@@ -1,5 +1,7 @@
 "use client";
 
+import { TileTab, TileTabs } from "@bop/ui/components/tile-tabs";
+
 import { useState } from "react";
 import { User, ScanFace, Building2, Lock, Mail } from "@bop/icons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@bop/ui/components/card";
@@ -26,92 +28,50 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
   const tabs = [
     {
       id: "profile",
-      label: "My Profile",
-      description: "Personal details & preferences",
+      label: "Profile",
+      description: "Name, phone, time zone",
       icon: User,
-      badge: null,
     },
     {
       id: "face_id",
-      label: "Biometric Face ID",
-      description: "Touchless passwordless sign-in",
+      label: "Face sign-in",
+      description: "Sign in with your face",
       icon: ScanFace,
-      badge: "ENROLLED",
     },
     {
       id: "email_ingest",
-      label: "Email Ingestion",
-      description: "Auto-save attachments from VIP mail IDs",
+      label: "Email intake",
+      description: "File attachments from senders",
       icon: Mail,
-      badge: "WEBHOOK",
     },
     {
       id: "company",
-      label: "Company & Tenant",
-      description: "Entity details & registration",
+      label: "Company",
+      description: "Name, GSTIN, address",
       icon: Building2,
-      badge: company?.basics?.name ?? "WWE OS",
     },
     {
       id: "security",
-      label: "Security & Password",
-      description: "Account authentication rules",
+      label: "Password",
+      description: "Change your password",
       icon: Lock,
-      badge: null,
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Settings Tab Selector Header Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-1.5 rounded-2xl bg-muted/40 border border-border/60 backdrop-blur-md">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`flex flex-col items-start p-3 rounded-xl transition duration-(--duration-base) ease-out-quart text-left relative overflow-hidden group ${
-                isActive
-                  ? "bg-background text-foreground shadow-md border border-border/80 ring-1 ring-blue-500/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-background/40"
-              }`}
-            >
-              <div className="flex items-center justify-between w-full mb-1">
-                <div
-                  className={`p-1.5 rounded-lg ${
-                    isActive
-                      ? "bg-blue-500/15 text-blue-400"
-                      : "bg-muted text-muted-foreground group-hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                </div>
-                {tab.badge && (
-                  <span
-                    className={`text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded ${
-                      isActive
-                        ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                        : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
-                )}
-              </div>
-
-              <span className="font-bold text-xs tracking-tight block truncate w-full">
-                {tab.label}
-              </span>
-              <span className="text-[10px] text-muted-foreground truncate w-full block font-normal">
-                {tab.description}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <TileTabs>
+        {tabs.map((tab) => (
+          <TileTab
+            key={tab.id}
+            active={activeTab === tab.id}
+            icon={tab.icon}
+            label={tab.label}
+            description={tab.description}
+            onClick={() => setActiveTab(tab.id as typeof activeTab)}
+          />
+        ))}
+      </TileTabs>
 
       {/* Active Tab Workspace Content */}
       <AnimatePresence mode="wait">
@@ -127,8 +87,8 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <User className="h-4 w-4 text-blue-400" />
-                  Your Profile & Personal Preferences
+                  <User className="h-4 w-4 text-primary" />
+                  Profile
                 </CardTitle>
                 <CardDescription>
                   Manage how your business identity appears across the platform and configure your
@@ -179,7 +139,7 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
               <Card>
                 <CardHeader className="border-b border-border/40 pb-4">
                   <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-blue-400" />
+                    <Building2 className="h-4 w-4 text-primary" />
                     Company & Tenant Profile
                   </CardTitle>
                   <CardDescription>
@@ -210,7 +170,7 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
             <Card>
               <CardHeader className="border-b border-border/40 pb-4">
                 <CardTitle className="text-base font-semibold flex items-center gap-2">
-                  <Lock className="h-4 w-4 text-blue-400" />
+                  <Lock className="h-4 w-4 text-primary" />
                   Security & Authentication Rules
                 </CardTitle>
                 <CardDescription>
