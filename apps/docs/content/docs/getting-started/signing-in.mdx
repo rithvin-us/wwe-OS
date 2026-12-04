@@ -1,0 +1,56 @@
+---
+title: Signing in
+description: Sign in with your password or your face, and reset a forgotten password.
+---
+
+The sign-in page has two tabs: **Password** and **Face**.
+
+## Sign in with a password
+
+1. Enter your email address and password.
+2. Tick **Remember this device** to stay signed in longer on a computer you trust.
+3. Select **Sign in**.
+
+If the form shows "Caps Lock is on", turn Caps Lock off before you type the password.
+
+The form checks two things before it sends anything: the email must be a valid
+address, and the password must be at least 8 characters.
+
+## Sign in with your face
+
+Face sign-in replaces your password, so you must set it up first while signed in.
+
+1. Go to **Settings** and open **Face sign-in**.
+2. Under **Account Face ID Profiles**, select **Enrol Face via Camera** and allow the
+   browser to use your camera.
+3. Optionally give the profile a label, such as "With Glasses" or "Front View".
+
+You can add more than one profile. **Add Another Face Profile** lets you enrol extra
+angles or looks, which helps the match. Remove a profile with **Delete face profile**.
+
+To sign in, open the **Face** tab, allow the camera, look straight at it, and select
+**Scan face and sign in**. When the match succeeds you see "Face matched. Signing you in".
+
+<Callout type="info">
+  Face sign-in includes a liveness check. A photo of a face held up to the camera
+  is meant to fail it. Use your real face, in good light.
+</Callout>
+
+## Reset a forgotten password
+
+1. On the **Password** tab, select **Forgot password?**.
+2. In **Reset password**, enter your email and select **Send reset link**.
+3. You receive an email titled "Reset your password" that contains a reset token.
+
+<Callout type="warn">
+  The app does not yet have a page where you can enter the reset token. Until it does,
+  ask the person who runs the servers to finish the reset. If you set up face sign-in
+  beforehand, you can still sign in with your face.
+</Callout>
+
+## The status badge
+
+The top-right corner of the sign-in page shows whether the system is reachable:
+**Systems operational**, **Degraded** or **Offline**. If it does not say
+"Systems operational", sign-in problems are likely on the server side. See
+[Sign-in problems](/docs/troubleshooting/sign-in).

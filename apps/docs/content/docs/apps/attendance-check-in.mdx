@@ -1,0 +1,70 @@
+---
+title: Attendance check-in
+description: How employees check in and out with their face, and how to enrol them.
+---
+
+Employees check in by looking at a camera. A successful check-in marks them present
+and records an IN or OUT time against their shift.
+
+## Enrol an employee
+
+An employee must have a reference photo before check-in can recognise them.
+
+1. Open **HR → Employees** and select the employee.
+2. Under face recognition, select **Upload Reference Photo**.
+3. Choose a PNG or JPG front-view photo.
+4. Position and zoom the face inside the circle outline, then confirm.
+
+You see "Face photo enrolled successfully for *name*!" when it works.
+
+To replace a photo, use **Re-enroll Face Photo**. To remove the stored face data
+first, use **Clear Old Biometrics**.
+
+### What makes a good reference photo
+
+The reference photo must pass quality checks. The service rejects a photo when:
+
+| Message | Fix |
+| --- | --- |
+| No face detected. Position your face clearly in the frame. | Use a photo where the face is clearly visible. |
+| Multiple faces detected. Only one person may be in frame. | Crop to one person, or take a new photo. |
+| Face too small. Move closer to the camera. | Use a closer photo, or zoom in on the face. |
+| Face too blurry. Hold still and use a sharp, well-lit photo. | Retake in better light, holding the camera still. |
+| Face not frontal. Look straight at the camera. | Use a photo looking straight at the camera. |
+
+## Ways to check in
+
+### Shared check-in link (employee's own phone)
+
+On **HR → Attendance**, select **Share check-in link**. The link is copied so you
+can send it on WhatsApp or Telegram.
+
+The employee opens the link, faces the camera, stays at the work site, and taps
+check-in. No login is needed. The page asks for camera and location permission.
+
+### Kiosk (one shared camera)
+
+On **HR → Attendance**, select **Face AI Kiosk Check-In**. Employees stand in front
+of the shared camera to check IN or OUT.
+
+## What happens after a check-in
+
+| Result | What it means |
+| --- | --- |
+| "*Name* checked in at *time* — *shift* shift" (or "checked out") | Approved and written to the attendance register. |
+| "Check-in flagged for review: …" | The employee was recognised but something did not pass. Nothing is auto-approved. |
+| "Face not recognized … Stand facing camera." | No enrolled employee matched. The attempt is logged. |
+| "Too soon since last check-in — please wait." | A successful check-in happened moments ago. The wait is 1 minute by default. |
+
+A flagged check-in gives its reasons, one or more of:
+
+- **anti-spoofing check failed (suspicious presentation attack)** — the liveness
+  check failed. A flagged check-in is never auto-approved.
+- **face not confidently matched** — the match was not strong enough.
+- **outside the site location** — the phone reported a position outside the work
+  site. This only applies when the site location check is turned on.
+
+Only a successful check-in starts the 1-minute wait. Someone flagged for being off
+site can try again as soon as they are in range.
+
+To fix check-in problems, see [Face check-in problems](/docs/troubleshooting/face-check-in).

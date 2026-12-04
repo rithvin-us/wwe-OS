@@ -59,6 +59,7 @@ Full plan: `docs/roadmap/single-operator-plan.md`.
 | **Run everything**       | `pnpm dev` — web (:3000) + Django (:8000) + Face-AI (:9000), one command |
 | Run web app only         | `pnpm --filter web dev` (http://localhost:3000)                         |
 | Build web app            | `pnpm --filter web build` — must pass before any UI work is "done"      |
+| Help site (docs)         | `pnpm --filter docs dev` (http://localhost:3001) · build: `pnpm --filter docs build` — public user help + troubleshooting for docs.water-works.in; content in `apps/docs/content/docs` |
 | Typecheck web            | `pnpm exec tsc --noEmit -p apps/web/tsconfig.json`                      |
 | Test web                 | `pnpm --filter web test` (Vitest)                                       |
 | Lint / format (JS+TS)    | `pnpm lint` / `pnpm format` (**Biome**); `pnpm lint:fix` to autofix     |

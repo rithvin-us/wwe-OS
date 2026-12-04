@@ -1,0 +1,69 @@
+---
+title: Invoices
+description: Raise, correct and track sales and AMC invoices, and import past ones.
+---
+
+Invoices holds every AMC and sales invoice raised on the company format, in one
+shared numbering sequence. Each invoice keeps the workbook it produced.
+
+## Set up customers and sites
+
+Before billing, add the companies and sites you bill under **Customers & sites**.
+The details are printed on the invoice as the consignee and facility.
+
+Tick **This is an SEZ site** for a site in a Special Economic Zone. Every invoice for
+that site then uses IGST automatically.
+
+### How the tax type is chosen
+
+- **IGST** when the site is SEZ, or when the customer's GSTIN is from a different
+  state than the company's GSTIN.
+- **CGST + SGST** in every other case, including when either GSTIN is missing.
+
+## Raise an invoice
+
+1. Select **Generate invoice**.
+2. Choose the customer or site the bill is for.
+3. Add at least one line item with its HSN or SAC code, for example 998714 for
+   AMC services or 8421 for goods.
+4. Check the document preview. The preview is watermarked and does not take a
+   number yet.
+5. Select **Generate invoice**.
+
+The invoice fills the company format, is filed under this month's folder, and takes
+the next number from the bill register.
+
+## Raise an invoice from a purchase order
+
+Select **Upload PO to convert** and drop an AMC or sales purchase order as a PDF or
+image. The customer, scope, rates, HSN codes and line items are read for you.
+
+- If the customer is recognised you see "PO parsed & customer matched".
+- Otherwise you see "PO read. Choose the customer below."
+
+Tick the line items to include, edit or add lines if needed, and generate.
+
+## Correct, approve or delete an invoice
+
+Open an invoice's actions:
+
+- **Correct this invoice** recomputes it and regenerates both documents under the
+  same number. The previous copies are replaced, and the revision number goes up.
+- **Mark Approved / Received** updates its status. Statuses include
+  Approved / Received and Declined / Cancelled.
+- **Delete this invoice** removes it.
+
+## Import past invoices
+
+Use **Import historical invoices** to back-fill invoices already issued this year
+from their scans.
+
+1. On **Invoices → Import**, drop invoice scans or PDFs. A few dozen at once is
+   fine. Naming the batch is optional.
+2. Each scan is read in the background. The page shows how many are still reading,
+   and updates as each one finishes.
+3. Review each item. The page shows its OCR confidence. Correct anything wrong.
+4. Commit items to the register one by one, or the whole batch. Each joins the
+   register under its own number.
+
+Items you do not want can be discarded from the batch.

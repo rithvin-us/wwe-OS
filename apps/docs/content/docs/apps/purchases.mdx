@@ -1,0 +1,69 @@
+---
+title: Purchases and the Telegram bot
+description: Send bills to the Telegram bot or upload them, then review, correct and pay.
+---
+
+Purchases holds every purchase bill the company receives. Bills arrive two ways:
+through the company Telegram bot, or by uploading them on the Purchases page. Either
+way, the vendor, GSTIN, totals and line items are read from the bill automatically.
+
+## Send a bill with the Telegram bot
+
+Send a photo, or a PDF, PNG or JPG file, of the bill to the bot at any time. You can
+also type `/purchase` first. The bot replies as it works:
+
+1. "📥 Document received. Saving to WWE OS..."
+2. "📥 Document safely stored in Storage Service. Running OCR..."
+3. One of two results:
+   - "🎉 **Purchase successfully processed.**" with the vendor, amount, date and a
+     confidence figure. This appears when reading succeeded with at least 80%
+     confidence.
+   - "📁 **Document safely stored.** OCR requires manual review." The bill is saved,
+     but you must check its details in Purchases.
+
+The bill is saved before it is read. If reading fails, nothing is lost.
+
+**Tag a bill:** write hashtags in the photo caption, for example `#site-a #urgent`.
+Each hashtag becomes a tag on the bill.
+
+### Bot commands
+
+| Command | What it does |
+| --- | --- |
+| `/start` | Welcome message and the list of commands. |
+| `/help` | All commands and how to use them. |
+| `/purchase` | Asks you to send a bill photo or document. |
+| `/status` | The status, seller and total of your latest upload. |
+| `/history` | Your five most recent bills with their status. |
+| `/cancel` | Cancels the current operation. |
+
+## Upload a bill on the Purchases page
+
+Drop a bill photo or PDF on the upload card, or click to browse. While it reads you
+see "Reading vendor, GSTIN, and totals". When it finishes you see "Bill scanned and
+added to Purchases."
+
+## Review and correct a bill
+
+Bills that need checking are marked "Requires manual verification".
+
+1. Open the bill. The original document is shown next to the extracted details.
+2. Correct any wrong values under **Edit Extracted Details**.
+3. Select **Save & Mark Processed**.
+
+Confirming a bill with a seller name also creates that vendor if it does not exist.
+You can edit vendors in the vendors panel. A GSTIN has at most 15 characters.
+
+## Paying and deleting
+
+- Mark a bill paid or unpaid from its payment action. You are asked to confirm.
+- **Delete purchase record** removes a bill after you confirm.
+
+## Insights on the page
+
+- **GST Input Tax Credit (ITC) Breakdown** — claimable CGST, SGST and IGST.
+- **Monthly Spend Volume** — total purchases over the last 6 months.
+- **Vendor Spend Distribution** and **Vendor spend analysis** — where money goes.
+- **Duplicate detection** — duplicate invoices are flagged for review automatically.
+  The bot also refuses to save the same file twice. It replies "ℹ️ This document was
+  already saved in WWE OS — no duplicate created."

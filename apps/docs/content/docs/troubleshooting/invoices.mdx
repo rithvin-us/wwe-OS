@@ -1,0 +1,61 @@
+---
+title: Invoice problems
+description: Generating invoices, reading purchase orders and importing past invoices.
+---
+
+## Generating an invoice
+
+| Message | What to do |
+| --- | --- |
+| Choose the customer or site this bill is for. | Select a customer or site. If it is missing, add it under **Customers & sites** first. |
+| Add at least one line item. | Add a line item before generating. |
+| Could not build the document preview. | The preview failed on the server. Check the line items and try again. |
+| Something went wrong. Try again. | The action failed on the server. Try again. If it repeats, note the time and report it. |
+
+### The wrong tax type was applied
+
+- An SEZ site always uses IGST. Check **This is an SEZ site** on the site.
+- Otherwise IGST is used only when both the company and the customer have a GSTIN
+  and the two are from different states. If either GSTIN is missing, the invoice
+  uses CGST + SGST.
+
+Fix the GSTIN or the SEZ setting, then use **Correct this invoice** to recompute it
+under the same number.
+
+## Reading a purchase order
+
+| Message | What to do |
+| --- | --- |
+| Could not parse PO file. Please try again. | Try again. Use a clear PDF or a sharp photo of the whole page. |
+| Network error while parsing PO file. | Check your connection and try again. |
+| PO read. Choose the customer below. | The PO was read but the customer was not matched. Choose the customer yourself. |
+| Please tick at least one line item to generate the invoice. | Tick the lines to include. |
+
+## Importing past invoices
+
+### Scans stay "reading" and never finish
+
+Scans are read by a background job on the server. If the count of scans still
+reading does not go down after several minutes, that job is not running. The scans
+are safe; they will be read once it runs again. This is a server problem.
+
+### Every imported scan has a very low OCR confidence
+
+When the server's AI reading service is not configured, imports fall back to a
+low-confidence placeholder reading. If every scan in a batch shows a very low
+confidence, report it. It is a server setting, not a problem with your scans.
+
+### An item shows "failed"
+
+The item's error message is shown on it. Discard it and upload that scan again, or
+enter the invoice by hand.
+
+### "*n* could not be committed — check the flagged rows."
+
+Some items in the batch did not join the register. Open each flagged row, fix what
+it reports, and commit it again.
+
+### "Upload failed (HTTP *n*)." or "Upload failed. Check your connection and try again."
+
+The scans did not upload. Check your connection and retry. A 5xx number is a server
+problem.

@@ -1,0 +1,81 @@
+---
+title: General problems
+description: Pages that won't load, uploads, documents, reports and the assistant.
+---
+
+## A page says "Couldn't load …"
+
+For example "Couldn't load documents", "Couldn't load reports" or "Couldn't load
+assets", with "Something went wrong reaching the platform. Check your connection
+and try again."
+
+1. Check your internet connection and reload.
+2. Open **Maintenance**. If **Is everything working** says the server is not
+   responding, wait for it to come back.
+3. If only one page fails while everything else works, report the page and the time.
+
+## A dashboard figure says "Couldn't load just now"
+
+The figure's source failed a moment ago. It is not zero. Reload the dashboard. A
+figure that shows "—" with no error is different: that area is simply not in use
+yet.
+
+## "Something went wrong. Try again."
+
+An action failed on the server. Try once more. If it fails again, note the page, what
+you selected and the time, and report it.
+
+## "Unable to load HR overview"
+
+The HR page could not get its data from the server. Follow
+[A page says "Couldn't load …"](#a-page-says-couldnt-load-).
+
+## Documents
+
+| Message | What to do |
+| --- | --- |
+| Choose a file to upload. | Select a file before uploading. |
+| Upload failed (HTTP *n*). | The server refused the file. Check it is a PDF, PNG, JPG or DOCX of 25 MB or less. |
+| Network error — check your connection. | The upload did not reach the server. Check your connection and retry. |
+| The summary couldn't be generated. | Use **Regenerate summary**. If it keeps failing, the AI service may be unavailable. Check **Maintenance**. |
+| Share link copied — expires in 1 hour. | Not an error. Copy a new link if the old one has expired. |
+
+A deleted document cannot be brought back.
+
+## Reports
+
+| Message | What to do |
+| --- | --- |
+| Couldn't run the report. | Try again. If it repeats, report the report name, the format you chose and the time. |
+| The report produced no downloadable file. | The report ran but created no file. Check the area has data for what you asked, try another format, and report it if it repeats. |
+| No reports available | No business area that produces reports is in use yet. |
+
+## Assistant
+
+### "The assistant can't answer right now"
+
+The assistant service is unavailable. Check **Maintenance → Answers, failures and
+cost**, which shows how many assistant answers failed in the last 24 hours. Try again
+later.
+
+### "No matching records found"
+
+Nothing in your records matched. The assistant only answers from your own invoices,
+customers, sites, contracts and documents. Rephrase the question, or check the records
+exist.
+
+## Delivery Challans
+
+| Message | What to do |
+| --- | --- |
+| Please add at least one item. | Add a product before generating. |
+| Failed to generate DC: … | The server refused it. The text after the colon gives the reason. |
+| Failed to delete DC: … | The challan could not be deleted. The text after the colon gives the reason. |
+
+## Settings
+
+| Message | What to do |
+| --- | --- |
+| Password must be at least 8 characters long. | Use a longer password. The server needs 10 by default. See [Password change refused](/docs/troubleshooting/sign-in#password-change-refused). |
+| The new passwords do not match. | Type the same new password in both fields. |
+| Could not enable push notifications. | Allow notifications for the site in your browser settings, then try again. |

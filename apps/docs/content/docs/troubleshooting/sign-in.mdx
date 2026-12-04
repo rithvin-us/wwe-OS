@@ -1,0 +1,86 @@
+---
+title: Sign-in problems
+description: Password sign-in, lockouts, face sign-in and password resets.
+---
+
+## "Incorrect email or password."
+
+The email or password is wrong.
+
+- Check the email address for typos.
+- If the form shows "Caps Lock is on", turn it off and type the password again.
+- Use **Forgot password?** to reset it. Repeated wrong attempts lead to a lockout.
+
+## "Too many attempts. Please wait a few minutes before trying again."
+
+Too many failed sign-ins were made for this email address, so sign-in for it is
+paused. The server's own message is "This account is temporarily locked after too
+many failed attempts."
+
+- **Wait, then try once with the right password.** By default, 5 failed attempts
+  within 15 minutes pause sign-in for that email for 15 minutes.
+- Attempts made while it is paused are refused and do not extend the pause.
+- The pause always ends on its own. A successful sign-in clears the count.
+- If you have set up face sign-in, use the **Face** tab instead. It has its own,
+  separate limit.
+
+## "This account is disabled."
+
+The account has been switched off. Signing in again will not help. It must be
+re-enabled on the server.
+
+## "Backend service unavailable. Please ensure the server is running."
+
+The sign-in page could not reach the server. The badge in the top-right corner
+will usually not say "Systems operational".
+
+- Check your internet connection.
+- Wait a minute and try again. A server that was asleep or restarting needs a moment.
+- If it continues, the problem is on the server. See
+  [When the problem is on the server](/docs/troubleshooting#when-the-problem-is-on-the-server).
+
+## Face sign-in
+
+| Message | What to do |
+| --- | --- |
+| Camera is inactive. Please allow camera permissions to scan. | Allow camera access for this site in your browser, then reload. |
+| Failed to capture face frame. Ensure you are clearly visible. | Face the camera, fully in frame, and try again. |
+| Liveness check failed. Look directly at the camera, in good light, and try again. | Look straight at the camera in good, even light. Do not hold up a photo or screen. |
+| Face not recognized. Ensure you face the camera directly. | Try again facing the camera. If it keeps failing, add another face profile in **Settings → Face sign-in**, for example with glasses. |
+| Too many failed face-login attempts. Wait a few minutes or sign in with your password. | Face sign-in is paused for your network after repeated failures. Use the **Password** tab now. |
+| Network error while verifying your face. Please try again. | Check your connection and try again. |
+
+<Callout type="info">
+  Face sign-in only works after you enrol your face in **Settings → Face sign-in**.
+  With no face profile enrolled, every attempt ends in "Face not recognized".
+</Callout>
+
+## Password reset
+
+### "Too many requests. Please wait a few minutes and try again."
+
+Too many reset requests were sent in a short time. Wait a few minutes, then request
+one link.
+
+### "Couldn't send the reset link. Please try again."
+
+The request failed. Try again. If it keeps failing, email sending may not be working
+on the server.
+
+### The reset email has a token, not a link
+
+That is how the reset email works today. The app does not yet have a page to enter
+the token. Ask the person who runs the servers to finish the reset. If the token is
+used after it has expired, the server answers "Invalid or expired token.", so
+request a new one first.
+
+## Password change refused
+
+The password form in **Settings** accepts 8 characters or more. The server requires
+at least **10** characters by default, so an 8- or 9-character password is refused.
+The server's reason is shown on the form. Choose a longer password.
+
+If the server says "Current password is incorrect.", the current password you typed
+is wrong.
+
+After a successful change you may need to sign in again on other devices.
