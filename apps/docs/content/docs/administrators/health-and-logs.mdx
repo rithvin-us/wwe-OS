@@ -1,0 +1,57 @@
+---
+title: Health checks and logs
+description: Find out what is broken before changing anything.
+---
+
+## The main server
+
+```bash
+curl -s https://<your-api-host>/healthz
+# {"success":true,"data":{"status":"ok"}}
+
+curl -s https://<your-api-host>/readyz
+# {"success":true,"data":{"status":"ready","checks":{"database":"ok","cache":"ok"}}}
+```
+
+| `/readyz` shows | Meaning | Action |
+| --- | --- | --- |
+| `"database":"error"`, HTTP 503 | The database is unreachable | Check `DATABASE_URL` and that the database is running. |
+| `"cache":"error"`, HTTP 503 | Redis is unreachable | Check `REDIS_URL` and Redis. |
+| `"cache":"local"` | No Redis configured; an in-process cache is used | Still ready, but lockouts and rate limits are per process. Run **one** worker until `REDIS_URL` is set. |
+
+`/healthz` only says the process is up. When the server answers but nothing works,
+look at `/readyz`.
+
+The interactive API reference is at `/api/v1/docs/`.
+
+## The other services
+
+```bash
+curl -s http://localhost:9000/health    # face service
+# {"status":"ok","engine":"insightface","model":"buffalo_l","ready":true}
+curl -s http://localhost:9000/version   # shows embedding_dim, important for matching
+
+curl -s http://localhost:9001/health    # telegram bot
+# {"status":"ok","mode":"active","service":"telegram-bot"}
+```
+
+`"ready": false` on the face service means its models are not loaded. The first face
+request retries loading and returns 503 if it still cannot.
+
+## Logs and restarts (Docker)
+
+```bash
+docker ps                                 # what is running
+docker logs --tail 100 bop-backend
+docker logs --tail 100 bop-telegram-bot
+docker restart bop-backend
+docker restart bop-telegram-bot
+```
+
+On a server running the production compose file:
+
+```bash
+docker compose -f infrastructure/docker/compose.prod.yml logs -f backend
+```
+
+Set `LOG_FORMAT=json` for machine-readable logs.

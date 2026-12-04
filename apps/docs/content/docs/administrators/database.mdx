@@ -1,0 +1,36 @@
+---
+title: Database and migrations
+description: Apply schema changes safely.
+---
+
+## Where migrations run
+
+| Where | When migrations run |
+| --- | --- |
+| Docker image | Every start, in `entrypoint.sh`, before the server boots. |
+| Render | Every start, from `gunicorn.conf.py` (only when `RENDER` is set). |
+| Local `pnpm dev` | First, before the three processes start. |
+
+Migrations are **never** run in the build step. If the database is down, the build
+still succeeds and the server still starts; `/readyz` then reports the problem.
+
+## Run them by hand
+
+```bash
+cd platform
+python manage.py showmigrations     # what is applied
+python manage.py migrate            # apply pending ones
+```
+
+Against a remote database, from a machine that can reach it:
+
+```bash
+cd platform && DATABASE_URL='<database-url>' python manage.py migrate
+```
+
+<Callout type="info">
+  A typical sign of a missed migration is an HTTP 500 that mentions a missing column.
+  Run `migrate`, then retry.
+</Callout>
+
+Without `DATABASE_URL` the server uses SQLite, which is fine for tests only.

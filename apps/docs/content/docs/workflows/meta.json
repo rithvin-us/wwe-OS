@@ -1,0 +1,4 @@
+{
+  "title": "Workflows",
+  "pages": ["month-end-payroll", "bulk-invoice-import", "po-to-invoice", "email-intake"]
+}

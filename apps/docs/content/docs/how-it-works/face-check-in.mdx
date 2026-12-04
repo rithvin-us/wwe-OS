@@ -1,0 +1,72 @@
+---
+title: Face check-in, under the hood
+description: Liveness, 1:N matching with a safety margin, and why faces never leave your database.
+---
+
+Face check-in is split into two parts on purpose. A separate **face service** turns
+a photo into numbers. The **main server** keeps the enrolled faces and does the
+matching. The face service stores nothing.
+
+<Mermaid chart={`
+sequenceDiagram
+  participant P as Phone or kiosk
+  participant S as Main server
+  participant F as Face service
+  P->>S: Photo burst + location (optional)
+  S->>F: Frames
+  F-->>S: 512-number face template + liveness result
+  Note over F: Keeps no photos and no gallery
+  S->>S: Compare with every enrolled employee
+  S->>S: Best match must clear threshold AND beat runner-up by a margin
+  alt Matched, live, on site
+    S-->>P: Checked in or out, attendance written
+  else Anything fails
+    S-->>P: Flagged for review, with reasons
+  end
+`} />
+
+## Step by step
+
+1. **Capture.** The camera takes a short burst of frames, not a single photo. If the
+   phone shares its location, that goes too.
+2. **Liveness.** The face service checks the burst for signs of a real person:
+   enough texture in the image (a flat screen or print has little), a natural amount
+   of movement between frames (not frozen, not jumping), and eye-region change that
+   looks like a blink. Frames are about 400 ms apart; up to 4 are used.
+3. **Template.** The face service detects the face (MTCNN) and turns it into a
+   512-number template (ArcFace, `buffalo_l` model by default). It returns the template and the
+   liveness result, and keeps nothing.
+4. **1:N match.** The main server compares the template with every enrolled
+   employee. The best match must reach the threshold (0.36 by default) **and** beat
+   the second-best person by a margin (0.05 by default). A face that sits between two
+   people is rejected rather than given to the wrong one.
+5. **Rules.** A cooldown stops double punches (1 minute by default). If the site
+   location check is on, the location must be inside the site radius (250 m by
+   default).
+6. **Decision.** Only a confident match, a passed liveness check and an on-site
+   location are approved automatically. Anything else is **flagged for review** with
+   the reasons, and is never approved automatically.
+7. **Shift logic.** An approved punch is turned into IN or OUT against the
+   employee's shift and written to the attendance register.
+
+## Privacy by design
+
+- **Enrolled faces never leave the HR database.** The face service holds no gallery
+  and no photos.
+- **No raw image is ever logged.** Only the match confidence is.
+- Templates are numbers, not pictures.
+
+## Built to fail safely
+
+- The server retries a failed call to the face service, then trips a **circuit
+  breaker**. After 5 failures in a row it stops calling for 30 seconds and shows
+  "Face service temporarily unavailable. Please try again." instead of hanging.
+- **Face Check-in Diagnostics** in Maintenance (and `face_doctor` for administrators)
+  catches the one failure that would otherwise be silent: templates made by a
+  different face model than the one now running, which makes nobody match.
+
+## Face sign-in uses stricter rules
+
+Signing in to the app with your face replaces a password, so its threshold is higher
+(0.45 by default), with the same 0.05 margin and a liveness check. Failed attempts are
+limited per network address.

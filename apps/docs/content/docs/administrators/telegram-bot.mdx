@@ -1,0 +1,42 @@
+---
+title: Telegram bot (admin)
+description: Connect the bot to the server and keep it running.
+---
+
+## The credential pair
+
+The server lists allowed service credentials as `name:token` pairs; the bot sends
+only the token half.
+
+| Setting | Where | Example shape |
+| --- | --- | --- |
+| `INGESTION_SERVICE_TOKENS` | Main server | `telegram-bot:<long-random-secret>` |
+| `PLATFORM_SERVICE_TOKEN` | Bot | `<long-random-secret>` (no `telegram-bot:` prefix) |
+| `PLATFORM_API_URL` | Bot | Full URL with `https://`. A bare host name is rejected. |
+
+An entry without a colon is ignored by the server. If the bot replies "Platform
+rejected this bot's credentials", one side of this pair is wrong.
+
+Generate a strong secret:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+## Polling or webhook
+
+- Leave `WEBHOOK_URL` empty and the bot polls Telegram.
+- Set `WEBHOOK_URL` and the bot listens for Telegram on `/telegram` under that URL.
+  It then **refuses to start** unless `WEBHOOK_SECRET` is set too.
+
+## The bot keeps restarting
+
+If logs show `httpx.ConnectError: Connection was reset` at start, the network is
+blocking `api.telegram.org`. Some networks reset these connections. Run the bot on
+another network, or set `HTTP_PROXY` / `HTTPS_PROXY` for it.
+
+## Reading needs the AI key
+
+`GEMINI_API_KEY` must be set on the bot. The main server and the scheduler need it too:
+without it, invoice-import and purchase-order reading fall back to a low-confidence
+placeholder.

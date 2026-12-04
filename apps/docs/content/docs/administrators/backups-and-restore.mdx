@@ -1,0 +1,42 @@
+---
+title: Backups and restore
+description: Take, check and restore database backups.
+---
+
+## What a backup run does
+
+1. Dumps the database with `pg_dump -Fc`.
+2. Checks the dump is readable by `pg_restore`. If not, the run fails.
+3. Uploads it to the backup bucket and confirms the uploaded size.
+4. Deletes local copies older than 14 days (`BACKUP_RETENTION_DAYS`).
+5. Records the run on the **Backups** page, success or failure.
+
+Use the Supabase session pooler or the direct database URL for `BACKUP_DATABASE_URL`.
+The transaction pooler cannot dump.
+
+## Quarterly restore drill
+
+Restore the latest dump into a **scratch** database and compare row counts with the
+live app:
+
+```bash
+docker compose -f infrastructure/docker/compose.prod.yml exec scheduler \
+  /bin/sh -c 'ls -1t /var/backups/wwe-os/*.dump | head -1'
+docker compose -f infrastructure/docker/compose.prod.yml exec scheduler \
+  sh /opt/backups/restore.sh /var/backups/wwe-os/<file>.dump "$SCRATCH_DATABASE_URL"
+```
+
+<Callout type="error">
+  `restore.sh` replaces data. It refuses to write to `DATABASE_URL` unless
+  `RESTORE_INTO_LIVE=yes` is set. Set that only for a real recovery, never for a drill.
+</Callout>
+
+## Roll back a release (self-hosted)
+
+```bash
+IMAGE_TAG=<previous-sha> docker compose -f infrastructure/docker/compose.prod.yml \
+  --env-file infrastructure/docker/.env.prod up -d
+```
+
+Database migrations do not roll back on their own. Check the release for any that
+need it.
