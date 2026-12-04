@@ -10,7 +10,7 @@ from __future__ import annotations
 import contextlib
 import threading
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 _state = threading.local()
@@ -65,7 +65,7 @@ def current_request_id() -> str | None:
 @contextlib.contextmanager
 def tenant_context(tenant: Any) -> Iterator[None]:
     """Temporarily run inside a tenant (tests, background jobs)."""
-    previous = get_context()
+    previous = replace(get_context())
     set_context(tenant=tenant, tenant_id=getattr(tenant, "id", None))
     try:
         yield

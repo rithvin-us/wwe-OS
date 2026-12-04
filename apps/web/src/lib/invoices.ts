@@ -40,6 +40,10 @@ export async function getInvoices(): Promise<Invoice[]> {
   }
 }
 
+export async function getInvoice(id: string): Promise<Invoice> {
+  return djangoFetch<Invoice>(`/api/v1/finance/invoices/${encodeURIComponent(id)}/`);
+}
+
 export async function getNextInvoiceNumber(): Promise<NextInvoiceNumber | null> {
   try {
     return await djangoFetch<NextInvoiceNumber>("/api/v1/finance/invoices/next-number/");

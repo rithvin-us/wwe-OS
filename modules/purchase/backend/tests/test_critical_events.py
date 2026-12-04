@@ -14,7 +14,7 @@ from purchase.backend.events.registry import (
     PURCHASE_BILL_PROCESSED,
     PURCHASE_BILL_UNPAID,
 )
-from purchase.backend.models import BillStatus, PaymentStatus, PurchaseBill
+from purchase.backend.models import ApprovalStatus, BillStatus, PaymentStatus, PurchaseBill
 from purchase.backend.services.purchase_bill import PurchaseBillService
 
 EVENTS = (PURCHASE_BILL_PROCESSED, PURCHASE_BILL_PAID, PURCHASE_BILL_UNPAID, PURCHASE_BILL_DELETED)
@@ -29,6 +29,8 @@ def bill(db, tenant) -> PurchaseBill:
         total_rate="150.00",
         currency="INR",
         status=BillStatus.NEEDS_ATTENTION,
+        approval_status=ApprovalStatus.APPROVED,
+        approved_by_label="Test",
         payment_status="unpaid",
         confidence_score=0.5,
     )

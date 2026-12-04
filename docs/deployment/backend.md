@@ -58,7 +58,9 @@ Deploy `platform/` as a web service:
   answers but nothing works.
 - Environment: `DJANGO_SECRET_KEY` (long random), `DJANGO_DEBUG=0`,
   `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL`, `REDIS_URL`, `SMTP_*`,
-  `CORS_ALLOWED_ORIGINS`, and any JWT/lockout overrides.
+  `CORS_ALLOWED_ORIGINS`, `FIELD_ENCRYPTION_KEY` (Fernet key(s) for sensitive
+  HR fields; see `docs/security/field-encryption-keys.md`), and any
+  JWT/lockout overrides.
 
 With `DJANGO_DEBUG=0` the app enforces HTTPS redirect, HSTS, and secure cookies.
 `python manage.py check --deploy` must report no issues before shipping.

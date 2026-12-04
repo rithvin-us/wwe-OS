@@ -43,12 +43,25 @@ class PayrollService:
         """
         PeriodService().assert_open(tenant=context.current_tenant(), year=year, month=month)
 
+        prev = self.month_summary(year, month)
+        before = {
+            "total_employees": prev["total_employees"],
+            "total_gross": prev["total_gross"],
+            "total_net": prev["total_net"],
+        }
         records = PayrollEngine().generate_payroll(year, month)
+        after = {
+            "total_employees": len(records),
+            "total_gross": round(sum(r.gross_salary for r in records), 2),
+            "total_net": round(sum(r.net_salary for r in records), 2),
+        }
 
         self.audit.record(
             action="hr.payroll.generated",
             module=MODULE,
             object_type="Payroll",
             changes={"period": f"{year}-{month:02d}", "employees": len(records)},
+            before=before,
+            after=after,
         )
         return records

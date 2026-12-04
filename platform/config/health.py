@@ -19,6 +19,8 @@ from rest_framework.decorators import (
 )
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from shared.permissions import PUBLIC_TO_AUTHENTICATED, HasPlatformPermission
+from shared.permissions import required_permissions as set_required_permissions
 
 
 @extend_schema(tags=["health"], responses={200: OpenApiResponse(description="Service is up.")})
@@ -81,8 +83,9 @@ def readiness(_request) -> Response:
         200: OpenApiResponse(description="Deploy identity, effective config, request counts.")
     },
 )
+@set_required_permissions(PUBLIC_TO_AUTHENTICATED)
 @api_view(["GET"])
-@permission_classes([IsAuthenticated])
+@permission_classes([IsAuthenticated, HasPlatformPermission])
 def runtime_status(request) -> Response:
     """What's actually running, right now — for the Maintenance dashboard.
 

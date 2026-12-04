@@ -29,24 +29,32 @@ from identity.services import IdentityService
 from periods.models import BusinessPeriod
 from periods.resolution import DocumentContext, resolve_location
 from periods.services import PeriodService
-from rules.services import RuleOutcome, RulesEngine
+from rules.services import RuleOutcome, RulesEngine, get_purchase_rule_config
 from shared.events import publish
 from shared.exceptions import ConflictError
 from shared.net import is_public_http_url
 from shared.services import BaseService
+from storage.models import StoredFile
 from storage.services import StorageService, safe_filename
 from tenancy.models import Tenant
 from tenancy.services import TenancyService
 
 from purchase.backend.events.registry import (
+    PURCHASE_BILL_APPROVED,
     PURCHASE_BILL_INGESTED,
     PURCHASE_BILL_NEEDS_ATTENTION,
     PURCHASE_BILL_PAID,
     PURCHASE_BILL_PROCESSED,
+    PURCHASE_BILL_REJECTED,
     PURCHASE_BILL_UNPAID,
 )
-from purchase.backend.models import BillStatus, PaymentStatus, PurchaseBill, Vendor
+from purchase.backend.models import ApprovalStatus, BillStatus, PaymentStatus, PurchaseBill, Vendor
+from purchase.backend.services.learning import (
+    hints_for_vendor,
+    update_vendor_profile_from_bill,
+)
 from purchase.backend.services.purchase_ocr import PurchaseOCRService
+from purchase.backend.services.verification import verify_purchase_bill
 
 logger = logging.getLogger(__name__)
 
@@ -343,10 +351,16 @@ class PurchaseBillService(BaseService):
 
                 # Step 3: Run AI OCR extraction or parse raw extraction
                 ocr_service = PurchaseOCRService()
+                vendor_hints = hints_for_vendor(
+                    tenant=tenant,
+                    seller_hint="" if seller_name == "Pending OCR Processing" else seller_name,
+                    gst_number=gst_number,
+                )
                 extracted = ocr_service.parse_raw_or_extract(
                     raw_extraction=raw_extraction or bill.raw_extraction,
                     document_text=document_text,
                     tenant=tenant,
+                    vendor_hints=vendor_hints,
                 )
 
                 # Populate extracted fields
@@ -396,6 +410,12 @@ class PurchaseBillService(BaseService):
 
                 if extracted.get("tax_amount"):
                     bill.tax_amount = Decimal(str(extracted["tax_amount"]))
+                if extracted.get("cgst"):
+                    bill.cgst = Decimal(str(extracted["cgst"]))
+                if extracted.get("sgst"):
+                    bill.sgst = Decimal(str(extracted["sgst"]))
+                if extracted.get("igst"):
+                    bill.igst = Decimal(str(extracted["igst"]))
 
                 if extracted.get("grand_total") and float(extracted["grand_total"]) > 0:
                     bill.total_rate = Decimal(str(extracted["grand_total"]))
@@ -408,8 +428,32 @@ class PurchaseBillService(BaseService):
                 if extracted.get("payment_method"):
                     bill.payment_method = extracted["payment_method"]
 
+                if isinstance(extracted.get("field_regions"), dict):
+                    bill.field_regions = extracted["field_regions"]
+
+                if data.get("due_date"):
+                    bill.due_date = data["due_date"]
+
                 confidence = Decimal(str(extracted.get("confidence_score") or "0.85"))
                 bill.confidence_score = confidence
+
+                content_hash = ""
+                if storage_key:
+                    content_hash = (
+                        StoredFile.objects.filter(key=storage_key)
+                        .values_list("sha256", flat=True)
+                        .first()
+                        or ""
+                    )
+                bill.content_hash = content_hash
+
+                has_hash_dup = False
+                if content_hash:
+                    has_hash_dup = (
+                        PurchaseBill.objects.filter(tenant=tenant, content_hash=content_hash)
+                        .exclude(id=bill.id)
+                        .exists()
+                    )
 
                 # Duplicate detection check (the query stays here — Rules
                 # Engine decides what the *fact* means, it doesn't run the
@@ -426,6 +470,8 @@ class PurchaseBillService(BaseService):
                     )
                     if duplicate_exists:
                         bill.is_duplicate = True
+                if has_hash_dup:
+                    bill.is_duplicate = True
 
                 period_status = None
                 try:
@@ -439,7 +485,7 @@ class PurchaseBillService(BaseService):
                 except Exception:  # noqa: BLE001 - a period lookup hiccup must not block ingestion
                     period_status = None
 
-                # Step 4: only the Rules Engine approves a state transition.
+                # Step 4: Rules Engine + deterministic verification checks.
                 evaluation = RulesEngine().evaluate_purchase_bill(
                     confidence=confidence,
                     seller_name=bill.seller_name,
@@ -447,14 +493,51 @@ class PurchaseBillService(BaseService):
                     is_duplicate=bill.is_duplicate,
                     period_status=period_status,
                 )
-                bill.status = (
-                    BillStatus.PROCESSED
-                    if evaluation.outcome == RuleOutcome.APPROVED
-                    else BillStatus.NEEDS_ATTENTION
+                checks = verify_purchase_bill(
+                    bill,
+                    tenant=tenant,
+                    has_content_hash_duplicate=has_hash_dup,
+                    period_status=period_status,
                 )
-                bill.raw_extraction = {**extracted, "rule_reasons": evaluation.reasons}
+                bill.verification = [c.to_dict() for c in checks]
+                failed_codes = [c.code for c in checks if not c.passed]
+                combined_reasons = list(dict.fromkeys([*evaluation.reasons, *failed_codes]))
+
+                if evaluation.outcome == RuleOutcome.NEEDS_ATTENTION or failed_codes:
+                    bill.status = BillStatus.NEEDS_ATTENTION
+                else:
+                    bill.status = BillStatus.PROCESSED
+
+                bill.raw_extraction = {**extracted, "rule_reasons": combined_reasons}
+
+                # Automatic approval (W2): processed, all checks pass, known vendor, under threshold.
+                rule_cfg = get_purchase_rule_config(tenant)
+                prior_vendor_bills = 0
+                if bill.vendor_id:
+                    prior_vendor_bills = (
+                        PurchaseBill.objects.filter(tenant=tenant, vendor_id=bill.vendor_id)
+                        .exclude(id=bill.id)
+                        .count()
+                    )
+                auto_approved = False
+                if (
+                    bill.status == BillStatus.PROCESSED
+                    and not failed_codes
+                    and rule_cfg.auto_approve_enabled
+                    and prior_vendor_bills >= 1
+                    and bill.total_rate <= rule_cfg.auto_approve_max_amount
+                ):
+                    bill.approval_status = ApprovalStatus.APPROVED
+                    bill.approved_by = None
+                    bill.approved_by_label = "Automatic"
+                    bill.approved_at = timezone.now()
+                    bill.approval_note = (
+                        "Automatically approved: passed all checks for known vendor within limit."
+                    )
+                    auto_approved = True
 
                 bill.save()
+                update_vendor_profile_from_bill(bill, is_ingest=True)
 
                 # Step 5: Platform Events, inside the transaction that saved
                 # the bill so a critical subscriber commits or rolls back with
@@ -467,6 +550,16 @@ class PurchaseBillService(BaseService):
                     publish(PURCHASE_BILL_PROCESSED, instance=bill)
                 else:
                     publish(PURCHASE_BILL_NEEDS_ATTENTION, instance=bill)
+                if auto_approved:
+                    publish(
+                        PURCHASE_BILL_APPROVED,
+                        instance=bill,
+                        actor=None,
+                        changes={
+                            "approval_status": {"from": "pending", "to": "approved"},
+                            "approved_by": {"from": None, "to": "Automatic"},
+                        },
+                    )
 
         except IntegrityError as exc:
             raise ConflictError("This document was already ingested.") from exc
@@ -529,6 +622,8 @@ class PurchaseBillService(BaseService):
 
     def update_bill(self, *, bill: PurchaseBill, actor, data: dict[str, Any]) -> PurchaseBill:
         """Update/correct a Purchase record (e.g. for NEEDS_ATTENTION items)."""
+        from audit.diff import diff, snapshot
+
         self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
         new_date = data.get("purchase_date")
         if isinstance(new_date, str):
@@ -537,6 +632,25 @@ class PurchaseBillService(BaseService):
             # Moving a bill into a locked month is as much a change to that
             # month as editing a bill already filed there.
             self._assert_period_open(tenant=bill.tenant, on=new_date)
+
+        tracked = [
+            "vendor",
+            "seller_name",
+            "invoice_number",
+            "purchase_date",
+            "total_rate",
+            "currency",
+            "gst_number",
+            "tax_amount",
+            "cgst",
+            "sgst",
+            "igst",
+            "status",
+            "payment_method",
+            "items",
+        ]
+        before = snapshot(bill, tracked)
+
         vendor_name = data.pop("vendor_name", None)
         if vendor_name:
             vendor, _ = Vendor.objects.get_or_create(tenant=bill.tenant, name=vendor_name.strip())
@@ -546,51 +660,152 @@ class PurchaseBillService(BaseService):
             if hasattr(bill, field) and val is not None:
                 setattr(bill, field, val)
 
-        bill.status = BillStatus.PROCESSED
+        # Manual review/correction resolves OCR uncertainty; remaining
+        # deterministic checks (math, GSTIN, duplicate, anomaly) still govern status.
+        if float(bill.confidence_score or 0) < float(get_purchase_rule_config(bill.tenant).confidence_threshold):
+            bill.confidence_score = Decimal("1.00")
+
+        checks = verify_purchase_bill(bill, tenant=bill.tenant)
+        bill.verification = [c.to_dict() for c in checks]
+        failed_codes = [c.code for c in checks if not c.passed]
+        bill.status = BillStatus.NEEDS_ATTENTION if failed_codes else BillStatus.PROCESSED
+        after = snapshot(bill, tracked)
+        changes = diff(before, after)
         with transaction.atomic():
             bill.save()
-            publish(PURCHASE_BILL_PROCESSED, instance=bill, actor=actor)
+            update_vendor_profile_from_bill(bill, changes=changes)
+            publish(PURCHASE_BILL_PROCESSED, instance=bill, actor=actor, changes=changes)
         self._index_search(bill)
         return bill
 
-    def mark_paid(self, *, bill: PurchaseBill, actor) -> PurchaseBill:
+    def approve_bill(self, *, bill: PurchaseBill, actor=None, note: str = "") -> PurchaseBill:
+        """Approve a processed bill for payment (W2)."""
+        from audit.diff import diff, snapshot
+
+        if bill.status != BillStatus.PROCESSED:
+            raise ConflictError(
+                "Bills that still need attention must be resolved before approval."
+            )
+        if bill.approval_status == ApprovalStatus.APPROVED:
+            raise ConflictError("Bill is already approved.")
+
+        before = snapshot(bill, ["approval_status", "approved_by_label", "approval_note"])
+        bill.approval_status = ApprovalStatus.APPROVED
+        bill.approved_by = actor if getattr(actor, "pk", None) else None
+        bill.approved_by_label = (
+            getattr(actor, "email", "") or getattr(actor, "username", "") or "Operator"
+            if actor is not None
+            else "Automatic"
+        )
+        bill.approved_at = timezone.now()
+        bill.approval_note = (note or "").strip()
+        after = snapshot(bill, ["approval_status", "approved_by_label", "approval_note"])
+        changes = diff(before, after)
+        with transaction.atomic():
+            bill.save(
+                update_fields=[
+                    "approval_status",
+                    "approved_by",
+                    "approved_by_label",
+                    "approved_at",
+                    "approval_note",
+                    "updated_at",
+                ]
+            )
+            publish(PURCHASE_BILL_APPROVED, instance=bill, actor=actor, changes=changes)
+        return bill
+
+    def reject_bill(self, *, bill: PurchaseBill, actor, note: str = "") -> PurchaseBill:
+        """Reject a bill for payment and flag it for attention (W2)."""
+        from audit.diff import diff, snapshot
+
+        before = snapshot(bill, ["approval_status", "status", "approval_note"])
+        bill.approval_status = ApprovalStatus.REJECTED
+        bill.approved_by = actor if getattr(actor, "pk", None) else None
+        bill.approved_by_label = getattr(actor, "email", "") or getattr(actor, "username", "") or ""
+        bill.approved_at = timezone.now()
+        bill.approval_note = (note or "").strip()
+        bill.status = BillStatus.NEEDS_ATTENTION
+        after = snapshot(bill, ["approval_status", "status", "approval_note"])
+        changes = diff(before, after)
+        with transaction.atomic():
+            bill.save(
+                update_fields=[
+                    "approval_status",
+                    "approved_by",
+                    "approved_by_label",
+                    "approved_at",
+                    "approval_note",
+                    "status",
+                    "updated_at",
+                ]
+            )
+            publish(PURCHASE_BILL_REJECTED, instance=bill, actor=actor, changes=changes)
+        return bill
+
+    def mark_paid(
+        self, *, bill: PurchaseBill, actor, payment_reference: str = ""
+    ) -> PurchaseBill:
+        from audit.diff import diff, snapshot
+
         if bill.payment_status == PaymentStatus.PAID:
             raise ConflictError("Bill is already marked paid.")
+        if (
+            get_purchase_rule_config(bill.tenant).require_approval_for_payment
+            and bill.approval_status != ApprovalStatus.APPROVED
+        ):
+            raise ConflictError("Bill must be approved for payment before marking paid.")
         self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
 
+        before = snapshot(bill, ["payment_status", "paid_at", "payment_reference"])
         bill.payment_status = PaymentStatus.PAID
         bill.paid_at = timezone.now()
+        if payment_reference:
+            bill.payment_reference = payment_reference.strip()
+        after = snapshot(bill, ["payment_status", "paid_at", "payment_reference"])
+        changes = diff(before, after)
         with transaction.atomic():
-            bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
-            publish(PURCHASE_BILL_PAID, instance=bill, actor=actor)
+            bill.save(
+                update_fields=["payment_status", "paid_at", "payment_reference", "updated_at"]
+            )
+            publish(PURCHASE_BILL_PAID, instance=bill, actor=actor, changes=changes)
         return bill
 
     def unmark_paid(self, *, bill: PurchaseBill, actor) -> PurchaseBill:
         """Reverses mark_paid — corrects a mistaken payment confirmation.
         The bill goes back to the unpaid worklist same as it would have if
         it had never been marked paid."""
+        from audit.diff import diff, snapshot
+
         if bill.payment_status == PaymentStatus.UNPAID:
             raise ConflictError("Bill is already unpaid.")
         self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
 
+        before = snapshot(bill, ["payment_status", "paid_at"])
         bill.payment_status = PaymentStatus.UNPAID
         bill.paid_at = None
+        after = snapshot(bill, ["payment_status", "paid_at"])
+        changes = diff(before, after)
         with transaction.atomic():
             bill.save(update_fields=["payment_status", "paid_at", "updated_at"])
-            publish(PURCHASE_BILL_UNPAID, instance=bill, actor=actor)
+            publish(PURCHASE_BILL_UNPAID, instance=bill, actor=actor, changes=changes)
         return bill
 
     def delete_bill(self, *, bill: PurchaseBill, actor) -> None:
         """Delete a purchase bill record and record audit."""
+        from audit.diff import diff, snapshot
+
         from purchase.backend.events.registry import PURCHASE_BILL_DELETED
 
         self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
+        before = snapshot(bill, ["seller_name", "invoice_number", "total_rate", "status", "payment_status"])
+        changes = diff(before, {k: None for k in before})
         # The event is published first because its audit subscriber reads the
         # bill's fields; the shared transaction means a delete that fails also
         # rolls back the audit row, so the log never records a delete that did
         # not happen.
         with transaction.atomic():
-            publish(PURCHASE_BILL_DELETED, instance=bill, actor=actor)
+            publish(PURCHASE_BILL_DELETED, instance=bill, actor=actor, changes=changes)
             bill.delete()
 
     # ------------------------------------------------------------------ #
@@ -637,6 +852,10 @@ class PurchaseBillService(BaseService):
         unresolved = bills.filter(
             Q(payment_status=PaymentStatus.UNPAID) | Q(status=BillStatus.NEEDS_ATTENTION)
         ).order_by("purchase_date")
+        approved_awaiting = unresolved.filter(
+            payment_status=PaymentStatus.UNPAID,
+            approval_status=ApprovalStatus.APPROVED,
+        ).count()
         rows = [
             {
                 "vendor": bill.vendor.name if bill.vendor else bill.seller_name,
@@ -648,6 +867,7 @@ class PurchaseBillService(BaseService):
                     if bill.payment_status == PaymentStatus.UNPAID
                     else "—"
                 ),
+                "approval": bill.get_approval_status_display(),
                 "review": bill.get_status_display(),
             }
             for bill in unresolved
@@ -656,13 +876,17 @@ class PurchaseBillService(BaseService):
             key="purchase-reconciliation",
             title="Purchase reconciliation",
             module="purchase",
-            subtitle="Unpaid bills and bills flagged for review.",
+            subtitle=(
+                f"Unpaid bills and bills flagged for review "
+                f"(Approved, awaiting payment: {approved_awaiting})."
+            ),
             columns=[
                 ReportColumn("vendor", "Vendor"),
                 ReportColumn("invoice", "Invoice #"),
                 ReportColumn("date", "Date", align="right"),
                 ReportColumn("total", "Total", align="right"),
                 ReportColumn("days_outstanding", "Days outstanding", align="right"),
+                ReportColumn("approval", "Approval"),
                 ReportColumn("review", "Review status"),
             ],
             rows=rows,

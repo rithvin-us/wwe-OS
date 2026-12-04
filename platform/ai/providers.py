@@ -13,11 +13,16 @@ platform can show relative spend per module/model, not to do billing.
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
+import os
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import ClassVar
+from pathlib import Path
+from typing import Any, ClassVar
 
 import httpx
 from django.conf import settings
@@ -243,6 +248,135 @@ class MockProvider(AIProvider):
         )
 
 
+FAKE_AI_FIXTURES: dict[str, str] = {}
+
+
+def register_fake_ai_fixture(key: str, payload: dict[str, Any] | str) -> None:
+    """Register a deterministic fake AI response keyed by file SHA-256 or prompt hash."""
+    FAKE_AI_FIXTURES[key] = payload if isinstance(payload, str) else json.dumps(payload)
+
+
+def _load_fake_fixtures_from_env() -> dict[str, str]:
+    path = os.environ.get("AI_FAKE_FIXTURES_PATH", "").strip()
+    if not path:
+        return {}
+    p = Path(path)
+    if not p.is_file():
+        return {}
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    return {
+        str(k): (v if isinstance(v, str) else json.dumps(v))
+        for k, v in raw.items()
+    }
+
+
+def _default_fake_ocr_json(request: AIRequest) -> str:
+    combined = f"{request.system}\n{request.user}".lower()
+    if "purchase" in combined:
+        return json.dumps(
+            {
+                "vendor": "Kaveri Pipes & Fittings",
+                "invoice_number": "KP-2026-019",
+                "invoice_date": "2026-11-15",
+                "gst_number": "33ABCDE1234F1Z7",
+                "items": [
+                    {
+                        "item_name": "HDPE Pipe 110mm",
+                        "quantity": 10,
+                        "unit_price": 100.0,
+                        "tax": 180.0,
+                        "total": 1000.0,
+                    }
+                ],
+                "total_quantity": 10,
+                "tax_amount": 180.0,
+                "cgst": 90.0,
+                "sgst": 90.0,
+                "igst": 0.0,
+                "grand_total": 1180.0,
+                "currency": "INR",
+                "payment_method": "Bank Transfer",
+                "confidence_score": 0.94,
+                "field_regions": {
+                    "vendor": {"page": 1, "x": 0.08, "y": 0.08, "width": 0.45, "height": 0.06},
+                    "invoice_number": {"page": 1, "x": 0.62, "y": 0.12, "width": 0.28, "height": 0.05},
+                    "invoice_date": {"page": 1, "x": 0.62, "y": 0.18, "width": 0.24, "height": 0.05},
+                    "gst_number": {"page": 1, "x": 0.08, "y": 0.16, "width": 0.34, "height": 0.05},
+                    "tax_amount": {"page": 1, "x": 0.66, "y": 0.72, "width": 0.22, "height": 0.05},
+                    "grand_total": {"page": 1, "x": 0.66, "y": 0.79, "width": 0.24, "height": 0.06},
+                },
+            }
+        )
+    if "invoice" in combined:
+        return json.dumps(
+            {
+                "number": "G/M/901/26-27",
+                "invoice_type": "sales",
+                "invoice_date": "2026-11-18",
+                "consignee_name": "Metro Water Works",
+                "consignee_address": "12 Race Course Rd, Coimbatore",
+                "gstin": "33ABCDE1234F1Z7",
+                "is_sez": False,
+                "gst_rate": 18.0,
+                "lines": [
+                    {
+                        "description": "Submersible Pump Assembly",
+                        "hsn": "8413",
+                        "quantity": 1,
+                        "uom": "Nos",
+                        "rate": 5000.0,
+                    }
+                ],
+                "confidence_score": 0.92,
+            }
+        )
+    return f"[fake:{request.model}] {request.user[:200]}"
+
+
+class FakeProvider(AIProvider):
+    """Deterministic test/E2E provider enabled only when `AI_PROVIDER=fake`."""
+
+    name = "fake"
+
+    @property
+    def configured(self) -> bool:
+        return (
+            os.environ.get("AI_PROVIDER", "") or getattr(settings, "AI_PROVIDER", "")
+        ).strip().lower() == "fake"
+
+    def complete(self, request: AIRequest) -> AIResponse:
+        if not self.configured:
+            raise ProviderError("FakeProvider is only enabled when AI_PROVIDER=fake.", retryable=False)
+
+        env_fixtures = _load_fake_fixtures_from_env()
+        text: str | None = None
+        for img in request.images:
+            try:
+                raw_bytes = base64.b64decode(img.data)
+                digest = hashlib.sha256(raw_bytes).hexdigest()
+            except Exception:
+                digest = hashlib.sha256(img.data.encode("utf-8")).hexdigest()
+            text = FAKE_AI_FIXTURES.get(digest) or env_fixtures.get(digest)
+            if text is not None:
+                break
+
+        if text is None:
+            prompt_hash = hashlib.sha256(request.user.encode("utf-8")).hexdigest()
+            text = FAKE_AI_FIXTURES.get(prompt_hash) or env_fixtures.get(prompt_hash)
+
+        if text is None:
+            text = _default_fake_ocr_json(request)
+
+        return AIResponse(
+            text=text,
+            model="fake",
+            provider=self.name,
+            input_tokens=len(request.user.split()),
+            output_tokens=len(text.split()),
+            latency_ms=0,
+        )
+
+
 @dataclass(frozen=True)
 class ModelInfo:
     provider: str
@@ -251,6 +385,7 @@ class ModelInfo:
 
 
 MODELS: dict[str, ModelInfo] = {
+    "fake": ModelInfo("fake", Decimal("0"), Decimal("0")),
     "mock": ModelInfo("mock", Decimal("0"), Decimal("0")),
     "gemini-flash-latest": ModelInfo("gemini", Decimal("0.075"), Decimal("0.30")),
     "gemini-2.5-flash": ModelInfo("gemini", Decimal("0.075"), Decimal("0.30")),
@@ -261,11 +396,16 @@ MODELS: dict[str, ModelInfo] = {
 }
 
 PROVIDERS: dict[str, AIProvider] = {
-    provider.name: provider for provider in (GeminiProvider(), AnthropicProvider(), MockProvider())
+    provider.name: provider
+    for provider in (GeminiProvider(), AnthropicProvider(), MockProvider(), FakeProvider())
 }
 
 
 def resolve(model: str) -> tuple[ModelInfo, AIProvider]:
+    if (
+        os.environ.get("AI_PROVIDER", "") or getattr(settings, "AI_PROVIDER", "")
+    ).strip().lower() == "fake":
+        return MODELS["fake"], PROVIDERS["fake"]
     info = MODELS.get(model)
     if info is None:
         raise ValidationError(detail={"model": [f"Unknown model '{model}'."]})

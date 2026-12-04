@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, Briefcase, CreditCard, ScanFace, CheckCircle2 } from "@bop/icons";
+import { Eye, Briefcase, CreditCard, History, ScanFace, CheckCircle2 } from "@bop/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@bop/ui/components/avatar";
 import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
@@ -13,6 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@bop/ui/components/dialog";
+import { RecordHistory } from "@bop/ui/components/record-history";
 import { SHIFT_NAMES, type Employee } from "@/lib/hr-constants";
 import { EnrollFaceDialog } from "./[id]/enroll-face-dialog";
 
@@ -26,9 +27,16 @@ function getInitials(name: string): string {
 
 export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
   const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<"details" | "history">("details");
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) setActiveTab("details");
+      }}
+    >
       <DialogTrigger asChild>
         <Button size="sm" variant="outline" className="h-7 px-2 text-xs gap-1 cursor-pointer">
           <Eye className="size-3.5 text-muted-foreground" />
@@ -79,65 +87,91 @@ export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
               <Badge variant="outline">Left {employee.date_of_leaving}</Badge>
             )}
           </div>
+          <div className="flex items-center gap-2 pt-2">
+            <Button
+              type="button"
+              size="sm"
+              variant={activeTab === "details" ? "secondary" : "ghost"}
+              onClick={() => setActiveTab("details")}
+            >
+              <Briefcase className="mr-1.5 size-3.5" aria-hidden />
+              Profile
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={activeTab === "history" ? "secondary" : "ghost"}
+              onClick={() => setActiveTab("history")}
+            >
+              <History className="mr-1.5 size-3.5" aria-hidden />
+              History
+            </Button>
+          </div>
         </DialogHeader>
 
-        <div className="space-y-4 py-2 text-sm">
-          {/* Employment Grid */}
-          <div className="rounded-xl border border-border bg-card p-4 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Briefcase className="size-4 text-primary" /> Employment Details
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <DetailBox label="Department" value={employee.department || "Production"} />
-              <DetailBox label="Shift" value={SHIFT_NAMES[employee.shift] ?? employee.shift} />
-              <DetailBox label="Skill Category" value={employee.skill_category || "Skilled"} />
-              <DetailBox label="Location" value={employee.location || "Factory"} />
-              <DetailBox label="Date of Joining" value={employee.date_of_joining} />
-              <DetailBox
-                label="Monthly Salary"
-                value={employee.salary > 0 ? `₹${employee.salary.toLocaleString("en-IN")}` : "—"}
+        {activeTab === "history" ? (
+          <div className="py-2">
+            <RecordHistory objectType="Employee" objectId={employee.id} />
+          </div>
+        ) : (
+          <div className="space-y-4 py-2 text-sm">
+            {/* Employment Grid */}
+            <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Briefcase className="size-4 text-primary" /> Employment Details
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <DetailBox label="Department" value={employee.department || "Production"} />
+                <DetailBox label="Shift" value={SHIFT_NAMES[employee.shift] ?? employee.shift} />
+                <DetailBox label="Skill Category" value={employee.skill_category || "Skilled"} />
+                <DetailBox label="Location" value={employee.location || "Factory"} />
+                <DetailBox label="Date of Joining" value={employee.date_of_joining} />
+                <DetailBox
+                  label="Monthly Salary"
+                  value={employee.salary > 0 ? `₹${employee.salary.toLocaleString("en-IN")}` : "—"}
+                />
+              </div>
+            </div>
+
+            {/* Statutory & Personal Grid */}
+            <div className="rounded-xl border border-border bg-card p-4 space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <CreditCard className="size-4 text-primary" /> Statutory & Banking
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <DetailBox label="PF Number" value={employee.pf_number} />
+                <DetailBox label="UAN" value={employee.uan} />
+                <DetailBox label="ESIC Number" value={employee.esic_number} />
+                <DetailBox label="Bank Account" value={employee.bank_account} />
+                <DetailBox label="IFSC Code" value={employee.ifsc_code} />
+                <DetailBox label="Phone" value={employee.phone} />
+              </div>
+            </div>
+
+            {/* AI Face Recognition Section */}
+            <div className="rounded-xl border border-border bg-card p-4 flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <ScanFace className="size-4 text-primary" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+                    AI Face Recognition Enrollment
+                  </h3>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {employee.enrolled_at
+                    ? `Enrolled on ${new Date(employee.enrolled_at).toLocaleDateString("en-IN")}. Biometric template active.`
+                    : "Not enrolled. Upload reference photo for automated camera check-in."}
+                </p>
+              </div>
+
+              <EnrollFaceDialog
+                employeeId={employee.id}
+                employeeName={employee.employee_name}
+                isEnrolled={Boolean(employee.enrolled_at)}
               />
             </div>
           </div>
-
-          {/* Statutory & Personal Grid */}
-          <div className="rounded-xl border border-border bg-card p-4 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <CreditCard className="size-4 text-primary" /> Statutory & Banking
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <DetailBox label="PF Number" value={employee.pf_number} />
-              <DetailBox label="UAN" value={employee.uan} />
-              <DetailBox label="ESIC Number" value={employee.esic_number} />
-              <DetailBox label="Bank Account" value={employee.bank_account} />
-              <DetailBox label="IFSC Code" value={employee.ifsc_code} />
-              <DetailBox label="Phone" value={employee.phone} />
-            </div>
-          </div>
-
-          {/* AI Face Recognition Section */}
-          <div className="rounded-xl border border-border bg-card p-4 flex items-center justify-between flex-wrap gap-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <ScanFace className="size-4 text-primary" />
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                  AI Face Recognition Enrollment
-                </h3>
-              </div>
-              <p className="text-xs text-muted-foreground mt-1">
-                {employee.enrolled_at
-                  ? `Enrolled on ${new Date(employee.enrolled_at).toLocaleDateString("en-IN")}. Biometric template active.`
-                  : "Not enrolled. Upload reference photo for automated camera check-in."}
-              </p>
-            </div>
-
-            <EnrollFaceDialog
-              employeeId={employee.id}
-              employeeName={employee.employee_name}
-              isEnrolled={Boolean(employee.enrolled_at)}
-            />
-          </div>
-        </div>
+        )}
       </DialogContent>
     </Dialog>
   );

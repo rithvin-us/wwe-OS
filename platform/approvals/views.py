@@ -9,6 +9,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from shared.permissions import PUBLIC_TO_AUTHENTICATED, HasPlatformPermission
 
 from approvals.services import ApprovalService
 
@@ -23,7 +24,8 @@ class DecideSerializer(serializers.Serializer):
 class ApprovalListView(APIView):
     # Each source is permission-gated inside the service; any signed-in user may
     # ask, and only sees the approvals their permissions allow.
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     @extend_schema(
         tags=["approvals"],
@@ -34,7 +36,8 @@ class ApprovalListView(APIView):
 
 
 class ApprovalDecideView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     @extend_schema(
         tags=["approvals"],

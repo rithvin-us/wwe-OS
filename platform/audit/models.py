@@ -35,10 +35,16 @@ class AuditLog(BaseModel):
     user_agent = models.CharField(max_length=512, blank=True)
     changes = models.JSONField(default=dict, blank=True)
     archived = models.BooleanField(default=False, db_index=True)
+    chain_seq = models.BigIntegerField(default=0, db_index=True)
+    prev_hash = models.CharField(max_length=64, blank=True, default="")
+    entry_hash = models.CharField(max_length=64, blank=True, default="", db_index=True)
 
     class Meta(BaseModel.Meta):
         db_table = "audit_log"
-        indexes = [models.Index(fields=["module", "action", "created_at"])]
+        indexes = [
+            models.Index(fields=["module", "action", "created_at"]),
+            models.Index(fields=["tenant", "chain_seq"]),
+        ]
 
     def save(self, *args, **kwargs):
         if not self._state.adding:
@@ -56,3 +62,21 @@ class AuditLog(BaseModel):
     def archive(self) -> None:
         self.archived = True
         self.save(update_fields=["archived", "updated_at"])
+
+
+class AuditChainHead(BaseModel):
+    """Per-tenant hash-chain cursor locked with `select_for_update()` during writes."""
+
+    head_key = models.CharField(max_length=64, unique=True)
+    tenant = models.OneToOneField(
+        "tenancy.Tenant",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="audit_chain_head",
+    )
+    sequence = models.BigIntegerField(default=0)
+    last_hash = models.CharField(max_length=64, blank=True, default="")
+
+    class Meta(BaseModel.Meta):
+        db_table = "audit_chain_head"

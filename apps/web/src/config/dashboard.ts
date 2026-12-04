@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from "@bop/icons";
 import type { AuditLogEntry } from "@/lib/audit";
+import type { ImpactSummary } from "@/lib/impact";
 
 export type KpiFormat = "currency" | "count";
 
@@ -454,4 +455,86 @@ export function formatValue(value: number | null, format: KpiFormat): string {
     }).format(value);
   }
   return new Intl.NumberFormat().format(value);
+}
+
+export interface ImpactTileItem {
+  key: string;
+  label: string;
+  displayValue: string;
+  detail: string;
+  href?: string;
+}
+
+export function buildImpactKpis(impact: ImpactSummary | null): ImpactTileItem[] {
+  if (!impact) {
+    return [
+      {
+        key: "impact-docs",
+        label: "Documents processed",
+        displayValue: "—",
+        detail: "Impact metrics unavailable right now",
+      },
+      {
+        key: "impact-touchless",
+        label: "Touchless rate",
+        displayValue: "—",
+        detail: "Purchase & invoice intake",
+      },
+      {
+        key: "impact-duplicates",
+        label: "Duplicates caught",
+        displayValue: "—",
+        detail: "Content hash & invoice check",
+      },
+      {
+        key: "impact-time-saved",
+        label: "Estimated time saved",
+        displayValue: "—",
+        detail: "Set a baseline to see time saved",
+        href: "/settings",
+      },
+    ];
+  }
+
+  return [
+    {
+      key: "impact-docs",
+      label: "Documents processed",
+      displayValue: new Intl.NumberFormat().format(impact.documents_processed),
+      detail: `${impact.automated_runs} automated run(s) · ${impact.window_days}d`,
+      href: "/reports",
+    },
+    {
+      key: "impact-touchless",
+      label: "Touchless rate",
+      displayValue: impact.touchless_rate_pct !== null ? `${impact.touchless_rate_pct}%` : "—",
+      detail:
+        impact.median_processing_seconds !== null
+          ? `Median ${impact.median_processing_seconds} s end-to-end`
+          : "No timed documents yet",
+      href: "/purchase",
+    },
+    {
+      key: "impact-duplicates",
+      label: "Duplicates caught",
+      displayValue: new Intl.NumberFormat().format(impact.duplicates_caught),
+      detail:
+        impact.attendance_auto_pct !== null
+          ? `Attendance ${impact.attendance_auto_pct}% auto`
+          : "Hash & invoice-number guards",
+      href: "/purchase",
+    },
+    {
+      key: "impact-time-saved",
+      label: "Estimated time saved",
+      displayValue:
+        impact.has_baseline && impact.time_saved_minutes !== null
+          ? `${impact.time_saved_minutes.toFixed(1)} min`
+          : "Not set",
+      detail: impact.has_baseline
+        ? `Compared against Settings baseline`
+        : "Set a baseline to see time saved",
+      href: "/settings",
+    },
+  ];
 }

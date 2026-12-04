@@ -46,7 +46,11 @@ function PaymentCell({ bill }: { bill: PurchaseBill }) {
   const isPaid = bill.payment_status === "paid";
   return (
     <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-      <PaymentAction billId={bill.id} isPaid={isPaid} />
+      <PaymentAction
+        billId={bill.id}
+        isPaid={isPaid}
+        isApproved={bill.approval_status !== "pending" && bill.approval_status !== "rejected"}
+      />
     </div>
   );
 }

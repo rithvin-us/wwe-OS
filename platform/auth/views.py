@@ -10,6 +10,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from shared import context
+from shared.permissions import PUBLIC_TO_AUTHENTICATED, HasPlatformPermission
 from users.serializers import UserSerializer
 
 from auth.serializers import (
@@ -80,7 +81,8 @@ class LoginView(APIView):
     responses={200: OpenApiResponse(description="Signed out.")},
 )
 class LogoutView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     def post(self, request: Request) -> Response:
         data = LogoutSerializer(data=request.data)
@@ -95,7 +97,8 @@ class LogoutView(APIView):
     responses={200: OpenApiResponse(description="Signed out on all devices.")},
 )
 class LogoutEverywhereView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     def post(self, request: Request) -> Response:
         revoked = AuthService().logout_everywhere(request.user)
@@ -156,7 +159,8 @@ class EmailVerifyView(APIView):
     responses={200: OpenApiResponse(description="Password changed.")},
 )
 class ChangePasswordView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     def post(self, request: Request) -> Response:
         data = ChangePasswordSerializer(data=request.data)
@@ -172,7 +176,8 @@ class ChangePasswordView(APIView):
     },
 )
 class MeView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     def get(self, request: Request) -> Response:
         from roles.services import RoleService
@@ -192,7 +197,8 @@ class MeView(APIView):
 class FaceStatusView(APIView):
     """GET /api/v1/auth/face/ — list enrolled face profiles for the current user."""
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
 
     def get(self, request: Request) -> Response:
         credentials = AuthService().face_status(user=request.user)
@@ -218,7 +224,8 @@ class FaceStatusView(APIView):
 class FaceEnrollView(APIView):
     """POST/DELETE /api/v1/auth/face/enroll/ — register or remove face templates for the caller."""
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
     parser_classes = [MultiPartParser, FormParser]
     throttle_classes = [FaceEnrollRateThrottle]
     throttle_scope = "face_enroll"

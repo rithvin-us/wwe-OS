@@ -29,6 +29,7 @@ class FinanceConfig(AppConfig):
         post_migrate.connect(_sync_permissions, sender=self)
 
         # In-memory registrations (safe at import; no DB access).
+        from finance.backend.approvals import register_approvals
         from finance.backend.deadlines import register_deadlines
         from finance.backend.demo_reset import register_demo_reset
         from finance.backend.document_types import register_document_types
@@ -42,6 +43,7 @@ class FinanceConfig(AppConfig):
         register_demo_reset()
         register_search()
         register_deadlines()
+        register_approvals()
         register_pipelines()
         ledger_subscribers.register()
 

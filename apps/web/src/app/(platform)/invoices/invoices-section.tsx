@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import {
   CheckCircle2,
   Clock,
@@ -187,7 +188,9 @@ export function InvoicesSection({
                     }
                   >
                     <td className="p-3 font-mono font-medium text-foreground">
-                      {invoice.number}
+                      <Link href={`/invoices/${invoice.id}`} className="hover:underline">
+                        {invoice.number}
+                      </Link>
                       {invoice.revision > 1 ? (
                         <span className="block text-xs font-normal text-muted-foreground">
                           Revision {invoice.revision}

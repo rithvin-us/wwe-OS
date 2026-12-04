@@ -10,6 +10,8 @@ internals directly.
 PURCHASE_BILL_INGESTED = "purchase.bill.ingested"
 PURCHASE_BILL_PROCESSED = "purchase.bill.processed"
 PURCHASE_BILL_NEEDS_ATTENTION = "purchase.bill.needs_attention"
+PURCHASE_BILL_APPROVED = "purchase.bill.approved"
+PURCHASE_BILL_REJECTED = "purchase.bill.rejected"
 PURCHASE_BILL_PAID = "purchase.bill.paid"
 PURCHASE_BILL_UNPAID = "purchase.bill.unpaid"
 PURCHASE_BILL_DELETED = "purchase.bill.deleted"

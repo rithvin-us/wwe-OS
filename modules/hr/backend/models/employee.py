@@ -19,6 +19,7 @@ from __future__ import annotations
 from datetime import date
 
 from django.db import models
+from shared.crypto import EncryptedCharField, EncryptedFloatField, EncryptedTextField
 from shared.models import TenantOwnedModel
 
 
@@ -57,17 +58,17 @@ class Employee(TenantOwnedModel):
     # engine's verified arithmetic (math.ceil on PF/ESI, round(x, 2) on every
     # component) is float arithmetic; switching to Decimal would silently move
     # paise and break the ported parity tests. See hr-migration.md § 3.
-    salary = models.FloatField(default=0.0)
+    salary = EncryptedFloatField(default=0.0)
 
     # Statutory identifiers. Blank (not null) so the engine's truthiness
     # checks — `if employee.pf_number or employee.uan` — behave identically.
-    pf_number = models.CharField(max_length=50, blank=True)
-    uan = models.CharField(max_length=20, blank=True)
-    esic_number = models.CharField(max_length=20, blank=True)
+    pf_number = EncryptedCharField(max_length=50, blank=True)
+    uan = EncryptedCharField(max_length=20, blank=True)
+    esic_number = EncryptedCharField(max_length=20, blank=True)
 
     bank_name = models.CharField(max_length=100, blank=True)
-    bank_account = models.CharField(max_length=30, blank=True)
-    ifsc_code = models.CharField(max_length=15, blank=True)
+    bank_account = EncryptedCharField(max_length=30, blank=True)
+    ifsc_code = EncryptedCharField(max_length=15, blank=True)
 
     status = models.CharField(
         max_length=20, choices=EmployeeStatus.choices, default=EmployeeStatus.ACTIVE
@@ -85,7 +86,7 @@ class Employee(TenantOwnedModel):
     # face template produced by hr.backend.services.face_recognition; it stays
     # blank until an operator enrols the employee. The raw reference image is
     # never stored.
-    face_embedding = models.TextField(blank=True)
+    face_embedding = EncryptedTextField(blank=True)
     enrolled_at = models.DateTimeField(null=True, blank=True)
 
     class Meta(TenantOwnedModel.Meta):

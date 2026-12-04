@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 from periods.services import PeriodService
 
-from purchase.backend.models import BillStatus, PurchaseBill
+from purchase.backend.models import ApprovalStatus, BillStatus, PurchaseBill
 
 BASE = "/api/v1/purchase/bills"
 
@@ -21,6 +21,8 @@ def july_bill(db, tenant) -> PurchaseBill:
         currency="INR",
         document_url="https://storage.internal/a.pdf",
         status=BillStatus.PROCESSED,
+        approval_status=ApprovalStatus.APPROVED,
+        approved_by_label="Test",
         payment_status="unpaid",
         confidence_score=0.95,
     )

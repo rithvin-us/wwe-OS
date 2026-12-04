@@ -19,6 +19,7 @@ from __future__ import annotations
 import calendar
 from datetime import date
 
+from audit.diff import snapshot
 from audit.services import AuditService
 from django.db import transaction
 from shared import context
@@ -102,16 +103,20 @@ class EmployeeService:
 
     @transaction.atomic
     def update(self, employee: Employee, data: dict) -> Employee:
+        tracked = list(data.keys())
+        before = snapshot(employee, tracked)
         for key, value in data.items():
             setattr(employee, key, value)
         employee.save()
+        after = snapshot(employee, tracked)
 
         self.audit.record(
             action="hr.employee.updated",
             module=MODULE,
             object_type="Employee",
             object_id=str(employee.pk),
-            changes=dict(data),
+            before=before,
+            after=after,
         )
         self._index(employee)
         return employee
@@ -122,9 +127,11 @@ class EmployeeService:
         if date_of_leaving < employee.date_of_joining:
             raise ValidationError("Date of leaving cannot be before date of joining.")
 
+        before = snapshot(employee, ["status", "date_of_leaving"])
         employee.status = EmployeeStatus.LEFT
         employee.date_of_leaving = date_of_leaving
         employee.save(update_fields=["status", "date_of_leaving", "updated_at"])
+        after = snapshot(employee, ["status", "date_of_leaving"])
 
         self._fill_post_leaving(employee, date_of_leaving)
         self._run_checklist(employee, "offboarding", anchor_date=date_of_leaving)
@@ -134,7 +141,8 @@ class EmployeeService:
             module=MODULE,
             object_type="Employee",
             object_id=str(employee.pk),
-            changes={"date_of_leaving": str(date_of_leaving)},
+            before=before,
+            after=after,
         )
         self._index(employee)
         return employee

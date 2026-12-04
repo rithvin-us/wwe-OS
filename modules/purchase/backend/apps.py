@@ -32,7 +32,9 @@ class PurchaseConfig(AppConfig):
         post_migrate.connect(_sync_permissions, sender=self)
 
         # In-memory registrations (safe at import; no DB access).
+        from purchase.backend.approvals import register_approvals
         from purchase.backend.collectible import register_collectible
+        from purchase.backend.deadlines import register_deadlines
         from purchase.backend.document_types import register_document_types
         from purchase.backend.ingest_port import register_ingest_port
         from purchase.backend.metadata_provider import register_metadata_provider_for_purchase
@@ -45,6 +47,8 @@ class PurchaseConfig(AppConfig):
         register_document_types()
         register_metadata_provider_for_purchase()
         register_ingest_port()
+        register_approvals()
+        register_deadlines()
 
         # Subscribe to this module's own events. Modules may import platform
         # capabilities (audit, notifications) — never the reverse, and never

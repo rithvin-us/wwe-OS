@@ -7,6 +7,7 @@ exactly for the ingested fields; everything else supports the review queue.
 
 from __future__ import annotations
 
+from django.conf import settings
 from django.db import models
 from shared.models import TenantOwnedModel
 
@@ -25,6 +26,12 @@ class BillStatus(models.TextChoices):
 class PaymentStatus(models.TextChoices):
     UNPAID = "unpaid", "Unpaid"
     PAID = "paid", "Paid"
+
+
+class ApprovalStatus(models.TextChoices):
+    PENDING = "pending", "Pending approval"
+    APPROVED = "approved", "Approved"
+    REJECTED = "rejected", "Rejected"
 
 
 class PurchaseBill(TenantOwnedModel):
@@ -96,6 +103,37 @@ class PurchaseBill(TenantOwnedModel):
         max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.UNPAID, db_index=True
     )
     paid_at = models.DateTimeField(null=True, blank=True)
+    due_date = models.DateField(null=True, blank=True, db_index=True)
+    payment_reference = models.CharField(max_length=120, blank=True, default="")
+
+    # --- Verification, source grounding & approval ---
+    content_hash = models.CharField(max_length=64, blank=True, default="", db_index=True)
+    verification = models.JSONField(
+        default=list,
+        blank=True,
+        help_text="List of deterministic verification checks [{code, passed, message, field}].",
+    )
+    field_regions = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text="Normalized bounding boxes / page regions per extracted field.",
+    )
+    approval_status = models.CharField(
+        max_length=20,
+        choices=ApprovalStatus.choices,
+        default=ApprovalStatus.PENDING,
+        db_index=True,
+    )
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="approved_purchase_bills",
+    )
+    approved_by_label = models.CharField(max_length=120, blank=True, default="")
+    approved_at = models.DateTimeField(null=True, blank=True)
+    approval_note = models.TextField(blank=True, default="")
 
     class Meta(TenantOwnedModel.Meta):
         db_table = "purchase_bill"

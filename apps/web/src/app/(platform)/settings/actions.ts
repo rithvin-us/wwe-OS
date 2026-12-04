@@ -55,6 +55,25 @@ export async function saveCompanyAction(
   }
 }
 
+export async function updateImpactBaselineAction(input: {
+  bill_minutes: number | null;
+  invoice_minutes: number | null;
+  attendance_minutes: number | null;
+  payroll_minutes: number | null;
+}): Promise<ActionResult> {
+  try {
+    await djangoFetch("/api/v1/impact/baseline/", {
+      method: "PATCH",
+      body: JSON.stringify(input),
+    });
+    revalidatePath("/settings");
+    revalidatePath("/");
+    return { ok: true, message: "Manual time baseline saved." };
+  } catch (error) {
+    return { ok: false, message: message(error) };
+  }
+}
+
 export async function changePasswordAction(input: {
   current_password: string;
   new_password: string;

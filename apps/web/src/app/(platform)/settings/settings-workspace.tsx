@@ -12,15 +12,18 @@ import { PasswordForm } from "@/app/(platform)/settings/password-form";
 import { ProfileForm } from "@/app/(platform)/settings/profile-form";
 import { FaceEnrollmentCard } from "@/app/(platform)/settings/face-enrollment-card";
 import { EmailIngestionCard } from "@/app/(platform)/settings/email-ingestion-card";
+import { ImpactBaselineCard } from "@/app/(platform)/settings/impact-baseline-card";
 import { PushNotificationsCard } from "@/app/(platform)/settings/push-notifications-card";
+import type { ImpactBaseline } from "@/lib/impact";
 import type { CompanyBasics, CompanyProfile, MyProfile } from "@/lib/settings";
 
 interface SettingsWorkspaceProps {
   profile: MyProfile;
   company: { basics: CompanyBasics; profile: CompanyProfile } | null;
+  impactBaseline: ImpactBaseline | null;
 }
 
-export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) {
+export function SettingsWorkspace({ profile, company, impactBaseline }: SettingsWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<
     "profile" | "face_id" | "email_ingest" | "company" | "security"
   >("profile");
@@ -134,23 +137,27 @@ export function SettingsWorkspace({ profile, company }: SettingsWorkspaceProps) 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
+            className="space-y-4"
           >
             {company ? (
-              <Card>
-                <CardHeader className="border-b border-border/40 pb-4">
-                  <CardTitle className="text-base font-semibold flex items-center gap-2">
-                    <Building2 className="h-4 w-4 text-primary" />
-                    Company & Tenant Profile
-                  </CardTitle>
-                  <CardDescription>
-                    Official organization details used across purchase orders, documents, invoices,
-                    and reports.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-6">
-                  <CompanyForm basics={company.basics} profile={company.profile} />
-                </CardContent>
-              </Card>
+              <>
+                <Card>
+                  <CardHeader className="border-b border-border/40 pb-4">
+                    <CardTitle className="text-base font-semibold flex items-center gap-2">
+                      <Building2 className="h-4 w-4 text-primary" />
+                      Company & Tenant Profile
+                    </CardTitle>
+                    <CardDescription>
+                      Official organization details used across purchase orders, documents,
+                      invoices, and reports.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-6">
+                    <CompanyForm basics={company.basics} profile={company.profile} />
+                  </CardContent>
+                </Card>
+                <ImpactBaselineCard baseline={impactBaseline} />
+              </>
             ) : (
               <div className="p-8 rounded-2xl border border-dashed border-border text-center text-xs text-muted-foreground">
                 You do not have administrative permission to modify company profile details.

@@ -107,7 +107,7 @@ class EmployeeViewSet(BaseModelViewSet):
         write = EmployeeWriteSerializer(data=request.data)
         write.is_valid(raise_exception=True)
         employee = EmployeeService().create(write.validated_data)
-        return Response(EmployeeSerializer(employee).data, status=status.HTTP_201_CREATED)
+        return Response(self.get_serializer(employee).data, status=status.HTTP_201_CREATED)
 
     def update(self, request: Request, *args, **kwargs) -> Response:
         employee = self.get_object()
@@ -116,7 +116,7 @@ class EmployeeViewSet(BaseModelViewSet):
         )
         write.is_valid(raise_exception=True)
         employee = EmployeeService().update(employee, write.validated_data)
-        return Response(EmployeeSerializer(employee).data)
+        return Response(self.get_serializer(employee).data)
 
     def destroy(self, request: Request, *args, **kwargs) -> Response:
         """Offboard rather than delete. `date_of_leaving` is required."""
@@ -124,7 +124,7 @@ class EmployeeViewSet(BaseModelViewSet):
         payload = OffboardEmployeeSerializer(data=request.query_params or request.data)
         payload.is_valid(raise_exception=True)
         employee = EmployeeService().offboard(employee, payload.validated_data["date_of_leaving"])
-        return Response(EmployeeSerializer(employee).data)
+        return Response(self.get_serializer(employee).data)
 
     @extend_schema(
         request=EnrollFaceSerializer,
@@ -163,7 +163,7 @@ class EmployeeViewSet(BaseModelViewSet):
     def revoke_enrollment(self, request: Request, pk=None) -> Response:
         """Remove the stored face template, disabling photo check-in for them."""
         employee = EnrollmentService().revoke(employee=self.get_object())
-        return Response(EmployeeSerializer(employee).data)
+        return Response(self.get_serializer(employee).data)
 
     @action(detail=False, methods=["post"], url_path="reset-all-biometrics")
     def reset_all_biometrics(self, request: Request) -> Response:

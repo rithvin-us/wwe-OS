@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.request import Request
 from rest_framework.response import Response
 from shared.exceptions import NotFoundError
+from shared.permissions import PUBLIC_TO_AUTHENTICATED
 from shared.views import BaseModelViewSet
 from tenancy.services import TenancyService
 from users.models import User
@@ -29,7 +30,7 @@ class NotificationViewSet(BaseModelViewSet):
     search_fields = ("title", "body", "category")
     ordering_fields = ("created_at", "priority")
     filterset_fields = ("status", "category", "priority", "channel")
-    required_permissions = {"create": "notifications.send"}
+    required_permissions = {"create": "notifications.send", "default": PUBLIC_TO_AUTHENTICATED}
 
     def get_queryset(self):
         # Users only ever see their own notifications.

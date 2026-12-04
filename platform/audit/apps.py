@@ -10,7 +10,9 @@ class AuditConfig(AppConfig):
         # Subscribe the audit recorder to every audited platform event.
         from shared.events import subscribe
 
+        from audit.reports import register_reports
         from audit.services import AUDITED_EVENTS, _on_event
 
         for event in AUDITED_EVENTS:
             subscribe(event, _on_event)
+        register_reports()

@@ -46,3 +46,32 @@ def test_superuser_bypasses_permission_checks(make_user, tenant, auth_client):
     )
     # No roles assigned, but superuser sees everything.
     assert auth_client(admin).get("/api/v1/users/").status_code == 200
+
+
+def test_object_scope_hook_enforced_by_has_platform_permission(make_user, tenant, grant, owner_role):
+    from rest_framework.test import APIRequestFactory
+    from shared.permissions import HasPlatformPermission
+
+    alice = make_user(email="alice@acme.test", username="alice", tenant=tenant)
+    bob = make_user(email="bob@acme.test", username="bob", tenant=tenant)
+    grant(alice, owner_role)
+    grant(bob, owner_role)
+
+    class ScopedView:
+        required_permissions = "users.read"
+
+        def object_scope(self, user, obj):
+            return obj.get("owner_id") == user.id
+
+    perm = HasPlatformPermission()
+    req_alice = APIRequestFactory().get("/")
+    req_alice.user = alice
+    assert perm.has_object_permission(req_alice, ScopedView(), {"owner_id": alice.id}) is True
+    assert perm.has_object_permission(req_alice, ScopedView(), {"owner_id": bob.id}) is False
+
+    admin = make_user(
+        email="su@acme.test", username="su", tenant=tenant, is_superuser=True
+    )
+    req_admin = APIRequestFactory().get("/")
+    req_admin.user = admin
+    assert perm.has_object_permission(req_admin, ScopedView(), {"owner_id": bob.id}) is True

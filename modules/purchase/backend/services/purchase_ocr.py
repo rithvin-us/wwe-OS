@@ -38,6 +38,8 @@ The JSON object must contain EXACTLY the following keys:
 - "currency": String. 3-letter ISO code (e.g. INR, USD, EUR). Default "INR".
 - "payment_method": String. E.g. "Credit Card", "Bank Transfer", "Cash", "UPI".
 - "confidence_score": Number between 0.00 and 1.00 for confidence level.
+- "field_confidence": Optional Object mapping key fields ("vendor", "invoice_number", "invoice_date", "gst_number", "grand_total") to confidence numbers 0.00-1.00.
+- "field_regions": Optional Object mapping key fields ("vendor", "invoice_number", "invoice_date", "gst_number", "tax_amount", "grand_total") to normalized bounding boxes {"page": 1, "x": 0.0-1.0, "y": 0.0-1.0, "width": 0.0-1.0, "height": 0.0-1.0}.
 """
 
 
@@ -89,6 +91,7 @@ class PurchaseOCRService:
         mime_type: str = "image/jpeg",
         tenant=None,
         document_text: str = "",
+        vendor_hints: str = "",
     ) -> dict[str, Any]:
         """Extract structured purchase fields straight from a page image.
 
@@ -100,6 +103,8 @@ class PurchaseOCRService:
         """
         ai_service = AIService()
         parts = ["Extract structured purchase invoice data from this document image."]
+        if vendor_hints.strip():
+            parts.append(vendor_hints.strip())
         if document_text.strip():
             parts.append(
                 "A separate OCR pass produced the transcript below. Treat it as a hint "
@@ -125,13 +130,20 @@ class PurchaseOCRService:
         except Exception as exc:
             logger.warning("Purchase OCR vision call failed or unparseable: %s", exc)
             if document_text.strip():
-                return self.extract_from_text(document_text, tenant=tenant)
+                return self.extract_from_text(
+                    document_text, tenant=tenant, vendor_hints=vendor_hints
+                )
             return self._fallback_extraction()
 
-    def extract_from_text(self, document_text: str, tenant=None) -> dict[str, Any]:
+    def extract_from_text(
+        self, document_text: str, tenant=None, *, vendor_hints: str = ""
+    ) -> dict[str, Any]:
         """Call AI Gateway to extract structured purchase fields from text."""
         ai_service = AIService()
-        user_prompt = f"Extract structured purchase invoice data from text:\n\n{document_text}"
+        parts = [f"Extract structured purchase invoice data from text:\n\n{document_text}"]
+        if vendor_hints.strip():
+            parts.append(vendor_hints.strip())
+        user_prompt = "\n\n".join(parts)
 
         try:
             result = ai_service.generate(
@@ -150,11 +162,18 @@ class PurchaseOCRService:
             return self._fallback_extraction()
 
     def parse_raw_or_extract(
-        self, raw_extraction: dict | None, document_text: str = "", tenant=None
+        self,
+        raw_extraction: dict | None,
+        document_text: str = "",
+        tenant=None,
+        *,
+        vendor_hints: str = "",
     ) -> dict[str, Any]:
         """Helper to process raw extraction or run gateway OCR extraction."""
         if document_text:
-            return self.extract_from_text(document_text, tenant=tenant)
+            return self.extract_from_text(
+                document_text, tenant=tenant, vendor_hints=vendor_hints
+            )
 
         if raw_extraction:
             # Normalize existing extraction if already passed by ingestion channel
@@ -181,10 +200,19 @@ class PurchaseOCRService:
                 "items": raw_extraction.get("items") or [],
                 "total_quantity": float(raw_extraction.get("total_quantity") or 0.0),
                 "tax_amount": float(raw_extraction.get("tax_amount") or 0.0),
+                "cgst": float(raw_extraction.get("cgst") or 0.0),
+                "sgst": float(raw_extraction.get("sgst") or 0.0),
+                "igst": float(raw_extraction.get("igst") or 0.0),
                 "grand_total": str(grand_total),
                 "currency": (raw_extraction.get("currency") or "INR").upper(),
                 "payment_method": raw_extraction.get("payment_method") or "Unspecified",
                 "confidence_score": confidence,
+                "field_confidence": raw_extraction.get("field_confidence")
+                if isinstance(raw_extraction.get("field_confidence"), dict)
+                else {},
+                "field_regions": raw_extraction.get("field_regions")
+                if isinstance(raw_extraction.get("field_regions"), dict)
+                else {},
             }
 
         return self._fallback_extraction()
@@ -219,10 +247,19 @@ class PurchaseOCRService:
                 "items": data.get("items") if isinstance(data.get("items"), list) else [],
                 "total_quantity": float(data.get("total_quantity") or 0.0),
                 "tax_amount": float(data.get("tax_amount") or 0.0),
+                "cgst": float(data.get("cgst") or 0.0),
+                "sgst": float(data.get("sgst") or 0.0),
+                "igst": float(data.get("igst") or 0.0),
                 "grand_total": str(data.get("grand_total") or "0.00"),
                 "currency": str(data.get("currency") or "INR").upper()[:3],
                 "payment_method": str(data.get("payment_method") or "Unspecified"),
                 "confidence_score": confidence,
+                "field_confidence": data.get("field_confidence")
+                if isinstance(data.get("field_confidence"), dict)
+                else {},
+                "field_regions": data.get("field_regions")
+                if isinstance(data.get("field_regions"), dict)
+                else {},
             }
         except json.JSONDecodeError as err:
             logger.warning("OCR JSON decode error: %s. Raw: %s", err, raw_text[:200])

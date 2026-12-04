@@ -67,3 +67,13 @@ test("a refresh token presented as the access token is refused", async ({ reques
   expect(response.status()).toBe(307);
   expect(response.headers().location).toContain("/login?next=%2Fpurchase");
 });
+
+test("public pages fit mobile viewport with no horizontal overflow", async ({ page }) => {
+  for (const path of ["/login", "/privacy"]) {
+    await page.goto(path);
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(hasOverflow, `Horizontal overflow on ${path}`).toBe(false);
+  }
+});

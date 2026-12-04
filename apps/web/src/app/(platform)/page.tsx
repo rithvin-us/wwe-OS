@@ -5,6 +5,7 @@ import {
   CircleDollarSign,
   History,
   ShoppingCart,
+  Sparkles,
 } from "@bop/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,6 +25,7 @@ import { PullToRefresh } from "@/components/pull-to-refresh";
 import {
   type AttendanceTrendPoint,
   attendanceTrend,
+  buildImpactKpis,
   buildKpis,
   categoryBreakdown,
   currentPeriod,
@@ -46,6 +48,7 @@ import {
 import { activityLabel, getTodayActivity } from "@/lib/audit";
 import { getContracts } from "@/lib/contracts";
 import { getAttendanceTrends } from "@/lib/hr";
+import { getImpactInsight, getImpactSummary } from "@/lib/impact";
 import { getInvoiceStats } from "@/lib/invoices";
 import { getPurchaseBillStats, getPurchaseInsights, getRecentTelegramBills } from "@/lib/purchase";
 
@@ -182,6 +185,8 @@ export default async function DashboardPage({
     telegramCount,
     contractsExpiringCount,
     activityEntries,
+    impactSummary,
+    impactInsight,
   ] = await Promise.all([
     loadPurchaseStats(),
     getPurchaseInsights(),
@@ -190,6 +195,8 @@ export default async function DashboardPage({
     loadTelegramCount(),
     loadContractsExpiringCount(),
     getTodayActivity(6),
+    getImpactSummary(30),
+    getImpactInsight(30),
   ]);
 
   const financials: LiveFinancials = {
@@ -221,6 +228,7 @@ export default async function DashboardPage({
 
   const dataAsOf = new Date().toISOString();
   const kpis = buildKpis(purchaseStats, financials, lastMonth);
+  const impactKpis = buildImpactKpis(impactSummary);
   const alerts = operationalAlerts(purchaseStats, contractsExpiringCount);
   const activity = recentActivity(activityEntries, activityLabel);
 
@@ -335,6 +343,63 @@ export default async function DashboardPage({
               <SummaryRows rows={procurementSummary(purchaseStats, telegramCount)} />
             </SectionCard>
           </div>
+        </section>
+
+        {/* Impact */}
+        <section aria-labelledby="impact-heading" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <h2 id="impact-heading" className="text-lg font-medium text-foreground">
+                Impact
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                Measured automation throughput and correction rates across the last 30 days.
+              </p>
+            </div>
+            <Link
+              href="/reports"
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
+              Operations impact report
+              <ChevronRight aria-hidden className="size-3.5" />
+            </Link>
+          </div>
+
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
+            <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+              {impactKpis.map((item) => {
+                const body = (
+                  <>
+                    <span className="text-xs font-medium text-muted-foreground">{item.label}</span>
+                    <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                      {item.displayValue}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{item.detail}</span>
+                  </>
+                );
+                return item.href ? (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="flex flex-col justify-between gap-1.5 px-4 py-3.5 transition-colors hover:bg-accent/60"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={item.key} className="flex flex-col justify-between gap-1.5 px-4 py-3.5">
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {impactInsight ? (
+            <div className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm text-foreground">
+              <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+              <p>{impactInsight}</p>
+            </div>
+          ) : null}
         </section>
       </div>
     </PullToRefresh>

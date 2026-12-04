@@ -9,6 +9,22 @@ export interface Vendor {
 
 export type BillStatus = "processed" | "needs_attention";
 export type PaymentStatus = "unpaid" | "paid";
+export type ApprovalStatus = "pending" | "approved" | "rejected";
+
+export interface VerificationCheck {
+  code: string;
+  passed: boolean;
+  message: string;
+  field: string;
+}
+
+export interface FieldRegion {
+  page?: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
 
 export interface LineItem {
   item_name: string;
@@ -23,6 +39,7 @@ export interface PurchaseBill {
   vendor: Vendor | null;
   seller_name: string;
   purchase_date: string;
+  due_date?: string | null;
   invoice_number: string;
   invoice_date: string | null;
   gst_number: string;
@@ -31,7 +48,11 @@ export interface PurchaseBill {
   items: LineItem[];
   total_quantity: number;
   tax_amount: number;
+  cgst?: number;
+  sgst?: number;
+  igst?: number;
   payment_method: string;
+  payment_reference?: string;
   confidence_score: number;
   document_url: string;
   storage_key: string;
@@ -41,6 +62,12 @@ export interface PurchaseBill {
   telegram_username?: string;
   is_duplicate: boolean;
   status: BillStatus;
+  verification?: VerificationCheck[];
+  field_regions?: Record<string, FieldRegion>;
+  approval_status?: ApprovalStatus;
+  approved_by_label?: string;
+  approved_at?: string | null;
+  approval_note?: string;
   payment_status: PaymentStatus;
   paid_at: string | null;
   created_at: string;

@@ -5,6 +5,7 @@ from rest_framework.generics import RetrieveUpdateAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
+from shared.permissions import PUBLIC_TO_AUTHENTICATED, HasPlatformPermission
 from shared.views import BaseModelViewSet
 
 from users.models import User
@@ -17,7 +18,8 @@ class MeProfileView(RetrieveUpdateAPIView):
     permission (unlike UserViewSet, which manages other people)."""
 
     serializer_class = MeProfileSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = PUBLIC_TO_AUTHENTICATED
     http_method_names = ["get", "patch", "head", "options"]
 
     def get_object(self) -> User:

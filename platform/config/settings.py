@@ -96,6 +96,10 @@ if APP_ENV == "production":
 # service, …). Format: "name:token,name:token". See shared/service_auth.py.
 INGESTION_SERVICE_TOKENS = env_str("INGESTION_SERVICE_TOKENS", default="") or ""
 
+# Comma-separated Fernet keys for encrypting sensitive model fields at rest.
+# The first key encrypts; all listed keys decrypt for zero-downtime rotation.
+FIELD_ENCRYPTION_KEY = env_str("FIELD_ENCRYPTION_KEY", default="") or ""
+
 # --------------------------------------------------------------------------- #
 # Applications
 # --------------------------------------------------------------------------- #
@@ -142,6 +146,7 @@ PLATFORM_APPS_BEFORE_MODULES = [
     "ai",
     "search",
     "reporting",
+    "impact",
     "tagging",
     "workflow",
     "automation",

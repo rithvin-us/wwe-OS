@@ -32,8 +32,27 @@ class HrConfig(AppConfig):
         post_migrate.connect(_sync_permissions, sender=self)
 
         # In-memory registration (safe at import; no DB access).
+        from audit.redaction import register_redacted_fields
+
         from hr.backend.approvals import register_approvals
         from hr.backend.search.adapter import register_search
 
+        register_redacted_fields(
+            [
+                "salary",
+                "bank_account",
+                "ifsc",
+                "ifsc_code",
+                "uan",
+                "pf_number",
+                "esi_number",
+                "esic_number",
+                "pan",
+                "aadhaar",
+                "face_embedding",
+                "face_embeddings",
+                "embedding",
+            ]
+        )
         register_search()
         register_approvals()

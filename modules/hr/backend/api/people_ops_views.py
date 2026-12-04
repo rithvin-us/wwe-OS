@@ -209,7 +209,8 @@ class PolicyChatView(APIView):
     document by retrieval. Deterministic and offline: it quotes the policy, it
     never composes one."""
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = "hr.policy.read"
     serializer_class = PolicyChatResponseSerializer
 
     @extend_schema(

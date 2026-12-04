@@ -57,6 +57,10 @@ logs/
 .vercel
 .env*
 !*.example
+apps/web/e2e/.auth/
+apps/web/test-results/
+platform/*.sqlite3
+platform/coverage.xml
 
 # Local pre-change safety copies (never committed).
 .backups/

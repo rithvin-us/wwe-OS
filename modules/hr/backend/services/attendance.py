@@ -85,18 +85,29 @@ class AttendanceService:
         employees = self.employees.employees_for_month(year, month)
         default_shifts = {emp.pk: normalize_shift(emp.shift) for emp in employees}
 
+        existing = {
+            (r.employee_id, r.day): f"{r.status}:{r.shift}:{r.ot_hours}"
+            for r in self.attendance.month_all_employees(year, month)
+        }
+        before_cells: dict[str, str | None] = {}
+        after_cells: dict[str, str | None] = {}
+
         touched = 0
         for record in records:
             employee_id = record["employee_id"]
             default_shift = default_shifts.get(employee_id, "G")
 
             for day_entry in record["days"]:
+                day = day_entry["day"]
+                cell_key = f"{employee_id}:d{day}"
+                before_cells[cell_key] = existing.get((employee_id, day))
                 shift = normalize_shift(day_entry.get("shift") or default_shift)
                 status = (day_entry.get("status") or "").strip()
 
                 # Empty status: the operator is clearing the cell.
                 if not status:
-                    self.attendance.delete_day(employee_id, year, month, day_entry["day"])
+                    self.attendance.delete_day(employee_id, year, month, day)
+                    after_cells[cell_key] = None
                     touched += 1
                     continue
 
@@ -126,7 +137,7 @@ class AttendanceService:
                     tenant_id=tenant_id,
                     year=year,
                     month=month,
-                    day=day_entry["day"],
+                    day=day,
                     status=status,
                     in_time=in_time,
                     out_time=out_time,
@@ -134,6 +145,7 @@ class AttendanceService:
                     worked_hours=check.worked_hours if has_swipes else None,
                     ot_hours=final_ot,
                 )
+                after_cells[cell_key] = f"{status}:{shift}:{final_ot}"
                 touched += 1
 
         self.audit.record(
@@ -141,5 +153,7 @@ class AttendanceService:
             module=MODULE,
             object_type="Attendance",
             changes={"period": f"{year}-{month:02d}", "cells": touched},
+            before=before_cells,
+            after=after_cells,
         )
         return touched

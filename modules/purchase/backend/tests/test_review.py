@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from purchase.backend.models import BillStatus, PurchaseBill
+from purchase.backend.models import ApprovalStatus, BillStatus, PurchaseBill
 
 pytestmark = pytest.mark.django_db
 
@@ -17,6 +17,8 @@ def processed_bill(db, tenant) -> PurchaseBill:
         currency="USD",
         document_url="https://storage.internal/a.pdf",
         status=BillStatus.PROCESSED,
+        approval_status=ApprovalStatus.APPROVED,
+        approved_by_label="Test",
         payment_status="unpaid",
         confidence_score=0.95,
     )

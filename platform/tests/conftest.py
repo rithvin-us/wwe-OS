@@ -22,9 +22,13 @@ PASSWORD = "Str0ng!Pass1"
 
 @pytest.fixture(autouse=True)
 def _clear_cache():
+    from shared import context
+
+    context.clear_context()
     cache.clear()
     yield
     cache.clear()
+    context.clear_context()
 
 
 @pytest.fixture(autouse=True)

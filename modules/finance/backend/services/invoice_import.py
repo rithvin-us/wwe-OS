@@ -232,6 +232,26 @@ class InvoiceImportService(BaseService):
                 detail={"invoice_date": ["A valid invoice date is required to commit."]}
             )
 
+        from audit.diff import diff
+
+        initial_draft = self._build_draft_from_extraction(
+            item.raw_extraction or {}, tenant=item.tenant
+        )
+        tracked_fields = [
+            "number",
+            "invoice_type",
+            "invoice_date",
+            "customer_id",
+            "consignee_name",
+            "consignee_address",
+            "facility",
+            "gstin",
+            "is_sez",
+            "gst_rate",
+            "lines",
+        ]
+        corrections = diff(initial_draft, draft, fields=tracked_fields)
+
         customer = self._resolve_customer(item.tenant, draft.get("customer_id"))
         invoice = InvoiceService().import_historical(
             number=number,
@@ -250,6 +270,11 @@ class InvoiceImportService(BaseService):
             period_year=draft.get("period_year"),
             period_month=draft.get("period_month"),
             lines=draft.get("lines", []),
+            extra_audit={
+                "corrected_fields": corrections,
+                "correction_count": len(corrections),
+                **corrections,
+            },
         )
         item.invoice = invoice
         item.status = InvoiceImportItemStatus.COMMITTED

@@ -239,7 +239,15 @@ class InvoiceService(BaseService):
     # ------------------------------------------------------------------ #
     # Importing — back-filling an already-issued invoice
     # ------------------------------------------------------------------ #
-    def import_historical(self, *, number: str, source_file=None, actor=None, **kwargs) -> Invoice:
+    def import_historical(
+        self,
+        *,
+        number: str,
+        source_file=None,
+        actor=None,
+        extra_audit: dict[str, Any] | None = None,
+        **kwargs,
+    ) -> Invoice:
         """Back-fills an invoice that was already issued outside the platform
         into the register under its own printed number.
 
@@ -312,7 +320,11 @@ class InvoiceService(BaseService):
                 actor=actor,
                 action="finance.invoice_imported",
                 event=INVOICE_IMPORTED,
-                extra={"source": InvoiceSource.IMPORTED, "imported_number": number},
+                extra={
+                    "source": InvoiceSource.IMPORTED,
+                    "imported_number": number,
+                    **(extra_audit or {}),
+                },
             )
         return invoice
 
@@ -336,12 +348,23 @@ class InvoiceService(BaseService):
                 "Cancel it and raise a new one instead."
             )
 
-        before = {
-            "consignee_name": invoice.consignee_name,
-            "tax_mode": invoice.tax_mode,
-            "total": str(invoice.total),
-            "invoice_date": invoice.invoice_date.isoformat(),
-        }
+        from audit.diff import diff, snapshot
+
+        tracked = [
+            "invoice_type",
+            "invoice_date",
+            "customer",
+            "consignee_name",
+            "consignee_address",
+            "facility",
+            "gstin",
+            "is_sez",
+            "tax_mode",
+            "gst_rate",
+            "subtotal",
+            "total",
+        ]
+        before = snapshot(invoice, tracked)
         totals = prepared["totals"]
 
         with transaction.atomic():
@@ -376,12 +399,14 @@ class InvoiceService(BaseService):
             for stored in superseded:
                 if stored is not None:
                     StorageService().delete(stored, actor=actor)
+            after = snapshot(invoice, tracked)
+            field_diff = diff(before, after)
             self._record(
                 invoice=invoice,
                 actor=actor,
                 action="finance.invoice_corrected",
                 event=INVOICE_UPDATED,
-                extra={"revision": invoice.revision, "before": before},
+                extra={"revision": invoice.revision, **field_diff},
             )
         return invoice
 
@@ -389,12 +414,15 @@ class InvoiceService(BaseService):
     # Cancelling
     # ------------------------------------------------------------------ #
     def cancel(self, *, invoice: Invoice, actor=None, reason: str) -> Invoice:
+        from audit.diff import diff, snapshot
+
         if invoice.status == InvoiceStatus.CANCELLED:
             raise ConflictError("This invoice is already cancelled.")
         if not reason.strip():
             raise ValidationError(detail={"reason": ["A cancellation reason is required."]})
         self._assert_period_open(tenant=invoice.tenant, invoice_date=invoice.invoice_date)
 
+        before = snapshot(invoice, ["status", "cancellation_reason"])
         with transaction.atomic():
             invoice.status = InvoiceStatus.CANCELLED
             invoice.cancelled_at = timezone.now()
@@ -402,12 +430,13 @@ class InvoiceService(BaseService):
             invoice.save(
                 update_fields=["status", "cancelled_at", "cancellation_reason", "updated_at"]
             )
+            after = snapshot(invoice, ["status", "cancellation_reason"])
             self._record(
                 invoice=invoice,
                 actor=actor,
                 action="finance.invoice_cancelled",
                 event=INVOICE_CANCELLED,
-                extra={"reason": invoice.cancellation_reason},
+                extra={"reason": invoice.cancellation_reason, **diff(before, after)},
             )
         return invoice
 

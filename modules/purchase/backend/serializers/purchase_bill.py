@@ -49,6 +49,7 @@ class IngestBillSerializer(serializers.Serializer):
         max_digits=12, decimal_places=2, min_value=0, required=False, default=0.00
     )
     items = serializers.ListField(child=serializers.DictField(), required=False, default=list)
+    due_date = serializers.DateField(required=False, allow_null=True)
     source_channel = serializers.CharField(max_length=50, required=False, default="telegram")
     caption = serializers.CharField(required=False, allow_blank=True, default="")
     document_base64 = serializers.CharField(required=False, allow_blank=True, default="")
@@ -122,6 +123,7 @@ class PurchaseBillSerializer(serializers.ModelSerializer):
             "vendor",
             "seller_name",
             "purchase_date",
+            "due_date",
             "invoice_number",
             "invoice_date",
             "gst_number",
@@ -130,7 +132,11 @@ class PurchaseBillSerializer(serializers.ModelSerializer):
             "items",
             "total_quantity",
             "tax_amount",
+            "cgst",
+            "sgst",
+            "igst",
             "payment_method",
+            "payment_reference",
             "confidence_score",
             "document_url",
             "storage_key",
@@ -139,6 +145,12 @@ class PurchaseBillSerializer(serializers.ModelSerializer):
             "telegram_username",
             "is_duplicate",
             "status",
+            "verification",
+            "field_regions",
+            "approval_status",
+            "approved_by_label",
+            "approved_at",
+            "approval_note",
             "payment_status",
             "paid_at",
             "tags",
@@ -173,8 +185,25 @@ class UpdatePurchaseBillSerializer(serializers.Serializer):
     seller_name = serializers.CharField(max_length=200, required=False)
     vendor_name = serializers.CharField(max_length=200, required=False, allow_blank=True)
     invoice_number = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    invoice_date = serializers.DateField(required=False, allow_null=True)
     purchase_date = serializers.DateField(required=False)
+    due_date = serializers.DateField(required=False, allow_null=True)
     total_rate = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    tax_amount = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    cgst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    sgst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    igst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    items = serializers.ListField(child=serializers.DictField(), required=False)
     currency = serializers.CharField(max_length=3, required=False)
     gst_number = serializers.CharField(max_length=50, required=False, allow_blank=True)
     payment_method = serializers.CharField(max_length=50, required=False, allow_blank=True)
+
+
+class BillApprovalDecisionSerializer(serializers.Serializer):
+    note = serializers.CharField(required=False, allow_blank=True, default="", max_length=500)
+
+
+class MarkPaidSerializer(serializers.Serializer):
+    payment_reference = serializers.CharField(
+        required=False, allow_blank=True, default="", max_length=120
+    )

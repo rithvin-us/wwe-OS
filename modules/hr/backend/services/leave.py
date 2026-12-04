@@ -20,6 +20,7 @@ from __future__ import annotations
 import logging
 from datetime import date
 
+from audit.diff import snapshot
 from audit.services import AuditService
 from django.db import transaction
 from django.utils import timezone
@@ -169,6 +170,7 @@ class LeaveService:
             balance.used += request.days
             balance.save(update_fields=["used", "updated_at"])
 
+        before = snapshot(request, ["status", "decision_note"])
         request.status = status
         request.decided_by = actor or context.current_user()
         request.decided_at = timezone.now()
@@ -176,13 +178,16 @@ class LeaveService:
         request.save(
             update_fields=["status", "decided_by", "decided_at", "decision_note", "updated_at"]
         )
+        after = snapshot(request, ["status", "decision_note"])
 
         self.audit.record(
             action=f"hr.leave.{status}",
             module=MODULE,
             object_type="LeaveRequest",
             object_id=str(request.pk),
-            changes={"days": request.days, "note": request.decision_note},
+            changes={"days": request.days},
+            before=before,
+            after=after,
         )
         return request
 

@@ -93,6 +93,71 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter web test
+      - run: pnpm --filter web test -- --coverage || pnpm --filter web test
+
+  openapi-contract:
+    name: OpenAPI contract check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            platform/requirements.txt
+            platform/requirements-dev.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Validate and diff OpenAPI schema
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings_test
+        run: |
+          python manage.py spectacular --validate --file /tmp/openapi.yaml
+          diff -u ../docs/api/openapi.yaml /tmp/openapi.yaml
+
+  e2e-workflows:
+    name: E2E Critical Workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            platform/requirements.txt
+            platform/requirements-dev.txt
+      - run: pnpm install --frozen-lockfile
+      - run: pip install -r platform/requirements.txt -r platform/requirements-dev.txt
+      - run: pnpm --filter web build
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Boot backend + frontend and run 5 workflow specs
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings_e2e
+          AI_PROVIDER: fake
+          INTERNAL_API_URL: http://127.0.0.1:8000
+          E2E_PORT: "3100"
+        run: |
+          cd platform
+          rm -f db_e2e.sqlite3
+          python manage.py migrate --noinput
+          python manage.py seed_e2e
+          python manage.py runserver 127.0.0.1:8000 --noreload &
+          DJ_PID=$!
+          cd ../apps/web
+          pnpm exec next start -p 3100 &
+          NX_PID=$!
+          trap "kill $DJ_PID $NX_PID 2>/dev/null || true" EXIT
+          sleep 5
+          pnpm run e2e:workflows
 
   lint-python:
     name: Lint (python)
@@ -134,7 +199,7 @@ jobs:
           APP_ENV: production
           DJANGO_ALLOWED_HOSTS: example.com
           SMTP_HOST: smtp.example.com
-      - run: pytest
+      - run: pytest --cov=. --cov-report=term-missing --cov-fail-under=60 --cov-report=xml:coverage.xml
 
   test-services:
     name: Test (${{ matrix.service }})

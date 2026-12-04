@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from django.http import HttpResponse
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import action
@@ -28,6 +29,7 @@ class AuditLogViewSet(ReadOnlyModelViewSet):
     required_permissions = {
         "list": "audit.view",
         "retrieve": "audit.view",
+        "export": "audit.view",
         "archive": "audit.archive",
     }
     search_fields = ("action", "module", "object_type", "object_id")
@@ -48,7 +50,7 @@ class AuditLogViewSet(ReadOnlyModelViewSet):
         if getattr(self, "swagger_fake_view", False):
             return AuditLog.objects.none()
         user = self.request.user
-        qs = AuditLog.objects.all()
+        qs = AuditLog.objects.select_related("actor").all()
         if not user.is_superuser and user.tenant_id is not None:
             qs = qs.filter(tenant_id=user.tenant_id)
         return qs
@@ -58,6 +60,37 @@ class AuditLogViewSet(ReadOnlyModelViewSet):
         entry = self.get_object()
         entry.archive()
         return Response({"detail": "Audit record archived."})
+
+    @action(detail=False, methods=["get"])
+    def export(self, request: Request) -> HttpResponse:
+        from reporting.models import ExportFormat
+        from reporting.services import ReportService
+        from tenancy.services import TenancyService
+
+        from audit.reports import build_audit_report_spec
+
+        export_format = (request.query_params.get("export_format") or ExportFormat.CSV).lower()
+        if export_format not in (ExportFormat.CSV, ExportFormat.XLSX):
+            raise ValidationError(detail={"export_format": ["Must be 'csv' or 'xlsx'."]})
+
+        tenant = (
+            getattr(request.user, "tenant", None)
+            or TenancyService().resolve_existing_default_tenant()
+        )
+        filters = {
+            "module": request.query_params.get("module") or "",
+            "action": request.query_params.get("action") or "",
+            "archived": request.query_params.get("archived") or "",
+            "date_from": request.query_params.get("date_from") or "",
+            "date_to": request.query_params.get("date_to") or "",
+        }
+        spec = build_audit_report_spec(tenant, filters)
+        payload, content_type, filename = ReportService().render(
+            spec, export_format, tenant=tenant, actor=request.user
+        )
+        response = HttpResponse(payload, content_type=content_type)
+        response["Content-Disposition"] = f'attachment; filename="{filename}"'
+        return response
 
 
 class VoiceNoteView(APIView):

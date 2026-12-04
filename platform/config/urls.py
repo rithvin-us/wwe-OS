@@ -25,6 +25,7 @@ api_v1 = [
     path("ai/", include("ai.urls")),
     path("search/", include("search.urls")),
     path("reporting/", include("reporting.urls")),
+    path("impact/", include("impact.urls")),
     path("tags/", include("tagging.urls")),
     path("workflow/", include("workflow.urls")),
     path("automation/", include("automation.urls")),

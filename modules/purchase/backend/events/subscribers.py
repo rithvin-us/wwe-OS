@@ -12,16 +12,24 @@ from typing import Any
 from shared.events import subscribe
 
 from purchase.backend.events.registry import (
+    PURCHASE_BILL_APPROVED,
     PURCHASE_BILL_DELETED,
     PURCHASE_BILL_INGESTED,
     PURCHASE_BILL_NEEDS_ATTENTION,
     PURCHASE_BILL_PAID,
     PURCHASE_BILL_PROCESSED,
+    PURCHASE_BILL_REJECTED,
     PURCHASE_BILL_UNPAID,
 )
 
 
-def _record_audit(event: str, instance: Any = None, actor: Any = None, **_extra: Any) -> None:
+def _record_audit(
+    event: str,
+    instance: Any = None,
+    actor: Any = None,
+    changes: dict[str, Any] | None = None,
+    **_extra: Any,
+) -> None:
     from audit.services import AuditService
 
     AuditService().record(
@@ -29,7 +37,9 @@ def _record_audit(event: str, instance: Any = None, actor: Any = None, **_extra:
         module="purchase",
         object_type=type(instance).__name__ if instance is not None else "",
         object_id=str(getattr(instance, "id", "") or ""),
+        changes=changes or {},
         actor=actor,
+        tenant=getattr(instance, "tenant", None),
     )
 
 
@@ -37,6 +47,8 @@ for _event in (
     PURCHASE_BILL_INGESTED,
     PURCHASE_BILL_PROCESSED,
     PURCHASE_BILL_NEEDS_ATTENTION,
+    PURCHASE_BILL_APPROVED,
+    PURCHASE_BILL_REJECTED,
     PURCHASE_BILL_PAID,
     PURCHASE_BILL_UNPAID,
     PURCHASE_BILL_DELETED,

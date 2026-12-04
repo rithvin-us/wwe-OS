@@ -31,7 +31,9 @@ from shared.views import BaseModelViewSet
 
 from purchase.backend.models import BillStatus, PaymentStatus, PurchaseBill, Vendor
 from purchase.backend.serializers.purchase_bill import (
+    BillApprovalDecisionSerializer,
     IngestBillSerializer,
+    MarkPaidSerializer,
     PurchaseBillSerializer,
     UpdatePurchaseBillSerializer,
     VendorSerializer,
@@ -138,6 +140,8 @@ class PurchaseBillViewSet(BaseModelViewSet):
         "recent": "purchase.bill.read",
         "vendor_names": "purchase.bill.read",
         "update_bill": "purchase.bill.review",
+        "approve": "purchase.bill.approve",
+        "reject": "purchase.bill.approve",
         "mark_paid": "purchase.bill.review",
         "unmark_paid": "purchase.bill.review",
         "destroy": "purchase.bill.review",
@@ -246,10 +250,36 @@ class PurchaseBillViewSet(BaseModelViewSet):
         )
         return Response(PurchaseBillSerializer(updated_bill).data)
 
+    @action(detail=True, methods=["post"])
+    def approve(self, request: Request, pk=None) -> Response:
+        bill = self.get_object()
+        payload = BillApprovalDecisionSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        bill = PurchaseBillService().approve_bill(
+            bill=bill, actor=request.user, note=payload.validated_data.get("note", "")
+        )
+        return Response(PurchaseBillSerializer(bill).data)
+
+    @action(detail=True, methods=["post"])
+    def reject(self, request: Request, pk=None) -> Response:
+        bill = self.get_object()
+        payload = BillApprovalDecisionSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        bill = PurchaseBillService().reject_bill(
+            bill=bill, actor=request.user, note=payload.validated_data.get("note", "")
+        )
+        return Response(PurchaseBillSerializer(bill).data)
+
     @action(detail=True, methods=["post"], url_path="mark-paid")
     def mark_paid(self, request: Request, pk=None) -> Response:
         bill = self.get_object()
-        bill = PurchaseBillService().mark_paid(bill=bill, actor=request.user)
+        payload = MarkPaidSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        bill = PurchaseBillService().mark_paid(
+            bill=bill,
+            actor=request.user,
+            payment_reference=payload.validated_data.get("payment_reference", ""),
+        )
         return Response(PurchaseBillSerializer(bill).data)
 
     @action(detail=True, methods=["post"], url_path="unmark-paid")
