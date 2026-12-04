@@ -1,6 +1,6 @@
 {
   "name": "business-operations-platform",
-  "version": "0.0.0",
+  "version": "0.75.0",
   "private": true,
   "description": "Enterprise Business Operations Platform \u2014 modular monorepo",
   "packageManager": "pnpm@9.15.9",
