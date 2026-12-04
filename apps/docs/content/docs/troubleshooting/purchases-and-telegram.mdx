@@ -1,0 +1,57 @@
+---
+title: Purchases and Telegram bot problems
+description: The bot not answering, bills needing review, duplicates and upload errors.
+---
+
+## The bot does not reply at all
+
+The bot service is not running, or it cannot reach Telegram. This is a server
+problem. Commands like `/start` and `/help` need nothing but the bot itself, so if
+even those get no reply, the bot is down.
+
+## "⚠️ Unable to reach WWE OS or authenticate the bot status check. Please try again later."
+
+Shown by `/status`. The same problem in `/history` reads "⚠️ Unable to retrieve upload
+history from WWE OS right now. Please try again later."
+
+The bot is running but cannot reach the main system. Try again later. If it persists,
+the bot's connection to the server is broken. That is a server problem.
+
+## "❌ Failed to receive document. Please try sending again."
+
+The bot could not download your file from Telegram. Send it again.
+
+## "⚠️ Could not save document to platform: …"
+
+The bot received the file but the server refused it or could not be reached. The
+bill was **not** saved. Send it again later.
+
+If the text after the colon includes "rejected this bot's credentials", the bot's
+access key is wrong on the server. Resending will not help until that is fixed.
+
+## "📁 Document safely stored. OCR requires manual review."
+
+The bill **is** saved, but reading it failed or had low confidence (below 80%). Open
+it in **Purchases**, correct the details, and select **Save & Mark Processed**.
+
+## "ℹ️ This document was already saved in WWE OS — no duplicate created."
+
+Telegram recognised the file as one you have sent before. Nothing new was created.
+Find the original in **Purchases**.
+
+## "ℹ️ No purchase uploads found for your account."
+
+`/status` and `/history` only show bills sent from **your** Telegram account. Bills
+sent by someone else, or uploaded on the Purchases page, are not listed.
+
+## Upload errors on the Purchases page
+
+| Message | What to do |
+| --- | --- |
+| Upload failed (HTTP *n*). Check your connection. | The server refused the upload. A 5xx number is a server problem. Try again later. |
+| Upload failed. Check your connection and try again. | The upload did not reach the server. Check your connection and retry. |
+
+## Wrong amounts or vendor on a bill
+
+Reading is automatic, not perfect. Open the bill, compare against
+**Original Document Copy**, fix the values under **Edit Extracted Details**, and save.

@@ -1,0 +1,14 @@
+{
+  "title": "Apps",
+  "pages": [
+    "hr",
+    "attendance-check-in",
+    "purchases",
+    "invoices",
+    "documents",
+    "delivery-challans",
+    "reports",
+    "business-timeline",
+    "assistant"
+  ]
+}
