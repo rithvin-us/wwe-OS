@@ -3,9 +3,13 @@ import {
   BookOpen,
   LifeBuoy,
   LogIn,
+  Cpu,
   MessageSquareWarning,
   Send,
   Settings,
+  ShieldCheck,
+  Terminal,
+  Workflow,
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -67,6 +71,33 @@ const START_HERE = [
     icon: <LifeBuoy aria-hidden className="size-5" />,
     title: "Fix a problem",
     body: "Look up the exact message on your screen and follow the fix.",
+  },
+];
+
+const GO_DEEPER = [
+  {
+    href: "/docs/security",
+    icon: <ShieldCheck aria-hidden className="size-5" />,
+    title: "Security and privacy",
+    body: "Argon2 passwords, HttpOnly sessions, HSTS, liveness checks, faces that never leave your database.",
+  },
+  {
+    href: "/docs/how-it-works/face-check-in",
+    icon: <Cpu aria-hidden className="size-5" />,
+    title: "How it works",
+    body: "1:N face matching with a safety margin, save-first bill reading, one tax rule, verified backups.",
+  },
+  {
+    href: "/docs/workflows/month-end-payroll",
+    icon: <Workflow aria-hidden className="size-5" />,
+    title: "Workflows",
+    body: "Month-end payroll to locked registers, bulk invoice import, PO to invoice, email intake.",
+  },
+  {
+    href: "/docs/administrators",
+    icon: <Terminal aria-hidden className="size-5" />,
+    title: "Administrators",
+    body: "Run the stack, read health checks, migrate, diagnose face check-in, restore backups.",
   },
 ];
 
@@ -172,6 +203,28 @@ export default function HomePage() {
           Everything the company runs, in one place
         </h2>
         <AreaTabs />
+      </section>
+
+      {/* Go deeper */}
+      <section>
+        <SectionHeading title="Go deeper" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {GO_DEEPER.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex gap-4 rounded-lg border bg-fd-card p-5 transition-colors hover:bg-fd-accent"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-md border bg-fd-background text-fd-primary">
+                {item.icon}
+              </span>
+              <span>
+                <span className="block font-medium">{item.title}</span>
+                <span className="mt-1 block text-sm text-fd-muted-foreground">{item.body}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Start here */}

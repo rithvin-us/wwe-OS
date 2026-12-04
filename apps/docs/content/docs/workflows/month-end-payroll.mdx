@@ -1,0 +1,60 @@
+---
+title: Month-end payroll and registers
+description: Close a month in HR, from attendance to locked statutory registers.
+---
+
+Do these steps in order. Each one depends on the one before.
+
+<Mermaid chart={`
+flowchart LR
+  A[Attendance register complete] --> B[Deductions and expenses recorded]
+  B --> C[Run payroll]
+  C --> D[Generate registers]
+  D --> E[Month locked]
+  E --> F[Verify or re-download any time]
+`} />
+
+## 1. Finish the attendance register
+
+Open **HR → Attendance** for the month. Face check-ins have already filled in the
+days they approved. Fill the rest with the day codes. Check any check-ins flagged for
+review.
+
+## 2. Record deductions and approve expenses
+
+- **HR → Deductions:** record salary advances, fines, damage deductions and loan
+  repayments. They feed the Form B register.
+- **HR → Expenses** or **Approvals:** decide on expense claims. An approved claim is
+  paid with this month's salary, after deductions. It does not change gross pay,
+  PF or ESI.
+
+## 3. Run payroll
+
+On **HR → Payroll**, select **Run payroll**. Paid days are pro-rated over the
+standard month, overtime is the sum of each day's stored overtime, and PF, ESI and
+recorded advances are deducted. The table shows paid days, OT hours, basic, gross,
+advances and reimbursements per employee.
+
+## 4. Generate the statutory registers
+
+On **HR → Statutory registers**, select **Generate workbook**. The button says
+"Run payroll first" until payroll exists for the month.
+
+Generating does five things, in this order:
+
+1. Builds the workbook from a **copy** of the company template. The template itself
+   never changes.
+2. Stores it with a **SHA-256 fingerprint** under the next version number for the
+   month. Earlier versions are never overwritten.
+3. Writes a permanent generation record.
+4. **Locks the month**, so the attendance and pay behind the register cannot change
+   quietly afterwards.
+5. Records the event in the audit trail.
+
+## 5. After the month is locked
+
+- Payroll shows "Locked — registers already submitted".
+- The attendance register refuses edits for that month.
+- Use **Verify** in the register history to check a stored workbook still matches its
+  fingerprint.
+- Unlocking a month needs an explicit reason.

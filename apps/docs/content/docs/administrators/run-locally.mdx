@@ -1,0 +1,60 @@
+---
+title: Run it locally
+description: Start the whole stack on one machine.
+---
+
+## Requirements
+
+Node.js 20 or newer, pnpm 9, Python 3.12, Docker and Git.
+
+## Start everything with one command
+
+```bash
+cp .env.example .env      # then fill in your own values
+pnpm install
+docker compose up -d postgres redis mailpit   # PostgreSQL :5432, Redis :6379, Mailpit UI :8025
+pnpm dev
+```
+
+`pnpm dev` applies database migrations first, then starts three processes:
+
+| Process | Address |
+| --- | --- |
+| Web app | http://localhost:3000 |
+| Main server | http://localhost:8000 |
+| Face service | http://localhost:9000 |
+
+Stop all three with <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+
+## Start pieces on their own
+
+```bash
+pnpm --filter web dev                                     # web app only
+cd platform && python manage.py runserver                 # main server only
+cd services/face-ai && python -m uvicorn app.main:app --port 9000   # face service only
+```
+
+## Run the main server in Docker instead
+
+```bash
+docker compose up -d --build   # every service, including backend, telegram-bot and scheduler
+```
+
+Do not run this alongside `pnpm dev`: both want port 8000.
+
+The containers are named `bop-postgres`, `bop-redis`, `bop-mailpit`, `bop-backend`,
+`bop-telegram-bot` and `bop-scheduler`.
+
+<Callout type="warn">
+  The backend container does not reload Python code on its own. After changing any
+  Python file, run `docker restart bop-backend`.
+</Callout>
+
+## Check before you ship
+
+```bash
+pnpm --filter web build                 # web app must build
+pnpm --filter web test                  # web tests
+cd platform && pytest                   # server tests
+cd platform && python manage.py check --deploy   # production settings check
+```

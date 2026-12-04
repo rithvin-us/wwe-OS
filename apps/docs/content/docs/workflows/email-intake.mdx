@@ -1,0 +1,23 @@
+---
+title: Email attachments to Documents
+description: Have attachments from important senders filed automatically.
+---
+
+<Mermaid chart={`
+flowchart LR
+  M[Email arrives] --> S{Sender on your list?}
+  S -- yes --> A[PDF and image attachments saved to Documents]
+  S -- no --> X[Ignored]
+`} />
+
+1. Go to **Settings → Email intake**.
+2. Turn on **Auto-Ingest Attachments to Documents**.
+3. Add the important sender email addresses or whole domains. A sender already on
+   the list is refused with "Email ID or domain already in the list."
+4. Use **Test Ingest Sample Attachment** to check it works. On success you see
+   "Email Webhook Test Passed! Attachment saved to Document Management (DMS)." The
+   test file is safe to delete.
+
+If the test reports "INGESTION_SERVICE_TOKENS (email-service) is not configured.",
+email intake is not set up on the server yet. See
+[Administrators](/docs/administrators).

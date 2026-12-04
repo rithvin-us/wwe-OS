@@ -1,0 +1,44 @@
+---
+title: Bill reading, under the hood
+description: Save first, read second, and never lose a bill to a failed read.
+---
+
+<Mermaid chart={`
+flowchart TD
+  T[Photo or PDF sent to the bot] --> SAVE[1. Saved to WWE OS immediately, marked 'Pending OCR Processing']
+  SAVE --> DUP{Same file sent before?}
+  DUP -- yes --> NODUP[Nothing new created]
+  DUP -- no --> OCR[2. Read: text recognition + AI vision model]
+  OCR --> C{Read OK and confidence at least 80%?}
+  C -- yes --> DONE[Purchase processed]
+  C -- no --> REV[Kept, marked for manual review]
+`} />
+
+## Save first, read second
+
+The bot stores the document **before** it tries to read it. If reading fails, times
+out or gives a poor result, the bill is still safe in Purchases and only needs a
+manual review. A failed read can never lose a bill.
+
+## Reading
+
+- When the text-recognition engine (PaddleOCR) is installed, its text is sent
+  together with the image to an AI vision model (Google Gemini), which returns the
+  vendor, GSTIN, invoice number and date, totals, CGST/SGST/IGST and line items.
+- The result carries a confidence score. At 80% or more the bill is marked processed.
+  Below that, it waits for you.
+
+## No duplicates
+
+Each file Telegram delivers carries a stable identifier. Sending the same file again
+is recognised and nothing new is created.
+
+## Tags from captions
+
+Hashtags in the photo caption, such as `#site-a`, become tags on the bill.
+
+## Where AI is used
+
+The Telegram bot calls the AI vision model itself. Inside the main server, every AI
+call (invoice import, purchase-order reading, the assistant) goes through one gateway,
+which keeps keys, limits and model choice in one place.

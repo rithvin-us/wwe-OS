@@ -1,0 +1,29 @@
+---
+title: Background jobs
+description: The scheduler and the timed tasks.
+---
+
+The scheduler advances queued background work, such as reading imported invoice
+scans. **Without it, queued scans stay "reading" forever.**
+
+```bash
+cd platform
+python manage.py pipeline_tick                  # advance once
+python manage.py pipeline_tick --loop           # run forever
+python manage.py pipeline_tick --loop --interval 5
+```
+
+The scheduler uses the **same database** as the main server and does not run
+migrations.
+
+## Timed tasks
+
+| Task | Command | Standard schedule (Asia/Kolkata) |
+| --- | --- | --- |
+| Saved automation rules | `python manage.py automation_run_due` | Every 5 minutes |
+| Alerts | `python manage.py alerts_check_due` | Every 5 minutes |
+| Contract expiry scan | `python manage.py contracts_expiry_scan` | 06:30 daily |
+| Database backup | `database/backups/backup.sh` | 02:15 daily |
+
+In the self-hosted setup the `scheduler` container runs `pipeline_tick --loop` and
+the crontab in `infrastructure/docker/crontab`.

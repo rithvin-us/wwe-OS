@@ -1,0 +1,39 @@
+---
+title: Bulk invoice import
+description: Back-fill a year of issued invoices from scans.
+---
+
+Use this when invoices were issued before WWE OS and you want them in the register.
+
+<Mermaid chart={`
+flowchart LR
+  U[Upload scans] --> Q[Queued]
+  Q --> P[Reading in the background]
+  P --> R{Read OK?}
+  R -- yes --> V[Review: fix fields, check OCR confidence]
+  R -- no --> F[Failed: error shown on the item]
+  V --> C[Commit]
+  C --> REG[In the register under its own number]
+  F --> D[Discard or re-upload]
+`} />
+
+## Steps
+
+1. Open **Invoices → Import** and drop the scans or PDFs. A few dozen per batch is
+   fine. Name the batch if you like.
+2. Leave the page open or come back later. It counts how many scans are still
+   reading and updates as each finishes.
+3. Review each item. Its OCR confidence is shown. Correct the number, customer and
+   amounts where needed.
+4. Commit items one at a time, or commit the batch. Each joins the register under
+   its own invoice number.
+5. Discard anything you do not want in the register.
+
+## Tips
+
+- Upload clear, straight, full-page scans. Reading quality depends on the image.
+- Start with a small batch to check the results before uploading the rest.
+- If a commit fails you see "*n* could not be committed — check the flagged rows."
+  Fix those rows and commit again.
+
+Problems: see [Invoice problems](/docs/troubleshooting/invoices#importing-past-invoices).

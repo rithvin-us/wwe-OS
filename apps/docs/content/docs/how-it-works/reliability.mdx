@@ -1,0 +1,55 @@
+---
+title: Reliability and backups
+description: Health checks, safe deploys, verified backups and quiet error reporting.
+---
+
+## Health checks
+
+The server answers two health checks:
+
+| Check | Answers |
+| --- | --- |
+| `/healthz` | "Is the process up?" No dependency checks. |
+| `/readyz` | "Can it serve?" Checks the database and the cache. Returns 503 if either fails. |
+
+Both accept `GET` and `HEAD`, so uptime monitors can probe cheaply. **Maintenance →
+Is everything working** shows the same picture in plain language.
+
+## Safe deploys
+
+- Database changes are applied when the server starts, not during the build. An
+  unreachable database therefore cannot block a good code release. If a change fails,
+  the server still starts and `/readyz` reports the problem.
+
+## Background work
+
+Slow jobs, such as reading imported invoice scans, run in a background worker that
+advances queued work step by step. The page you are on is never blocked waiting.
+
+## Backups you can trust
+
+<Mermaid chart={`
+flowchart LR
+  D[Scheduled database dump] --> V{Readable by pg_restore?}
+  V -- no --> FAIL[Recorded as a failure]
+  V -- yes --> U[Uploaded to separate storage]
+  U --> SZ[Uploaded size confirmed]
+  SZ --> REC[Recorded on the Backups page]
+  REC --> PR[Local copies older than 14 days removed]
+`} />
+
+- A dump that `pg_restore` cannot read is not counted as a backup.
+- The Backups page only shows a backup as **verified** once a restore test has
+  actually restored it.
+- The restore script **refuses to overwrite the live database** unless that is
+  explicitly confirmed for a real recovery.
+
+## Error reporting without personal data
+
+When error tracking is switched on, request bodies, cookies and user details are kept
+out of the reports.
+
+## Metrics are closed by default
+
+The metrics endpoint returns "not found" until a token is configured, and then needs
+that token on every request.
