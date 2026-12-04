@@ -17,6 +17,12 @@ def test_readiness(api):
     assert resp.json()["data"]["status"] == "ready"
 
 
+@pytest.mark.parametrize("path", ["/healthz", "/readyz"])
+def test_probes_answer_head(api, path):
+    """Uptime monitors (UptimeRobot) probe with HEAD; a 405 reads as "down"."""
+    assert api.head(path).status_code == 200
+
+
 def test_readiness_reports_an_in_process_cache_as_local(api, settings):
     settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     resp = api.get("/readyz")

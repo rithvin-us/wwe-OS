@@ -22,7 +22,7 @@ from rest_framework.response import Response
 
 
 @extend_schema(tags=["health"], responses={200: OpenApiResponse(description="Service is up.")})
-@api_view(["GET"])
+@api_view(["GET", "HEAD"])  # HEAD: uptime monitors probe with it
 @authentication_classes([])
 @permission_classes([AllowAny])
 @throttle_classes([])
@@ -48,7 +48,7 @@ def _cache_state() -> str:
         503: OpenApiResponse(description="Not ready — a dependency is unavailable."),
     },
 )
-@api_view(["GET"])
+@api_view(["GET", "HEAD"])  # HEAD: uptime monitors probe with it
 @authentication_classes([])
 @permission_classes([AllowAny])
 @throttle_classes([])
