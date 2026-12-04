@@ -14,7 +14,10 @@ from impact.services import ImpactService
 
 
 def _tenant_for(request: Request):
-    return getattr(request.user, "tenant", None) or TenancyService().resolve_existing_default_tenant()
+    return (
+        getattr(request.user, "tenant", None)
+        or TenancyService().resolve_existing_default_tenant()
+    )
 
 
 @extend_schema(tags=["impact"], responses={200: OpenApiTypes.OBJECT})

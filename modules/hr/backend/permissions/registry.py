@@ -18,7 +18,11 @@ from permissions.registry import PermissionDef
 HR_PERMISSIONS: list[PermissionDef] = [
     # Employee master
     PermissionDef("hr.employee.read", "View employees", "HR"),
-    PermissionDef("hr.employee.view_sensitive", "View unmasked salary, bank and statutory IDs", "HR"),
+    PermissionDef(
+        "hr.employee.view_sensitive",
+        "View unmasked salary, bank and statutory IDs",
+        "HR",
+    ),
     PermissionDef("hr.employee.manage", "Add, edit and offboard employees", "HR"),
     PermissionDef("hr.employee.enroll", "Enrol an employee's check-in face", "HR"),
     # Attendance

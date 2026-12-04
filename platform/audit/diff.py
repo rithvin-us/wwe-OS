@@ -60,7 +60,9 @@ def snapshot(instance: Any, fields: Iterable[str] | None = None) -> dict[str, An
     fk_names: set[str] = set()
     if meta is not None:
         fk_names = {
-            f.name for f in meta.concrete_fields if getattr(f, "many_to_one", False) or getattr(f, "one_to_one", False)
+            f.name
+            for f in meta.concrete_fields
+            if getattr(f, "many_to_one", False) or getattr(f, "one_to_one", False)
         }
 
     result: dict[str, Any] = {}

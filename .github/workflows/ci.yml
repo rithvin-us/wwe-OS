@@ -93,7 +93,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter web test
-      - run: pnpm --filter web test -- --coverage || pnpm --filter web test
 
   openapi-contract:
     name: OpenAPI contract check
@@ -113,7 +112,9 @@ jobs:
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Validate and diff OpenAPI schema
         env:
+          DJANGO_SECRET_KEY: ci-test-secret-key-not-for-production
           DJANGO_SETTINGS_MODULE: config.settings_test
+          SECRET_KEY: test-ci-secret-key-1234567890-placeholder
         run: |
           python manage.py spectacular --validate --file /tmp/openapi.yaml
           diff -u ../docs/api/openapi.yaml /tmp/openapi.yaml
@@ -141,23 +142,51 @@ jobs:
       - run: pnpm --filter web exec playwright install --with-deps chromium
       - name: Boot backend + frontend and run 5 workflow specs
         env:
-          DJANGO_SETTINGS_MODULE: config.settings_e2e
           AI_PROVIDER: fake
-          INTERNAL_API_URL: http://127.0.0.1:8000
+          DJANGO_SECRET_KEY: ci-test-secret-key-not-for-production
+          DJANGO_SETTINGS_MODULE: config.settings_e2e
           E2E_PORT: "3100"
+          INTERNAL_API_URL: http://127.0.0.1:8000
+          JWT_PUBLIC_KEY: ""
+          SECRET_KEY: test-ci-secret-key-1234567890-placeholder
         run: |
-          cd platform
-          rm -f db_e2e.sqlite3
-          python manage.py migrate --noinput
-          python manage.py seed_e2e
-          python manage.py runserver 127.0.0.1:8000 --noreload &
-          DJ_PID=$!
-          cd ../apps/web
-          pnpm exec next start -p 3100 &
-          NX_PID=$!
-          trap "kill $DJ_PID $NX_PID 2>/dev/null || true" EXIT
-          sleep 5
+          set -euo pipefail
+          DJ_PID=""
+          NX_PID=""
+          cleanup() {
+            [ -n "$DJ_PID" ] && kill "$DJ_PID" 2>/dev/null || true
+            [ -n "$NX_PID" ] && kill "$NX_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          (
+            cd platform
+            rm -f db_e2e.sqlite3
+            python manage.py migrate --noinput
+            python manage.py seed_e2e
+            python manage.py runserver 127.0.0.1:8000 --noreload &
+            echo $! > /tmp/dj_e2e.pid
+          )
+          DJ_PID=$(cat /tmp/dj_e2e.pid)
+          (
+            cd apps/web
+            ./node_modules/.bin/next start -p 3100 &
+            echo $! > /tmp/nx_e2e.pid
+          )
+          NX_PID=$(cat /tmp/nx_e2e.pid)
+          for _ in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8000/api/v1/health/live/ >/dev/null && curl -sf http://localhost:3100/login >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          cd apps/web
           pnpm run e2e:workflows
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-workflows-report
+          path: apps/web/test-results/
+          retention-days: 7
 
   lint-python:
     name: Lint (python)

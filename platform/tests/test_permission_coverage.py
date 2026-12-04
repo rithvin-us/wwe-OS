@@ -99,7 +99,8 @@ def test_every_api_view_has_explicit_permission_or_is_allowlisted():
                 code = HasPlatformPermission._resolve_code(required, action_name, method.upper())
                 if code is None:
                     failures.append(
-                        f"{path}: {qualname} missing permission for action={action_name!r} ({method})"
+                        f"{path}: {qualname} missing permission for action={action_name!r} "
+                        f"({method})"
                     )
                 elif code is not PUBLIC_TO_AUTHENTICATED and code not in all_permission_codes:
                     failures.append(

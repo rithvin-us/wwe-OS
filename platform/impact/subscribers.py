@@ -9,7 +9,9 @@ from shared.events import Events, subscribe
 from impact.services import ImpactService
 
 
-def _on_purchase_event(event: str, instance: Any = None, changes: dict | None = None, **_extra) -> None:
+def _on_purchase_event(
+    event: str, instance: Any = None, changes: dict | None = None, **_extra
+) -> None:
     if instance is None:
         return
     tenant = getattr(instance, "tenant", None)

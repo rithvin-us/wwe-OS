@@ -1,0 +1,16 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */tests/*
+    .venv/*
+    manage.py
+    config/wsgi.py
+    config/asgi.py
+    config/settings_e2e.py
+
+[report]
+skip_covered = False
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:

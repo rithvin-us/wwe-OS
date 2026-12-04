@@ -48,17 +48,21 @@ class Command(BaseCommand):
             return
 
         if not findings:
-            self.stdout.write(self.style.SUCCESS("No audit rows contain unredacted sensitive keys."))
+            self.stdout.write(
+                self.style.SUCCESS("No audit rows contain unredacted sensitive keys.")
+            )
             return
 
         self.stdout.write(
             self.style.WARNING(
-                f"Found {len(findings)} audit row(s) with unredacted sensitive keys (no rows modified):"
+                f"Found {len(findings)} audit row(s) with unredacted sensitive keys "
+                "(no rows modified):"
             )
         )
         for item in findings:
             keys_str = ", ".join(item["sensitive_keys"])
             self.stdout.write(
                 f"  - {item['id']} [{item['created_at']}] {item['module']}:{item['action']} "
-                f"{item['object_type']}#{item['object_id']} keys=[{keys_str}] archived={item['archived']}"
+                f"{item['object_type']}#{item['object_id']} "
+                f"keys=[{keys_str}] archived={item['archived']}"
             )

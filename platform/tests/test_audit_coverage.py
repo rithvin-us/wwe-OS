@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import io
-from datetime import date
-
 import pytest
 from audit.models import AuditLog
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -62,7 +59,10 @@ def test_every_module_write_endpoint_records_expected_audit_action(
         before_ids = set(AuditLog.objects.filter(tenant=tenant).values_list("id", flat=True))
         res = fn()
         new_rows = list(
-            AuditLog.objects.filter(tenant=tenant, action=expected_action).exclude(id__in=before_ids)
+            AuditLog.objects.filter(
+                tenant=tenant,
+                action=expected_action,
+            ).exclude(id__in=before_ids)
         )
         assert len(new_rows) >= 1, f"{module}.{op} did not record audit action {expected_action!r}"
         recorded.append((module, op, expected_action))

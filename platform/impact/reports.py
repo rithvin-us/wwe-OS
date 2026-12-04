@@ -69,7 +69,9 @@ def register_reports() -> None:
             label="Operations impact",
             module="impact",
             permission="impact.view",
-            description="Documents processed, touchless rate, duplicates caught, and estimated time saved.",
+            description=(
+                "Documents processed, touchless rate, duplicates caught, and estimated time saved."
+            ),
             build_spec=_build_impact_report,
         )
     )

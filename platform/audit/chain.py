@@ -47,7 +47,8 @@ def verify_tenant_chain(tenant_id=None) -> tuple[bool, int, list[str]]:
         if entry.prev_hash != expected_prev:
             errors.append(
                 f"AuditLog {entry.id} (seq={entry.chain_seq}): prev_hash mismatch "
-                f"(expected {expected_prev[:12] or 'genesis'}, got {entry.prev_hash[:12] or 'empty'})."
+                f"(expected {expected_prev[:12] or 'genesis'}, "
+                f"got {entry.prev_hash[:12] or 'empty'})."
             )
         expected_hash = compute_entry_hash(entry.prev_hash, payload_for_entry(entry))
         if entry.entry_hash != expected_hash:
@@ -98,9 +99,9 @@ def notify_chain_failures(report: dict[str, Any]) -> int:
             continue
         owners = [
             ur.user
-            for ur in UserRole.objects.filter(role__slug="owner", user__tenant=tenant).select_related(
-                "user"
-            )
+            for ur in UserRole.objects.filter(
+                role__slug="owner", user__tenant=tenant
+            ).select_related("user")
         ]
         summary = "; ".join(failure["errors"][:3])
         for owner in owners:

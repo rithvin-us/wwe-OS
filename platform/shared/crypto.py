@@ -45,7 +45,8 @@ def get_fernet() -> MultiFernet:
     if not keys:
         if getattr(settings, "APP_ENV", "development") == "production":
             raise ImproperlyConfigured(
-                "FIELD_ENCRYPTION_KEY must be set in production to encrypt/decrypt sensitive fields."
+                "FIELD_ENCRYPTION_KEY must be set in production to encrypt/decrypt "
+                "sensitive fields."
             )
         digest = hashlib.sha256(str(settings.SECRET_KEY).encode("utf-8")).digest()
         keys = [base64.urlsafe_b64encode(digest).decode("ascii")]
@@ -66,7 +67,9 @@ def decrypt_value(value: str) -> str:
     try:
         return get_fernet().decrypt(token).decode("utf-8")
     except InvalidToken as exc:
-        raise ValueError("Unable to decrypt field value with configured FIELD_ENCRYPTION_KEY.") from exc
+        raise ValueError(
+            "Unable to decrypt field value with configured FIELD_ENCRYPTION_KEY."
+        ) from exc
 
 
 def rotate_token(value: str) -> str:

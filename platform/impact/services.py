@@ -61,7 +61,9 @@ class ImpactService(BaseService):
                 existing.touchless = existing.touchless and touchless
                 existing.corrections += corrections
                 if corrected_fields:
-                    merged = list(dict.fromkeys([*(existing.corrected_fields or []), *corrected_fields]))
+                    merged = list(
+                        dict.fromkeys([*(existing.corrected_fields or []), *corrected_fields])
+                    )
                     existing.corrected_fields = merged
                 existing.is_duplicate = existing.is_duplicate or is_duplicate
                 if metadata:
@@ -230,7 +232,10 @@ class ImpactService(BaseService):
         stats = self.summary(tenant=tenant, days=days)
         docs = stats["documents_processed"]
         if docs == 0:
-            return "No processed documents in this window yet — insights appear once bills or invoices flow through."
+            return (
+                "No processed documents in this window yet — insights appear once bills "
+                "or invoices flow through."
+            )
 
         top = stats["top_corrected_fields"]
         if top:

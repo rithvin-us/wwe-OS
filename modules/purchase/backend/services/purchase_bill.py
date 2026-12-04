@@ -662,7 +662,8 @@ class PurchaseBillService(BaseService):
 
         # Manual review/correction resolves OCR uncertainty; remaining
         # deterministic checks (math, GSTIN, duplicate, anomaly) still govern status.
-        if float(bill.confidence_score or 0) < float(get_purchase_rule_config(bill.tenant).confidence_threshold):
+        threshold = float(get_purchase_rule_config(bill.tenant).confidence_threshold)
+        if float(bill.confidence_score or 0) < threshold:
             bill.confidence_score = Decimal("1.00")
 
         checks = verify_purchase_bill(bill, tenant=bill.tenant)
@@ -798,7 +799,10 @@ class PurchaseBillService(BaseService):
         from purchase.backend.events.registry import PURCHASE_BILL_DELETED
 
         self._assert_period_open(tenant=bill.tenant, on=bill.purchase_date)
-        before = snapshot(bill, ["seller_name", "invoice_number", "total_rate", "status", "payment_status"])
+        before = snapshot(
+            bill,
+            ["seller_name", "invoice_number", "total_rate", "status", "payment_status"],
+        )
         changes = diff(before, {k: None for k in before})
         # The event is published first because its audit subscriber reads the
         # bill's fields; the shared transaction means a delete that fails also

@@ -38,8 +38,11 @@ The JSON object must contain EXACTLY the following keys:
 - "currency": String. 3-letter ISO code (e.g. INR, USD, EUR). Default "INR".
 - "payment_method": String. E.g. "Credit Card", "Bank Transfer", "Cash", "UPI".
 - "confidence_score": Number between 0.00 and 1.00 for confidence level.
-- "field_confidence": Optional Object mapping key fields ("vendor", "invoice_number", "invoice_date", "gst_number", "grand_total") to confidence numbers 0.00-1.00.
-- "field_regions": Optional Object mapping key fields ("vendor", "invoice_number", "invoice_date", "gst_number", "tax_amount", "grand_total") to normalized bounding boxes {"page": 1, "x": 0.0-1.0, "y": 0.0-1.0, "width": 0.0-1.0, "height": 0.0-1.0}.
+- "field_confidence": Optional Object mapping key fields ("vendor", "invoice_number",
+  "invoice_date", "gst_number", "grand_total") to confidence numbers 0.00-1.00.
+- "field_regions": Optional Object mapping key fields ("vendor", "invoice_number",
+  "invoice_date", "gst_number", "tax_amount", "grand_total") to normalized bounding boxes
+  {"page": 1, "x": 0.0-1.0, "y": 0.0-1.0, "width": 0.0-1.0, "height": 0.0-1.0}.
 """
 
 

@@ -27,7 +27,10 @@ class AuditLogSerializer(serializers.ModelSerializer):
 
     def get_actor_name(self, obj: AuditLog) -> str:
         if obj.actor is None:
-            if isinstance(obj.changes, dict) and obj.changes.get("approved_by", {}).get("to") == "Automatic":
+            approved_by = (
+                obj.changes.get("approved_by", {}) if isinstance(obj.changes, dict) else {}
+            )
+            if isinstance(approved_by, dict) and approved_by.get("to") == "Automatic":
                 return "Automatic"
             return "System"
         first = getattr(obj.actor, "first_name", "") or ""

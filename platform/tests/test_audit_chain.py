@@ -57,6 +57,10 @@ def test_audit_hash_chain_links_and_detects_sql_tampering():
     assert ok_arch is True
     assert errors_arch == []
 
+    summary_ok = verify_all_chains()
+    assert summary_ok["ok"] is True
+    assert summary_ok["entries_checked"] >= 2
+
     # Out-of-band SQL mutation simulates tampering on e1 -> chain breaks
     AuditLog.objects.filter(pk=e1.pk).update(changes={"amount": 999999})
     ok_after, _, errors_after = verify_tenant_chain(tenant.id)

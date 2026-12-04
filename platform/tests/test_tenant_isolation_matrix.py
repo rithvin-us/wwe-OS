@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import date
-
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
@@ -11,17 +9,25 @@ pytestmark = pytest.mark.django_db
 
 
 def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict | None]]:
-    """Create one record per module endpoint in tenant A; return (list_url, detail_url, patch_payload)."""
+    """Create one record per module endpoint in tenant A."""
     cases: list[tuple[str, str, dict | None]] = []
 
     emp = client_a.post(
         "/api/v1/hr/employees/",
-        {"employee_code": "ISO-1", "employee_name": "Tenant A Emp", "date_of_joining": "2026-01-01"},
+        {
+            "employee_code": "ISO-1",
+            "employee_name": "Tenant A Emp",
+            "date_of_joining": "2026-01-01",
+        },
         format="json",
     )
     assert emp.status_code == 201
     cases.append(
-        ("/api/v1/hr/employees/", f"/api/v1/hr/employees/{emp.json()['data']['id']}/", {"department": "Ops"})
+        (
+            "/api/v1/hr/employees/",
+            f"/api/v1/hr/employees/{emp.json()['data']['id']}/",
+            {"department": "Ops"},
+        )
     )
 
     vendor = client_a.post(
@@ -31,7 +37,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert vendor.status_code == 201
     cases.append(
-        ("/api/v1/purchase/vendors/", f"/api/v1/purchase/vendors/{vendor.json()['data']['id']}/", {"notes": "x"})
+        (
+            "/api/v1/purchase/vendors/",
+            f"/api/v1/purchase/vendors/{vendor.json()['data']['id']}/",
+            {"notes": "x"},
+        )
     )
 
     bill = client_a.post(
@@ -40,7 +50,13 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
         format="multipart",
     )
     assert bill.status_code == 201
-    cases.append(("/api/v1/purchase/bills/", f"/api/v1/purchase/bills/{bill.json()['data']['id']}/", None))
+    cases.append(
+        (
+            "/api/v1/purchase/bills/",
+            f"/api/v1/purchase/bills/{bill.json()['data']['id']}/",
+            None,
+        )
+    )
 
     cust = client_a.post(
         "/api/v1/finance/customers/",
@@ -49,7 +65,13 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert cust.status_code == 201
     cust_id = cust.json()["data"]["id"]
-    cases.append(("/api/v1/finance/customers/", f"/api/v1/finance/customers/{cust_id}/", {"address": "x"}))
+    cases.append(
+        (
+            "/api/v1/finance/customers/",
+            f"/api/v1/finance/customers/{cust_id}/",
+            {"address": "x"},
+        )
+    )
 
     inv = client_a.post(
         "/api/v1/finance/invoices/",
@@ -62,7 +84,13 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
         format="json",
     )
     assert inv.status_code == 201
-    cases.append(("/api/v1/finance/invoices/", f"/api/v1/finance/invoices/{inv.json()['data']['id']}/", None))
+    cases.append(
+        (
+            "/api/v1/finance/invoices/",
+            f"/api/v1/finance/invoices/{inv.json()['data']['id']}/",
+            None,
+        )
+    )
 
     doc = client_a.post(
         "/api/v1/documents/documents/",
@@ -75,7 +103,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert doc.status_code == 201
     cases.append(
-        ("/api/v1/documents/documents/", f"/api/v1/documents/documents/{doc.json()['data']['id']}/", {"title": "Hacked"})
+        (
+            "/api/v1/documents/documents/",
+            f"/api/v1/documents/documents/{doc.json()['data']['id']}/",
+            {"title": "Hacked"},
+        )
     )
 
     ctr = client_a.post(
@@ -85,7 +117,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert ctr.status_code == 201
     cases.append(
-        ("/api/v1/contracts/contracts/", f"/api/v1/contracts/contracts/{ctr.json()['data']['id']}/", {"notes": "Hacked"})
+        (
+            "/api/v1/contracts/contracts/",
+            f"/api/v1/contracts/contracts/{ctr.json()['data']['id']}/",
+            {"notes": "Hacked"},
+        )
     )
 
     item = client_a.post(
@@ -95,7 +131,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert item.status_code == 201
     cases.append(
-        ("/api/v1/inventory/items/", f"/api/v1/inventory/items/{item.json()['data']['id']}/", {"location": "Hacked"})
+        (
+            "/api/v1/inventory/items/",
+            f"/api/v1/inventory/items/{item.json()['data']['id']}/",
+            {"location": "Hacked"},
+        )
     )
 
     asset = client_a.post(
@@ -105,7 +145,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert asset.status_code == 201
     cases.append(
-        ("/api/v1/assets/assets/", f"/api/v1/assets/assets/{asset.json()['data']['id']}/", {"location": "Hacked"})
+        (
+            "/api/v1/assets/assets/",
+            f"/api/v1/assets/assets/{asset.json()['data']['id']}/",
+            {"location": "Hacked"},
+        )
     )
 
     site = client_a.post(
@@ -115,7 +159,11 @@ def _create_record_in_tenant_a(client_a, tenant_a) -> list[tuple[str, str, dict 
     )
     assert site.status_code == 201
     cases.append(
-        ("/api/v1/assets/sites/", f"/api/v1/assets/sites/{site.json()['data']['id']}/", {"address": "Hacked"})
+        (
+            "/api/v1/assets/sites/",
+            f"/api/v1/assets/sites/{site.json()['data']['id']}/",
+            {"address": "Hacked"},
+        )
     )
 
     return cases

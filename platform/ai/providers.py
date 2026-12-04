@@ -299,8 +299,20 @@ def _default_fake_ocr_json(request: AIRequest) -> str:
                 "confidence_score": 0.94,
                 "field_regions": {
                     "vendor": {"page": 1, "x": 0.08, "y": 0.08, "width": 0.45, "height": 0.06},
-                    "invoice_number": {"page": 1, "x": 0.62, "y": 0.12, "width": 0.28, "height": 0.05},
-                    "invoice_date": {"page": 1, "x": 0.62, "y": 0.18, "width": 0.24, "height": 0.05},
+                    "invoice_number": {
+                        "page": 1,
+                        "x": 0.62,
+                        "y": 0.12,
+                        "width": 0.28,
+                        "height": 0.05,
+                    },
+                    "invoice_date": {
+                        "page": 1,
+                        "x": 0.62,
+                        "y": 0.18,
+                        "width": 0.24,
+                        "height": 0.05,
+                    },
                     "gst_number": {"page": 1, "x": 0.08, "y": 0.16, "width": 0.34, "height": 0.05},
                     "tax_amount": {"page": 1, "x": 0.66, "y": 0.72, "width": 0.22, "height": 0.05},
                     "grand_total": {"page": 1, "x": 0.66, "y": 0.79, "width": 0.24, "height": 0.06},
@@ -346,7 +358,9 @@ class FakeProvider(AIProvider):
 
     def complete(self, request: AIRequest) -> AIResponse:
         if not self.configured:
-            raise ProviderError("FakeProvider is only enabled when AI_PROVIDER=fake.", retryable=False)
+            raise ProviderError(
+                "FakeProvider is only enabled when AI_PROVIDER=fake.", retryable=False
+            )
 
         env_fixtures = _load_fake_fixtures_from_env()
         text: str | None = None

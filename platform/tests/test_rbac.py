@@ -48,7 +48,9 @@ def test_superuser_bypasses_permission_checks(make_user, tenant, auth_client):
     assert auth_client(admin).get("/api/v1/users/").status_code == 200
 
 
-def test_object_scope_hook_enforced_by_has_platform_permission(make_user, tenant, grant, owner_role):
+def test_object_scope_hook_enforced_by_has_platform_permission(
+    make_user, tenant, grant, owner_role
+):
     from rest_framework.test import APIRequestFactory
     from shared.permissions import HasPlatformPermission
 

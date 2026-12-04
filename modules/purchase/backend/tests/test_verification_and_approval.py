@@ -42,7 +42,15 @@ def test_gstin_checksum_validator():
             "clean_intra_state",
             {
                 "gst_number": VALID_TN_GSTIN,
-                "items": [{"item_name": "Valves", "quantity": 10, "unit_price": 100, "tax": 180, "total": 1000}],
+                "items": [
+                    {
+                        "item_name": "Valves",
+                        "quantity": 10,
+                        "unit_price": 100,
+                        "tax": 180,
+                        "total": 1000,
+                    }
+                ],
                 "tax_amount": Decimal("180.00"),
                 "cgst": Decimal("90.00"),
                 "sgst": Decimal("90.00"),
@@ -58,7 +66,15 @@ def test_gstin_checksum_validator():
             "clean_inter_state_igst",
             {
                 "gst_number": VALID_KA_GSTIN,
-                "items": [{"item_name": "Pipes", "quantity": 5, "unit_price": 200, "tax": 180, "total": 1000}],
+                "items": [
+                    {
+                        "item_name": "Pipes",
+                        "quantity": 5,
+                        "unit_price": 200,
+                        "tax": 180,
+                        "total": 1000,
+                    }
+                ],
                 "tax_amount": Decimal("180.00"),
                 "cgst": Decimal("0.00"),
                 "sgst": Decimal("0.00"),
@@ -74,7 +90,15 @@ def test_gstin_checksum_validator():
             "line_items_mismatch",
             {
                 "gst_number": VALID_TN_GSTIN,
-                "items": [{"item_name": "Motor", "quantity": 2, "unit_price": 500, "tax": 180, "total": 1000}],
+                "items": [
+                    {
+                        "item_name": "Motor",
+                        "quantity": 2,
+                        "unit_price": 500,
+                        "tax": 180,
+                        "total": 1000,
+                    }
+                ],
                 "tax_amount": Decimal("180.00"),
                 "cgst": Decimal("90.00"),
                 "sgst": Decimal("90.00"),
@@ -204,7 +228,9 @@ def test_golden_bill_verification_cases(
 
 
 def test_amount_anomaly_triggers_above_3x_six_month_median(tenant):
-    vendor = Vendor.objects.create(tenant=tenant, name="Regular Supplier", gst_number=VALID_TN_GSTIN)
+    vendor = Vendor.objects.create(
+        tenant=tenant, name="Regular Supplier", gst_number=VALID_TN_GSTIN
+    )
     for i, amt in enumerate(("1000.00", "1100.00", "900.00")):
         PurchaseBill.objects.create(
             tenant=tenant,
@@ -267,7 +293,9 @@ def test_approval_required_before_mark_paid_and_deadline_integration(
 
     # Approved unpaid bill with due date appears in Deadlines
     deadlines = DeadlineService().upcoming(user=owner, within_days=30)
-    assert any(d["kind"] == "purchase.bill_due" and d["object_id"] == str(bill.id) for d in deadlines)
+    assert any(
+        d["kind"] == "purchase.bill_due" and d["object_id"] == str(bill.id) for d in deadlines
+    )
 
     # Now mark_paid succeeds and records payment_reference
     paid = client.post(
@@ -281,12 +309,16 @@ def test_approval_required_before_mark_paid_and_deadline_integration(
     assert bill.payment_reference == "UTR-998877"
 
     # Reconciliation report shows approved awaiting payment count
-    spec = PurchaseBillService().build_reconciliation_spec(bills=PurchaseBill.objects.filter(tenant=tenant))
+    spec = PurchaseBillService().build_reconciliation_spec(
+        bills=PurchaseBill.objects.filter(tenant=tenant)
+    )
     assert "Approved, awaiting payment:" in spec.subtitle
 
 
 def test_automatic_approval_when_enabled_for_known_vendor_under_threshold(tenant):
-    vendor = Vendor.objects.create(tenant=tenant, name="Trusted Hardware", gst_number=VALID_TN_GSTIN)
+    vendor = Vendor.objects.create(
+        tenant=tenant, name="Trusted Hardware", gst_number=VALID_TN_GSTIN
+    )
     PurchaseBill.objects.create(
         tenant=tenant,
         vendor=vendor,
