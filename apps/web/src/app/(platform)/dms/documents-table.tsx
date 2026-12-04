@@ -196,7 +196,7 @@ function buildColumns(
       enableSorting: false,
       cell: ({ row }) =>
         row.original.summary_status === "ready" ? (
-          <span className="inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 font-medium">
+          <span className="inline-flex items-center gap-1 text-xs text-warning font-medium">
             <Sparkles aria-hidden className="size-3" />
             Ready
           </span>

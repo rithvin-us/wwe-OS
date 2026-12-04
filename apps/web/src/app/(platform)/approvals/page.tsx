@@ -14,7 +14,7 @@ export default async function ApprovalsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Workspace · Approvals"
+        title="Approvals"
         description="Everything waiting on your decision — leave and expenses — in one inbox, longest-waiting first."
       />
       <WorkspaceHeaderTabs />

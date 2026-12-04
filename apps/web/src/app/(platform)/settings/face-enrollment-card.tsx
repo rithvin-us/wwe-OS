@@ -88,7 +88,7 @@ export function FaceEnrollmentCard() {
       const next = await submitFace(burst.primary, faceLabel);
       setStatus(next);
       setFaceLabel("");
-      toast.success("New face profile enrolled!");
+      toast.success("Face profile enrolled");
       handleStopWebcam();
       fetchStatus();
     } catch (err) {
@@ -167,10 +167,10 @@ export function FaceEnrollmentCard() {
                   {status.credentials.map((cred, idx) => (
                     <div
                       key={cred.id || idx}
-                      className="flex items-center justify-between rounded-lg border border-blue-500/30 bg-blue-500/5 p-3 text-xs"
+                      className="flex items-center justify-between rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <UserCheck className="size-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                        <UserCheck className="size-4 shrink-0 text-primary" />
                         <div className="truncate">
                           <p className="font-semibold text-foreground truncate">
                             {cred.label || `Face Profile #${idx + 1}`}
@@ -221,7 +221,7 @@ export function FaceEnrollmentCard() {
                   />
                 </div>
 
-                <div className="relative overflow-hidden rounded-xl border border-border bg-slate-950 p-2 shadow-inner flex items-center justify-center min-h-[220px]">
+                <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 shadow-inner flex items-center justify-center min-h-[220px]">
                   <video
                     ref={videoRef}
                     autoPlay
@@ -231,14 +231,14 @@ export function FaceEnrollmentCard() {
                   />
 
                   {!cameraActive && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 text-white p-4 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-overlay-scrim/80 text-white p-4 text-center">
                       <Camera className="size-8 text-muted-foreground mb-2" />
                       <p className="text-xs">Initializing webcam...</p>
                     </div>
                   )}
 
                   {isSaving && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80 text-white">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-overlay-scrim/80 text-white">
                       <ScanFace className="size-8 animate-pulse text-primary" />
                       <p className="text-xs font-medium">Enrolling face profile…</p>
                     </div>

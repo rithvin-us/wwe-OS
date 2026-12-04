@@ -159,7 +159,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
       toast.success(
         matchedId
           ? `PO parsed & customer matched (${customers.find((c) => c.id === matchedId)?.name})!`
-          : "PO parsed! Please select customer below.",
+          : "PO read. Choose the customer below.",
       );
     } catch {
       setScanning(false);

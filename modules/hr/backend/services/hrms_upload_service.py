@@ -316,9 +316,9 @@ class HRMSUploadService:
         )
 
         logger.info(
-            "Generated HRMS upload files for %s-%02d v%d with %d warnings",
-            year,
-            month,
+            "Generated HRMS upload files for %d-%02d v%d with %d warnings",
+            int(year),
+            int(month),
             next_version,
             len(warnings),
         )

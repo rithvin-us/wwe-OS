@@ -5,7 +5,8 @@ from __future__ import annotations
 import datetime
 import os
 import re
-import subprocess
+import shutil
+import subprocess  # noqa: S404 - fixed LibreOffice argv, never a shell
 import tempfile
 
 from assets.backend.models.dc import ChallanType, DeliveryChallan, Site
@@ -15,6 +16,9 @@ from rest_framework.exceptions import ValidationError
 from sequences.services import SequenceService, financial_year_for
 from shared.exceptions import ConflictError
 from storage.services import StorageService
+
+# A converter that has not finished by now is stuck, not slow.
+LIBREOFFICE_TIMEOUT_SECONDS = 120
 
 # "28/2026-27": serial, slash, financial year.
 _DC_NUMBER_RE = re.compile(r"^(\d+)/(\d{4}-\d{2})$")
@@ -167,10 +171,20 @@ class DeliveryChallanService:
 
             doc.save(docx_path)
 
-            # This requires libreoffice to be installed in the docker container
-            subprocess.run(
-                ["libreoffice", "--headless", "--convert-to", "pdf", "--outdir", tmpdir, docx_path],
+            # Resolve LibreOffice to an absolute path (never trust whatever is
+            # first on PATH at call time) and bound the run, so a hung
+            # converter cannot hold a worker forever.
+            binary = shutil.which("libreoffice") or shutil.which("soffice")
+            if binary is None:
+                raise ConflictError(
+                    "LibreOffice is not installed on this server, "
+                    "so the challan PDF cannot be made."
+                )
+            subprocess.run(  # noqa: S603 - argv is a fixed list; only paths we created
+                [binary, "--headless", "--convert-to", "pdf", "--outdir", tmpdir, docx_path],
                 check=True,
+                capture_output=True,
+                timeout=LIBREOFFICE_TIMEOUT_SECONDS,
             )
 
             with open(pdf_path, "rb") as f:

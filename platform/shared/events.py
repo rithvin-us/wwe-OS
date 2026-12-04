@@ -48,7 +48,7 @@ class Events:
     USER_DELETED = "user.deleted"
     USER_LOGGED_IN = "user.logged_in"
     USER_LOGGED_OUT = "user.logged_out"
-    PASSWORD_CHANGED = "user.password_changed"
+    PASSWORD_CHANGED = "user.password_changed"  # noqa: S105 - an event name, not a secret
     FACE_ENROLLED = "user.face_enrolled"
     FACE_REVOKED = "user.face_revoked"
     ROLE_CREATED = "role.created"

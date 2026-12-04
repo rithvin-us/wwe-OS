@@ -38,7 +38,7 @@ export function GstTaxBar({ totalGst, cgst, sgst, igst, billsCount }: GstTaxBarP
     <div className="rounded-xl border border-border bg-card p-5 space-y-3 shadow-xs">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <TrendingUp className="size-4 text-blue-600 dark:text-blue-400" />
+          <TrendingUp className="size-4 text-primary" />
           <h3 className="text-sm font-semibold tracking-tight text-foreground">
             GST Input Tax Credit (ITC) Breakdown
           </h3>
@@ -51,7 +51,7 @@ export function GstTaxBar({ totalGst, cgst, sgst, igst, billsCount }: GstTaxBarP
       <div className="space-y-2 pt-1">
         <div className="flex items-baseline justify-between">
           <span className="text-xs text-muted-foreground">Total Claimable ITC:</span>
-          <span className="font-mono text-base font-bold text-foreground">
+          <span className="font-mono text-base font-semibold text-foreground">
             {formatINR(totalGst)}
           </span>
         </div>
@@ -60,32 +60,32 @@ export function GstTaxBar({ totalGst, cgst, sgst, igst, billsCount }: GstTaxBarP
         <div className="flex h-3 w-full rounded-full overflow-hidden bg-muted">
           <div
             title={`CGST: ${formatINR(cgst)} (${cgstPct}%)`}
-            className="h-full bg-blue-600 transition-[width] duration-(--duration-slow) ease-out-quart"
+            className="h-full bg-chart-1 transition-[width] duration-(--duration-slow) ease-out-quart"
             style={{ width: `${cgstPct}%` }}
           />
           <div
             title={`SGST: ${formatINR(sgst)} (${sgstPct}%)`}
-            className="h-full bg-teal-500 transition-[width] duration-(--duration-slow) ease-out-quart"
+            className="h-full bg-chart-2 transition-[width] duration-(--duration-slow) ease-out-quart"
             style={{ width: `${sgstPct}%` }}
           />
           <div
             title={`IGST: ${formatINR(igst)} (${igstPct}%)`}
-            className="h-full bg-indigo-500 transition-[width] duration-(--duration-slow) ease-out-quart"
+            className="h-full bg-chart-3 transition-[width] duration-(--duration-slow) ease-out-quart"
             style={{ width: `${igstPct}%` }}
           />
         </div>
 
         <div className="flex items-center justify-between text-xs font-mono pt-1 text-muted-foreground">
           <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-blue-600" />
+            <span className="size-2 rounded-full bg-chart-1" />
             <span>CGST: {formatINR(cgst)}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-teal-500" />
+            <span className="size-2 rounded-full bg-chart-2" />
             <span>SGST: {formatINR(sgst)}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full bg-indigo-500" />
+            <span className="size-2 rounded-full bg-chart-3" />
             <span>IGST: {formatINR(igst)}</span>
           </div>
         </div>

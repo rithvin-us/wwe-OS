@@ -79,7 +79,7 @@ export default async function DeductionsPage({
             </span>
             <span>
               Total Deducted:{" "}
-              <strong className="text-blue-600 dark:text-blue-400 font-mono text-sm">
+              <strong className="text-primary font-mono text-sm">
                 ₹{totalDeductions.toLocaleString("en-IN")}
               </strong>
             </span>
@@ -103,7 +103,7 @@ export default async function DeductionsPage({
                       {d.employee_name || d.employee_code || d.employee}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-warning/10 text-warning border border-warning/20">
                         {d.type}
                       </span>
                     </td>

@@ -74,7 +74,7 @@ class _FakeTemplate:
             fh.write(b"docx")
 
 
-def _fake_convert(args, check):
+def _fake_convert(args, **_kwargs):
     outdir = args[args.index("--outdir") + 1]
     with open(f"{outdir}/dc.pdf", "wb") as fh:
         fh.write(b"%PDF-1.4")
@@ -84,6 +84,7 @@ def _fake_convert(args, check):
 def renderer(monkeypatch):
     monkeypatch.setattr("assets.backend.services.dc.DocxTemplate", _FakeTemplate)
     monkeypatch.setattr("assets.backend.services.dc.subprocess.run", _fake_convert)
+    monkeypatch.setattr("assets.backend.services.dc.shutil.which", lambda name: f"/usr/bin/{name}")
 
 
 def test_a_blank_number_takes_the_next_in_the_financial_year(tenant, renderer):
@@ -103,12 +104,23 @@ def test_a_typed_standard_number_moves_the_series(tenant, renderer):
 
 
 def test_a_failed_render_gives_the_number_back(tenant, renderer, monkeypatch):
-    def broken(args, check):
-        raise RuntimeError("libreoffice missing")
+    def broken(args, **_kwargs):
+        raise RuntimeError("libreoffice crashed")
 
     monkeypatch.setattr("assets.backend.services.dc.subprocess.run", broken)
     with pytest.raises(RuntimeError):
         _generate(tenant, "")
 
     monkeypatch.setattr("assets.backend.services.dc.subprocess.run", _fake_convert)
+    assert _generate(tenant, "").dc_number == "1/2026-27"
+
+
+def test_a_missing_libreoffice_is_a_plain_error_and_gives_the_number_back(
+    tenant, renderer, monkeypatch
+):
+    monkeypatch.setattr("assets.backend.services.dc.shutil.which", lambda _name: None)
+    with pytest.raises(ConflictError, match="LibreOffice is not installed"):
+        _generate(tenant, "")
+
+    monkeypatch.setattr("assets.backend.services.dc.shutil.which", lambda name: f"/usr/bin/{name}")
     assert _generate(tenant, "").dc_number == "1/2026-27"

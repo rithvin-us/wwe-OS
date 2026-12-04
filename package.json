@@ -19,7 +19,7 @@
     "build:web": "pnpm --filter web build"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.10",
+    "@biomejs/biome": "^2.6.9",
     "typescript": "^5.7.0"
   },
   "pnpm": {

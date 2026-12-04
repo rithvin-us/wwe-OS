@@ -7,7 +7,7 @@ import { eventsByModule } from "@/lib/audit-helpers";
 import { GitTimelineGraph } from "@/components/timeline/git-timeline-graph";
 
 export const metadata: Metadata = {
-  title: "Business Timeline | Git Commit Graph",
+  title: "Business timeline",
 };
 
 function isTimelineModule(value: string): value is TimelineModule {
@@ -43,8 +43,8 @@ export default async function TimelinePage({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Business Timeline & Git Commit Graph"
-        description="Real-time DAG visualization of company events, audit logs, and module actions."
+        title="Business timeline"
+        description="Everything recorded across the company, newest first: bills, invoices, payroll, documents and contracts."
       />
 
       {/* Activity Volume Chart */}
@@ -64,7 +64,7 @@ export default async function TimelinePage({
         />
       </ChartCard>
 
-      {/* Real-time Interactive Git Commit Graph */}
+      {/* Timeline graph */}
       <GitTimelineGraph initialEntries={data.entries} initialCount={data.count} />
     </div>
   );

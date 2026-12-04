@@ -9,6 +9,7 @@ Two distinct audiences, two distinct authentication schemes:
 from __future__ import annotations
 
 import base64
+import logging
 import mimetypes
 import uuid
 
@@ -24,6 +25,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from shared.exceptions import ConflictError
+from shared.net import is_public_http_url
 from shared.service_auth import IngestionRateThrottle, ServiceTokenAuthentication
 from shared.views import BaseModelViewSet
 
@@ -36,6 +38,8 @@ from purchase.backend.serializers.purchase_bill import (
 )
 from purchase.backend.services.purchase_bill import PurchaseBillService
 from purchase.backend.services.purchase_insights import PurchaseInsightsService
+
+logger = logging.getLogger(__name__)
 
 VENDOR_NAMES_MAX_IDS = 200
 
@@ -278,7 +282,7 @@ class PurchaseBillViewSet(BaseModelViewSet):
             response["Content-Disposition"] = f'inline; filename="{filename}"'
             return response
 
-        if bill.document_url and bill.document_url.startswith("http"):
+        if bill.document_url and is_public_http_url(bill.document_url):
             import httpx
 
             try:
@@ -288,8 +292,8 @@ class PurchaseBillViewSet(BaseModelViewSet):
                     response = HttpResponse(res.content, content_type=ct)
                     response["Content-Disposition"] = 'inline; filename="purchase_document.pdf"'
                     return response
-            except Exception:
-                pass
+            except httpx.HTTPError as exc:
+                logger.warning("Could not fetch purchase document for bill %s: %s", bill.pk, exc)
 
         raise Http404("Document file not found.")
 

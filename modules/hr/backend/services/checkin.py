@@ -113,7 +113,8 @@ class CheckInService:
             (emp, face.compare(probe, emb)) for emp, emb in candidate_embeddings if emb is not None
         ]
         scored_pairs.sort(key=lambda pair: pair[1], reverse=True)
-        top_scores_summary = [f"{emp.employee_code}:{score:.3f}" for emp, score in scored_pairs[:3]]
+        # Internal ids only: employee codes are personal identifiers and stay out of logs.
+        top_scores_summary = [f"{emp.pk}:{score:.3f}" for emp, score in scored_pairs[:3]]
         logger.info(
             "checkin face match eval: candidates=%d valid=%d top=%s req=%.2f",
             len(candidates),
@@ -159,8 +160,9 @@ class CheckInService:
         employee, score = match
         # No raw image is ever logged — only the resulting confidence.
         logger.info(
-            "checkin identified employee=%s score=%.3f confidence=%.1f%% liveness=%s geofence=%s",
-            employee.employee_code,
+            "checkin identified employee id=%s score=%.3f confidence=%.1f%% "
+            "liveness=%s geofence=%s",
+            employee.pk,
             score,
             to_confidence(score),
             liveness_ok,
