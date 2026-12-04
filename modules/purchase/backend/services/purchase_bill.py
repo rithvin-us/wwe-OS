@@ -32,6 +32,7 @@ from periods.services import PeriodService
 from rules.services import RuleOutcome, RulesEngine
 from shared.events import publish
 from shared.exceptions import ConflictError
+from shared.net import is_public_http_url
 from shared.services import BaseService
 from storage.services import StorageService, safe_filename
 from tenancy.models import Tenant
@@ -99,7 +100,9 @@ def _fetch_and_store_document(
         except Exception as exc:
             logger.warning("Failed to decode base64 document bytes: %s", exc)
 
-    if not data and document_url:
+    if not data and document_url and not is_public_http_url(document_url):
+        logger.warning("Refusing to fetch a purchase document from a non-public address.")
+    elif not data and document_url:
         for attempt in range(1, DOCUMENT_FETCH_RETRIES + 1):
             try:
                 response = httpx.get(document_url, timeout=DOCUMENT_FETCH_TIMEOUT)
@@ -183,8 +186,8 @@ def extract_tags_from_caption(caption: str, tenant=None) -> list[str]:
             for tag_name in existing_tags:
                 if tag_name.lower() in caption_lower and tag_name not in tags:
                     tags.append(tag_name)
-        except Exception:
-            pass
+        except Exception:  # noqa: BLE001 - tagging is a hint; never block ingest on it
+            logger.warning("Could not match caption against existing tags", exc_info=True)
 
     return tags
 
@@ -374,8 +377,10 @@ class PurchaseBillService(BaseService):
                             ).date()
                         elif isinstance(extracted["invoice_date"], datetime.date):
                             bill.invoice_date = extracted["invoice_date"]
-                    except Exception:
-                        pass
+                    except ValueError:
+                        # OCR returned a date in some other shape; leave it unset
+                        # for the operator rather than guess.
+                        logger.info("OCR invoice date not in YYYY-MM-DD form; left blank")
 
                 if extracted.get("gst_number"):
                     bill.gst_number = extracted["gst_number"]

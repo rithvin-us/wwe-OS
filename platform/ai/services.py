@@ -129,7 +129,10 @@ class AIService(BaseService):
             )
             fallback = settings.AI_FALLBACK_MODEL
             if not fallback or fallback == model:
-                raise ConflictError(f"AI provider failed: {exc}") from exc
+                # Provider errors can carry URLs, request ids or key fragments;
+                # the detail is in the usage record and the log, not the response.
+                self.logger.warning("Model %s failed with no fallback: %s", model, exc)
+                raise ConflictError("The assistant could not answer. Try again shortly.") from exc
             self.logger.warning("Model %s failed (%s); falling back to %s", model, exc, fallback)
             return self.generate(
                 module=module,

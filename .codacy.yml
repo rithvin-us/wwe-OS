@@ -1,0 +1,16 @@
+---
+# Codacy analysis scope. Code scanning showed ~12,700 Codacy alerts, almost all
+# of them `assert` in pytest files (Bandit B101), missing docstrings, and Pylint
+# failing to understand Django models. Python is linted by Ruff in CI, with
+# its bandit rules (S) on, so security checks still run on every path below.
+exclude_paths:
+  - "**/tests/**"
+  - "**/test_*.py"
+  - "**/conftest.py"
+  - "**/migrations/**"
+  - "platform/config/settings_test.py"
+  - ".agents/**"
+  - ".claude/**"
+  - "database/backups/**"
+  - "**/node_modules/**"
+  - "apps/web/android/**"

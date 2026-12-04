@@ -1,0 +1,30 @@
+# Read by Codacy's Pylint (enable "use configuration file" for Pylint in the
+# Codacy UI). Ruff is the project's Python linter; this keeps Pylint to the
+# checks Ruff does not cover and silences ones that misfire on Django.
+[MAIN]
+load-plugins=
+
+[MESSAGES CONTROL]
+disable=
+    # Docstrings: not required on every function in this codebase.
+    missing-docstring,
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    # Naming and layout: Ruff (pycodestyle, isort) owns style.
+    invalid-name,
+    bad-continuation,
+    line-too-long,
+    wrong-import-order,
+    ungrouped-imports,
+    # Design heuristics that flag normal Django/DRF classes.
+    too-few-public-methods,
+    too-many-ancestors,
+    no-self-use,
+    # False positives: Pylint cannot see Django's model metaclass members
+    # (objects, DoesNotExist, related managers) or the platform/modules
+    # import roots added to sys.path in settings.
+    no-member,
+    no-name-in-module,
+    import-error,
+    unsubscriptable-object,
