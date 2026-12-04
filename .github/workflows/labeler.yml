@@ -41,6 +41,6 @@ jobs:
           ensure "documentation"  "0075ca" "Docs and Markdown"
           ensure "dependencies"   "0366d6" "Dependency manifests / lockfiles"
 
-      - uses: actions/labeler@v5
+      - uses: actions/labeler@v7
         with:
           configuration-path: .github/labeler.yml

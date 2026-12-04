@@ -18,6 +18,10 @@ jobs:
     #   github.event.pull_request.user.login == 'new-developer' ||
     #   github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR'
 
+    # Dependabot-triggered runs only receive Dependabot secrets, so
+    # CLAUDE_CODE_OAUTH_TOKEN is empty there and the job always failed.
+    # Skip it for Dependabot; every other check still runs on those PRs.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read

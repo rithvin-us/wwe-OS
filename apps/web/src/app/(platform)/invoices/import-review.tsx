@@ -575,7 +575,7 @@ function ConfidenceRing({ score }: { score: number }) {
           strokeDashoffset={offset}
         />
       </svg>
-      <span className="absolute font-mono text-[10px] font-bold tabular-nums text-foreground">
+      <span className="absolute font-mono text-[10px] font-semibold tabular-nums text-foreground">
         {pct}%
       </span>
     </div>

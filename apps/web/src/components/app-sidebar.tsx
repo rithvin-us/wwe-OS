@@ -84,10 +84,7 @@ export function AppSidebar({
   }, []);
 
   return (
-    <div
-      className="flex h-full flex-col bg-sidebar text-sidebar-foreground"
-      style={{ minWidth: collapsed ? "4rem" : "var(--layout-sidebar-width)" }}
-    >
+    <div className="flex h-full w-full min-w-0 flex-col bg-sidebar text-sidebar-foreground">
       <Link
         href="/"
         onClick={onNavigate}

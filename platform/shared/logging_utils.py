@@ -14,6 +14,21 @@ import logging
 from shared import context
 
 CONTEXT_ATTRS = ("request_id", "user_id", "tenant_id")
+
+_LOG_UNSAFE = str.maketrans({"\r": "\\r", "\n": "\\n", "\x00": ""})
+
+
+def log_safe(value: object, max_length: int = 200) -> str:
+    """Render a caller-supplied value for a log line.
+
+    Escapes CR/LF so a value such as an uploaded filename cannot forge extra
+    log lines, drops NULs, and truncates so one field cannot flood the log.
+    Use it on anything that came from a request, an email, or a file.
+    """
+    text = str(value).translate(_LOG_UNSAFE)
+    return text if len(text) <= max_length else text[:max_length] + "..."
+
+
 EXTRA_ATTRS = ("method", "path", "status", "duration_ms")
 
 

@@ -24,7 +24,7 @@ from django.core import signing
 from django.core.exceptions import ImproperlyConfigured
 from shared.exceptions import NotFoundError, ValidationError
 
-DOWNLOAD_TOKEN_SALT = "storage.download"
+DOWNLOAD_TOKEN_SALT = "storage.download"  # noqa: S105 - a signing namespace, not a secret
 
 
 class StorageProvider(ABC):

@@ -37,7 +37,9 @@ function GaugeRing({ label, percentage, color }: ComplianceGaugeProps) {
             className="transition-[stroke-dashoffset] duration-(--duration-slow) ease-out-quart"
           />
         </svg>
-        <span className="absolute font-mono text-xs font-bold text-foreground">{percentage}%</span>
+        <span className="absolute font-mono text-xs font-semibold text-foreground">
+          {percentage}%
+        </span>
       </div>
       <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
     </div>
@@ -49,7 +51,7 @@ export function HrComplianceGauges() {
     <div className="rounded-xl border border-border bg-card p-4 space-y-3 shadow-xs">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="size-4 text-teal-600 dark:text-teal-400" />
+          <ShieldCheck className="size-4 text-success" />
           <h3 className="text-sm font-semibold tracking-tight text-foreground">
             Statutory Register Readiness
           </h3>

@@ -58,7 +58,7 @@ export function PullToRefresh({ children }: { children: ReactNode }) {
     <div onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
       <div
         className={cn(
-          "flex items-center justify-center overflow-hidden text-blue-600 transition-[height] duration-(--duration-fast) ease-out-quart dark:text-blue-400",
+          "flex items-center justify-center overflow-hidden text-primary transition-[height] duration-(--duration-fast) ease-out-quart",
           !indicatorVisible && "duration-(--duration-base) ease-out-quart",
         )}
         style={{ height: refreshing ? 40 : pull }}

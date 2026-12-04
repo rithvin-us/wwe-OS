@@ -153,7 +153,7 @@ export function VoiceNoteSheet({
               type="button"
               onClick={startRecording}
               disabled={state === "requesting"}
-              className="flex size-20 items-center justify-center rounded-full bg-destructive text-white shadow-lg transition-transform hover:scale-105 disabled:opacity-60"
+              className="flex size-20 items-center justify-center rounded-full bg-destructive text-white transition-[transform,opacity] active:scale-95 disabled:opacity-60"
               aria-label="Start recording"
             >
               <Mic className="size-8" />

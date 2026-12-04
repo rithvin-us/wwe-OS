@@ -27,9 +27,14 @@ select = [
     "B",   # bugbear
     "UP",  # pyupgrade
     "SIM", # simplify
+    "S",   # flake8-bandit: security checks, so Bandit-class issues fail CI
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# Tests: pytest asserts by design, and fixtures use throwaway passwords.
+"**/tests/**" = ["S101", "S105", "S106", "S107", "S108", "S311", "S603"]
+"**/conftest.py" = ["S101", "S105", "S106"]
+"**/test_*.py" = ["S101", "S105", "S106", "S107", "S108", "S311", "S603"]
 # Statutory register generation: the legacy HR app's verified openpyxl code,
 # migrated across unchanged apart from its imports (docs/specs/hr-migration.md
 # § 3). Its long lines are form-filling call signatures and cell-map literals;

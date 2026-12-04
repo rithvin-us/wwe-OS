@@ -58,15 +58,15 @@ export function CompanyForm({
   return (
     <form onSubmit={submit} className="space-y-6">
       {/* Organization Header Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-indigo-500/20 bg-indigo-500/5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-primary/20 bg-primary/5">
         <div className="flex items-center gap-3.5">
-          <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <div className="p-3 rounded-xl bg-primary/10 text-primary border border-primary/20">
             <Building2 className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm text-foreground">{basics.name || "WWE OS"}</h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+              <h3 className="font-semibold text-sm text-foreground">{basics.name || "WWE OS"}</h3>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30">
                 ACTIVE TENANT
               </span>
             </div>
@@ -77,7 +77,7 @@ export function CompanyForm({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-indigo-400 font-mono font-semibold bg-background/60 px-3 py-1.5 rounded-lg border border-border/40">
+        <div className="flex items-center gap-2 text-xs text-primary font-mono font-semibold bg-background/60 px-3 py-1.5 rounded-lg border border-border/40">
           <span>CURRENCY: {basics.currency || "USD"}</span>
         </div>
       </div>
@@ -85,7 +85,7 @@ export function CompanyForm({
       {/* Sub-Section 1: Organization Identity */}
       <div className="space-y-4">
         <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2 pb-1 border-b border-border/40">
-          <Building2 className="h-3.5 w-3.5 text-indigo-400" />
+          <Building2 className="h-3.5 w-3.5 text-primary" />
           Organization Identity & Currency
         </div>
 
@@ -151,7 +151,7 @@ export function CompanyForm({
       {/* Sub-Section 2: Contact & Headquarters */}
       <div className="space-y-4 pt-2">
         <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2 pb-1 border-b border-border/40">
-          <MapPin className="h-3.5 w-3.5 text-indigo-400" />
+          <MapPin className="h-3.5 w-3.5 text-primary" />
           Tax, Contact & Location
         </div>
 
@@ -234,7 +234,7 @@ export function CompanyForm({
         <Button
           type="submit"
           disabled={pending}
-          className="gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs shadow-md"
+          className="gap-2 bg-primary hover:bg-primary text-primary-foreground font-medium text-xs shadow-md"
         >
           <Save className="h-3.5 w-3.5" />
           {pending ? "Saving..." : "Save Company Details"}

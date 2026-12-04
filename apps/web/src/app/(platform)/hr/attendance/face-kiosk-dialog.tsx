@@ -112,7 +112,7 @@ export function FaceKioskDialog() {
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium cursor-pointer shadow-sm"
+          className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-medium cursor-pointer shadow-sm"
         >
           <Camera className="size-4" />
           Face AI Kiosk Check-In
@@ -121,7 +121,7 @@ export function FaceKioskDialog() {
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ScanFace className="size-5 text-blue-600 dark:text-blue-400" />
+            <ScanFace className="size-5 text-primary" />
             AI Face Recognition Kiosk
           </DialogTitle>
           <DialogDescription>
@@ -133,9 +133,9 @@ export function FaceKioskDialog() {
         <div className="space-y-4 py-2">
           {/* Result Banner */}
           {result?.recognized && result.decision === "auto_approved" ? (
-            <div className="p-4 rounded-xl border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400 space-y-1 animate-in fade-in zoom-in-95">
+            <div className="p-4 rounded-xl border border-primary/40 bg-primary/10 text-primary space-y-1 animate-in fade-in zoom-in-95">
               <div className="flex items-center gap-2 font-semibold text-base">
-                <CheckCircle2 className="size-5 text-blue-500" />
+                <CheckCircle2 className="size-5 text-primary" />
                 Attendance Marked — {result.direction?.toUpperCase() || "PUNCH"}
               </div>
               <p className="text-sm font-medium">
@@ -144,7 +144,7 @@ export function FaceKioskDialog() {
               <p className="text-xs text-muted-foreground">{result.message || result.time}</p>
             </div>
           ) : result?.recognized ? (
-            <div className="p-3 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs">
+            <div className="p-3 rounded-lg border border-warning/40 bg-warning/10 text-warning text-xs">
               <p className="font-medium">{result.employee_name} — Flagged for Review</p>
               <p className="mt-0.5 opacity-90">{result.message}</p>
             </div>
@@ -156,19 +156,19 @@ export function FaceKioskDialog() {
           ) : null}
 
           {/* Live Camera Viewfinder */}
-          <div className="relative overflow-hidden rounded-xl border border-border bg-slate-950 p-2 shadow-inner flex items-center justify-center min-h-[260px]">
+          <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 shadow-inner flex items-center justify-center min-h-[260px]">
             <video
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              className={`w-full h-64 object-cover rounded-lg border border-blue-500/40 ${cameraActive ? "block" : "hidden"}`}
+              className={`w-full h-64 object-cover rounded-lg border border-primary/40 ${cameraActive ? "block" : "hidden"}`}
               style={{ transform: "none" }}
             />
 
             {!cameraActive ? (
-              <div className="flex flex-col items-center justify-center p-6 text-center text-slate-400 space-y-3">
-                <Camera className="size-10 text-slate-500" />
+              <div className="flex flex-col items-center justify-center p-6 text-center text-muted-foreground space-y-3">
+                <Camera className="size-10 text-muted-foreground" />
                 <p className="text-xs">Webcam feed inactive or permission requested.</p>
                 <Button size="xs" variant="outline" onClick={startCamera} className="gap-1">
                   <RefreshCw className="size-3" /> Retry Camera Access
@@ -177,9 +177,9 @@ export function FaceKioskDialog() {
             ) : null}
 
             {scanning ? (
-              <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-xs flex flex-col items-center justify-center text-blue-400 space-y-2">
-                <ScanFace className="size-10 animate-bounce" />
-                <span className="text-xs font-semibold">Matching Face Biometrics...</span>
+              <div className="absolute inset-0 bg-overlay-scrim/80 backdrop-blur-xs flex flex-col items-center justify-center text-primary space-y-2">
+                <ScanFace className="size-10" />
+                <span className="text-xs font-semibold">Matching face…</span>
               </div>
             ) : null}
           </div>
@@ -193,7 +193,7 @@ export function FaceKioskDialog() {
               size="sm"
               onClick={() => captureAndPunch()}
               disabled={scanning || !cameraActive}
-              className="bg-blue-600 hover:bg-blue-700 text-white gap-1.5 cursor-pointer"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 cursor-pointer"
             >
               <Camera className="size-4" />
               {scanning ? "Scanning..." : "Scan & Punch"}

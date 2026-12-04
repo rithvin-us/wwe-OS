@@ -33,7 +33,7 @@ export default async function ChatbotPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <Bot className="size-4 text-blue-600 dark:text-blue-400" />
+            <Bot className="size-4 text-primary" />
             <span>AI Gateway</span>
           </div>
           <p className="mt-1 font-mono text-lg font-semibold text-foreground">{model ?? "—"}</p>
@@ -44,7 +44,7 @@ export default async function ChatbotPage() {
 
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <FileText className="size-4 text-blue-600 dark:text-blue-400" />
+            <FileText className="size-4 text-primary" />
             <span>Indexed Files</span>
           </div>
           <p className="mt-1 font-mono text-lg font-semibold text-foreground">&mdash;</p>
@@ -55,7 +55,7 @@ export default async function ChatbotPage() {
 
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <Mail className="size-4 text-blue-600 dark:text-blue-400" />
+            <Mail className="size-4 text-primary" />
             <span>Email Drafter</span>
           </div>
           <p className="mt-1 font-mono text-lg font-semibold text-foreground">Active & Ready</p>
@@ -64,7 +64,7 @@ export default async function ChatbotPage() {
 
         <div className="rounded-lg border border-border bg-card p-4">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="size-4 text-blue-600 dark:text-blue-400" />
+            <ShieldCheck className="size-4 text-primary" />
             <span>Security Mode</span>
           </div>
           <p className="mt-1 font-mono text-lg font-semibold text-foreground">Tenant Isolated</p>

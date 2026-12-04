@@ -67,7 +67,7 @@ export default async function ReportsPage() {
             <span>Total Catalog Reports</span>
             <FileSpreadsheet className="size-4 text-primary" />
           </div>
-          <p className="text-2xl font-bold font-display">
+          <p className="text-2xl font-semibold font-display">
             <AnimatedCounter value={catalog.length} />
           </p>
           <p className="text-[11px] text-muted-foreground">Ready to run on demand or on schedule</p>
@@ -78,7 +78,7 @@ export default async function ReportsPage() {
             <span>Exports Generated</span>
             <History className="size-4 text-primary" />
           </div>
-          <p className="text-2xl font-bold font-display">
+          <p className="text-2xl font-semibold font-display">
             <AnimatedCounter value={history.length} />
           </p>
           <p className="text-[11px] text-muted-foreground">Recorded across the company</p>
@@ -89,7 +89,7 @@ export default async function ReportsPage() {
             <span>Most Active Area</span>
             <TrendingUp className="size-4 text-primary" />
           </div>
-          <p className="text-2xl font-bold font-display capitalize text-primary">
+          <p className="text-2xl font-semibold font-display capitalize text-primary">
             {topCategory ? topCategory.module : "—"}
           </p>
           <p className="text-[11px] text-muted-foreground">

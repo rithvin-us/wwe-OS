@@ -135,7 +135,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
     {
       id: "sb_init",
       sender: "rithu",
-      text: "Assistant Settings loaded! Test your custom rules and seasonal mode here in the live sandbox.",
+      text: "Assistant settings loaded. Test your rules and seasonal mode in this sandbox.",
       timestamp: "Just now",
     },
   ]);
@@ -238,7 +238,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
           onClick={() => setActiveTab("sandbox")}
           className="gap-2 text-xs"
         >
-          <Sparkles className="size-3.5 text-blue-500" />
+          <Sparkles className="size-3.5 text-primary" />
           <span>Live Test Sandbox</span>
         </Button>
       </div>
@@ -247,7 +247,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
       {activeTab === "seasons" && (
         <div className="space-y-6">
           <div>
-            <h3 className="font-display text-base font-bold text-foreground">
+            <h3 className="font-display text-base font-semibold text-foreground">
               Select Seasonal Operating Mode
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -265,9 +265,9 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                   key={preset.id}
                   onClick={() => setSelectedSeason(preset.id)}
                   className={cn(
-                    "cursor-pointer rounded-2xl border p-5 transition duration-(--duration-base) ease-out-quart hover:border-blue-500/60",
+                    "cursor-pointer rounded-2xl border p-5 transition duration-(--duration-base) ease-out-quart hover:border-primary/60",
                     isSelected
-                      ? "border-blue-500 bg-blue-500/5 ring-2 ring-blue-500/30 dark:bg-blue-500/10"
+                      ? "border-primary bg-primary/5 ring-2 ring-primary/30"
                       : "border-border bg-card hover:bg-muted/40",
                   )}
                 >
@@ -275,17 +275,19 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                     <div className="flex items-center gap-3">
                       <div
                         className={cn(
-                          "flex size-10 items-center justify-center rounded-xl font-bold shrink-0",
-                          isSelected ? "bg-blue-600 text-white" : "bg-muted text-muted-foreground",
+                          "flex size-10 items-center justify-center rounded-xl font-semibold shrink-0",
+                          isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted text-muted-foreground",
                         )}
                       >
                         <IconComp className="size-5" />
                       </div>
                       <div>
-                        <h4 className="font-display text-sm font-bold text-foreground">
+                        <h4 className="font-display text-sm font-semibold text-foreground">
                           {preset.name}
                         </h4>
-                        <span className="font-mono text-[9px] uppercase font-semibold text-blue-600 dark:text-blue-400">
+                        <span className="font-mono text-[9px] uppercase font-semibold text-primary">
                           {preset.badge}
                         </span>
                       </div>
@@ -312,7 +314,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
             <Button
               size="sm"
               onClick={handleSaveSettings}
-              className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+              className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <Save className="size-4" />
               <span>Apply Seasonal Mode</span>
@@ -325,7 +327,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
       {activeTab === "persona" && (
         <div className="space-y-6">
           <div>
-            <h3 className="font-display text-base font-bold text-foreground">
+            <h3 className="font-display text-base font-semibold text-foreground">
               System Persona & Antigravity Instructions
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -336,8 +338,8 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
 
           <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-foreground flex items-center gap-2">
-                <FileCode className="size-4 text-blue-600" />
+              <label className="text-xs font-semibold text-foreground flex items-center gap-2">
+                <FileCode className="size-4 text-primary" />
                 <span>Global Persona & Custom System Prompt</span>
               </label>
               <span className="font-mono text-[10px] text-muted-foreground">
@@ -349,14 +351,14 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
               value={systemRules}
               onChange={(e) => setSystemRules(e.target.value)}
               rows={8}
-              className="w-full rounded-xl border border-border bg-background p-4 font-mono text-xs text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+              className="w-full rounded-xl border border-border bg-background p-4 font-mono text-xs text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
               placeholder="Enter system prompt instructions..."
             />
 
             <div className="grid gap-3 md:grid-cols-2 pt-2">
               <div className="rounded-xl border border-border/80 bg-muted/40 p-3 text-xs">
                 <p className="font-semibold text-foreground">Current Seasonal Override</p>
-                <p className="mt-1 font-mono text-[11px] text-blue-600 dark:text-blue-400 font-bold">
+                <p className="mt-1 font-mono text-[11px] text-primary font-semibold">
                   Mode: {currentSeason.name}
                 </p>
                 <p className="mt-0.5 text-[10px] text-muted-foreground">
@@ -380,7 +382,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                 size="sm"
                 onClick={handleSaveSettings}
                 disabled={saving}
-                className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+                className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 <Save className="size-4" />
                 <span>{saving ? "Saving..." : "Save Rules"}</span>
@@ -394,7 +396,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
       {activeTab === "model" && (
         <div className="space-y-6">
           <div>
-            <h3 className="font-display text-base font-bold text-foreground">
+            <h3 className="font-display text-base font-semibold text-foreground">
               Model Parameters & Capability Toggles
             </h3>
             <p className="text-xs text-muted-foreground">
@@ -406,8 +408,8 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
           <div className="grid gap-6 md:grid-cols-2">
             {/* Model & Temperature */}
             <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
-              <h4 className="font-display text-sm font-bold text-foreground flex items-center gap-2">
-                <Cpu className="size-4 text-blue-600" />
+              <h4 className="font-display text-sm font-semibold text-foreground flex items-center gap-2">
+                <Cpu className="size-4 text-primary" />
                 <span>LLM Engine & Creativity</span>
               </h4>
 
@@ -420,7 +422,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                     className={cn(
                       "rounded-xl border p-3 text-left text-xs transition",
                       selectedModel === "gemini-flash-latest"
-                        ? "border-blue-500 bg-blue-500/10 font-bold text-blue-600 dark:text-blue-400"
+                        ? "border-primary bg-primary/10 font-semibold text-primary"
                         : "border-border bg-background text-muted-foreground hover:bg-muted/40",
                     )}
                   >
@@ -436,7 +438,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                     className={cn(
                       "rounded-xl border p-3 text-left text-xs transition",
                       selectedModel === "claude-sonnet-4-5"
-                        ? "border-blue-500 bg-blue-500/10 font-bold text-blue-600 dark:text-blue-400"
+                        ? "border-primary bg-primary/10 font-semibold text-primary"
                         : "border-border bg-background text-muted-foreground hover:bg-muted/40",
                     )}
                   >
@@ -475,8 +477,8 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
 
             {/* Automated Capabilities */}
             <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
-              <h4 className="font-display text-sm font-bold text-foreground flex items-center gap-2">
-                <BrainCircuit className="size-4 text-blue-600" />
+              <h4 className="font-display text-sm font-semibold text-foreground flex items-center gap-2">
+                <BrainCircuit className="size-4 text-primary" />
                 <span>Automated Capabilities</span>
               </h4>
 
@@ -533,7 +535,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
             <Button
               size="sm"
               onClick={handleSaveSettings}
-              className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+              className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <Save className="size-4" />
               <span>Save Capability Configuration</span>
@@ -547,7 +549,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-display text-base font-bold text-foreground">
+              <h3 className="font-display text-base font-semibold text-foreground">
                 Live Agent Test Sandbox
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -581,7 +583,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                     className={cn(
                       "max-w-[85%] rounded-2xl px-4 py-3 text-xs leading-relaxed shadow-xs",
                       msg.sender === "user"
-                        ? "bg-blue-600 text-white rounded-br-none"
+                        ? "bg-primary text-primary-foreground rounded-br-none"
                         : "bg-muted/70 text-foreground border border-border rounded-bl-none",
                     )}
                   >
@@ -592,7 +594,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
 
               {busy && (
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <Bot className="size-4 animate-spin text-blue-600" />
+                  <Bot className="size-4 animate-spin text-primary" />
                   <span>Rithu is thinking under {currentSeason.name} rules…</span>
                 </div>
               )}
@@ -618,7 +620,7 @@ export function HelpdeskWorkspace({ initialConfig }: { initialConfig?: Record<st
                   type="submit"
                   size="sm"
                   disabled={!sandboxInput.trim() || busy}
-                  className="bg-blue-600 hover:bg-blue-700 text-white shrink-0 h-9"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 h-9"
                 >
                   <Send className="size-3.5" />
                 </Button>

@@ -28,6 +28,7 @@ See docs/specs/hr-migration.md § 8.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -46,6 +47,9 @@ from hr.backend.models import (
     PayRulesConfig,
     SalaryRule,
 )
+
+# A bare SQL identifier: what a legacy table name may look like.
+_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
 class _Source:
@@ -81,12 +85,16 @@ class _Source:
 
     def rows(self, table: str) -> list[dict]:
         """Every row of a table as dicts. Returns [] if the table is absent."""
+        # Table names are code constants, but identifiers cannot be bound as
+        # query parameters, so refuse anything that is not a plain name.
+        if not _IDENTIFIER.fullmatch(table):
+            raise ValueError(f"Not a plain table name: {table!r}")
         try:
             if self.is_sqlite:
-                cursor = self._connection.execute(f'SELECT * FROM "{table}"')
+                cursor = self._connection.execute(f'SELECT * FROM "{table}"')  # noqa: S608 - validated identifier
                 return [dict(row) for row in cursor.fetchall()]
             with closing(self._connection.cursor()) as cursor:
-                cursor.execute(f'SELECT * FROM "{table}"')
+                cursor.execute(f'SELECT * FROM "{table}"')  # noqa: S608 - validated identifier
                 columns = [c.name for c in cursor.description]
                 return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
         except Exception:

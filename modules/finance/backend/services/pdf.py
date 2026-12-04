@@ -82,7 +82,7 @@ def convert_workbook(xlsx_bytes: bytes) -> bytes:
         source = Path(workdir) / "invoice.xlsx"
         source.write_bytes(xlsx_bytes)
         try:
-            subprocess.run(
+            subprocess.run(  # noqa: S603 - binary comes from settings, argv is fixed
                 [binary, "--headless", "--convert-to", "pdf", "--outdir", workdir, str(source)],
                 check=True,
                 capture_output=True,
