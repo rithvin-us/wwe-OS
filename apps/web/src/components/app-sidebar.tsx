@@ -4,10 +4,11 @@ import { ScrollArea } from "@bop/ui/components/scroll-area";
 import { cn } from "@bop/ui/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronRight } from "@bop/icons";
 import { useEffect, useState } from "react";
 
 import { COMPANY } from "@/config/company";
-import { NAVIGATION } from "@/config/navigation";
+import { NAVIGATION, type NavItem } from "@/config/navigation";
 
 interface NavBadges {
   purchase: number;
@@ -29,6 +30,146 @@ const STATUS_PRESENTATION: Record<PlatformState, { label: string; dot: string }>
 const BADGE_BY_NAME: Record<string, keyof NavBadges> = {
   Purchases: "purchase",
 };
+
+function isActive(href: string, pathname: string): boolean {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const ROW =
+  "relative flex h-8 w-full items-center rounded-md text-sm transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 focus-visible:outline-none";
+
+/**
+ * One sidebar entry. An entry with sub-pages is a disclosure: the row opens
+ * the group (and starts open while you are inside it), children sit indented
+ * on a hairline. In the collapsed rail every entry is a plain icon link.
+ */
+function SidebarItem({
+  item,
+  pathname,
+  collapsed,
+  onNavigate,
+  badgeCount,
+}: {
+  item: NavItem;
+  pathname: string;
+  collapsed: boolean;
+  onNavigate?: () => void;
+  badgeCount: number;
+}) {
+  const active = isActive(item.href, pathname);
+  const hasChildren = !collapsed && (item.children?.length ?? 0) > 0;
+  const [open, setOpen] = useState(active);
+  const [lastActive, setLastActive] = useState(active);
+  if (active !== lastActive) {
+    // Opening the group when you navigate into it; leaving does not close it.
+    setLastActive(active);
+    if (active) setOpen(true);
+  }
+
+  const icon = (
+    <item.icon
+      aria-hidden
+      className={cn(
+        "shrink-0",
+        collapsed ? "size-5" : "size-4",
+        active ? "text-sidebar-primary" : "text-muted-foreground",
+      )}
+    />
+  );
+  const tone = active
+    ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+    : cn(
+        "hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+        item.subtle ? "text-muted-foreground" : "text-sidebar-foreground",
+      );
+
+  if (hasChildren) {
+    const childrenId = `nav-${item.href.replace(/\W/g, "")}`;
+    const showActiveRow = active && !open;
+    return (
+      <div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={childrenId}
+          onClick={() => setOpen((value) => !value)}
+          className={cn(
+            ROW,
+            "gap-3 px-3 text-left",
+            showActiveRow
+              ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+              : "text-sidebar-foreground hover:bg-sidebar-accent/60",
+          )}
+        >
+          {icon}
+          <span className="min-w-0 flex-1 truncate">{item.name}</span>
+          <ChevronRight
+            aria-hidden
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-fast)",
+              open && "rotate-90",
+            )}
+          />
+        </button>
+        {open ? (
+          <ul
+            id={childrenId}
+            className="mt-0.5 mb-1 ml-5 space-y-0.5 border-l border-sidebar-border pl-3"
+          >
+            {item.children?.map((child) => {
+              const childActive =
+                child.href === item.href ? pathname === child.href : isActive(child.href, pathname);
+              return (
+                <li key={child.href}>
+                  <Link
+                    href={child.href}
+                    onClick={onNavigate}
+                    aria-current={childActive ? "page" : undefined}
+                    className={cn(
+                      ROW,
+                      "px-2.5",
+                      childActive
+                        ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                        : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                    )}
+                  >
+                    <span className="min-w-0 truncate">{child.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      title={collapsed ? item.name : undefined}
+      aria-current={active ? "page" : undefined}
+      className={cn(ROW, collapsed ? "h-9 justify-center px-0" : "gap-3 px-3", tone)}
+    >
+      {icon}
+      {collapsed ? (
+        badgeCount > 0 && (
+          <span aria-hidden className="absolute top-1.5 right-1.5 size-1.5 bg-sidebar-primary" />
+        )
+      ) : (
+        <>
+          <span className="min-w-0 flex-1 truncate">{item.name}</span>
+          {badgeCount > 0 && (
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+              {badgeCount > 99 ? "99+" : badgeCount}
+            </span>
+          )}
+        </>
+      )}
+    </Link>
+  );
+}
 
 /**
  * The one sidebar. Rendered once in the desktop rail and once inside the
@@ -113,67 +254,22 @@ export function AppSidebar({
           className={cn("flex flex-col gap-6 py-4", collapsed ? "px-2" : "px-3")}
         >
           {NAVIGATION.map((group, index) => (
-            <div key={group.label ?? `group-${index}`} className="flex flex-col gap-1">
+            <div key={group.label ?? `group-${index}`} className="flex flex-col gap-0.5">
               {group.label && !collapsed ? (
-                <p className="px-3 pb-2 text-xs text-muted-foreground">{group.label}</p>
+                <p className="px-3 pb-1.5 text-xs text-muted-foreground">{group.label}</p>
               ) : null}
-              {group.items.map((item) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
-                const badgeKey = BADGE_BY_NAME[item.name];
-                const badgeCount = badgeKey ? (badges?.[badgeKey] ?? 0) : 0;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onNavigate}
-                    title={collapsed ? item.name : undefined}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      // One row height and one icon column for every entry,
-                      // active or not — the left rail is drawn on a border
-                      // that is always there, so nothing shifts on selection.
-                      "relative flex h-9 items-center rounded-md border-l-2 text-sm transition-colors duration-(--duration-fast)",
-                      "focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 focus-visible:outline-none",
-                      collapsed ? "justify-center px-0" : "gap-3 pr-3 pl-2.5",
-                      active
-                        ? "border-sidebar-primary bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                        : cn(
-                            "border-transparent hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
-                            item.subtle ? "text-muted-foreground" : "text-sidebar-foreground",
-                          ),
-                    )}
-                  >
-                    <item.icon
-                      aria-hidden
-                      className={cn(
-                        "shrink-0",
-                        collapsed ? "size-5" : "size-4",
-                        active ? "text-sidebar-primary" : "text-muted-foreground",
-                      )}
-                    />
-                    {collapsed ? (
-                      badgeCount > 0 && (
-                        <span
-                          aria-hidden
-                          className="absolute top-1.5 right-1.5 size-1.5 bg-sidebar-primary"
-                        />
-                      )
-                    ) : (
-                      <>
-                        <span className="min-w-0 flex-1 truncate">{item.name}</span>
-                        {badgeCount > 0 && (
-                          <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
-                            {badgeCount > 99 ? "99+" : badgeCount}
-                          </span>
-                        )}
-                      </>
-                    )}
-                  </Link>
-                );
-              })}
+              {group.items.map((item) => (
+                <SidebarItem
+                  key={item.href}
+                  item={item}
+                  pathname={pathname}
+                  collapsed={collapsed}
+                  onNavigate={onNavigate}
+                  badgeCount={
+                    BADGE_BY_NAME[item.name] ? (badges?.[BADGE_BY_NAME[item.name]] ?? 0) : 0
+                  }
+                />
+              ))}
             </div>
           ))}
         </nav>

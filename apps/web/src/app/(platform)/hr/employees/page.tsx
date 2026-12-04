@@ -4,7 +4,6 @@ import { EmptyState } from "@bop/ui/components/empty-state";
 import { PageHeader } from "@bop/ui/components/page-header";
 
 import { getEmployees } from "@/lib/hr";
-import { HrNav } from "../hr-nav";
 
 import { AddEmployeeDialog } from "./add-employee-dialog";
 import { EmployeeTable } from "./employee-table";
@@ -33,8 +32,6 @@ export default async function EmployeesPage() {
           </div>
         }
       />
-
-      <HrNav />
 
       {employees.length === 0 ? (
         <EmptyState

@@ -9,7 +9,11 @@ import {
   financialTrend,
   type LivePurchaseStats,
   monthlyAmountFor,
+  parseDashboardWindow,
+  sliceMonthlySeries,
   spendTrend,
+  windowDescription,
+  windowMonths,
 } from "./dashboard";
 
 const purchase: LivePurchaseStats = { processed: 3, needsAttention: 1, total: 4, unpaid: 2 };
@@ -115,6 +119,28 @@ describe("trend builders", () => {
       { month: "Jul", revenue: 0, expenses: 100 },
       { month: "Aug", revenue: 300, expenses: 200 },
     ]);
+  });
+
+  it("parses and slices dashboard time windows safely", () => {
+    expect(parseDashboardWindow("3m")).toBe("3m");
+    expect(parseDashboardWindow(["1m"])).toBe("1m");
+    expect(parseDashboardWindow("invalid")).toBe("6m");
+    expect(windowMonths("3m")).toBe(3);
+    expect(windowDescription("1m")).toBe("This month");
+    expect(
+      sliceMonthlySeries(
+        [
+          { period: "2026-09", amount: 30 },
+          { period: "2026-07", amount: 10 },
+          { period: "2026-08", amount: 20 },
+        ],
+        2,
+      ),
+    ).toEqual([
+      { period: "2026-08", amount: 20 },
+      { period: "2026-09", amount: 30 },
+    ]);
+    expect(sliceMonthlySeries(null, 3)).toBeNull();
   });
 });
 

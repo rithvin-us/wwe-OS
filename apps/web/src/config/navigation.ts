@@ -27,7 +27,31 @@ export interface NavItem {
   icon: LucideIcon;
   /** Rendered quieter than regular items (for non-essential entries). */
   subtle?: boolean;
+  /** Sub-pages, shown as a collapsible group (only real routes). */
+  children?: NavChild[];
 }
+
+export interface NavChild {
+  name: string;
+  href: string;
+}
+
+/** Real sub-routes per app slug. An app without an entry is a plain link. */
+const APP_CHILDREN: Record<string, NavChild[]> = {
+  hr: [
+    { name: "Overview", href: "/hr" },
+    { name: "Employees", href: "/hr/employees" },
+    { name: "Attendance", href: "/hr/attendance" },
+    { name: "Payroll", href: "/hr/payroll" },
+    { name: "Deductions", href: "/hr/deductions" },
+    { name: "Expenses", href: "/hr/expenses" },
+    { name: "Statutory registers", href: "/hr/registers" },
+  ],
+  invoices: [
+    { name: "All invoices", href: "/invoices" },
+    { name: "Import", href: "/invoices/import" },
+  ],
+};
 
 export interface NavGroup {
   label: string | null;
@@ -68,7 +92,12 @@ export const NAVIGATION: NavGroup[] = [
     label: "Core modules",
     items: [
       { name: "Dashboard", href: "/", icon: LayoutDashboard },
-      ...APPS.map((app) => ({ name: app.name, href: `/${app.slug}`, icon: app.icon })),
+      ...APPS.map((app) => ({
+        name: app.name,
+        href: `/${app.slug}`,
+        icon: app.icon,
+        children: APP_CHILDREN[app.slug],
+      })),
     ],
   },
   {

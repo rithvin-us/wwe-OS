@@ -4,7 +4,6 @@ import { EmptyState } from "@bop/ui/components/empty-state";
 import { PageHeader } from "@bop/ui/components/page-header";
 
 import { getDeductions, getEmployees, periodFromParams } from "@/lib/hr";
-import { HrNav } from "../hr-nav";
 import { PeriodSelector } from "../period-selector";
 
 import { AddDeductionDialog } from "./add-deduction-dialog";
@@ -61,8 +60,6 @@ export default async function DeductionsPage({
           </div>
         }
       />
-
-      <HrNav />
 
       {deductions.length === 0 ? (
         <EmptyState

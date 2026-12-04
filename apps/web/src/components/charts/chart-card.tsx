@@ -78,12 +78,12 @@ export function ChartCard({
   return (
     <div
       className={cn(
-        "flex flex-col justify-between rounded-lg border border-border bg-card p-5",
+        "flex flex-col justify-between rounded-lg border border-border bg-card p-4",
         className,
       )}
     >
       {/* Header */}
-      <div className={cn("flex items-start justify-between gap-4 pb-4", headerClassName)}>
+      <div className={cn("flex items-start justify-between gap-4 pb-3", headerClassName)}>
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2">
             {MappedIcon ? (

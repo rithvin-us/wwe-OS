@@ -25,7 +25,6 @@ import {
 
 import { HrCharts } from "./hr-charts";
 import { HrComplianceGauges } from "./hr-compliance-gauges";
-import { HrNav } from "./hr-nav";
 import { PeriodSelector } from "./period-selector";
 import { StatTile } from "./stat-tile";
 
@@ -119,8 +118,6 @@ export default async function HrPage({
         description="Employees, attendance, payroll, and statutory registers."
         actions={<PeriodSelector year={year} month={month} />}
       />
-
-      <HrNav />
 
       {fetchError ? (
         <div

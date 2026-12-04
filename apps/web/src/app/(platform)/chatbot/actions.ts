@@ -10,9 +10,6 @@ export interface AIPreferences {
   custom_rules: string;
   model: string;
   temperature: number;
-  auto_email_drafts: boolean;
-  auto_file_inspection: boolean;
-  anomaly_detection: boolean;
 }
 
 export async function saveAssistantPreferencesAction(
@@ -31,10 +28,9 @@ export async function saveAssistantPreferencesAction(
       body: JSON.stringify({ config: nextConfig }),
     });
     revalidatePath("/chatbot");
-    return { ok: true, message: "Assistant preferences saved." };
+    return { ok: true, message: "Settings saved" };
   } catch (error) {
-    const message =
-      error instanceof ApiRequestError ? error.message : "Failed to save assistant preferences.";
+    const message = error instanceof ApiRequestError ? error.message : "Couldn't save the settings";
     return { ok: false, message };
   }
 }

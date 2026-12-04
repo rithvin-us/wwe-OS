@@ -1,14 +1,25 @@
-import { Activity, CircleDollarSign, ShoppingCart, TriangleAlert } from "@bop/icons";
+import {
+  ArrowRight,
+  ChevronRight,
+  CircleCheck,
+  CircleDollarSign,
+  History,
+  ShoppingCart,
+} from "@bop/icons";
 import type { Metadata } from "next";
-
-import { PageHeader } from "@bop/ui/components/page-header";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { AlertRow } from "@/components/dashboard/alert-row";
-import { DashboardCharts } from "@/components/dashboard/dashboard-charts";
+import {
+  MainFinancialChart,
+  SupportingAnalyticsGrid,
+} from "@/components/dashboard/dashboard-charts";
 import { DashboardClock } from "@/components/dashboard/dashboard-clock";
+import { HomeSearch, RefreshButton } from "@/components/dashboard/home-controls";
 import { KpiTile } from "@/components/dashboard/kpi-tile";
-import { QuickActions } from "@/components/dashboard/quick-actions";
-import { PanelEmpty, SectionCard, SummaryRows } from "@/components/dashboard/section-card";
+import { SectionCard, SummaryRows } from "@/components/dashboard/section-card";
+import { WindowSwitcher } from "@/components/dashboard/window-switcher";
 import { PullToRefresh } from "@/components/pull-to-refresh";
 import {
   type AttendanceTrendPoint,
@@ -22,10 +33,15 @@ import {
   type LivePurchaseStats,
   monthlyAmountFor,
   operationalAlerts,
+  parseDashboardWindow,
   previousPeriod,
+  QUICK_ACTIONS,
   procurementSummary,
   recentActivity,
+  sliceMonthlySeries,
   spendTrend,
+  windowDescription,
+  windowMonths,
 } from "@/config/dashboard";
 import { activityLabel, getTodayActivity } from "@/lib/audit";
 import { getContracts } from "@/lib/contracts";
@@ -34,7 +50,7 @@ import { getInvoiceStats } from "@/lib/invoices";
 import { getPurchaseBillStats, getPurchaseInsights, getRecentTelegramBills } from "@/lib/purchase";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "Home",
 };
 
 const CONTRACT_EXPIRY_WINDOW_DAYS = 30;
@@ -77,17 +93,87 @@ async function loadContractsExpiringCount(): Promise<number> {
   }
 }
 
-async function loadAttendanceTrend(): Promise<AttendanceTrendPoint[] | null> {
+async function loadAttendanceTrend(months: number): Promise<AttendanceTrendPoint[] | null> {
   try {
     const now = new Date();
-    const { points } = await getAttendanceTrends(now.getFullYear(), now.getMonth() + 1, 6);
+    const { points } = await getAttendanceTrends(now.getFullYear(), now.getMonth() + 1, months);
     return points;
   } catch {
     return null;
   }
 }
 
-export default async function DashboardPage() {
+/** A column of the "pick up" row: a linked heading, then its rows. */
+function HomeColumn({
+  title,
+  href,
+  children,
+}: {
+  title: string;
+  href?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-label={title} className="min-w-0 space-y-2">
+      <h2 className="flex h-8 items-center text-sm text-muted-foreground">
+        {href ? (
+          <Link
+            href={href}
+            className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            {title}
+            <ChevronRight aria-hidden className="size-3.5" />
+          </Link>
+        ) : (
+          title
+        )}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+/** One row in a home column: icon, text, chevron, hairline below. */
+function HomeRow({ href, icon, children }: { href: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <li className="border-b border-border last:border-b-0">
+      <Link
+        href={href}
+        className="group -mx-2 flex min-h-12 items-center gap-3 rounded-md px-2 py-3 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+      >
+        <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
+          {icon}
+        </span>
+        <span className="min-w-0 flex-1 truncate">{children}</span>
+        <ChevronRight
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+        />
+      </Link>
+    </li>
+  );
+}
+
+/** Quiet filled tile for a column with nothing in it yet. */
+function HomeEmpty({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-muted px-3 py-3 text-center text-sm text-muted-foreground">
+      <span className="shrink-0">{icon}</span>
+      {children}
+    </div>
+  );
+}
+
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ window?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const activeWindow = parseDashboardWindow(params.window);
+  const months = windowMonths(activeWindow);
+  const activeWindowLabel = windowDescription(activeWindow);
+
   const [
     purchaseStats,
     purchaseInsights,
@@ -100,10 +186,10 @@ export default async function DashboardPage() {
     loadPurchaseStats(),
     getPurchaseInsights(),
     getInvoiceStats(),
-    loadAttendanceTrend(),
+    loadAttendanceTrend(months),
     loadTelegramCount(),
     loadContractsExpiringCount(),
-    getTodayActivity(8),
+    getTodayActivity(6),
   ]);
 
   const financials: LiveFinancials = {
@@ -116,11 +202,10 @@ export default async function DashboardPage() {
         : monthlyAmountFor(purchaseInsights.monthly_spend, currentPeriod()),
   };
   const outstanding = invoiceStats ? invoiceStats.outstanding : null;
-  const revenueVsExpenses = financialTrend(
-    invoiceStats?.monthly ?? null,
-    purchaseInsights.monthly_spend,
-  );
-  const spend = spendTrend(purchaseInsights.monthly_spend);
+  const slicedRevenue = sliceMonthlySeries(invoiceStats?.monthly ?? null, months);
+  const slicedSpend = sliceMonthlySeries(purchaseInsights.monthly_spend, months);
+  const revenueVsExpenses = financialTrend(slicedRevenue, slicedSpend);
+  const spend = spendTrend(slicedSpend);
   const attendance = attendanceTrend(attendanceTrendPoints);
   const categories = categoryBreakdown(purchaseInsights.top_materials);
 
@@ -137,92 +222,120 @@ export default async function DashboardPage() {
   const dataAsOf = new Date().toISOString();
   const kpis = buildKpis(purchaseStats, financials, lastMonth);
   const alerts = operationalAlerts(purchaseStats, contractsExpiringCount);
-  const hasUrgentAlert = alerts.some((item) => item.severity !== "info");
   const activity = recentActivity(activityEntries, activityLabel);
 
   return (
     <PullToRefresh>
-      <div className="space-y-6 pb-6">
-        <PageHeader
-          title="Today"
-          meta={<DashboardClock dataAsOf={dataAsOf} />}
-          actions={<QuickActions />}
-        />
+      <div className="mx-auto w-full max-w-5xl space-y-12 pb-12">
+        {/* Hero: where the day starts */}
+        <header className="flex flex-col items-center gap-6 pt-4 text-center md:pt-10">
+          <Link
+            href="/briefing"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            Open today&rsquo;s focus
+            <ArrowRight aria-hidden className="size-3.5 text-muted-foreground" />
+          </Link>
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+            Pick up where you left off.
+          </h1>
+        </header>
 
-        {/* Operational pulse */}
-        <section aria-label="Key figures">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {kpis.map((kpi, index) => (
-              <KpiTile key={kpi.key} kpi={kpi} index={index} />
-            ))}
-          </div>
-        </section>
+        <div className="space-y-8">
+          <HomeSearch />
 
-        {/* Charts — all real data: revenue against expenses and monthly
-            spend from invoices + purchases, attendance from HR, and spend by
-            top purchased item. Each renders an honest empty state when its
-            source has no data yet. */}
-        <DashboardCharts
-          financialTrend={revenueVsExpenses}
-          spendTrend={spend}
-          attendanceTrend={attendance}
-          categoryBreakdown={categories}
-        />
-
-        <div className="grid gap-4 lg:grid-cols-12">
-          {/* Primary column */}
-          <div className="space-y-4 lg:col-span-8">
-            <div className="grid gap-4 md:grid-cols-2">
-              <SectionCard title="Financial summary" icon={CircleDollarSign} href="/reports">
-                <SummaryRows rows={financialSummary(financials, outstanding)} />
-              </SectionCard>
-
-              <SectionCard title="Procurement & bills" icon={ShoppingCart} href="/purchase">
-                <SummaryRows rows={procurementSummary(purchaseStats, telegramCount)} />
-              </SectionCard>
-            </div>
-
-            <SectionCard title="Recent activity" icon={Activity} href="/timeline">
-              {activity.length === 0 ? (
-                <PanelEmpty>
-                  Activity from across the company appears here as records are created.
-                </PanelEmpty>
-              ) : (
-                <ul className="space-y-3">
-                  {activity.map((item) => (
-                    <li key={item.id} className="flex items-baseline justify-between gap-4 text-sm">
-                      <span className="text-foreground">{item.summary}</span>
-                      <span className="shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
-                        {item.at}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </SectionCard>
-          </div>
-
-          {/* Right sidebar column */}
-          <div className="space-y-4 lg:col-span-4">
-            <SectionCard
-              title="Operational alerts"
-              icon={TriangleAlert}
-              tone={hasUrgentAlert ? "warning" : "default"}
-            >
+          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+            <HomeColumn title="Needs attention" href="/approvals">
               {alerts.length === 0 ? (
-                <PanelEmpty>
-                  All clear. Overdue bills and pending reviews are flagged here.
-                </PanelEmpty>
+                <HomeEmpty icon={<CircleCheck aria-hidden className="size-4" />}>
+                  Nothing needs you right now
+                </HomeEmpty>
               ) : (
-                <ul className="space-y-1">
-                  {alerts.map((item) => (
-                    <AlertRow key={item.id} alert={item} />
+                <ul>
+                  {alerts.map((alert) => (
+                    <AlertRow key={alert.id} alert={alert} />
                   ))}
                 </ul>
               )}
-            </SectionCard>
+            </HomeColumn>
+
+            <HomeColumn title="Quick actions">
+              <ul>
+                {QUICK_ACTIONS.map((action) => (
+                  <HomeRow
+                    key={action.href + action.label}
+                    href={action.href}
+                    icon={<action.icon aria-hidden className="size-4" />}
+                  >
+                    {action.label}
+                  </HomeRow>
+                ))}
+              </ul>
+            </HomeColumn>
+
+            <HomeColumn title="Recents" href="/timeline">
+              {activity.length === 0 ? (
+                <HomeEmpty icon={<History aria-hidden className="size-4" />}>
+                  Today&rsquo;s activity shows here
+                </HomeEmpty>
+              ) : (
+                <ul>
+                  {activity.map((item) => (
+                    <HomeRow
+                      key={item.id}
+                      href="/timeline"
+                      icon={<History aria-hidden className="size-4" />}
+                    >
+                      <span className="text-muted-foreground">{item.area} / </span>
+                      {item.summary}
+                    </HomeRow>
+                  ))}
+                </ul>
+              )}
+            </HomeColumn>
           </div>
         </div>
+
+        {/* Analytics */}
+        <section aria-labelledby="analytics-heading" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <h2 id="analytics-heading" className="text-lg font-medium text-foreground">
+                Analytics
+              </h2>
+              <DashboardClock dataAsOf={dataAsOf} />
+            </div>
+            <div className="flex items-center gap-1">
+              <WindowSwitcher current={activeWindow} />
+              <RefreshButton />
+            </div>
+          </div>
+
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
+            <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+              {kpis.map((kpi) => (
+                <KpiTile key={kpi.key} kpi={kpi} />
+              ))}
+            </div>
+          </div>
+
+          <MainFinancialChart windowLabel={activeWindowLabel} financialTrend={revenueVsExpenses} />
+
+          <SupportingAnalyticsGrid
+            spendTrend={spend}
+            attendanceTrend={attendance}
+            categoryBreakdown={categories}
+          />
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <SectionCard title="Financial summary" icon={CircleDollarSign} href="/reports">
+              <SummaryRows rows={financialSummary(financials, outstanding)} />
+            </SectionCard>
+            <SectionCard title="Procurement" icon={ShoppingCart} href="/purchase">
+              <SummaryRows rows={procurementSummary(purchaseStats, telegramCount)} />
+            </SectionCard>
+          </div>
+        </section>
       </div>
     </PullToRefresh>
   );

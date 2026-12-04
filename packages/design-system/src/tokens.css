@@ -8,36 +8,36 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* --- Surfaces --- */
-  --background: oklch(0.99 0.008 230);
-  --foreground: oklch(0.18 0.02 230);
+  /* --- Surfaces (crisp neutral slate canvas + pure white cards) --- */
+  --background: oklch(0.985 0.003 245);
+  --foreground: oklch(0.18 0.015 250);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 230);
+  --card-foreground: oklch(0.18 0.015 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 230);
+  --popover-foreground: oklch(0.18 0.015 250);
 
-  /* --- Brand: water blue --- */
-  --primary: oklch(0.6 0.12 230);
-  --primary-foreground: oklch(0.98 0.01 230);
-  --secondary: oklch(0.95 0.02 230);
-  --secondary-foreground: oklch(0.2 0.02 230);
-  --muted: oklch(0.96 0.01 230);
-  --muted-foreground: oklch(0.45 0.02 230);
+  /* --- Brand: crisp control-plane blue --- */
+  --primary: oklch(0.55 0.14 230);
+  --primary-foreground: oklch(0.99 0.005 230);
+  --secondary: oklch(0.955 0.006 245);
+  --secondary-foreground: oklch(0.2 0.015 250);
+  --muted: oklch(0.96 0.004 245);
+  --muted-foreground: oklch(0.44 0.015 245);
   /* A genuinely quieter third text tier (icons, unavailable placeholders,
      tertiary captions) — its own computed value, not muted-foreground
      faded with opacity. Opacity math on top of an already-muted color
      silently drops contrast below AA; this is verified >= 4.5:1 against
      both --card and --background on its own. */
-  --muted-foreground-subtle: oklch(0.54 0.02 230);
-  --accent: oklch(0.95 0.02 230);
-  --accent-foreground: oklch(0.2 0.02 230);
+  --muted-foreground-subtle: oklch(0.53 0.012 245);
+  --accent: oklch(0.955 0.006 245);
+  --accent-foreground: oklch(0.18 0.015 250);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.98 0.01 25);
 
   /* --- Lines & focus --- */
-  --border: oklch(0.92 0.01 230);
-  --input: oklch(0.92 0.01 230);
-  --ring: oklch(0.6 0.12 230);
+  --border: oklch(0.905 0.005 245);
+  --input: oklch(0.905 0.005 245);
+  --ring: oklch(0.55 0.14 230);
 
   /* --- Charts (categorical, muted-industrial) --- */
   --chart-1: oklch(0.5 0.09 215);
@@ -47,14 +47,14 @@
   --chart-5: oklch(0.62 0.1 25);
 
   /* --- Sidebar --- */
-  --sidebar: oklch(0.97 0.01 230);
-  --sidebar-foreground: oklch(0.2 0.02 230);
-  --sidebar-primary: oklch(0.6 0.12 230);
-  --sidebar-primary-foreground: oklch(0.98 0.01 230);
-  --sidebar-accent: oklch(0.95 0.01 230);
-  --sidebar-accent-foreground: oklch(0.18 0.02 230);
-  --sidebar-border: oklch(0.92 0.01 230);
-  --sidebar-ring: oklch(0.6 0.12 230);
+  --sidebar: oklch(0.975 0.003 245);
+  --sidebar-foreground: oklch(0.2 0.015 250);
+  --sidebar-primary: oklch(0.55 0.14 230);
+  --sidebar-primary-foreground: oklch(0.99 0.005 230);
+  --sidebar-accent: oklch(0.945 0.006 245);
+  --sidebar-accent-foreground: oklch(0.18 0.015 250);
+  --sidebar-border: oklch(0.905 0.005 245);
+  --sidebar-ring: oklch(0.55 0.14 230);
 
   /* --- Module status (the platform signature) --- */
   --status-operational: oklch(0.58 0.13 230);
@@ -88,7 +88,7 @@
   --overlay-scrim: oklch(0.14 0.01 250);
 
   /* --- Shape --- */
-  --radius: 0.5rem;
+  --radius: 0.375rem;
 
   /* --- Layout metrics (one sidebar, one header, everywhere) --- */
   --layout-sidebar-width: 16.5rem; /* 264px */

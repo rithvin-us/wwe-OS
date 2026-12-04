@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Assistant" };
 
 export default function AssistantPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <PageHeader
         title="Assistant"
-        description="Ask about your company's data. Answers come only from your WWE OS records — invoices, customers, sites, contracts, documents — with links to the sources."
+        description="Answers come only from your own records, with links to each one used"
       />
       <WorkspaceHeaderTabs />
       <AssistantPanel />

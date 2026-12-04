@@ -97,6 +97,9 @@ function groupByIndex(results: SearchResultRow[]): [string, SearchResultRow[]][]
   return Array.from(groups.entries());
 }
 
+/** Window event an in-page search field dispatches to open this palette. */
+export const OPEN_PALETTE_EVENT = "wwe:open-command-palette";
+
 /**
  * The one command palette (Ctrl/⌘ K). Every page in the platform, and now
  * every business record, is reachable from here. With no query it shows the

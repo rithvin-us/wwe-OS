@@ -36,7 +36,7 @@ export function SectionCard({
         className,
       )}
     >
-      <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-medium text-card-foreground">
           <Icon
             aria-hidden
@@ -53,7 +53,7 @@ export function SectionCard({
           </Link>
         ) : null}
       </header>
-      <div className="flex-1 p-5">{children}</div>
+      <div className="flex-1 p-4">{children}</div>
     </section>
   );
 }
@@ -115,13 +115,13 @@ export function SectionCardSkeleton({
 }) {
   return (
     <section className={cn("flex flex-col rounded-lg border border-border bg-card", className)}>
-      <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-medium text-card-foreground">
           <Icon aria-hidden className="size-4 text-muted-foreground" />
           {title}
         </h2>
       </header>
-      <div className="flex-1 space-y-3 p-5">
+      <div className="flex-1 space-y-3 p-4">
         {Array.from({ length: rows }).map((_, i) => (
           <Skeleton key={i} className="h-4 w-full" style={{ animationDelay: `${i * 80}ms` }} />
         ))}

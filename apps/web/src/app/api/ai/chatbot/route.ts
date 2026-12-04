@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { focusDirective } from "@/config/assistant";
 import {
   currentPeriod,
   financialSummary,
@@ -57,17 +58,6 @@ const SLASH_COMMAND_INTENTS: Record<string, SlashIntent> = {
   "/mail": "email",
   "/docs": "docs",
   "/stats": "stats",
-};
-
-const SEASON_DIRECTIVES: Record<string, string> = {
-  peak_season:
-    "Operational Focus: Peak Season. Prioritize purchase order tracking, vendor delivery deadlines, and equipment deployment. Keep answers ultra-concise and action-oriented.",
-  tax_audit_season:
-    "Operational Focus: Tax & Audit Season. Audit all invoice amounts against purchase orders, flag missing delivery challans, and ensure statutory HR register compliance.",
-  monsoon_surge:
-    "Operational Focus: Monsoon Surge. Monitor water infrastructure equipment, pump servicing logs, and operational readiness. Flag any anomalies immediately.",
-  off_season_maint:
-    "Operational Focus: Off-Season Maintenance. Focus on vendor contract renewals, SLA compliance reviews, and employee training records.",
 };
 
 interface AIPreferencesConfig {
@@ -202,7 +192,7 @@ export async function POST(request: Request) {
     ]);
 
   const aiPrefs = (tenantData?.config?.ai_preferences ?? {}) as AIPreferencesConfig;
-  const seasonDirective = (aiPrefs.season_mode && SEASON_DIRECTIVES[aiPrefs.season_mode]) || "";
+  const seasonDirective = focusDirective(aiPrefs.season_mode);
   const customRules = typeof aiPrefs.custom_rules === "string" ? aiPrefs.custom_rules.trim() : "";
   const preferredModel = typeof aiPrefs.model === "string" ? aiPrefs.model.trim() : "";
   const preferredTemp =

@@ -6,7 +6,6 @@ import { PageHeader } from "@bop/ui/components/page-header";
 
 import { PullToRefresh } from "@/components/pull-to-refresh";
 import { getAttendanceGrid, getWorkforceSummary, periodFromParams } from "@/lib/hr";
-import { HrNav } from "../hr-nav";
 import { PeriodSelector } from "../period-selector";
 import { AttendanceGridEditor } from "./attendance-grid";
 
@@ -48,8 +47,6 @@ export default async function AttendancePage({
             </div>
           }
         />
-
-        <HrNav />
 
         {grid.rows.length === 0 ? (
           <EmptyState

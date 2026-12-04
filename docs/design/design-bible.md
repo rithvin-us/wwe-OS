@@ -14,9 +14,9 @@ never chrome, never style.
 ## 1. Identity
 
 An operations control plane: calm, dense-but-breathable, engineered. The
-reference class is Linear, Stripe Dashboard, GitHub Enterprise — not consumer
-software. Personality enters through **typography** and the **status
-language**, never through decoration.
+reference class is Cloudflare Dashboard, Linear, Stripe Dashboard, GitHub
+Enterprise — not consumer software. Personality enters through **typography**
+and the **status language**, never through decoration.
 
 **The signature** is the status language: every module surface (card, page
 header, command palette row) carries the same monospace status chip — a 1.5px
@@ -41,11 +41,11 @@ Defined in OKLCH. Semantic tokens only — components reference `--primary`,
 
 | Role    | Token           | Light                         | Dark                    |
 | ------- | --------------- | ----------------------------- | ----------------------- |
-| Canvas  | `--background`  | `oklch(0.982 0.003 240)`      | `oklch(0.155 0.01 250)` |
+| Canvas  | `--background`  | `oklch(0.985 0.003 245)`      | `oklch(0.155 0.01 250)` |
 | Surface | `--card`        | white                         | `oklch(0.19 0.012 250)` |
-| Text    | `--foreground`  | `oklch(0.19 0.015 250)`       | `oklch(0.93 0.005 240)` |
-| Brand   | `--primary`     | petrol `oklch(0.45 0.09 215)` | `oklch(0.72 0.09 210)`  |
-| Line    | `--border`      | `oklch(0.908 0.006 240)`      | `oklch(0.26 0.012 250)` |
+| Text    | `--foreground`  | `oklch(0.18 0.015 250)`       | `oklch(0.93 0.005 240)` |
+| Brand   | `--primary`     | `oklch(0.55 0.14 230)`        | `oklch(0.72 0.09 210)`  |
+| Line    | `--border`      | `oklch(0.905 0.005 245)`      | `oklch(0.26 0.012 250)` |
 | Danger  | `--destructive` | `oklch(0.55 0.2 25)`          | `oklch(0.65 0.18 25)`   |
 
 **Status colors** (the signature — never repurpose):
@@ -107,12 +107,11 @@ contexts always `tabular-nums`.
 | Content       | —                        | `max-w-[1440px]`, `px-4/6/8` responsive, `py-6`            |
 | Card grid     | —                        | `gap-4`, `sm:grid-cols-2 xl:grid-cols-3`                   |
 
-Spacing rhythm: Tailwind scale only; section gaps `space-y-8/10`; card
-padding `px-5 py-5`. Radius: `--radius: 0.5rem`; cards/dialogs `lg`,
-inputs/buttons `md`. Shadows: `--shadow-xs/sm/md` for resting elevation —
-depth is quiet, comes from borders and background steps first. `--shadow-lg`
-exists for genuine overlays only (a card's `hover:shadow-sm` when it links
-somewhere is as far as resting content ever escalates).
+Spacing rhythm: Tailwind scale only; section gaps `space-y-6/8`; card header
+padding `px-4 py-3`, body `p-4`. Radius: `--radius: 0.375rem`; cards/dialogs
+`lg`, inputs/buttons `md`. Shadows: resting cards rely on 1px hairline borders
+and neutral background contrast (`shadow-none`) rather than drop shadows.
+`--shadow-lg` exists for genuine overlays only.
 
 **Stacking** — a named scale, never an arbitrary `z-40`/`z-999`:
 `--z-sticky` (20, header/sidebar) · `--z-dropdown` (30) ·
@@ -265,8 +264,14 @@ come from tokens (§2, §3), never from literal colours.
      numbered step cards (`1 Attendance`, `2 Payroll`, `3 Generate registers`)
      with plain status labels.
 
-4. **Dashboards:** stat tiles are a label, a figure and a change that says what
-   it compares to — no sparklines, mini bars or icons added to fill them. One
-   chart per screen is clearly the main instrument; anything else that shows
-   data is smaller and different in kind (bars, a rate, a ranked list). Series
-   colours come from `--chart-1..5` only, one leading and the rest quiet.
+4. **Dashboards:** the home dashboard is a centered column (`max-w-5xl`):
+   a pill link to today's focus, one centered headline, a search field that
+   opens the one command palette, then three linked columns of rows
+   (needs attention, quick actions, recents) with hairline dividers and a
+   quiet filled tile when a column is empty. Below sits **Analytics**: a time-window control (`This month |
+   Last 3 months | Last 6 months`) and refresh, a hairline-divided KPI strip
+   (a label, a figure and a change that says what it compares to — no
+   sparklines or mini bars), the main instrument chart, a compact supporting
+   row, then the financial and procurement summaries. Never show service or
+   infrastructure health here. Series colours come from `--chart-1..5` only,
+   one leading and the rest quiet.

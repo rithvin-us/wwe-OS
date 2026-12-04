@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
 import { RithuChatWidget } from "@/components/chatbot/rithu-chat-widget";
-import { CommandPalette } from "@/components/command-palette";
+import { CommandPalette, OPEN_PALETTE_EVENT } from "@/components/command-palette";
 import { MobileFabDock } from "@/components/mobile-fab-dock";
 import { SessionRefresh } from "@/components/session-refresh";
 import { LiveRefresh } from "@/components/live-refresh";
@@ -149,6 +149,13 @@ export function AppShell({
       }
     }
 
+    // In-page search fields (the dashboard's hero search) open the one
+    // command palette instead of rendering a second search surface.
+    function onOpenPaletteRequest() {
+      setPaletteOpen(true);
+    }
+    window.addEventListener(OPEN_PALETTE_EVENT, onOpenPaletteRequest);
+
     let dragCounter = 0;
 
     function onDragEnter(e: DragEvent) {
@@ -215,6 +222,7 @@ export function AppShell({
       window.removeEventListener("dragover", onDragOver);
       window.removeEventListener("dragleave", onDragLeave);
       window.removeEventListener("drop", onDrop);
+      window.removeEventListener(OPEN_PALETTE_EVENT, onOpenPaletteRequest);
     };
   }, []);
 

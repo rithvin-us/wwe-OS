@@ -5,7 +5,6 @@ import { PageHeader } from "@bop/ui/components/page-header";
 
 import { getRegisters, getWorkforceSummary, MONTH_NAMES, periodFromParams } from "@/lib/hr";
 
-import { HrNav } from "../hr-nav";
 import { PeriodSelector } from "../period-selector";
 import { GenerateRegistersButton } from "./generate-button";
 import { RegisterHistory } from "./register-history";
@@ -45,8 +44,6 @@ export default async function RegistersPage({
           </div>
         }
       />
-
-      <HrNav />
 
       <section className="rounded-lg border border-border bg-card p-4 text-sm shadow-xs">
         <h2 className="mb-2 font-semibold">

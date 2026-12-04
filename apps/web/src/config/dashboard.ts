@@ -342,6 +342,42 @@ export function previousPeriod(now: Date = new Date()): string {
   return currentPeriod(prev);
 }
 
+export type DashboardWindow = "1m" | "3m" | "6m";
+
+export const DASHBOARD_WINDOWS: Array<{
+  value: DashboardWindow;
+  label: string;
+  description: string;
+  months: number;
+}> = [
+  { value: "1m", label: "1M", description: "This month", months: 1 },
+  { value: "3m", label: "3M", description: "Last 3 months", months: 3 },
+  { value: "6m", label: "6M", description: "Last 6 months", months: 6 },
+];
+
+export function parseDashboardWindow(raw: string | string[] | undefined): DashboardWindow {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (value === "1m" || value === "3m" || value === "6m") return value;
+  return "6m";
+}
+
+export function windowMonths(window: DashboardWindow): number {
+  return DASHBOARD_WINDOWS.find((item) => item.value === window)?.months ?? 6;
+}
+
+export function windowDescription(window: DashboardWindow): string {
+  return DASHBOARD_WINDOWS.find((item) => item.value === window)?.description ?? "Last 6 months";
+}
+
+export function sliceMonthlySeries(
+  series: MonthlyPoint[] | null,
+  months: number,
+): MonthlyPoint[] | null {
+  if (series === null) return null;
+  const sorted = [...series].sort((a, b) => a.period.localeCompare(b.period));
+  return sorted.slice(-Math.max(1, months));
+}
+
 /** This month's amount from a monthly series: a live 0 when the month has no
  * entry, `null` only when the series itself is missing (its fetch failed). */
 export function monthlyAmountFor(series: MonthlyPoint[] | null, period: string): number | null {
