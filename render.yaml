@@ -20,6 +20,9 @@ services:
     # from a machine that can reach it (the free instance type has no shell).
     # `preDeployCommand` is the native home for this, but it requires a paid
     # instance type; revisit this if the service leaves the free plan.
+    # gunicorn.conf.py now runs `migrate` at server start on Render (the
+    # free plan has no preDeployCommand); a failed migrate does not stop the
+    # server, so the decoupling above still holds.
     buildCommand: pip install -r requirements.txt
     # One worker until REDIS_URL is set: login lockout and rate limits live in
     # process memory, so a second worker would keep its own separate counts.
