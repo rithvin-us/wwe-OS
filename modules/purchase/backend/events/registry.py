@@ -15,3 +15,11 @@ PURCHASE_BILL_REJECTED = "purchase.bill.rejected"
 PURCHASE_BILL_PAID = "purchase.bill.paid"
 PURCHASE_BILL_UNPAID = "purchase.bill.unpaid"
 PURCHASE_BILL_DELETED = "purchase.bill.deleted"
+# The bill is accepted as a liability: approved (by the operator or the
+# auto-approve rule), or paid without an approval step. Published with
+# `posting=bill_posting(bill)`, the plain mapping finance's ledger posts from:
+# date, reference, vendor, total, tax, cgst, sgst, igst, itc_eligible,
+# currency. PROCESSED (a correction) carries the same mapping, so a bill
+# already in the books is reposted with its new figures. Publishing it twice
+# is harmless: a bill is posted once.
+PURCHASE_BILL_CONFIRMED = "purchase.bill.confirmed"

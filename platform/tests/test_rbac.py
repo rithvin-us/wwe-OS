@@ -71,9 +71,7 @@ def test_object_scope_hook_enforced_by_has_platform_permission(
     assert perm.has_object_permission(req_alice, ScopedView(), {"owner_id": alice.id}) is True
     assert perm.has_object_permission(req_alice, ScopedView(), {"owner_id": bob.id}) is False
 
-    admin = make_user(
-        email="su@acme.test", username="su", tenant=tenant, is_superuser=True
-    )
+    admin = make_user(email="su@acme.test", username="su", tenant=tenant, is_superuser=True)
     req_admin = APIRequestFactory().get("/")
     req_admin.user = admin
     assert perm.has_object_permission(req_admin, ScopedView(), {"owner_id": bob.id}) is True

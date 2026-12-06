@@ -170,13 +170,15 @@ def test_import_rejects_financial_year_that_disagrees_with_the_date(tenant, cust
         )
 
 
-def test_import_goes_through_a_locked_period(tenant, customer, line_items, monkeypatch):
+def test_import_goes_through_a_locked_period(tenant, customer, line_items):
     """A back-fill records history, so it is not blocked by a locked accounting
-    period the way raising a fresh bill is."""
-    monkeypatch.setattr(
-        "periods.services.PeriodService.assert_open",
-        lambda self, **kwargs: (_ for _ in ()).throw(ConflictError("period locked")),
-    )
+    period the way raising a fresh bill is. Its ledger entry is booked today,
+    in the open period, because a locked month never takes a new entry."""
+    from django.utils import timezone
+    from finance.backend.ledger.models import JournalEntry
+    from periods.services import PeriodService
+
+    PeriodService().lock(tenant=tenant, year=2026, month=6)
     # Raising a new bill refuses.
     with pytest.raises(ConflictError):
         InvoiceService().generate(
@@ -196,6 +198,9 @@ def test_import_goes_through_a_locked_period(tenant, customer, line_items, monke
         lines=line_items(),
     )
     assert invoice.number == "G/M/4/2026-27"
+    entry = JournalEntry.objects.get(tenant=tenant, source_id=str(invoice.id))
+    assert entry.entry_date == timezone.localdate()
+    assert "that month is locked" in entry.narration
 
 
 # --------------------------------------------------------------------------- #

@@ -7,13 +7,14 @@ from decimal import Decimal
 from unittest.mock import patch
 
 import pytest
+from tenancy.models import Tenant
+
 from purchase.backend.models import Vendor, VendorProfile
 from purchase.backend.services.learning import (
     hints_for_vendor,
     update_vendor_profile_from_bill,
 )
 from purchase.backend.services.purchase_bill import PurchaseBillService
-from tenancy.models import Tenant
 
 
 @pytest.mark.django_db

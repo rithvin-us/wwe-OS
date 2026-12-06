@@ -6,7 +6,6 @@ from collections.abc import Iterable
 
 from approvals.registry import Approval, ApprovalSource, register
 from audit.diff import diff
-
 from finance.backend.models import InvoiceImportItem, InvoiceImportItemStatus
 
 

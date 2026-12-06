@@ -174,9 +174,7 @@ class PurchaseOCRService:
     ) -> dict[str, Any]:
         """Helper to process raw extraction or run gateway OCR extraction."""
         if document_text:
-            return self.extract_from_text(
-                document_text, tenant=tenant, vendor_hints=vendor_hints
-            )
+            return self.extract_from_text(document_text, tenant=tenant, vendor_hints=vendor_hints)
 
         if raw_extraction:
             # Normalize existing extraction if already passed by ingestion channel

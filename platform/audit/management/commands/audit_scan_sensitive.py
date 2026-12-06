@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 
+from django.core.management.base import BaseCommand
+
 from audit.models import AuditLog
 from audit.redaction import find_unredacted_sensitive_keys
-from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):

@@ -16,18 +16,20 @@ pytestmark = pytest.mark.django_db
 
 def test_dc_generation_rolls_back_if_libreoffice_missing(tenant, owner):
     site = Site.objects.create(tenant=tenant, name="Main Yard")
-    with patch("assets.backend.services.dc.shutil.which", return_value=None):
-        with pytest.raises(ConflictError, match="LibreOffice"):
-            DeliveryChallanService().generate_dc(
-                tenant=tenant,
-                actor=owner,
-                site_id=str(site.id),
-                dc_type="returnable",
-                dc_number="",
-                date="2026-05-10",
-                deliver_to="Client Site A",
-                items=[{"description": "Valve", "quantity": 2, "unit": "Nos", "uom": "Nos"}],
-            )
+    with (
+        patch("assets.backend.services.dc.shutil.which", return_value=None),
+        pytest.raises(ConflictError, match="LibreOffice"),
+    ):
+        DeliveryChallanService().generate_dc(
+            tenant=tenant,
+            actor=owner,
+            site_id=str(site.id),
+            dc_type="returnable",
+            dc_number="",
+            date="2026-05-10",
+            deliver_to="Client Site A",
+            items=[{"description": "Valve", "quantity": 2, "unit": "Nos", "uom": "Nos"}],
+        )
 
     assert DeliveryChallan.objects.filter(tenant=tenant).count() == 0
 

@@ -86,6 +86,10 @@ class PurchaseBill(TenantOwnedModel):
     cgst = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     sgst = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     igst = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    # Whether the GST on this bill can be claimed as input tax credit. When
+    # it cannot (blocked credit, unregistered supplier), the ledger books the
+    # tax as part of the purchase cost.
+    itc_eligible = models.BooleanField(default=True)
     payment_method = models.CharField(max_length=50, blank=True, default="")
     confidence_score = models.DecimalField(max_digits=5, decimal_places=2, default=0.0)
     is_duplicate = models.BooleanField(default=False)

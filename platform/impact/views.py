@@ -15,8 +15,7 @@ from impact.services import ImpactService
 
 def _tenant_for(request: Request):
     return (
-        getattr(request.user, "tenant", None)
-        or TenancyService().resolve_existing_default_tenant()
+        getattr(request.user, "tenant", None) or TenancyService().resolve_existing_default_tenant()
     )
 
 
@@ -65,7 +64,5 @@ class ImpactBaselineView(APIView):
     def patch(self, request: Request) -> Response:
         serializer = ImpactBaselineSerializer(data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        baseline = ImpactService().update_baseline(
-            _tenant_for(request), serializer.validated_data
-        )
+        baseline = ImpactService().update_baseline(_tenant_for(request), serializer.validated_data)
         return Response(ImpactBaselineSerializer(baseline).data)

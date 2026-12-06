@@ -77,12 +77,23 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
    - Corrections are reversal entries, never edits.
    - Every posting checks that its period is open.
    - Seed a chart of accounts for an Indian contractor.
-3. **Automatic postings** as critical subscribers:
-   - invoice issued;
-   - invoice cancelled;
-   - `purchase.bill.confirmed` (new event; add `itc_eligible` to the bill).
-
-   Then backfill postings for existing records.
+3. **Automatic postings** as critical subscribers. Done on branch
+   `feat/phase-2-postings`; rules in `modules/finance/backend/ledger/postings.py`.
+   - Invoices: generate and import post; a correction reverses and reposts
+     only when figures or date change; cancel and delete reverse.
+   - Purchase bills: new `purchase.bill.confirmed` event, published on
+     approval (manual or automatic) and on mark-paid. Correction reposts,
+     reject and delete reverse. New `itc_eligible` field (default true):
+     input GST is claimed only when eligible and the CGST/SGST/IGST split is
+     stated; otherwise the tax is booked as purchase cost.
+   - A document whose month is locked is booked today, with a note in the
+     narration.
+   - Not yet run in production. When ready:
+     1. migrate (`purchase 0011` adds `itc_eligible`);
+     2. `python manage.py ledger_backfill_invoices --dry-run`, then without
+        `--dry-run`;
+     3. `python manage.py purchase_ledger_backfill --dry-run`, then without.
+   - Payments (mark paid) post nothing yet: that is step 4.
 4. **Receipts and payments.**
    - Allocations and deductions: GST TDS (section 51) only.
    - Partial payment status.
@@ -104,6 +115,15 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
 | 5 | Month-end close checklist, ledger-fed executive dashboard |
 | 6 | Design Bible cleanup and guard, `lib/format.ts`, Zod forms, accessibility, mobile, new navigation |
 | 7 | CI hardening, more Playwright flows (signed-in, needs a test backend), route-handler and server-action tests, coverage, CODEOWNERS and branch protection. Done: Playwright smoke suite (`apps/web/e2e`), Hypothesis ledger properties, telegram-bot and face-ai suites in CI |
+
+## Known bugs
+
+- **Correcting an invoice a second time fails** with `UNIQUE constraint
+  failed: storage_file.key`: the regenerated workbook/PDF reuses the storage
+  key of the soft-deleted previous revision. Found 2026-12-06; pre-dates the
+  ledger work.
+- `ruff check .` and `ruff format --check .` fail on `main` (13 findings, 14
+  files), mostly from commit `5df3b5d`.
 
 ## Working notes
 

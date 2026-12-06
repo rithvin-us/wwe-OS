@@ -62,9 +62,7 @@ def verify_tenant_chain(tenant_id=None) -> tuple[bool, int, list[str]]:
 
 def verify_all_chains() -> dict[str, Any]:
     tenant_ids = list(
-        AuditLog.objects.filter(chain_seq__gt=0)
-        .values_list("tenant_id", flat=True)
-        .distinct()
+        AuditLog.objects.filter(chain_seq__gt=0).values_list("tenant_id", flat=True).distinct()
     )
     total_checked = 0
     all_errors: list[dict[str, Any]] = []

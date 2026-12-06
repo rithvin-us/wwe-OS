@@ -258,9 +258,7 @@ def test_amount_anomaly_triggers_above_3x_six_month_median(tenant):
     assert "3×" in failed["amount_anomaly"].message
 
 
-def test_approval_required_before_mark_paid_and_deadline_integration(
-    auth_client, owner, tenant
-):
+def test_approval_required_before_mark_paid_and_deadline_integration(auth_client, owner, tenant):
     due = timezone.now().date() + datetime.timedelta(days=5)
     bill = PurchaseBill.objects.create(
         tenant=tenant,

@@ -264,10 +264,7 @@ def _load_fake_fixtures_from_env() -> dict[str, str]:
     if not p.is_file():
         return {}
     raw = json.loads(p.read_text(encoding="utf-8"))
-    return {
-        str(k): (v if isinstance(v, str) else json.dumps(v))
-        for k, v in raw.items()
-    }
+    return {str(k): (v if isinstance(v, str) else json.dumps(v)) for k, v in raw.items()}
 
 
 def _default_fake_ocr_json(request: AIRequest) -> str:
