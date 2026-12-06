@@ -6,4 +6,4 @@ pydantic>=2.14.4,<3
 pydantic-settings>=2.16.3,<3
 python-multipart==0.0.34
 slowapi==0.1.9         # per-client rate limiting on /enroll-face + /verify-face
-httpx==0.28.1          # FastAPI TestClient + smoke script
+httpx==0.29.0          # FastAPI TestClient + smoke script
