@@ -10,9 +10,9 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from notifications.models import Notification
 from permissions.models import Permission
+from rest_framework.test import APIClient
 from roles.models import Role
 from roles.services import RoleService
-from rest_framework.test import APIClient
 from tenancy.models import Tenant
 from users.models import User
 

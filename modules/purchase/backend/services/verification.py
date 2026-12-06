@@ -255,9 +255,7 @@ def _check_anomaly(bill: PurchaseBill, *, new_vendor_threshold: Decimal) -> Chec
     else:
         qs = qs.filter(seller_name__iexact=bill.seller_name)
 
-    recent_totals = list(
-        qs.filter(purchase_date__gte=cutoff).values_list("total_rate", flat=True)
-    )
+    recent_totals = list(qs.filter(purchase_date__gte=cutoff).values_list("total_rate", flat=True))
     all_prior_count = qs.count()
 
     if len(recent_totals) >= 3:

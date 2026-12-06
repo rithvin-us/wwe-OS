@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from io import StringIO
 
@@ -27,7 +27,7 @@ def test_diff_handles_scalar_decimal_date_fk_and_none(make_user, tenant):
         "name": "Alpha",
         "amount": Decimal("100.50"),
         "due_date": date(2026, 12, 1),
-        "ts": datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc),
+        "ts": datetime(2026, 12, 1, 9, 0, tzinfo=UTC),
         "ref": uid_a,
         "owner": user_a,
         "notes": None,
@@ -37,7 +37,7 @@ def test_diff_handles_scalar_decimal_date_fk_and_none(make_user, tenant):
         "name": "Beta",
         "amount": Decimal("125.00"),
         "due_date": date(2026, 12, 15),
-        "ts": datetime(2026, 12, 2, 10, 30, tzinfo=timezone.utc),
+        "ts": datetime(2026, 12, 2, 10, 30, tzinfo=UTC),
         "ref": uid_b,
         "owner": None,
         "notes": "Added note",

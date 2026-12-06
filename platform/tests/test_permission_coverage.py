@@ -61,9 +61,7 @@ def test_every_api_view_has_explicit_permission_or_is_allowlisted():
 
     for path, cb in _walk_urls(get_resolver().url_patterns):
         cls = getattr(cb, "view_class", None) or getattr(cb, "cls", None)
-        qualname = (
-            f"{cls.__module__}.{cls.__name__}" if cls else f"{cb.__module__}.{cb.__name__}"
-        )
+        qualname = f"{cls.__module__}.{cls.__name__}" if cls else f"{cb.__module__}.{cb.__name__}"
         actions = getattr(cb, "actions", None) or {}
         key = (qualname, tuple(sorted(actions.items())))
         if key in seen:

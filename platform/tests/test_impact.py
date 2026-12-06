@@ -121,9 +121,7 @@ def test_impact_rollup_and_monthly_report_and_endpoints():
     assert any(
         r["metric"] == "Estimated time saved" and "Set a baseline" in r["value"] for r in spec.rows
     )
-    rendered_bytes, content_type, _ = ReportService().render(
-        spec, ExportFormat.CSV, tenant=tenant
-    )
+    rendered_bytes, content_type, _ = ReportService().render(spec, ExportFormat.CSV, tenant=tenant)
     assert b"Duplicates caught" in rendered_bytes
     assert content_type == "text/csv"
 

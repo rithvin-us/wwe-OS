@@ -21,8 +21,9 @@ from purchase.backend.models import ApprovalStatus, BillStatus, PaymentStatus, P
 from roles.models import Role
 from roles.services import RoleService
 from rules.validators import compute_gst_check_digit
-from tenancy.models import CompanyProfile, Tenant
 from users.models import User
+
+from tenancy.models import CompanyProfile, Tenant
 
 
 class Command(BaseCommand):
@@ -182,7 +183,5 @@ class Command(BaseCommand):
         )
 
         self.stdout.write(
-            self.style.SUCCESS(
-                f"E2E seed ready: user={options['email']} tenant={tenant.slug}"
-            )
+            self.style.SUCCESS(f"E2E seed ready: user={options['email']} tenant={tenant.slug}")
         )

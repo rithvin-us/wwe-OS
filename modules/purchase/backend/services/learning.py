@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from purchase.backend.models import PurchaseBill, Vendor, VendorProfile
+from purchase.backend.models import PurchaseBill, VendorProfile
 
 
 def update_vendor_profile_from_bill(
@@ -25,9 +25,7 @@ def update_vendor_profile_from_bill(
 
     if changes:
         edited_fields = [
-            k
-            for k, v in changes.items()
-            if isinstance(v, dict) and ("from" in v or "to" in v)
+            k for k, v in changes.items() if isinstance(v, dict) and ("from" in v or "to" in v)
         ]
         if edited_fields:
             profile.correction_count += len(edited_fields)
@@ -55,7 +53,7 @@ def update_vendor_profile_from_bill(
         profile.usual_gst_type = "igst"
 
     if isinstance(bill.items, list) and bill.items:
-        first_keys = sorted(k for k in bill.items[0].keys() if isinstance(k, str))
+        first_keys = sorted(k for k in bill.items[0] if isinstance(k, str))
         if first_keys:
             profile.usual_line_item_layout = ",".join(first_keys)[:120]
 
