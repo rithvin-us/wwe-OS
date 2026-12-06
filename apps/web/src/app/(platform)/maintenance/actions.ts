@@ -8,18 +8,16 @@ const SECRET_KEY_SUFFIXES = ["_api_key", "_secret", "_token", "_password"];
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 function stripSecretKeys(obj: Record<string, unknown>): Record<string, unknown> {
-  // A null-prototype object plus the key guard: a submitted "__proto__" key
-  // can never reach Object.prototype, even if the guard is ever loosened.
-  const cleaned: Record<string, unknown> = Object.create(null);
-  for (const [k, v] of Object.entries(obj)) {
+  // Filter the entries, then build the result with Object.fromEntries, which
+  // defines own properties and never assigns through a submitted key: a
+  // "__proto__" key can never reach Object.prototype, even if the guard is
+  // ever loosened.
+  const kept = Object.entries(obj).filter(([k]) => {
     const lower = k.toLowerCase();
-    if (FORBIDDEN_KEYS.has(lower)) continue;
-    if (SECRET_KEY_SUFFIXES.some((suffix) => lower.endsWith(suffix))) {
-      continue;
-    }
-    cleaned[k] = v;
-  }
-  return cleaned;
+    if (FORBIDDEN_KEYS.has(lower)) return false;
+    return !SECRET_KEY_SUFFIXES.some((suffix) => lower.endsWith(suffix));
+  });
+  return Object.fromEntries(kept);
 }
 
 export async function updateTenantConfigAction(data: { config: Record<string, unknown> }) {
