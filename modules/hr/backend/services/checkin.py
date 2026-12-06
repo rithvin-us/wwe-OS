@@ -158,13 +158,11 @@ class CheckInService:
             )
 
         employee, score = match
-        # No raw image is ever logged — only the resulting confidence.
+        # Nothing biometric is logged: no image and no match score (the score
+        # is kept on the PunchLog row, which is access-controlled).
         logger.info(
-            "checkin identified employee id=%s score=%.3f confidence=%.1f%% "
-            "liveness=%s geofence=%s",
+            "checkin identified employee id=%s liveness=%s geofence=%s",
             employee.pk,
-            score,
-            to_confidence(score),
             liveness_ok,
             within,
         )
