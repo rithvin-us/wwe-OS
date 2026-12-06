@@ -41,6 +41,7 @@ from tenancy.services import TenancyService
 
 from purchase.backend.events.registry import (
     PURCHASE_BILL_APPROVED,
+    PURCHASE_BILL_CONFIRMED,
     PURCHASE_BILL_INGESTED,
     PURCHASE_BILL_NEEDS_ATTENTION,
     PURCHASE_BILL_PAID,
@@ -57,6 +58,24 @@ from purchase.backend.services.purchase_ocr import PurchaseOCRService
 from purchase.backend.services.verification import verify_purchase_bill
 
 logger = logging.getLogger(__name__)
+
+
+def bill_posting(bill: PurchaseBill) -> dict[str, Any]:
+    """The plain figures finance's ledger posts a bill from. Purchase owns the
+    bill; the ledger sees only this mapping (see events/registry.py)."""
+    return {
+        "date": bill.purchase_date,
+        "reference": bill.invoice_number,
+        "vendor": bill.vendor.name if bill.vendor_id else bill.seller_name,
+        "total": bill.total_rate,
+        "tax": bill.tax_amount,
+        "cgst": bill.cgst,
+        "sgst": bill.sgst,
+        "igst": bill.igst,
+        "itc_eligible": bill.itc_eligible,
+        "currency": bill.currency,
+    }
+
 
 DOCUMENT_FETCH_RETRIES = 2
 DOCUMENT_FETCH_TIMEOUT = 15.0
@@ -510,7 +529,8 @@ class PurchaseBillService(BaseService):
 
                 bill.raw_extraction = {**extracted, "rule_reasons": combined_reasons}
 
-                # Automatic approval (W2): processed, all checks pass, known vendor, under threshold.
+                # Automatic approval (W2): processed, all checks pass, known vendor,
+                # under threshold.
                 rule_cfg = get_purchase_rule_config(tenant)
                 prior_vendor_bills = 0
                 if bill.vendor_id:
@@ -560,6 +580,7 @@ class PurchaseBillService(BaseService):
                             "approved_by": {"from": None, "to": "Automatic"},
                         },
                     )
+                    publish(PURCHASE_BILL_CONFIRMED, instance=bill, posting=bill_posting(bill))
 
         except IntegrityError as exc:
             raise ConflictError("This document was already ingested.") from exc
@@ -645,6 +666,7 @@ class PurchaseBillService(BaseService):
             "cgst",
             "sgst",
             "igst",
+            "itc_eligible",
             "status",
             "payment_method",
             "items",
@@ -675,7 +697,13 @@ class PurchaseBillService(BaseService):
         with transaction.atomic():
             bill.save()
             update_vendor_profile_from_bill(bill, changes=changes)
-            publish(PURCHASE_BILL_PROCESSED, instance=bill, actor=actor, changes=changes)
+            publish(
+                PURCHASE_BILL_PROCESSED,
+                instance=bill,
+                actor=actor,
+                changes=changes,
+                posting=bill_posting(bill),
+            )
         self._index_search(bill)
         return bill
 
@@ -684,9 +712,7 @@ class PurchaseBillService(BaseService):
         from audit.diff import diff, snapshot
 
         if bill.status != BillStatus.PROCESSED:
-            raise ConflictError(
-                "Bills that still need attention must be resolved before approval."
-            )
+            raise ConflictError("Bills that still need attention must be resolved before approval.")
         if bill.approval_status == ApprovalStatus.APPROVED:
             raise ConflictError("Bill is already approved.")
 
@@ -714,6 +740,7 @@ class PurchaseBillService(BaseService):
                 ]
             )
             publish(PURCHASE_BILL_APPROVED, instance=bill, actor=actor, changes=changes)
+            publish(PURCHASE_BILL_CONFIRMED, instance=bill, actor=actor, posting=bill_posting(bill))
         return bill
 
     def reject_bill(self, *, bill: PurchaseBill, actor, note: str = "") -> PurchaseBill:
@@ -744,9 +771,7 @@ class PurchaseBillService(BaseService):
             publish(PURCHASE_BILL_REJECTED, instance=bill, actor=actor, changes=changes)
         return bill
 
-    def mark_paid(
-        self, *, bill: PurchaseBill, actor, payment_reference: str = ""
-    ) -> PurchaseBill:
+    def mark_paid(self, *, bill: PurchaseBill, actor, payment_reference: str = "") -> PurchaseBill:
         from audit.diff import diff, snapshot
 
         if bill.payment_status == PaymentStatus.PAID:
@@ -769,6 +794,9 @@ class PurchaseBillService(BaseService):
             bill.save(
                 update_fields=["payment_status", "paid_at", "payment_reference", "updated_at"]
             )
+            # Paying a bill accepts it as a liability even where no approval
+            # step is required; the ledger posts it once either way.
+            publish(PURCHASE_BILL_CONFIRMED, instance=bill, actor=actor, posting=bill_posting(bill))
             publish(PURCHASE_BILL_PAID, instance=bill, actor=actor, changes=changes)
         return bill
 

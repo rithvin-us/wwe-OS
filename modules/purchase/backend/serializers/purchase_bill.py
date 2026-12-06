@@ -135,6 +135,7 @@ class PurchaseBillSerializer(serializers.ModelSerializer):
             "cgst",
             "sgst",
             "igst",
+            "itc_eligible",
             "payment_method",
             "payment_reference",
             "confidence_score",
@@ -193,6 +194,7 @@ class UpdatePurchaseBillSerializer(serializers.Serializer):
     cgst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
     sgst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
     igst = serializers.DecimalField(max_digits=12, decimal_places=2, required=False)
+    itc_eligible = serializers.BooleanField(required=False)
     items = serializers.ListField(child=serializers.DictField(), required=False)
     currency = serializers.CharField(max_length=3, required=False)
     gst_number = serializers.CharField(max_length=50, required=False, allow_blank=True)
