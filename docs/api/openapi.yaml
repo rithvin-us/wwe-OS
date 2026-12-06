@@ -15584,6 +15584,9 @@ components:
           format: decimal
           pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
           readOnly: true
+        itc_eligible:
+          type: boolean
+          readOnly: true
         payment_method:
           type: string
           readOnly: true
@@ -15683,6 +15686,7 @@ components:
       - invoice_date
       - invoice_number
       - is_duplicate
+      - itc_eligible
       - items
       - paid_at
       - payment_method
