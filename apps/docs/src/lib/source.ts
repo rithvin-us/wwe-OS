@@ -7,6 +7,9 @@ import { docsRoute } from "./shared";
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
+    // fumadocs-mdx 16 loads pages lazily by default; this help site is small
+    // and fully static, so keep every page compiled up front.
+    async: false,
     schema: pageSchema,
     postprocess: {
       includeProcessedMarkdown: true,
