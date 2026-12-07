@@ -97,14 +97,12 @@ export const NAVIGATION: NavGroup[] = [
   },
   {
     label: "Business",
-    items: [
-      ...APPS.map((app) => ({
-        name: app.name,
-        href: `/${app.slug}`,
-        icon: app.icon,
-        children: APP_CHILDREN[app.slug],
-      })),
-    ],
+    items: APPS.map((app) => ({
+      name: app.name,
+      href: `/${app.slug}`,
+      icon: app.icon,
+      children: APP_CHILDREN[app.slug],
+    })),
   },
   {
     label: null,
