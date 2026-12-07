@@ -40,12 +40,12 @@ export function ConfigForm({
     try {
       const nextConfig: Record<string, unknown> = {
         ...config,
-        ocr_model: (fd.get("ocr_model") as string) || "gemini-flash-latest",
-        telegram_chat_id: fd.get("telegram_chat_id") as string,
-        smtp_host: fd.get("smtp_host") as string,
-        smtp_port: fd.get("smtp_port") as string,
-        smtp_user: fd.get("smtp_user") as string,
-        smtp_from: fd.get("smtp_from") as string,
+        ocr_model: fd.get("ocr_model") || "gemini-flash-latest",
+        telegram_chat_id: fd.get("telegram_chat_id"),
+        smtp_host: fd.get("smtp_host"),
+        smtp_port: fd.get("smtp_port"),
+        smtp_user: fd.get("smtp_user"),
+        smtp_from: fd.get("smtp_from"),
       };
       const res = await updateTenantConfigAction({ config: nextConfig });
       if (res.success) {
@@ -116,7 +116,7 @@ export function ConfigForm({
         <select
           id="ocr_model"
           name="ocr_model"
-          defaultValue={(config?.ocr_model as string) || "gemini-flash-latest"}
+          defaultValue={config?.ocr_model || "gemini-flash-latest"}
           className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         >
           <option value="gemini-flash-latest">Gemini Flash Latest (Recommended)</option>
@@ -146,7 +146,7 @@ export function ConfigForm({
             id="telegram_chat_id"
             name="telegram_chat_id"
             placeholder="-1001234567890"
-            defaultValue={(config?.telegram_chat_id as string) ?? ""}
+            defaultValue={config?.telegram_chat_id ?? ""}
           />
           <p className="text-xs text-muted-foreground">
             Where alerts are delivered. Message the bot, then check its /getUpdates response for
@@ -173,7 +173,7 @@ export function ConfigForm({
               id="smtp_host"
               name="smtp_host"
               placeholder="smtp.gmail.com"
-              defaultValue={(config?.smtp_host as string) ?? ""}
+              defaultValue={config?.smtp_host ?? ""}
             />
           </div>
           <div className="space-y-1.5">
@@ -183,7 +183,7 @@ export function ConfigForm({
               name="smtp_port"
               type="number"
               placeholder="587"
-              defaultValue={(config?.smtp_port as string) ?? ""}
+              defaultValue={config?.smtp_port ?? ""}
             />
           </div>
         </div>
@@ -193,7 +193,7 @@ export function ConfigForm({
             id="smtp_user"
             name="smtp_user"
             placeholder="you@company.com"
-            defaultValue={(config?.smtp_user as string) ?? ""}
+            defaultValue={config?.smtp_user ?? ""}
           />
         </div>
         <div className="space-y-1.5">
@@ -202,7 +202,7 @@ export function ConfigForm({
             id="smtp_from"
             name="smtp_from"
             placeholder="notifications@yourcompany.com"
-            defaultValue={(config?.smtp_from as string) ?? ""}
+            defaultValue={config?.smtp_from ?? ""}
           />
         </div>
       </div>

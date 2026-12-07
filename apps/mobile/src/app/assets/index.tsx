@@ -49,7 +49,7 @@ function DCRow({ dc }: { dc: DeliveryChallan }) {
           setBusy("delete");
           try {
             await deleteDC(dc.id);
-            router.replace("/assets" as never);
+            router.replace("/assets");
           } catch {
             Alert.alert("Couldn't delete this DC.");
           } finally {

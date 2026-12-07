@@ -79,7 +79,7 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
     if (!stored) {
       return "";
     }
-    return encodeCell(stored.status, (stored.shift || fallbackShift) as ShiftCode);
+    return encodeCell(stored.status, stored.shift || fallbackShift);
   }
 
   function setCell(employeeId: string, day: number, value: string) {

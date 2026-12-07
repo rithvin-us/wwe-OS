@@ -76,7 +76,7 @@ function EntryRow({ entry }: { entry: TimelineEntry }) {
             ))
           )}
           {href ? (
-            <AnimatedPressable onPress={() => router.push(href as never)}>
+            <AnimatedPressable onPress={() => router.push(href)}>
               <ThemedText type="small" themeColor="mutedForeground" style={styles.openLink}>
                 Open in {MODULE_LABELS[entry.module as TimelineModule] ?? entry.module} ›
               </ThemedText>

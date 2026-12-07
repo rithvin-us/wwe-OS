@@ -80,7 +80,7 @@ export default function NewDeliveryChallanScreen() {
             unit: it.unit || "Nos",
           })),
       });
-      router.replace("/assets" as never);
+      router.replace("/assets");
     } catch (err) {
       setError(err instanceof ApiRequestError ? err.message : "Couldn't generate this DC.");
     } finally {

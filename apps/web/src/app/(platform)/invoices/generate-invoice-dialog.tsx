@@ -127,7 +127,7 @@ export function GenerateInvoiceDialog({
 
   const initial = useMemo(
     () => ({
-      invoiceType: (initialDraft?.invoiceType ?? invoice?.invoice_type ?? "sales") as InvoiceType,
+      invoiceType: initialDraft?.invoiceType ?? invoice?.invoice_type ?? "sales",
       customerId: initialDraft?.customerId ?? invoice?.customer ?? "",
       invoiceDate: invoice?.invoice_date ?? today(),
       billedMonth:

@@ -95,7 +95,7 @@ export function timelineHref(entry: TimelineEntry): string | null {
 }
 
 export function describeEntry(entry: TimelineEntry): string {
-  const changes = entry.changes as Record<string, unknown>;
+  const changes = entry.changes;
   const title = changes?.title ?? changes?.name ?? changes?.asset_tag ?? changes?.sku;
   if (typeof title === "string" && title) {
     return title;
