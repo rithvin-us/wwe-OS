@@ -82,7 +82,9 @@ const cleanup = () => {
   children.forEach((c) => {
     try {
       c.kill();
-    } catch {}
+    } catch {
+      // Child already exited.
+    }
   });
   process.exit(0);
 };
