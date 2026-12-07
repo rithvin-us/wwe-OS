@@ -236,6 +236,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
         <div className="flex items-center gap-2">
           <div className="flex items-center rounded-lg border border-border bg-muted/40 p-0.5">
             <button
+              type="button"
               onClick={() => setViewMode("graph")}
               className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                 viewMode === "graph"
@@ -247,6 +248,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
               Graph
             </button>
             <button
+              type="button"
               onClick={() => setViewMode("compact")}
               className={`flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                 viewMode === "compact"
@@ -275,6 +277,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
 
         <div className="flex flex-wrap items-center gap-1.5 sm:col-span-6 sm:justify-end">
           <button
+            type="button"
             onClick={() => setSelectedModuleFilter("all")}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               selectedModuleFilter === "all"
@@ -292,6 +295,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
             }
             return (
               <button
+                type="button"
                 key={mod}
                 onClick={() => setSelectedModuleFilter(mod)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
@@ -357,6 +361,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                 >
                   <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center">
                     <button
+                      type="button"
                       onClick={() => {
                         setSelectedEntry(entry);
                         setDialogOpen(true);

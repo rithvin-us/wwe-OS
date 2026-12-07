@@ -48,7 +48,6 @@ export default defineConfig({
     "quality/no-chained-type-assertions": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
-    "react/button-has-type": "off",
     "react/incompatible-library": "off",
     "react/no-unescaped-entities": "off",
     "react/purity": "off",

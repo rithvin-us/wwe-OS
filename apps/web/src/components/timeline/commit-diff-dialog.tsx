@@ -71,6 +71,7 @@ export function CommitDiffDialog({ entry, open, onOpenChange }: CommitDiffDialog
                 commit {commitHash}
               </DialogTitle>
               <button
+                type="button"
                 onClick={handleCopyHash}
                 className="inline-flex items-center gap-1 rounded bg-muted/60 px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 title="Copy commit hash"

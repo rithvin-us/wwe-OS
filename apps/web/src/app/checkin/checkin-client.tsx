@@ -225,6 +225,7 @@ export function PublicMobileCheckIn() {
             )}
 
             <button
+              type="button"
               onClick={reset}
               className="w-full border-t border-border py-3.5 text-sm font-semibold text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
             >
@@ -247,6 +248,7 @@ export function PublicMobileCheckIn() {
                 <div className="flex flex-col items-center justify-center p-8 text-center text-muted-foreground space-y-3">
                   <p className="text-xs text-muted-foreground">Camera feed initializing...</p>
                   <button
+                    type="button"
                     onClick={startCamera}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-muted hover:bg-muted-foreground text-white text-xs font-medium transition-colors cursor-pointer"
                   >
@@ -266,6 +268,7 @@ export function PublicMobileCheckIn() {
             </div>
 
             <button
+              type="button"
               onClick={() => captureAndPunch()}
               disabled={scanning || !cameraActive}
               className="w-full py-3.5 px-4 rounded-xl bg-[#047857] hover:bg-[#065f46] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
