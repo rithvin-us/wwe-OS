@@ -15,18 +15,18 @@ const AnimatedPressableBase = Animated.createAnimatedComponent(Pressable);
 export function AnimatedPressable({ style, onPressIn, onPressOut, ...props }: PressableProps) {
   const scale = useSharedValue(1);
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
+    transform: [{ scale: scale.get() }],
   }));
 
   return (
     <AnimatedPressableBase
       {...props}
       onPressIn={(e) => {
-        scale.value = withTiming(0.96, { duration: DURATION.fast, easing: EASE_OUT_QUART });
+        scale.set(withTiming(0.96, { duration: DURATION.fast, easing: EASE_OUT_QUART }));
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        scale.value = withTiming(1, { duration: DURATION.base, easing: EASE_OUT_QUART });
+        scale.set(withTiming(1, { duration: DURATION.base, easing: EASE_OUT_QUART }));
         onPressOut?.(e);
       }}
       style={[animatedStyle, style]}
