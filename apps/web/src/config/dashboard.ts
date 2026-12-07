@@ -180,6 +180,46 @@ export interface AlertItem {
   href: string;
 }
 
+/** An alert that says a source couldn't be read, not that work is waiting.
+ * These are shown, but never counted as "things that need you". */
+export function isLoadFailure(alert: AlertItem): boolean {
+  return alert.id.endsWith("-unavailable");
+}
+
+/** The home hero: what the day holds, counting only real work. When nothing
+ * is waiting but a source failed, it says so instead of a false all-clear. */
+export function dayHeadline(count: number, somethingFailed: boolean): string {
+  if (count === 0) {
+    return somethingFailed
+      ? "Some areas couldn't be checked just now."
+      : "Nothing needs you today.";
+  }
+  return `${count} ${count === 1 ? "thing needs" : "things need"} you today.`;
+}
+
+/** Alerts for the worklist: one for a total failure, or one per area that
+ * couldn't be read while the others loaded. */
+export function worklistAlerts(worklist: { unavailable?: string[] } | null): AlertItem[] {
+  if (worklist === null) {
+    return [
+      {
+        id: "worklist-unavailable",
+        message: "Couldn't load approvals and deadlines just now",
+        severity: "warning",
+        area: "Focus",
+        href: "/briefing",
+      },
+    ];
+  }
+  return (worklist.unavailable ?? []).map((label) => ({
+    id: `worklist-${label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}-unavailable`,
+    message: `Couldn't check ${label.toLowerCase()} just now`,
+    severity: "warning" as const,
+    area: "Focus",
+    href: "/briefing",
+  }));
+}
+
 export function operationalAlerts(
   purchase: LivePurchaseStats | null,
   contractsExpiringCount: number | null = 0,

@@ -43,6 +43,9 @@ export interface WorkspaceCockpit {
   window_days: number;
   counts: { waiting: number; overdue: number; due_soon: number };
   worklist: WorklistItem[];
+  /** Areas whose approvals or deadlines couldn't be read this time (e.g.
+   * "Purchase bill due"). The rest of the worklist is still real. */
+  unavailable?: string[];
   digest: {
     activity: BriefingActivity[];
     highlights: BriefingHighlight[];

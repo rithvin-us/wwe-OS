@@ -5,8 +5,10 @@ import {
   buildKpis,
   categoryBreakdown,
   currentPeriod,
+  dayHeadline,
   financialSummary,
   financialTrend,
+  isLoadFailure,
   monthLabel,
   monthlyAmountFor,
   operationalAlerts,
@@ -16,6 +18,7 @@ import {
   spendTrend,
   windowDescription,
   windowMonths,
+  worklistAlerts,
 } from "./dashboard";
 import type { LivePurchaseStats } from "./dashboard";
 
@@ -181,5 +184,34 @@ describe("trend builders", () => {
 describe("currentPeriod", () => {
   it("formats a date as YYYY-MM", () => {
     expect(currentPeriod(new Date(2026, 7, 24))).toBe("2026-08");
+  });
+});
+
+describe("home headline and worklist alerts", () => {
+  it("never counts a load failure as work", () => {
+    const [failure] = worklistAlerts(null);
+    expect(isLoadFailure(failure)).toBe(true);
+    expect(dayHeadline(0, true)).toBe("Some areas couldn't be checked just now.");
+  });
+
+  it("says nothing needs you only when everything loaded", () => {
+    expect(dayHeadline(0, false)).toBe("Nothing needs you today.");
+  });
+
+  it("counts real items", () => {
+    expect(dayHeadline(1, true)).toBe("1 thing needs you today.");
+    expect(dayHeadline(3, false)).toBe("3 things need you today.");
+  });
+
+  it("names each area that couldn't be read", () => {
+    const alerts = worklistAlerts({ unavailable: ["Purchase bill due"] });
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0].message).toBe("Couldn't check purchase bill due just now");
+    expect(isLoadFailure(alerts[0])).toBe(true);
+  });
+
+  it("adds nothing when every area loaded", () => {
+    expect(worklistAlerts({ unavailable: [] })).toEqual([]);
+    expect(worklistAlerts({})).toEqual([]);
   });
 });

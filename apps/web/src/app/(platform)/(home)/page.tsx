@@ -28,8 +28,10 @@ import {
   buildKpis,
   categoryBreakdown,
   currentPeriod,
+  dayHeadline,
   financialSummary,
   financialTrend,
+  isLoadFailure,
   monthlyAmountFor,
   operationalAlerts,
   parseDashboardWindow,
@@ -40,6 +42,7 @@ import {
   spendTrend,
   windowDescription,
   windowMonths,
+  worklistAlerts,
 } from "@/config/dashboard";
 import type {
   AlertItem,
@@ -104,10 +107,13 @@ async function loadContractsExpiringCount(): Promise<number | null> {
 
 /** Approvals and deadlines waiting on the operator — the same worklist the
  * Focus page shows, so "Needs attention" here and there never disagree. */
-async function loadWorklist(): Promise<WorklistItem[] | null> {
+async function loadWorklist(): Promise<{
+  worklist: WorklistItem[];
+  unavailable?: string[];
+} | null> {
   try {
-    const workspace = await getWorkspace();
-    return workspace.worklist;
+    const { worklist, unavailable } = await getWorkspace();
+    return { worklist, unavailable };
   } catch {
     return null;
   }
@@ -120,14 +126,6 @@ const TODAY_FORMAT = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
   month: "long",
 });
-
-/** The hero says what the day holds, not a slogan. */
-function dayHeadline(count: number): string {
-  if (count === 0) {
-    return "Nothing needs you today.";
-  }
-  return `${count} ${count === 1 ? "thing needs" : "things need"} you today.`;
-}
 
 async function loadAttendanceTrend(months: number): Promise<AttendanceTrendPoint[] | null> {
   try {
@@ -220,7 +218,7 @@ export default async function DashboardPage({
     activityEntries,
     impactSummary,
     impactInsight,
-    worklist,
+    workspace,
   ] = await Promise.all([
     loadPurchaseStats(),
     getPurchaseInsights(),
@@ -265,17 +263,13 @@ export default async function DashboardPage({
   const kpis = buildKpis(purchaseStats, financials, lastMonth);
   const impactKpis = buildImpactKpis(impactSummary);
   const alerts: AlertItem[] = operationalAlerts(purchaseStats, contractsExpiringCount);
-  if (worklist === null) {
-    alerts.unshift({
-      id: "worklist-unavailable",
-      message: "Couldn't load approvals and deadlines just now",
-      severity: "warning",
-      area: "Focus",
-      href: "/briefing",
-    });
-  }
-  const pending = worklist ?? [];
-  const attentionCount = pending.length + alerts.length;
+  alerts.unshift(...worklistAlerts(workspace));
+  const pending = workspace?.worklist ?? [];
+  // Load failures are shown in the list but are not work: counting them made
+  // the hero say "1 thing needs you" when the only item was an error.
+  const workAlerts = alerts.filter((alert) => !isLoadFailure(alert));
+  const attentionCount = pending.length + workAlerts.length;
+  const somethingFailed = alerts.length > workAlerts.length;
   const activity = recentActivity(activityEntries, activityLabel, timelineHref);
 
   return (
@@ -285,7 +279,7 @@ export default async function DashboardPage({
         <header className="space-y-1 pt-4 md:pt-8">
           <p className="text-sm text-muted-foreground">{TODAY_FORMAT.format(new Date())}</p>
           <h1 className="font-display text-2xl font-semibold tracking-tight text-balance text-foreground md:text-3xl">
-            {dayHeadline(attentionCount)}
+            {dayHeadline(attentionCount, somethingFailed)}
           </h1>
         </header>
 
@@ -294,7 +288,7 @@ export default async function DashboardPage({
 
           <div className="grid gap-8 md:grid-cols-3 md:gap-6">
             <HomeColumn title="Needs attention" href="/briefing">
-              {attentionCount === 0 ? (
+              {alerts.length === 0 && pending.length === 0 ? (
                 <HomeEmpty icon={<CircleCheck aria-hidden className="size-4" />}>
                   Nothing needs you right now
                 </HomeEmpty>

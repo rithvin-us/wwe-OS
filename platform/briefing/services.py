@@ -43,12 +43,16 @@ _PRIORITY_WEIGHT = {"urgent": 300, "high": 200, "normal": 100, "low": 0}
 
 class BriefingService(BaseService):
     def summary(self, *, user, days: int = DEFAULT_WINDOW_DAYS) -> dict[str, Any]:
-        worklist = self._worklist(user)
+        unavailable: list[str] = []
+        worklist = self._worklist(user, unavailable)
         entries = self._audit_since(user, timezone.now() - timedelta(days=days))
         return {
             "window_days": days,
             "counts": self._counts(worklist),
             "worklist": worklist,
+            # Areas whose approvals or deadlines could not be read this time,
+            # so the UI names them instead of implying nothing is due there.
+            "unavailable": unavailable,
             "digest": {
                 "activity": self._activity(entries),
                 "highlights": self._highlights(entries),
@@ -58,14 +62,18 @@ class BriefingService(BaseService):
     # ------------------------------------------------------------------ #
     # Worklist — the unified, ranked "what needs me" list.
     # ------------------------------------------------------------------ #
-    def _worklist(self, user) -> list[dict[str, Any]]:
+    def _worklist(self, user, unavailable: list[str] | None = None) -> list[dict[str, Any]]:
         from approvals.services import ApprovalService
         from deadlines.services import DeadlineService
 
-        items = [self._from_approval(a) for a in ApprovalService().pending(user=user)]
+        items = [
+            self._from_approval(a) for a in ApprovalService().pending(user=user, failed=unavailable)
+        ]
         items += [
             self._from_deadline(d)
-            for d in DeadlineService().upcoming(user=user, within_days=WORKLIST_HORIZON_DAYS)
+            for d in DeadlineService().upcoming(
+                user=user, within_days=WORKLIST_HORIZON_DAYS, failed=unavailable
+            )
         ]
         items.sort(key=lambda item: item.pop("_score"), reverse=True)
         return items

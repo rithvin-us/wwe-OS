@@ -10,27 +10,50 @@ addressed to a recipient the caller picks (the single operator today).
 
 from __future__ import annotations
 
+import logging
 from dataclasses import asdict
 from typing import Any
 
+from django.db import transaction
 from shared.services import BaseService
 
 from deadlines import registry
 
 DEFAULT_HORIZON_DAYS = 30
 
+logger = logging.getLogger(__name__)
+
 
 class DeadlineService(BaseService):
-    def upcoming(self, *, user, within_days: int = DEFAULT_HORIZON_DAYS) -> list[dict[str, Any]]:
+    def upcoming(
+        self,
+        *,
+        user,
+        within_days: int = DEFAULT_HORIZON_DAYS,
+        failed: list[str] | None = None,
+    ) -> list[dict[str, Any]]:
         """Every deadline due within `within_days` (plus anything already
-        overdue), across the sources this user may see, soonest first."""
+        overdue), across the sources this user may see, soonest first.
+
+        One broken source must not hide every other module's deadlines: its
+        error is logged and its label appended to `failed` (when given), so the
+        caller can say exactly which area could not be read."""
         tenant = None if getattr(user, "is_superuser", False) else getattr(user, "tenant", None)
         results: list[dict[str, Any]] = []
         for source in registry.all_sources():
             if not self._may_see(user, source.permission):
                 continue
-            for deadline in source.upcoming(tenant, within_days):
-                results.append(asdict(deadline))
+            try:
+                # A savepoint, so a failed query cannot poison an enclosing
+                # transaction for the sources read after it.
+                with transaction.atomic():
+                    rows = [asdict(d) for d in source.upcoming(tenant, within_days)]
+            except Exception:  # noqa: BLE001 - isolate one bad source
+                logger.exception("Deadline source %s failed", source.kind)
+                if failed is not None:
+                    failed.append(source.label)
+                continue
+            results.extend(rows)
         results.sort(key=lambda d: d["due_date"])
         return results
 

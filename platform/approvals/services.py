@@ -9,26 +9,41 @@ what approving/rejecting it actually does. No decision logic is duplicated here
 
 from __future__ import annotations
 
+import logging
 from dataclasses import asdict
 from typing import Any
 
+from django.db import transaction
 from shared.exceptions import PermissionDeniedError, ValidationError
 from shared.services import BaseService
 
 from approvals import registry
 
+logger = logging.getLogger(__name__)
+
 
 class ApprovalService(BaseService):
-    def pending(self, *, user) -> list[dict[str, Any]]:
+    def pending(self, *, user, failed: list[str] | None = None) -> list[dict[str, Any]]:
         """Every pending approval across the sources this user may view,
-        oldest first (longest-waiting at the top)."""
+        oldest first (longest-waiting at the top).
+
+        A source that raises is logged and skipped, and its label appended to
+        `failed` (when given), so one module's fault never empties the whole
+        approvals list."""
         tenant = None if getattr(user, "is_superuser", False) else getattr(user, "tenant", None)
         results: list[dict[str, Any]] = []
         for source in registry.all_sources():
             if not self._may(user, source.view_permission):
                 continue
-            for approval in source.pending(tenant):
-                row = asdict(approval)
+            try:
+                with transaction.atomic():
+                    rows = [asdict(a) for a in source.pending(tenant)]
+            except Exception:  # noqa: BLE001 - isolate one bad source
+                logger.exception("Approval source %s failed", source.kind)
+                if failed is not None:
+                    failed.append(source.label)
+                continue
+            for row in rows:
                 row["label"] = source.label
                 results.append(row)
         results.sort(key=lambda a: (a["submitted_at"] is None, a["submitted_at"]))

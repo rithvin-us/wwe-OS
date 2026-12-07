@@ -104,9 +104,13 @@ def _sources(monkeypatch):
         from approvals.services import ApprovalService
         from deadlines.services import DeadlineService
 
-        monkeypatch.setattr(ApprovalService, "pending", lambda self, *, user: list(approvals))
         monkeypatch.setattr(
-            DeadlineService, "upcoming", lambda self, *, user, within_days: list(deadlines)
+            ApprovalService, "pending", lambda self, *, user, failed=None: list(approvals)
+        )
+        monkeypatch.setattr(
+            DeadlineService,
+            "upcoming",
+            lambda self, *, user, within_days, failed=None: list(deadlines),
         )
 
     return install
@@ -170,3 +174,87 @@ def test_endpoint_returns_the_cockpit(make_user, tenant, auth_client):
     assert set(body["counts"]) == {"waiting", "overdue", "due_soon"}
     assert isinstance(body["worklist"], list)
     assert "activity" in body["digest"]
+
+
+# --------------------------------------------------------------------------- #
+# One broken source must not empty the whole worklist
+# --------------------------------------------------------------------------- #
+
+
+@pytest.fixture
+def _broken_and_working_deadline_sources():
+    from deadlines import registry
+    from deadlines.registry import Deadline, DeadlineSource
+
+    def broken(tenant, within_days):
+        raise RuntimeError("column does not exist")
+
+    def working(tenant, within_days):
+        yield Deadline(
+            kind="test.ok",
+            label="Working thing due",
+            due_date=timezone.localdate(),
+            days_remaining=0,
+            is_overdue=False,
+            url="/ok",
+            object_id="ok-1",
+        )
+
+    sources = [
+        DeadlineSource(kind="test.broken", label="Broken area", permission="x", upcoming=broken),
+        DeadlineSource(kind="test.ok", label="Working area", permission="x", upcoming=working),
+    ]
+    for source in sources:
+        registry.register(source)
+    yield
+    for source in sources:
+        registry.unregister(source.kind)
+
+
+def test_a_failing_deadline_source_is_named_and_the_rest_still_load(
+    make_user, tenant, _broken_and_working_deadline_sources
+):
+    owner = make_user(tenant=tenant, is_superuser=True)
+
+    summary = BriefingService().summary(user=owner, days=7)
+
+    assert "Broken area" in summary["unavailable"]
+    assert "ok-1" in [item["object_id"] for item in summary["worklist"]]
+
+
+def test_endpoint_stays_up_when_a_source_fails(
+    make_user, tenant, auth_client, _broken_and_working_deadline_sources
+):
+    owner = make_user(tenant=tenant, is_superuser=True)
+
+    response = auth_client(owner).get("/api/v1/briefing/?days=7")
+
+    assert response.status_code == 200
+    assert "Broken area" in response.json()["data"]["unavailable"]
+
+
+def test_a_failing_approval_source_is_named_and_skipped(make_user, tenant):
+    from approvals import registry
+    from approvals.registry import ApprovalSource
+    from approvals.services import ApprovalService
+
+    def broken(tenant):
+        raise RuntimeError("boom")
+
+    registry.register(
+        ApprovalSource(
+            kind="test.broken",
+            label="Broken approvals",
+            view_permission="x",
+            decide_permission="x",
+            pending=broken,
+            decide=lambda *a, **k: None,
+        )
+    )
+    try:
+        owner = make_user(tenant=tenant, is_superuser=True)
+        failed: list[str] = []
+        ApprovalService().pending(user=owner, failed=failed)
+        assert failed == ["Broken approvals"]
+    finally:
+        registry.unregister("test.broken")
