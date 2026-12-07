@@ -40,7 +40,7 @@ export interface ChartCardProps {
   description?: string;
   badge?: string;
   icon?: React.ComponentType<{ className?: string }> | React.ReactNode;
-  iconName?: keyof typeof ICON_MAP | string;
+  iconName?: string;
   loading?: boolean;
   error?: string | null;
   empty?: boolean;
