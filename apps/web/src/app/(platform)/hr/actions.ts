@@ -17,7 +17,7 @@ function failed(err: unknown): ActionResult {
     if (err.details && typeof err.details === "object") {
       const fieldErrors = Object.entries(err.details as Record<string, unknown>)
         .map(([field, msgs]) => {
-          const fieldName = field.replace(/_/g, " ");
+          const fieldName = field.replaceAll("_", " ");
           const msgList = Array.isArray(msgs) ? msgs.join(", ") : String(msgs);
           return `${fieldName}: ${msgList}`;
         })

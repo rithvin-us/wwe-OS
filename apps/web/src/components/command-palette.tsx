@@ -72,7 +72,7 @@ function humanize(value: unknown): string | null {
   if (typeof value !== "string" || !value) {
     return null;
   }
-  return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return value.replaceAll("_", " ").replaceAll(/\b\w/g, (c) => c.toUpperCase());
 }
 
 // The one extra field per index worth surfacing as a secondary label next

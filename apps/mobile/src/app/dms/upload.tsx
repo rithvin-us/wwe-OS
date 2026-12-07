@@ -51,7 +51,7 @@ export default function UploadDocumentScreen() {
   }
 
   function addTag() {
-    const trimmed = tagInput.trim().replace(/^,|,$/g, "");
+    const trimmed = tagInput.trim().replaceAll(/^,|,$/g, "");
     if (!trimmed) {
       return;
     }

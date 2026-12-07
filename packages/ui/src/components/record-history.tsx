@@ -66,7 +66,7 @@ function fieldLabel(key: string): string {
   if (FIELD_LABELS[key]) {
     return FIELD_LABELS[key];
   }
-  return key.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+  return key.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase());
 }
 
 function formatDiffValue(key: string, val: unknown): string {
@@ -98,7 +98,7 @@ function formatTimestamp(iso: string): string {
 
 function humanizeAction(action: string): string {
   const parts = action.split(".");
-  return (parts[parts.length - 1] || action).replace(/_/g, " ");
+  return (parts[parts.length - 1] || action).replaceAll("_", " ");
 }
 
 function isDiffChange(val: unknown): val is DiffChange {

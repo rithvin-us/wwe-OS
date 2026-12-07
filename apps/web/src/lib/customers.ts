@@ -73,5 +73,5 @@ const ACTIVITY_LABELS: Record<string, string> = {
 };
 
 export function activityLabel(action: string): string {
-  return ACTIVITY_LABELS[action] ?? action.replace(/^finance\./, "").replace(/_/g, " ");
+  return ACTIVITY_LABELS[action] ?? action.replace(/^finance\./, "").replaceAll("_", " ");
 }

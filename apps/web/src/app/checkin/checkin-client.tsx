@@ -70,7 +70,7 @@ function formatShift(shift: string): string {
   if (!shift) {
     return "—";
   }
-  return shift.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return shift.replaceAll("_", " ").replaceAll(/\b\w/g, (c) => c.toUpperCase());
 }
 
 export function PublicMobileCheckIn() {

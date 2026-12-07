@@ -78,7 +78,7 @@ export function UploadDialog() {
   }
 
   function addCustomTag() {
-    const trimmed = customTagInput.trim().replace(/^,|,$/g, "");
+    const trimmed = customTagInput.trim().replaceAll(/^,|,$/g, "");
     if (!trimmed) {
       return;
     }

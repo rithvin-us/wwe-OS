@@ -401,7 +401,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                         <span
                           className={`rounded-md px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider ${theme.bg} ${theme.color} border ${theme.border}`}
                         >
-                          {entry.action.replace(/[._]/g, " ")}
+                          {entry.action.replaceAll(/[._]/g, " ")}
                         </span>
 
                         {entry.vendorName ? (

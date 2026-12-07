@@ -58,7 +58,7 @@ export function describeEntry(entry: TimelineEntry): string {
 }
 
 export function activityLabel(entry: AuditLogEntry): string {
-  return `${describeEntry(entry)} — ${entry.action.replace(/[._]/g, " ")}`;
+  return `${describeEntry(entry)} — ${entry.action.replaceAll(/[._]/g, " ")}`;
 }
 
 /** Event counts per module for the Timeline's activity-volume chart —

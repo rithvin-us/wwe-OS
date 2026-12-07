@@ -87,7 +87,7 @@ function SidebarItem({
       );
 
   if (hasChildren) {
-    const childrenId = `nav-${item.href.replace(/\W/g, "")}`;
+    const childrenId = `nav-${item.href.replaceAll(/\W/g, "")}`;
     const showActiveRow = active && !open;
     return (
       <div>

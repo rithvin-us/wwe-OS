@@ -177,7 +177,7 @@ export function describeEntry(entry: TimelineEntry): string {
 /** "<record> — <action>", e.g. "Acme Corp — bill created" — the Executive
  * Dashboard's recent-activity line for one audit entry. */
 export function activityLabel(entry: AuditLogEntry): string {
-  return `${describeEntry(entry)} — ${entry.action.replace(/[._]/g, " ")}`;
+  return `${describeEntry(entry)} — ${entry.action.replaceAll(/[._]/g, " ")}`;
 }
 
 /** Today's activity across the business modules — the Executive

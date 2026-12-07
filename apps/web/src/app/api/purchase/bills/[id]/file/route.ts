@@ -35,7 +35,7 @@ function allowedDocumentHosts(): Set<string> {
 }
 
 function isPrivateHost(hostname: string): boolean {
-  const host = hostname.replace(/^\[|\]$/g, "");
+  const host = hostname.replaceAll(/^\[|\]$/g, "");
   if (host === "localhost" || host.endsWith(".localhost") || host === "::1" || host === "0.0.0.0") {
     return true;
   }

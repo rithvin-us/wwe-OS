@@ -328,7 +328,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     Original Document Copy
                     {selectedField && (
                       <span className="font-mono text-[11px] text-primary">
-                        · {selectedField.replace(/_/g, " ")}
+                        · {selectedField.replaceAll("_", " ")}
                       </span>
                     )}
                   </div>

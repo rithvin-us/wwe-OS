@@ -65,7 +65,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
       return "";
     }
     const nameLower = extractedName.toLowerCase().trim();
-    const gstinClean = extractedGstin.replace(/[^A-Z0-9]/gi, "").toUpperCase();
+    const gstinClean = extractedGstin.replaceAll(/[^A-Z0-9]/gi, "").toUpperCase();
 
     if (gstinClean) {
       const gstinMatch = customers.find(

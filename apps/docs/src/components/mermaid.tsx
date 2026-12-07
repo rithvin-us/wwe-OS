@@ -8,7 +8,7 @@ import { useEffect, useId, useState } from "react";
  * repo, never user input, and Mermaid runs with securityLevel "strict".
  */
 export function Mermaid({ chart }: { chart: string }) {
-  const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const id = `mermaid-${useId().replaceAll(/[^a-zA-Z0-9]/g, "")}`;
   const { resolvedTheme } = useTheme();
   const [svg, setSvg] = useState("");
 

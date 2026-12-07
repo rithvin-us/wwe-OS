@@ -107,5 +107,5 @@ export function describeEntry(entry: TimelineEntry): string {
 }
 
 export function activityLabel(entry: TimelineEntry): string {
-  return `${describeEntry(entry)} — ${entry.action.replace(/[._]/g, " ")}`;
+  return `${describeEntry(entry)} — ${entry.action.replaceAll(/[._]/g, " ")}`;
 }

@@ -26,7 +26,7 @@ export const DEADLINE_KIND_LABELS: Record<string, string> = {
 };
 
 export function deadlineKindLabel(kind: string): string {
-  return DEADLINE_KIND_LABELS[kind] ?? kind.replace(/_/g, " ");
+  return DEADLINE_KIND_LABELS[kind] ?? kind.replaceAll("_", " ");
 }
 
 export function deadlineTiming(row: DeadlineRow): string {

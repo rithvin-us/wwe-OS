@@ -51,5 +51,5 @@ export interface WorkspaceCockpit {
 
 /** "finance.invoice_generated" → "invoice generated". */
 export function actionPhrase(action: string): string {
-  return action.replace(/^[a-z]+\./, "").replace(/[._]/g, " ");
+  return action.replace(/^[a-z]+\./, "").replaceAll(/[._]/g, " ");
 }
