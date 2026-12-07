@@ -6,19 +6,13 @@ import { PageHeader } from "@bop/ui/components/page-header";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache, type ReactNode } from "react";
+import { cache } from "react";
+import type { ReactNode } from "react";
 
 import { StockActions } from "@/app/(platform)/inventory/[id]/stock-actions";
 import { ApiRequestError } from "@/lib/api/envelope";
-import {
-  formatDateTime,
-  formatMoney,
-  formatQty,
-  getItem,
-  getItemMovements,
-  type InventoryItemRecord,
-  type StockMovementRecord,
-} from "@/lib/inventory";
+import { formatDateTime, formatMoney, formatQty, getItem, getItemMovements } from "@/lib/inventory";
+import type { InventoryItemRecord, StockMovementRecord } from "@/lib/inventory";
 
 // Deduped per request so generateMetadata and the page body share one fetch.
 const getItemCached = cache(getItem);

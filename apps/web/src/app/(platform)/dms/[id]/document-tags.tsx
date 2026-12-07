@@ -3,7 +3,8 @@
 import { useTransition } from "react";
 import { toast } from "sonner";
 
-import { TagPicker, type TagPickerChange } from "@bop/ui/components/tag-picker";
+import { TagPicker } from "@bop/ui/components/tag-picker";
+import type { TagPickerChange } from "@bop/ui/components/tag-picker";
 import type { TagLike } from "@bop/ui/components/tag-pill";
 
 import { setObjectTagsAction } from "@/lib/tags-actions";

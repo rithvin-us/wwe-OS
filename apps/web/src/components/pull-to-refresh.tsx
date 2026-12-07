@@ -5,7 +5,8 @@ import { cn } from "@bop/ui/lib/utils";
 import { Capacitor } from "@capacitor/core";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { useRef, useState } from "react";
+import type { ReactNode, TouchEvent } from "react";
 
 const TRIGGER_DISTANCE = 70;
 const MAX_PULL = 110;

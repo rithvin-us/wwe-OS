@@ -13,11 +13,13 @@ import {
 } from "@bop/ui/components/dialog";
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
-import { TagPill, type TagColor } from "@bop/ui/components/tag-pill";
+import { TagPill } from "@bop/ui/components/tag-pill";
+import type { TagColor } from "@bop/ui/components/tag-pill";
 import { Textarea } from "@bop/ui/components/textarea";
 import { cn } from "@bop/ui/lib/utils";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 
 import { DOCUMENT_CATEGORIES } from "@/lib/dms-constants";

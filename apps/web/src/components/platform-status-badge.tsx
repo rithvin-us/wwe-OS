@@ -1,6 +1,7 @@
 "use client";
 
-import { StatusDot, type PlatformStatus } from "@bop/ui/components/status";
+import { StatusDot } from "@bop/ui/components/status";
+import type { PlatformStatus } from "@bop/ui/components/status";
 import { cn } from "@bop/ui/lib/utils";
 import { useEffect, useState } from "react";
 

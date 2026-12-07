@@ -14,7 +14,8 @@ import {
   DialogTrigger,
 } from "@bop/ui/components/dialog";
 import { RecordHistory } from "@bop/ui/components/record-history";
-import { SHIFT_NAMES, type Employee } from "@/lib/hr-constants";
+import { SHIFT_NAMES } from "@/lib/hr-constants";
+import type { Employee } from "@/lib/hr-constants";
 import { EnrollFaceDialog } from "./[id]/enroll-face-dialog";
 
 function getInitials(name: string): string {

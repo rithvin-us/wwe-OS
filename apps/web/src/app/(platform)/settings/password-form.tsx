@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent, useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import type { FormEvent } from "react";
 import { Lock, KeyRound, ShieldCheck, Save, Eye, EyeOff } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";

@@ -2,7 +2,8 @@ import { ArrowDownRight, ArrowUpRight } from "@bop/icons";
 import { cn } from "@bop/ui/lib/utils";
 import Link from "next/link";
 
-import { formatValue, type Kpi } from "@/config/dashboard";
+import { formatValue } from "@/config/dashboard";
+import type { Kpi } from "@/config/dashboard";
 
 /**
  * A single company KPI rendered as a crisp cell inside the overview strip:

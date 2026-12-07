@@ -1,11 +1,5 @@
-import {
-  Bot,
-  DatabaseBackup,
-  LayoutDashboard,
-  Settings,
-  Wrench,
-  type LucideIcon,
-} from "@bop/icons";
+import { Bot, DatabaseBackup, LayoutDashboard, Settings, Wrench } from "@bop/icons";
+import type { LucideIcon } from "@bop/icons";
 
 import { APPS } from "@/config/modules";
 

@@ -10,7 +10,7 @@ import {
   YAxis,
 } from "@bop/charts";
 
-import { type ChartDataRecord } from "./types";
+import type { ChartDataRecord } from "./types";
 
 export interface BarChartSeries {
   key: string;

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { ApiRequestError, type ApiEnvelope } from "@/lib/api/envelope";
+import { ApiRequestError } from "@/lib/api/envelope";
+import type { ApiEnvelope } from "@/lib/api/envelope";
 import { internalApiUrl } from "@/lib/api/server";
 
 /**

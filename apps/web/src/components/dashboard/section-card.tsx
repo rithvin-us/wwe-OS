@@ -4,7 +4,8 @@ import { cn } from "@bop/ui/lib/utils";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { formatValue, type SummaryRow } from "@/config/dashboard";
+import { formatValue } from "@/config/dashboard";
+import type { SummaryRow } from "@/config/dashboard";
 
 /**
  * One card shape for every panel on the command center: titled, optional

@@ -9,7 +9,8 @@
 
 import "@/global.css";
 
-import { darkColors, lightColors, type ColorTokens } from "@bop/design-system/tokens";
+import { darkColors, lightColors } from "@bop/design-system/tokens";
+import type { ColorTokens } from "@bop/design-system/tokens";
 import { Platform } from "react-native";
 
 type LegacyColorAliases = {

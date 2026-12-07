@@ -18,11 +18,13 @@ import {
   BUCKET_BADGE_VARIANT,
   BUCKET_LABELS,
   NOTIFICATION_BUCKETS,
-  type NotificationBucket,
-  type NotificationRecord,
-  type NotificationStatus,
   formatRelative,
   notificationHref,
+} from "@/lib/notifications-constants";
+import type {
+  NotificationBucket,
+  NotificationRecord,
+  NotificationStatus,
 } from "@/lib/notifications-constants";
 
 type Filter = "all" | "unread" | NotificationStatus;

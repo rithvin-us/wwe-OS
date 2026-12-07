@@ -5,7 +5,8 @@ import Link from "next/link";
 import { GitCommit, GitBranch, Play, Pause, Search, User } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";
-import { describeEntry, timelineHref, type TimelineEntry } from "@/lib/audit-helpers";
+import { describeEntry, timelineHref } from "@/lib/audit-helpers";
+import type { TimelineEntry } from "@/lib/audit-helpers";
 import { CommitDiffDialog } from "./commit-diff-dialog";
 
 interface GitTimelineGraphProps {

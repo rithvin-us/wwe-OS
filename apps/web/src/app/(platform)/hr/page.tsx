@@ -14,14 +14,8 @@ import { Badge } from "@bop/ui/components/badge";
 import { EmptyState } from "@bop/ui/components/empty-state";
 import { PageHeader } from "@bop/ui/components/page-header";
 
-import {
-  getAnomalies,
-  getWorkforceSummary,
-  MONTH_NAMES,
-  periodFromParams,
-  type AnomalyReport,
-  type WorkforceSummary,
-} from "@/lib/hr";
+import { getAnomalies, getWorkforceSummary, MONTH_NAMES, periodFromParams } from "@/lib/hr";
+import type { AnomalyReport, WorkforceSummary } from "@/lib/hr";
 
 import { HrCharts } from "./hr-charts";
 import { HrComplianceGauges } from "./hr-compliance-gauges";

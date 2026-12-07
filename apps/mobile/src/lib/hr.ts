@@ -13,7 +13,8 @@ import type {
 } from "@bop/shared-types";
 
 import { api } from "@/lib/api";
-import { fileFormData, type LocalFile } from "@/lib/local-file";
+import { fileFormData } from "@/lib/local-file";
+import type { LocalFile } from "@/lib/local-file";
 
 export function getEmployees(params: { search?: string; status?: string } = {}) {
   const query = new URLSearchParams({ page_size: "200", ...params });

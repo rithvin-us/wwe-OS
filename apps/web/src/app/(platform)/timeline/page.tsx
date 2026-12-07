@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@bop/ui/components/page-header";
-import { TIMELINE_MODULES, getTimeline, type TimelineModule } from "@/lib/audit";
+import { TIMELINE_MODULES, getTimeline } from "@/lib/audit";
+import type { TimelineModule } from "@/lib/audit";
 
 import { BarChartComponent, ChartCard } from "@/components/charts";
 import { eventsByModule } from "@/lib/audit-helpers";

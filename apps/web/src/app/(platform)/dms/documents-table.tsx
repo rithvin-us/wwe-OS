@@ -21,13 +21,8 @@ import { useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { deleteDocumentAction } from "@/app/(platform)/dms/actions";
-import {
-  DOCUMENT_CATEGORIES,
-  formatFileSize,
-  type DocumentCategory,
-  type DocumentRecord,
-  type DocumentStatus,
-} from "@/lib/dms-constants";
+import { DOCUMENT_CATEGORIES, formatFileSize } from "@/lib/dms-constants";
+import type { DocumentCategory, DocumentRecord, DocumentStatus } from "@/lib/dms-constants";
 
 const STATUS_FILTERS: { value: DocumentStatus | "all"; label: string }[] = [
   { value: "all", label: "All Status" },

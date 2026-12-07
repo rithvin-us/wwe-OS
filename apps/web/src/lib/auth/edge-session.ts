@@ -1,4 +1,5 @@
-import { type CryptoKey, importSPKI, jwtVerify } from "jose";
+import { importSPKI, jwtVerify } from "jose";
+import type { CryptoKey } from "jose";
 
 /**
  * Edge check of the session cookies.

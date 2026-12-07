@@ -6,7 +6,8 @@ import { Download, ShieldCheck, ShieldX } from "@bop/icons";
 import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 
-import { MONTH_NAMES, type GenerationLog } from "@/lib/hr-constants";
+import { MONTH_NAMES } from "@/lib/hr-constants";
+import type { GenerationLog } from "@/lib/hr-constants";
 
 import { verifyRegister } from "../actions";
 

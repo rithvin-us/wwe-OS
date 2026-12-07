@@ -12,10 +12,10 @@ import {
   INVOICE_STATUS_BADGE_VARIANTS,
   INVOICE_STATUS_LABELS,
   INVOICE_TYPE_LABELS,
-  type Invoice,
   invoicePdfUrl,
   invoiceWorkbookUrl,
 } from "@/config/invoices";
+import type { Invoice } from "@/config/invoices";
 import { ApiRequestError } from "@/lib/api/envelope";
 import { getInvoice } from "@/lib/invoices";
 

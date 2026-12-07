@@ -8,12 +8,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useState } from "react";
 
-import {
-  type ContractRecord,
-  type ContractStatus,
-  formatDate,
-  formatMoney,
-} from "@/lib/contracts-constants";
+import { formatDate, formatMoney } from "@/lib/contracts-constants";
+import type { ContractRecord, ContractStatus } from "@/lib/contracts-constants";
 
 const STATUS_FILTERS: { value: ContractStatus | "all"; label: string }[] = [
   { value: "all", label: "All" },

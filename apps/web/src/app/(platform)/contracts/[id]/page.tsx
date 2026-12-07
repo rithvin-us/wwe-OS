@@ -6,11 +6,13 @@ import { PageHeader } from "@bop/ui/components/page-header";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache, type ReactNode } from "react";
+import { cache } from "react";
+import type { ReactNode } from "react";
 
 import { ContractActions } from "@/app/(platform)/contracts/[id]/contract-actions";
 import { ApiRequestError } from "@/lib/api/envelope";
-import { type ContractRecord, formatDate, formatMoney, getContract } from "@/lib/contracts";
+import { formatDate, formatMoney, getContract } from "@/lib/contracts";
+import type { ContractRecord } from "@/lib/contracts";
 
 // Deduped per request so generateMetadata and the page body share one fetch.
 const getContractCached = cache(getContract);

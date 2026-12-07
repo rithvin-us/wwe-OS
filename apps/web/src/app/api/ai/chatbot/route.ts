@@ -1,13 +1,8 @@
 import { NextResponse } from "next/server";
 
 import { focusDirective } from "@/config/assistant";
-import {
-  currentPeriod,
-  financialSummary,
-  formatValue,
-  type LiveFinancials,
-  monthlyAmountFor,
-} from "@/config/dashboard";
+import { currentPeriod, financialSummary, formatValue, monthlyAmountFor } from "@/config/dashboard";
+import type { LiveFinancials } from "@/config/dashboard";
 import { ApiRequestError } from "@/lib/api/envelope";
 import { djangoFetch, isAuthenticated } from "@/lib/api/server";
 import { getDocuments } from "@/lib/dms";

@@ -5,14 +5,11 @@ import { useMemo, useState, useTransition } from "react";
 import { Lock, Save } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 
-import {
-  ATTENDANCE_CODES,
-  SHIFT_NAMES,
-  type AttendanceGrid,
-  type ShiftCode,
-} from "@/lib/hr-constants";
+import { ATTENDANCE_CODES, SHIFT_NAMES } from "@/lib/hr-constants";
+import type { AttendanceGrid, ShiftCode } from "@/lib/hr-constants";
 
-import { saveAttendance, type AttendanceDayInput } from "../actions";
+import { saveAttendance } from "../actions";
+import type { AttendanceDayInput } from "../actions";
 
 /**
  * The monthly attendance grid.

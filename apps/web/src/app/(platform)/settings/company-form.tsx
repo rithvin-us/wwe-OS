@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent, useTransition } from "react";
+import { useTransition } from "react";
+import type { FormEvent } from "react";
 import {
   Building2,
   FileText,

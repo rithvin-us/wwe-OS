@@ -6,7 +6,8 @@ import { Search } from "@bop/icons";
 import { Badge } from "@bop/ui/components/badge";
 import { Input } from "@bop/ui/components/input";
 
-import { SHIFT_NAMES, type Employee } from "@/lib/hr-constants";
+import { SHIFT_NAMES } from "@/lib/hr-constants";
+import type { Employee } from "@/lib/hr-constants";
 import { EnrollFaceDialog } from "./[id]/enroll-face-dialog";
 import { EmployeeProfileDialog } from "./employee-profile-dialog";
 

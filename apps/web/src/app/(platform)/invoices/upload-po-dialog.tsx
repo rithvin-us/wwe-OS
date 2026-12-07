@@ -17,12 +17,8 @@ import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { toast } from "sonner";
 
-import {
-  formatRupees,
-  type BillingCustomer,
-  type InvoiceLineDraft,
-  type InvoiceType,
-} from "@/config/invoices";
+import { formatRupees } from "@/config/invoices";
+import type { BillingCustomer, InvoiceLineDraft, InvoiceType } from "@/config/invoices";
 import { generateInvoiceAction } from "./actions";
 import { GenerateInvoiceDialog } from "./generate-invoice-dialog";
 

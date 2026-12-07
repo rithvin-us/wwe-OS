@@ -8,7 +8,8 @@ import { ChevronRight } from "@bop/icons";
 import { useEffect, useState } from "react";
 
 import { COMPANY } from "@/config/company";
-import { NAVIGATION, type NavItem } from "@/config/navigation";
+import { NAVIGATION } from "@/config/navigation";
+import type { NavItem } from "@/config/navigation";
 
 interface NavBadges {
   purchase: number;

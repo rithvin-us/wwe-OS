@@ -5,7 +5,8 @@ import { PageHeader } from "@bop/ui/components/page-header";
 import { ReportCatalog } from "@/app/(platform)/reports/report-catalog";
 import { BarChartComponent, ChartCard } from "@/components/charts";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { getReportCatalog, getReportHistory, type ReportExportRecord } from "@/lib/reports";
+import { getReportCatalog, getReportHistory } from "@/lib/reports";
+import type { ReportExportRecord } from "@/lib/reports";
 import { listTags } from "@/lib/tags";
 
 export const metadata: Metadata = {

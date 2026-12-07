@@ -4,11 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Radio } from "@bop/icons";
 
-import {
-  formatRelative,
-  notificationHref,
-  type NotificationRecord,
-} from "@/lib/notifications-constants";
+import { formatRelative, notificationHref } from "@/lib/notifications-constants";
+import type { NotificationRecord } from "@/lib/notifications-constants";
 
 const POLL_MS = 20_000;
 

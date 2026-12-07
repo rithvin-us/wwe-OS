@@ -14,13 +14,8 @@ import {
 } from "@/config/invoices";
 import { ApiRequestError } from "@/lib/api/envelope";
 import { activityLabel } from "@/lib/customers";
-import {
-  type SiteInvoiceRow,
-  type SiteOverview,
-  decodeSiteKey,
-  getSiteOverview,
-  unlinkedLabel,
-} from "@/lib/sites";
+import { decodeSiteKey, getSiteOverview, unlinkedLabel } from "@/lib/sites";
+import type { SiteInvoiceRow, SiteOverview } from "@/lib/sites";
 
 export const metadata = { title: "Site" };
 

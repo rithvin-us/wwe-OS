@@ -15,7 +15,8 @@ import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { Textarea } from "@bop/ui/components/textarea";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 
 import {

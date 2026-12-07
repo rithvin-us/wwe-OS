@@ -7,11 +7,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@bop/ui/components/popo
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  formatRelative,
-  type NotificationRecord,
-  notificationHref,
-} from "@/lib/notifications-constants";
+import { formatRelative, notificationHref } from "@/lib/notifications-constants";
+import type { NotificationRecord } from "@/lib/notifications-constants";
 
 /**
  * The one notification center. Every app publishes into this surface — no app

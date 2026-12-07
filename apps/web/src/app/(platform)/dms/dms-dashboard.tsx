@@ -3,7 +3,8 @@
 import { Archive, CheckCircle2, Folder, HardDrive, PieChart, Sparkles } from "@bop/icons";
 
 import { ChartCard, DonutChartComponent } from "@/components/charts";
-import { formatFileSize, type DocumentRecord } from "@/lib/dms-constants";
+import { formatFileSize } from "@/lib/dms-constants";
+import type { DocumentRecord } from "@/lib/dms-constants";
 
 export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
   const total = documents.length;

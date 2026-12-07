@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@bop/ui/components/car
 import { RecordHistory } from "@bop/ui/components/record-history";
 import { useState } from "react";
 
-import { formatInvoiceDate, formatRupees, type Invoice, TAX_MODE_LABELS } from "@/config/invoices";
+import { formatInvoiceDate, formatRupees, TAX_MODE_LABELS } from "@/config/invoices";
+import type { Invoice } from "@/config/invoices";
 
 export function InvoiceDetailTabs({ invoice }: { invoice: Invoice }) {
   const [tab, setTab] = useState<"details" | "history">("details");

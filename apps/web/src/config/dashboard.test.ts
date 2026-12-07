@@ -7,7 +7,6 @@ import {
   currentPeriod,
   financialSummary,
   financialTrend,
-  type LivePurchaseStats,
   monthlyAmountFor,
   parseDashboardWindow,
   sliceMonthlySeries,
@@ -15,6 +14,7 @@ import {
   windowDescription,
   windowMonths,
 } from "./dashboard";
+import type { LivePurchaseStats } from "./dashboard";
 
 const purchase: LivePurchaseStats = { processed: 3, needsAttention: 1, total: 4, unpaid: 2 };
 

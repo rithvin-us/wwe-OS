@@ -14,12 +14,8 @@ import {
   formatRupees,
 } from "@/config/invoices";
 import { ApiRequestError } from "@/lib/api/envelope";
-import {
-  type CustomerInvoiceRow,
-  type CustomerOverview,
-  activityLabel,
-  getCustomerOverview,
-} from "@/lib/customers";
+import { activityLabel, getCustomerOverview } from "@/lib/customers";
+import type { CustomerInvoiceRow, CustomerOverview } from "@/lib/customers";
 
 export const metadata = { title: "Customer" };
 

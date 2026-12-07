@@ -2,7 +2,8 @@
 
 import { ArrowRight, FileText, Folder, LineChart, Users } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
 
 interface Area {
   id: string;

@@ -12,7 +12,8 @@ import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 
 import { api, API_URL } from "@/lib/api";
-import { fileFormData, type LocalFile } from "@/lib/local-file";
+import { fileFormData } from "@/lib/local-file";
+import type { LocalFile } from "@/lib/local-file";
 import { secureTokenStorage } from "@/lib/token-storage";
 
 export function getPurchaseBills(params: { status?: string } = {}) {

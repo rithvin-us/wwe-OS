@@ -1,6 +1,7 @@
 import { StyleSheet, View } from "react-native";
 
-import { formatValue, type Kpi } from "@/config/dashboard";
+import { formatValue } from "@/config/dashboard";
+import type { Kpi } from "@/config/dashboard";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 

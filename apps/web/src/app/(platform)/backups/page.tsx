@@ -4,7 +4,8 @@ import { Badge } from "@bop/ui/components/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@bop/ui/components/card";
 import { PageHeader } from "@bop/ui/components/page-header";
 
-import { BACKUP_KIND_LABELS, type BackupArea, formatBytes, getBackupStatus } from "@/lib/backups";
+import { BACKUP_KIND_LABELS, formatBytes, getBackupStatus } from "@/lib/backups";
+import type { BackupArea } from "@/lib/backups";
 
 export const metadata: Metadata = { title: "Backups" };
 

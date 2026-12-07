@@ -1,6 +1,7 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 // Matches the backend's MAX_LIVENESS_FRAMES cap
 // (modules/hr/backend/services/checkin.py) and the ~400ms spacing its

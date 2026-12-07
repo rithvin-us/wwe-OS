@@ -2,7 +2,8 @@ import { CalendarDays } from "@bop/icons";
 import { cn } from "@bop/ui/lib/utils";
 import Link from "next/link";
 
-import { DASHBOARD_WINDOWS, type DashboardWindow } from "@/config/dashboard";
+import { DASHBOARD_WINDOWS } from "@/config/dashboard";
+import type { DashboardWindow } from "@/config/dashboard";
 
 /**
  * Compact segmented time-range selector for the overview control plane.

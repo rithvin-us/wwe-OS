@@ -13,7 +13,8 @@ import {
   CommandList,
 } from "@bop/ui/components/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@bop/ui/components/popover";
-import { TagDot, TagPill, type TagLike } from "@bop/ui/components/tag-pill";
+import { TagDot, TagPill } from "@bop/ui/components/tag-pill";
+import type { TagLike } from "@bop/ui/components/tag-pill";
 import { cn } from "@bop/ui/lib/utils";
 
 export interface TagPickerChange {

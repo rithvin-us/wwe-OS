@@ -9,7 +9,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useState } from "react";
 
-import { formatMoney, formatQty, type InventoryItemRecord } from "@/lib/inventory-constants";
+import { formatMoney, formatQty } from "@/lib/inventory-constants";
+import type { InventoryItemRecord } from "@/lib/inventory-constants";
 
 type Filter = "all" | "active" | "inactive";
 const FILTERS: { value: Filter; label: string }[] = [

@@ -1,13 +1,5 @@
-import {
-  FileSearch,
-  FileText,
-  Folder,
-  History,
-  Landmark,
-  ShoppingCart,
-  Users,
-  type LucideIcon,
-} from "@bop/icons";
+import { FileSearch, FileText, Folder, History, Landmark, ShoppingCart, Users } from "@bop/icons";
+import type { LucideIcon } from "@bop/icons";
 
 /**
  * The app registry — single source of truth for every app a user can open.

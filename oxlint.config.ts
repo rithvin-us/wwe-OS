@@ -40,7 +40,6 @@ export default defineConfig({
 
     "@nkzw/no-instanceof": "off",
     eqeqeq: "off",
-    "import/consistent-type-specifier-style": "off",
     "import/export": "off",
     "import/no-namespace": "off",
     "no-console": "off",

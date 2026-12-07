@@ -23,7 +23,6 @@ import { SectionCard, SummaryRows } from "@/components/dashboard/section-card";
 import { WindowSwitcher } from "@/components/dashboard/window-switcher";
 import { PullToRefresh } from "@/components/pull-to-refresh";
 import {
-  type AttendanceTrendPoint,
   attendanceTrend,
   buildImpactKpis,
   buildKpis,
@@ -31,8 +30,6 @@ import {
   currentPeriod,
   financialSummary,
   financialTrend,
-  type LiveFinancials,
-  type LivePurchaseStats,
   monthlyAmountFor,
   operationalAlerts,
   parseDashboardWindow,
@@ -45,6 +42,7 @@ import {
   windowDescription,
   windowMonths,
 } from "@/config/dashboard";
+import type { AttendanceTrendPoint, LiveFinancials, LivePurchaseStats } from "@/config/dashboard";
 import { activityLabel, getTodayActivity } from "@/lib/audit";
 import { getContracts } from "@/lib/contracts";
 import { getAttendanceTrends } from "@/lib/hr";

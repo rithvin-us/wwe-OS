@@ -1,5 +1,6 @@
 import { Boxes, PackageCheck, CircleDollarSign, AlertCircle } from "@bop/icons";
-import { formatMoney, type InventoryItemRecord } from "@/lib/inventory-constants";
+import { formatMoney } from "@/lib/inventory-constants";
+import type { InventoryItemRecord } from "@/lib/inventory-constants";
 
 export function InventoryDashboard({
   items,

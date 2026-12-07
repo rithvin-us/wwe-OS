@@ -16,7 +16,8 @@ import {
   ScrollText,
 } from "@bop/icons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@bop/ui/components/card";
-import { StatusChip, type PlatformStatus } from "@bop/ui/components/status";
+import { StatusChip } from "@bop/ui/components/status";
+import type { PlatformStatus } from "@bop/ui/components/status";
 
 import { ConfigForm } from "@/app/(platform)/maintenance/config-form";
 import type {

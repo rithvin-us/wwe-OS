@@ -7,7 +7,8 @@ import Link from "next/link";
 
 import { WorkspaceHeaderTabs } from "@/components/workspace-header-tabs";
 import { formatInvoiceDate } from "@/config/invoices";
-import { type DeadlineRow, deadlineKindLabel, deadlineTiming, getDeadlines } from "@/lib/deadlines";
+import { deadlineKindLabel, deadlineTiming, getDeadlines } from "@/lib/deadlines";
+import type { DeadlineRow } from "@/lib/deadlines";
 
 export const metadata: Metadata = { title: "Deadlines" };
 

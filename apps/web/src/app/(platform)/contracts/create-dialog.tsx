@@ -15,11 +15,13 @@ import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { Textarea } from "@bop/ui/components/textarea";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 
 import { createContractAction } from "@/app/(platform)/contracts/actions";
-import { CONTRACT_CATEGORIES, type ContractCategory } from "@/lib/contracts-constants";
+import { CONTRACT_CATEGORIES } from "@/lib/contracts-constants";
+import type { ContractCategory } from "@/lib/contracts-constants";
 
 const SELECT_CLASS =
   "h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";

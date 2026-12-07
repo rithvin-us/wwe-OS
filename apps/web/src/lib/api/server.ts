@@ -2,7 +2,8 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
-import { ApiRequestError, type ApiEnvelope, type ApiSuccess } from "@/lib/api/envelope";
+import { ApiRequestError } from "@/lib/api/envelope";
+import type { ApiEnvelope, ApiSuccess } from "@/lib/api/envelope";
 
 /**
  * Server-only access to the Django platform API. The browser never calls

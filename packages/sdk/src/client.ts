@@ -1,6 +1,7 @@
 import type { MeResponse, TokenPair } from "@bop/shared-types";
 
-import { ApiRequestError, type ApiEnvelope } from "./envelope";
+import { ApiRequestError } from "./envelope";
+import type { ApiEnvelope } from "./envelope";
 
 /**
  * Where tokens live is the caller's problem — Expo uses `expo-secure-store`,

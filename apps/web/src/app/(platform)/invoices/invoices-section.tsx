@@ -35,10 +35,8 @@ import {
   formatRupees,
   invoicePdfUrl,
   invoiceWorkbookUrl,
-  type BillingCustomer,
-  type Invoice,
-  type InvoiceStatus,
 } from "@/config/invoices";
+import type { BillingCustomer, Invoice, InvoiceStatus } from "@/config/invoices";
 
 import { deleteInvoiceAction, updateInvoiceStatusAction } from "./actions";
 import { GenerateInvoiceDialog } from "./generate-invoice-dialog";

@@ -11,7 +11,8 @@ import {
   DialogTitle,
 } from "@bop/ui/components/dialog";
 import { Button } from "@bop/ui/components/button";
-import { describeEntry, timelineHref, type TimelineEntry } from "@/lib/audit-helpers";
+import { describeEntry, timelineHref } from "@/lib/audit-helpers";
+import type { TimelineEntry } from "@/lib/audit-helpers";
 
 interface CommitDiffDialogProps {
   entry: TimelineEntry | null;

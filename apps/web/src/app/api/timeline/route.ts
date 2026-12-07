@@ -1,6 +1,7 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 import { getTimeline } from "@/lib/audit";
-import { type TimelineModule } from "@/lib/audit-helpers";
+import type { TimelineModule } from "@/lib/audit-helpers";
 
 /**
  * Activity timeline.

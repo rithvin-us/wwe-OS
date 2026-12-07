@@ -25,7 +25,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@bop/ui/components/sheet";
-import { TagPicker, type TagPickerChange } from "@bop/ui/components/tag-picker";
+import { TagPicker } from "@bop/ui/components/tag-picker";
+import type { TagPickerChange } from "@bop/ui/components/tag-picker";
 import type { TagLike } from "@bop/ui/components/tag-pill";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";

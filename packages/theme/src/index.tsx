@@ -1,7 +1,8 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
-import { useEffect, type ComponentProps } from "react";
+import { useEffect } from "react";
+import type { ComponentProps } from "react";
 
 if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
   const orig = console.error;

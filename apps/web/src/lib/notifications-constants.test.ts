@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  formatRelative,
-  type NotificationRecord,
-  notificationHref,
-} from "./notifications-constants";
+import { formatRelative, notificationHref } from "./notifications-constants";
+import type { NotificationRecord } from "./notifications-constants";
 
 function note(category: string, data: Record<string, string> = {}): NotificationRecord {
   return {

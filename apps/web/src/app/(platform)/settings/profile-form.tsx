@@ -1,6 +1,7 @@
 "use client";
 
-import { type FormEvent, useTransition } from "react";
+import { useTransition } from "react";
+import type { FormEvent } from "react";
 import { User, Mail, Phone, Clock, Globe, Save, ShieldCheck } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";

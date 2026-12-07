@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { chromium, expect, type FullConfig } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
+import type { FullConfig } from "@playwright/test";
 
 export default async function globalSetup(config: FullConfig) {
   const baseURL = config.projects[0]?.use?.baseURL ?? "http://localhost:3100";

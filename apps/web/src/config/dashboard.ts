@@ -6,8 +6,8 @@ import {
   ShoppingCart,
   Target,
   Wallet,
-  type LucideIcon,
 } from "@bop/icons";
+import type { LucideIcon } from "@bop/icons";
 import type { AuditLogEntry } from "@/lib/audit";
 import type { ImpactSummary } from "@/lib/impact";
 

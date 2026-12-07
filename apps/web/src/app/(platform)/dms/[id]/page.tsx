@@ -6,19 +6,15 @@ import { PageHeader } from "@bop/ui/components/page-header";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache, type ReactNode } from "react";
+import { cache } from "react";
+import type { ReactNode } from "react";
 
 import { DocumentActions } from "@/app/(platform)/dms/[id]/document-actions";
 import { DocumentTags } from "@/app/(platform)/dms/[id]/document-tags";
 import { DocumentVersions } from "@/app/(platform)/dms/[id]/document-versions";
 import { ApiRequestError } from "@/lib/api/envelope";
-import {
-  canPreviewInline,
-  formatFileSize,
-  getDocument,
-  getDocumentVersions,
-  type DocumentRecord,
-} from "@/lib/dms";
+import { canPreviewInline, formatFileSize, getDocument, getDocumentVersions } from "@/lib/dms";
+import type { DocumentRecord } from "@/lib/dms";
 import { listTags } from "@/lib/tags";
 
 // Deduped per request so generateMetadata and the page body share one fetch.

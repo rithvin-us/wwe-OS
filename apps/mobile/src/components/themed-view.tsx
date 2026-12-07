@@ -1,4 +1,5 @@
-import { View, type ViewProps } from "react-native";
+import { View } from "react-native";
+import type { ViewProps } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { ThemeColor } from "@/constants/theme";

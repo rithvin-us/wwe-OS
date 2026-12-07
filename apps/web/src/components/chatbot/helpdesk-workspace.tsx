@@ -4,7 +4,8 @@ import { ArrowUp, Check, Loader2 } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Textarea } from "@bop/ui/components/textarea";
 import { cn } from "@bop/ui/lib/utils";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
 import { toast } from "sonner";
 
 import { saveAssistantPreferencesAction } from "@/app/(platform)/chatbot/actions";
@@ -14,9 +15,9 @@ import {
   FOCUS_MODES,
   MODEL_OPTIONS,
   TONE_OPTIONS,
-  type ToneOption,
   toneFor,
 } from "@/config/assistant";
+import type { ToneOption } from "@/config/assistant";
 
 interface SavedAIPrefs {
   season_mode?: string;

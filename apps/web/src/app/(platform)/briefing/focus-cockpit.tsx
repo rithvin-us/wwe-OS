@@ -27,7 +27,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { actionPhrase, type WorklistItem, type WorkspaceCockpit } from "@/config/workspace";
+import { actionPhrase } from "@/config/workspace";
+import type { WorklistItem, WorkspaceCockpit } from "@/config/workspace";
 import { timelineHref } from "@/lib/audit-helpers";
 
 import { decideApprovalAction } from "../approvals/actions";

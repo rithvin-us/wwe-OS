@@ -14,7 +14,8 @@ import {
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
+import type { FormEvent } from "react";
 import { toast } from "sonner";
 
 import { deleteItemAction, recordMovementAction } from "@/app/(platform)/inventory/actions";
