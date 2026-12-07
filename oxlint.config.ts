@@ -24,15 +24,13 @@ export default defineConfig({
     "vercel_env/**",
     "**/.hr-migration-data/**",
   ],
-  // Temporary baseline: rules that fail on main today. Each is evaluated in
-  // its own follow-up commit (enabled with fixes, or kept off with a reason).
   rules: {
     // Carried forward from the old Biome linter; the preset leaves these off.
     "no-array-constructor": "error",
     "typescript/no-namespace": "error",
     "import/no-commonjs": "error",
 
-    // Kept off on purpose (reason beside each rule).
+    // Kept off on purpose; the reason sits above each rule.
     // The codebase writes T[] throughout (360 sites); Array<T> would be churn
     // with no safety gain.
     "typescript/array-type": "off",
@@ -63,32 +61,11 @@ export default defineConfig({
     // the web client adopts typed models (@bop/shared-types or OpenAPI-
     // generated types). Needs maintainer review.
     "typescript/no-unsafe-member-access": "off",
-    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
-    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
-    // the web client adopts typed models (@bop/shared-types or OpenAPI-
-    // generated types). Needs maintainer review.
     "typescript/no-unsafe-assignment": "off",
-    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
-    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
-    // the web client adopts typed models (@bop/shared-types or OpenAPI-
-    // generated types). Needs maintainer review.
     "typescript/no-unsafe-type-assertion": "off",
-    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
-    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
-    // the web client adopts typed models (@bop/shared-types or OpenAPI-
-    // generated types). Needs maintainer review.
     "typescript/no-unsafe-argument": "off",
-    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
-    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
-    // the web client adopts typed models (@bop/shared-types or OpenAPI-
-    // generated types). Needs maintainer review.
     "typescript/no-unsafe-call": "off",
-    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
-    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
-    // the web client adopts typed models (@bop/shared-types or OpenAPI-
-    // generated types). Needs maintainer review.
     "typescript/no-unsafe-return": "off",
-    // END kept off
   },
   overrides: [
     {
@@ -123,7 +100,8 @@ export default defineConfig({
       files: ["scripts/**", "apps/*/scripts/**", "apps/web/src/app/api/**"],
       rules: { "no-console": "off" },
     },
-    // React event props may be async; handlers catch their own rejections.
+    // React event props may take async handlers (the JSX setting the preset
+    // README recommends).
     {
       files: ["**/*.tsx"],
       rules: {
