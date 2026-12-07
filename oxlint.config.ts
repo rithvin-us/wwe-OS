@@ -72,7 +72,6 @@ export default defineConfig({
     "typescript/use-unknown-in-catch-callback-variable": "off",
     "unicorn/catch-error-name": "off",
     "unicorn/consistent-function-scoping": "off",
-    "unicorn/no-hex-escape": "off",
     "unicorn/prefer-at": "off",
     "unicorn/prefer-node-protocol": "off",
     "unicorn/prefer-number-properties": "off",

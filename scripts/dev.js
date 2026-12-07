@@ -26,21 +26,21 @@ const services = [
     cmd: "pnpm",
     args: ["--filter", "web", "dev"],
     cwd: ROOT,
-    color: "\x1b[36m", // Cyan
+    color: "\u001b[36m", // Cyan
   },
   {
     name: "Django Backend",
     cmd: "python",
     args: ["manage.py", "runserver", "8000"],
     cwd: path.join(ROOT, "platform"),
-    color: "\x1b[32m", // Green
+    color: "\u001b[32m", // Green
   },
   {
     name: "Face AI Microservice",
     cmd: "python",
     args: ["-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "9000"],
     cwd: path.join(ROOT, "services", "face-ai"),
-    color: "\x1b[35m", // Magenta
+    color: "\u001b[35m", // Magenta
   },
 ];
 
@@ -55,16 +55,16 @@ services.forEach((svc) => {
   });
 
   child.stdout?.on("data", (data) => {
-    process.stdout.write(`${svc.color}[${svc.name}]\x1b[0m ${data}`);
+    process.stdout.write(`${svc.color}[${svc.name}]\u001b[0m ${data}`);
   });
 
   child.stderr?.on("data", (data) => {
-    process.stderr.write(`${svc.color}[${svc.name}]\x1b[0m ${data}`);
+    process.stderr.write(`${svc.color}[${svc.name}]\u001b[0m ${data}`);
   });
 
   child.on("close", (code) => {
     if (code !== 0 && code !== null) {
-      console.log(`${svc.color}[${svc.name}]\x1b[0m process exited with code ${code}`);
+      console.log(`${svc.color}[${svc.name}]\u001b[0m process exited with code ${code}`);
     }
   });
 
