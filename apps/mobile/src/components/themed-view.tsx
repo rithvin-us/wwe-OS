@@ -2,7 +2,7 @@ import { View } from "react-native";
 import type { ViewProps } from "react-native";
 import Animated from "react-native-reanimated";
 
-import { ThemeColor } from "@/constants/theme";
+import type { ThemeColor } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { screenEntrance } from "@/lib/motion";
 

@@ -58,7 +58,6 @@ export default defineConfig({
     "react/purity": "off",
     "react/set-state-in-effect": "off",
     "typescript/await-thenable": "off",
-    "typescript/consistent-type-imports": "off",
     "typescript/no-duplicate-type-constituents": "off",
     "typescript/no-floating-promises": "off",
     "typescript/no-import-type-side-effects": "off",

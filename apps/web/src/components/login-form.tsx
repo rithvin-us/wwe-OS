@@ -1,7 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyboardEvent, useEffect, useEffectEvent, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   Loader2,
   Eye,
