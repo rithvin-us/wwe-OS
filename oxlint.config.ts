@@ -49,7 +49,6 @@ export default defineConfig({
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "react/incompatible-library": "off",
-    "react/purity": "off",
     "react/set-state-in-effect": "off",
     "typescript/no-floating-promises": "off",
     "typescript/no-misused-promises": "off",
@@ -77,6 +76,12 @@ export default defineConfig({
     {
       files: ["packages/icons/src/index.ts", "packages/charts/src/index.ts"],
       rules: { "import/export": "off" },
+    },
+    // React Compiler rules: only apps/mobile enables the compiler (app.json
+    // reactCompiler); apps/web and packages/ui don't, so these stay off there.
+    {
+      files: ["apps/web/**", "packages/**"],
+      rules: { "react/purity": "off" },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {
