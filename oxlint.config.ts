@@ -78,9 +78,13 @@ export default defineConfig({
     // the web client adopts typed models (@bop/shared-types or OpenAPI-
     // generated types). Needs maintainer review.
     "typescript/no-unsafe-argument": "off",
+    // About 1,180 hits in total across the no-unsafe-* family, nearly all from
+    // untyped JSON (res.json(), djangoFetch) at API boundaries. Enable after
+    // the web client adopts typed models (@bop/shared-types or OpenAPI-
+    // generated types). Needs maintainer review.
+    "typescript/no-unsafe-call": "off",
     // END kept off
 
-    "typescript/no-unsafe-call": "off",
     "typescript/no-unsafe-return": "off",
   },
   overrides: [
