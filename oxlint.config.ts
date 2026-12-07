@@ -55,9 +55,11 @@ export default defineConfig({
     // typed API models, which belongs with adopting @bop/shared-types in web,
     // not a lint pass. Needs maintainer review.
     "quality/no-unsafe-dictionary-type": "off",
+    // Flags annotated literals such as Record<string, string> headers (29
+    // sites); fixing them is churn with no behavior gain.
+    "quality/no-known-value-widening": "off",
     // END kept off
 
-    "quality/no-known-value-widening": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
