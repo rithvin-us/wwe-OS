@@ -40,9 +40,11 @@ export default defineConfig({
     // the Capacitor Android WebView may lack; the flagged lists are a few
     // items long.
     "quality/no-array-filter-map": "off",
+    // Every flagged check narrows a same-realm class (File uploads,
+    // ApiRequestError, Error); instanceof is the right tool here.
+    "@nkzw/no-instanceof": "off",
     // END kept off
 
-    "@nkzw/no-instanceof": "off",
     "import/no-namespace": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
