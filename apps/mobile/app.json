@@ -59,7 +59,11 @@
           "photosPermission": "WWE OS needs photo access to attach a receipt or enroll a face for check-in."
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      "expo-font",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": false,
