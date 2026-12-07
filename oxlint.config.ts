@@ -43,9 +43,11 @@ export default defineConfig({
     // Every flagged check narrows a same-realm class (File uploads,
     // ApiRequestError, Error); instanceof is the right tool here.
     "@nkzw/no-instanceof": "off",
+    // packages/ui (shadcn) and apps/mobile import React and Radix primitives
+    // as namespaces (import * as React); that is the upstream convention.
+    "import/no-namespace": "off",
     // END kept off
 
-    "import/no-namespace": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "react/set-state-in-effect": "off",
