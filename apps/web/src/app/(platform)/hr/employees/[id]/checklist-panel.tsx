@@ -59,7 +59,7 @@ export function ChecklistPanel({ title, tasks }: { title: string; tasks: Employe
                   {task.title}
                 </span>
                 {task.department ? (
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-xs">
                     {task.department}
                   </Badge>
                 ) : null}

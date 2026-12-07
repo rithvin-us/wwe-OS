@@ -67,7 +67,7 @@ export default async function AppPage({ params }: { params: Promise<{ segments: 
         description={model.line}
         meta={
           model.badge ? (
-            <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <span className="rounded-sm bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
               {model.badge}
             </span>
           ) : null

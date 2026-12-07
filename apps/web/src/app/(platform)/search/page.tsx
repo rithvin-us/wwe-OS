@@ -66,7 +66,7 @@ export default async function SearchPage({
                 href={row.url || "#"}
                 className="block px-5 py-4 transition-colors hover:bg-accent"
               >
-                <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                <p className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   {indexLabel(row.index)}
                 </p>
                 <p className="font-medium text-foreground">{row.title}</p>

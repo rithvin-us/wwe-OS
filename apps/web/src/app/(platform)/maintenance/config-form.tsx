@@ -84,9 +84,7 @@ export function ConfigForm({
               >
                 <div className="min-w-0">
                   <p className="font-medium truncate">{item.label}</p>
-                  <p className="font-mono text-[10px] text-muted-foreground truncate">
-                    {item.envHint}
-                  </p>
+                  <p className="font-mono text-xs text-muted-foreground truncate">{item.envHint}</p>
                 </div>
                 <Badge
                   variant="outline"

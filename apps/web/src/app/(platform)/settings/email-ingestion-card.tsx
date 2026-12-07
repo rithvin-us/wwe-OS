@@ -130,7 +130,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             <p className="text-xs font-semibold text-foreground">
               Auto-Ingest Attachments to Documents
             </p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Automatically extract and save PDFs/images from allowed senders directly into DMS.
             </p>
           </div>
@@ -153,7 +153,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
         {/* Important Sender Emails Input */}
         <div className="space-y-3">
           <Label className="text-xs font-semibold">Important Sender Email IDs / Domains</Label>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Emails received from these exact email addresses or wildcard domains (e.g.{" "}
             <code>@company.com</code>) will have their documents auto-saved.
           </p>
@@ -202,7 +202,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             <Sparkles className="size-3.5 text-primary" />
             Inbound Email Webhook URL
           </Label>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Configure this endpoint in your Mailgun, SendGrid, Postmark, AWS SES, or custom email
             forwarder:
           </p>

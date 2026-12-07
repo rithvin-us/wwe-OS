@@ -467,7 +467,7 @@ export function GenerateInvoiceDialog({
               </div>
 
               <div className="space-y-2">
-                <div className="hidden grid-cols-12 gap-2 px-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:grid">
+                <div className="hidden grid-cols-12 gap-2 px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:grid">
                   <span className="col-span-4">Description</span>
                   <span className="col-span-2">HSN</span>
                   <span className="col-span-2">Qty</span>

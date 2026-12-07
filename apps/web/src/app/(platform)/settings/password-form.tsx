@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import type { FormEvent } from "react";
-import { Lock, KeyRound, ShieldCheck, Save, Eye, EyeOff } from "@bop/icons";
+import { Check, Circle, Lock, KeyRound, ShieldCheck, Save, Eye, EyeOff } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
@@ -91,7 +91,7 @@ export function PasswordForm() {
             <button
               type="button"
               onClick={() => setShowPass(!showPass)}
-              className="text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
+              className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
             >
               {showPass ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
               {showPass ? "Hide" : "Show"}
@@ -129,17 +129,28 @@ export function PasswordForm() {
 
       {/* Password Strength Checks */}
       {newPassword ? (
-        <div className="flex flex-wrap gap-3 text-[11px] font-mono p-3 rounded-lg border border-border/40 bg-muted/20">
-          <span className={hasMinLength ? "text-primary font-semibold" : "text-muted-foreground"}>
-            {hasMinLength ? "✓ 8+ Characters" : "○ 8+ Characters"}
-          </span>
-          <span className={hasNumber ? "text-primary font-semibold" : "text-muted-foreground"}>
-            {hasNumber ? "✓ Number Included" : "○ Number Included"}
-          </span>
-          <span className={hasSpecial ? "text-primary font-semibold" : "text-muted-foreground"}>
-            {hasSpecial ? "✓ Special Symbol" : "○ Special Symbol"}
-          </span>
-        </div>
+        <ul className="flex flex-wrap gap-3 rounded-lg border border-border bg-muted/20 p-3 text-xs">
+          {[
+            { met: hasMinLength, label: "At least 8 characters" },
+            { met: hasNumber, label: "A number" },
+            { met: hasSpecial, label: "A symbol" },
+          ].map((rule) => (
+            <li
+              key={rule.label}
+              className={`inline-flex items-center gap-1.5 ${
+                rule.met ? "font-medium text-success" : "text-muted-foreground"
+              }`}
+            >
+              {rule.met ? (
+                <Check aria-hidden className="size-3.5" />
+              ) : (
+                <Circle aria-hidden className="size-3.5" />
+              )}
+              {rule.label}
+              <span className="sr-only">{rule.met ? "(done)" : "(not yet)"}</span>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {error ? (

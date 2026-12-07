@@ -103,7 +103,7 @@ export function CustomersSection({ customers }: { customers: BillingCustomer[] }
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        <h2 className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
           Customers &amp; sites
         </h2>
         <Button size="sm" variant="outline" onClick={startNew}>

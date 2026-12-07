@@ -328,7 +328,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     <FileText className="size-4 text-primary" aria-hidden />
                     Original Document Copy
                     {selectedField && (
-                      <span className="font-mono text-[11px] text-primary">
+                      <span className="font-mono text-xs text-primary">
                         · {selectedField.replaceAll("_", " ")}
                       </span>
                     )}
@@ -538,7 +538,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                       <User className="size-4" aria-hidden />
                     </div>
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                      <span className="block font-mono text-xs tracking-wider text-muted-foreground uppercase">
                         Document Sender
                       </span>
                       <span className="block truncate text-sm font-semibold text-foreground">
@@ -549,7 +549,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
 
                   <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-3.5">
                     <div>
-                      <span className="block font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                      <span className="block font-mono text-xs tracking-wider text-muted-foreground uppercase">
                         Payment Status
                       </span>
                       <div className="mt-1 flex flex-wrap items-center gap-2">
@@ -557,12 +557,12 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                           {bill.payment_status === "paid" ? "Paid" : "Unpaid"}
                         </Badge>
                         {bill.paid_at && (
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {formatDate(bill.paid_at)}
                           </span>
                         )}
                         {bill.payment_reference && (
-                          <span className="font-mono text-[11px] text-muted-foreground">
+                          <span className="font-mono text-xs text-muted-foreground">
                             Ref: {bill.payment_reference}
                           </span>
                         )}
@@ -696,9 +696,7 @@ function GroundedFieldTile({
       } ${hasRegion ? "cursor-pointer hover:border-primary/70" : ""}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
-          {label}
-        </p>
+        <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">{label}</p>
         {hasRegion && (
           <button
             type="button"
@@ -706,7 +704,7 @@ function GroundedFieldTile({
               e.stopPropagation();
               onSelect();
             }}
-            className="text-[11px] font-medium text-primary underline-offset-2 hover:underline lg:hidden"
+            className="text-xs font-medium text-primary underline-offset-2 hover:underline lg:hidden"
           >
             {selected ? "Hide region" : "Show on document"}
           </button>
@@ -718,7 +716,7 @@ function GroundedFieldTile({
         {value}
       </p>
       {issues.map((issue) => (
-        <p key={issue.code} className="mt-1 text-[11px] text-warning">
+        <p key={issue.code} className="mt-1 text-xs text-warning">
           {issue.message}
         </p>
       ))}

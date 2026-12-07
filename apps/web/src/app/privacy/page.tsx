@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-svh bg-background px-4 py-12">
       <div className="mx-auto max-w-2xl space-y-8">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+          <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
             {COMPANY.name}
           </p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">

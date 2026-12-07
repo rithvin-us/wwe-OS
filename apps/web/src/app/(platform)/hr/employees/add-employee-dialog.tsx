@@ -172,7 +172,7 @@ export function AddEmployeeDialog() {
 
           <div className="grid grid-cols-1 gap-2 pt-2 border-t border-border sm:grid-cols-3">
             <div className="space-y-1">
-              <Label htmlFor="pf" className="text-[11px]">
+              <Label htmlFor="pf" className="text-xs">
                 PF No.
               </Label>
               <Input
@@ -184,7 +184,7 @@ export function AddEmployeeDialog() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="esic" className="text-[11px]">
+              <Label htmlFor="esic" className="text-xs">
                 ESIC No.
               </Label>
               <Input
@@ -196,7 +196,7 @@ export function AddEmployeeDialog() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="uan" className="text-[11px]">
+              <Label htmlFor="uan" className="text-xs">
                 UAN No.
               </Label>
               <Input

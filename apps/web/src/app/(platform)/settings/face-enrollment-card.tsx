@@ -177,7 +177,7 @@ export function FaceEnrollmentCard() {
                           <p className="font-semibold text-foreground truncate">
                             {cred.label || `Face Profile #${idx + 1}`}
                           </p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             Enrolled {new Date(cred.enrolled_at).toLocaleDateString()}
                           </p>
                         </div>
@@ -201,7 +201,7 @@ export function FaceEnrollmentCard() {
               <div className="rounded-xl border border-dashed border-border p-5 text-center space-y-2">
                 <ScanFace className="size-8 mx-auto text-muted-foreground" />
                 <p className="text-xs font-medium text-foreground">No face profiles registered</p>
-                <p className="text-[11px] text-muted-foreground max-w-sm mx-auto">
+                <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                   Enrol your webcam face or photo to enable touchless login.
                 </p>
               </div>
@@ -270,7 +270,7 @@ export function FaceEnrollmentCard() {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
                 <div className="space-y-1">
                   <p className="text-xs font-medium text-foreground">Add another face profile</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     Enrol extra angles or looks for higher accuracy
                   </p>
                 </div>

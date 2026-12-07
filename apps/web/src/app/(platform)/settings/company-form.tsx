@@ -70,7 +70,7 @@ export function CompanyForm({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-semibold text-sm text-foreground">{basics.name || "WWE OS"}</h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-primary/15 text-primary border border-primary/30">
                 ACTIVE TENANT
               </span>
             </div>

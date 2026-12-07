@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import type { FormEvent } from "react";
-import { User, Mail, Phone, Clock, Globe, Save, ShieldCheck } from "@bop/icons";
+import { Check, User, Mail, Phone, Clock, Globe, Save, ShieldCheck } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
@@ -40,14 +40,14 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
         <div className="flex items-center gap-4">
           <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-primary/40 bg-primary/10 text-primary font-semibold text-lg shadow-inner">
             {initials}
-            <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-foreground">
-              ✓
+            <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <Check aria-hidden className="size-3" />
             </span>
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-semibold text-base text-foreground">{profile.username}</h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-semibold bg-primary/15 text-primary border border-primary/30">
                 {profile.status ? profile.status.toUpperCase() : "ACTIVE"}
               </span>
             </div>

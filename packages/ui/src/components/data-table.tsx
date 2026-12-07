@@ -77,7 +77,14 @@ export function DataTable<TData>({
   }
 
   return (
-    <div className={cn("max-h-[70vh] overflow-auto rounded-lg border border-border", className)}>
+    // On phones the page scrolls, not the table: a second vertical scroll
+    // area inside the page traps thumbs. Wide tables still scroll sideways.
+    <div
+      className={cn(
+        "overflow-x-auto rounded-lg border border-border md:max-h-[70vh] md:overflow-auto",
+        className,
+      )}
+    >
       <Table>
         <TableHeader className="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)]">
           {table.getHeaderGroups().map((headerGroup) => (
@@ -88,7 +95,7 @@ export function DataTable<TData>({
                 return (
                   <TableHead
                     key={header.id}
-                    className="h-10 bg-card font-mono text-[11px] font-medium tracking-[0.06em] text-muted-foreground uppercase"
+                    className="h-10 bg-card text-xs font-medium text-muted-foreground"
                   >
                     {header.isPlaceholder ? null : sortable ? (
                       <button

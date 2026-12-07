@@ -307,7 +307,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                     </span>
                   </div>
 
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {tickedIndices.size} of {draft.lines.length} line items selected for invoice
                   </p>
                 </div>
@@ -321,7 +321,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                     <button
                       type="button"
                       onClick={toggleAllTicks}
-                      className="text-[11px] font-medium text-primary hover:underline"
+                      className="text-xs font-medium text-primary hover:underline"
                     >
                       {tickedIndices.size === draft.lines.length ? "Deselect all" : "Select all"}
                     </button>
@@ -350,7 +350,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                             />
                             <div className="min-w-0 flex-1">
                               <p className="text-xs font-medium truncate">{line.description}</p>
-                              <p className="text-[11px] font-mono text-muted-foreground">
+                              <p className="text-xs font-mono text-muted-foreground">
                                 {line.quantity} {line.uom} × {formatRupees(line.rate)}
                               </p>
                             </div>
@@ -358,7 +358,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
 
                           <div className="flex items-center gap-2 pl-6 sm:pl-0">
                             <div className="flex items-center gap-1">
-                              <span className="text-[10px] font-mono text-muted-foreground uppercase">
+                              <span className="text-xs font-mono text-muted-foreground uppercase">
                                 HSN:
                               </span>
                               <Input

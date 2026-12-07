@@ -21,7 +21,7 @@ export function InventoryDashboard({
         {/* Total Items */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Tools & Parts
             </span>
             <Boxes className="h-4 w-4 text-primary" />
@@ -30,14 +30,14 @@ export function InventoryDashboard({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {stats.total_items}
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">Equipment</span>
+            <span className="text-xs font-medium text-muted-foreground">Equipment</span>
           </div>
         </div>
 
         {/* Active Stock Items */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Active Equipment
             </span>
             <PackageCheck className="h-4 w-4 text-primary" />
@@ -46,7 +46,7 @@ export function InventoryDashboard({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {stats.active}
             </span>
-            <span className="text-[11px] font-medium text-primary">
+            <span className="text-xs font-medium text-primary">
               {stats.total_items > 0 ? Math.round((stats.active / stats.total_items) * 100) : 0}%
               active
             </span>
@@ -56,7 +56,7 @@ export function InventoryDashboard({
         {/* Total Stock Valuation */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Asset Valuation
             </span>
             <CircleDollarSign className="h-4 w-4 text-warning" />
@@ -65,14 +65,14 @@ export function InventoryDashboard({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {formattedValuation}
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">Value</span>
+            <span className="text-xs font-medium text-muted-foreground">Value</span>
           </div>
         </div>
 
         {/* Out of Stock */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Depleted Parts
             </span>
             <AlertCircle className="h-4 w-4 text-muted-foreground" />
@@ -81,7 +81,7 @@ export function InventoryDashboard({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {outOfStockCount}
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">0 Quantity</span>
+            <span className="text-xs font-medium text-muted-foreground">0 Quantity</span>
           </div>
         </div>
       </div>

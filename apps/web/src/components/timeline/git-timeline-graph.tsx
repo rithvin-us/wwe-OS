@@ -329,7 +329,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
               {Object.entries(MODULE_THEMES).map(([mod, theme]) => (
                 <div key={mod} className="flex items-center gap-1.5">
                   <span className={`h-2.5 w-2.5 rounded-full ${theme.dot}`} />
-                  <span className="text-[11px] text-muted-foreground">{theme.label}</span>
+                  <span className="text-xs text-muted-foreground">{theme.label}</span>
                 </div>
               ))}
             </div>
@@ -401,7 +401,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                         </span>
 
                         <span
-                          className={`rounded-md px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider ${theme.bg} ${theme.color} border ${theme.border}`}
+                          className={`rounded-md px-2 py-0.5 text-xs font-medium uppercase tracking-wider ${theme.bg} ${theme.color} border ${theme.border}`}
                         >
                           {entry.action.replaceAll(/[._]/g, " ")}
                         </span>
@@ -427,13 +427,13 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                     <div className="mt-3 flex flex-wrap items-center justify-between border-t border-border/50 pt-2 text-xs text-muted-foreground">
                       <div className="flex items-center gap-1.5">
                         <User className="h-3 w-3 text-muted-foreground" />
-                        <span className="font-mono text-[11px]">
+                        <span className="font-mono text-xs">
                           {entry.actor || "Operator (System)"}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="text-[11px] font-mono text-muted-foreground">
+                        <span className="text-xs font-mono text-muted-foreground">
                           {new Date(entry.created_at).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -449,7 +449,7 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                           >
                             <Link
                               href={href}
-                              className="text-[11px] font-medium text-primary hover:underline"
+                              className="text-xs font-medium text-primary hover:underline"
                             >
                               Open Module &rarr;
                             </Link>

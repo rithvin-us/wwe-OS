@@ -165,7 +165,7 @@ export function InvoicesSection({
         <div className="overflow-x-auto rounded-lg border border-border bg-card">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border bg-muted/40 text-left font-mono text-[10px] tracking-wide text-muted-foreground uppercase">
+              <tr className="border-b border-border bg-muted/40 text-left font-mono text-xs tracking-wide text-muted-foreground uppercase">
                 <th className="p-3 font-medium">Number</th>
                 <th className="p-3 font-medium">Type</th>
                 <th className="p-3 font-medium">Consignee</th>
@@ -386,7 +386,7 @@ function TabButton({
     >
       <span>{label}</span>
       <span
-        className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+        className={`rounded-full px-2 py-0.5 font-mono text-xs font-semibold ${
           active
             ? variant === "success"
               ? "bg-primary/15 text-primary"

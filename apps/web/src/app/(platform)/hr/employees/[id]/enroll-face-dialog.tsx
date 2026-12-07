@@ -266,7 +266,7 @@ export function EnrollFaceDialog({
 
               {/* Action Toolbar */}
               <div className="flex items-center justify-between w-full pt-1">
-                <span className="text-[11px] font-mono text-muted-foreground truncate max-w-[140px]">
+                <span className="text-xs font-mono text-muted-foreground truncate max-w-[140px]">
                   {selectedFile?.name}
                 </span>
                 <div className="flex items-center gap-2">

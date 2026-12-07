@@ -32,7 +32,7 @@ export function DCAnalytics({
         {/* Total DCs */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Total Challans
             </span>
             <FileText className="h-4 w-4 text-primary" />
@@ -41,14 +41,14 @@ export function DCAnalytics({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {total}
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">All time</span>
+            <span className="text-xs font-medium text-muted-foreground">All time</span>
           </div>
         </div>
 
         {/* Returnable */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Returnable
             </span>
             <RotateCcw className="h-4 w-4 text-primary" />
@@ -57,14 +57,14 @@ export function DCAnalytics({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {returnable}
             </span>
-            <span className="text-[11px] font-medium text-primary">{returnablePct}%</span>
+            <span className="text-xs font-medium text-primary">{returnablePct}%</span>
           </div>
         </div>
 
         {/* Non-Returnable */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Non-Returnable
             </span>
             <Send className="h-4 w-4 text-primary" />
@@ -73,14 +73,14 @@ export function DCAnalytics({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {nonReturnable}
             </span>
-            <span className="text-[11px] font-medium text-primary">{nonReturnablePct}%</span>
+            <span className="text-xs font-medium text-primary">{nonReturnablePct}%</span>
           </div>
         </div>
 
         {/* This Month */}
         <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+            <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
               Issued This Month
             </span>
             <Calendar className="h-4 w-4 text-warning" />
@@ -89,7 +89,7 @@ export function DCAnalytics({
             <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {thisMonth}
             </span>
-            <span className="text-[11px] font-medium text-muted-foreground">Recent</span>
+            <span className="text-xs font-medium text-muted-foreground">Recent</span>
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@ export function DCAnalytics({
         <div className="rounded-lg border border-border bg-card p-3 space-y-1.5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-medium">
             <span className="text-muted-foreground">Type breakdown</span>
-            <div className="flex items-center gap-4 text-[11px]">
+            <div className="flex items-center gap-4 text-xs">
               <span className="flex items-center gap-1.5 text-primary">
                 <span className="h-2 w-2 rounded-full bg-primary" />
                 Returnable ({returnable})

@@ -350,8 +350,8 @@ function CycleStep({
           <span
             className={
               state === "done"
-                ? "flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground"
-                : "flex h-5 w-5 items-center justify-center rounded-full border border-border text-[10px] font-semibold text-muted-foreground"
+                ? "flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground"
+                : "flex h-5 w-5 items-center justify-center rounded-full border border-border text-xs font-semibold text-muted-foreground"
             }
           >
             {step}

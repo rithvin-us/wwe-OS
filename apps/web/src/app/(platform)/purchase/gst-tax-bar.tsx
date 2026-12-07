@@ -43,7 +43,7 @@ export function GstTaxBar({ totalGst, cgst, sgst, igst, billsCount }: GstTaxBarP
             GST Input Tax Credit (ITC) Breakdown
           </h3>
         </div>
-        <span className="font-mono text-[10px] font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded uppercase">
+        <span className="font-mono text-xs font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded uppercase">
           {billsCount} Digitized Bills
         </span>
       </div>

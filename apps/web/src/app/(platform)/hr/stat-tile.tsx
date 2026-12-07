@@ -21,7 +21,7 @@ export function StatTile({
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+        <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
           {label}
         </span>
         <Icon className="h-4 w-4 text-primary" />

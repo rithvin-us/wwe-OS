@@ -122,7 +122,7 @@ export default async function ContractDetailPage({ params }: { params: Promise<{
             )}
             {contract.notes ? (
               <div className="border-t border-border pt-3">
-                <p className="mb-1 font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                <p className="mb-1 font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   Notes
                 </p>
                 <p className="text-sm text-foreground">{contract.notes}</p>
@@ -130,7 +130,7 @@ export default async function ContractDetailPage({ params }: { params: Promise<{
             ) : null}
             {contract.status === "terminated" && contract.termination_reason ? (
               <div className="border-t border-border pt-3">
-                <p className="mb-1 font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                <p className="mb-1 font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
                   Termination reason
                 </p>
                 <p className="text-sm text-foreground">{contract.termination_reason}</p>

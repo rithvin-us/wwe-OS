@@ -168,7 +168,7 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
                   scope="row"
                   className="sticky left-0 z-10 bg-card px-3 py-1.5 text-left font-normal whitespace-nowrap"
                 >
-                  <span className="font-mono text-[10px] text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {row.employee_code}
                   </span>
                   <br />
@@ -204,7 +204,7 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
                             : undefined
                         }
                         className={[
-                          "w-[3.25rem] rounded border bg-transparent px-1 py-1 text-center text-[11px] tabular-nums",
+                          "w-[3.25rem] rounded border bg-transparent px-1 py-1 text-center text-xs tabular-nums",
                           isDirty ? "border-primary" : "border-border/60",
                           flagged ? "text-warning" : "",
                           locked ? "cursor-not-allowed opacity-70" : "",

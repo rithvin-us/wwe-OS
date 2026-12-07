@@ -277,10 +277,10 @@ export function CommandPalette({
                         {(status || secondary) && (
                           <div className="ml-auto flex shrink-0 items-center gap-1.5">
                             {secondary && (
-                              <span className="text-[11px] text-muted-foreground">{secondary}</span>
+                              <span className="text-xs text-muted-foreground">{secondary}</span>
                             )}
                             {status && (
-                              <Badge variant="outline" className="text-[10px]">
+                              <Badge variant="outline" className="text-xs">
                                 {status}
                               </Badge>
                             )}

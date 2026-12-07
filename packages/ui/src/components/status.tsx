@@ -61,7 +61,7 @@ export function StatusChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.08em] uppercase",
+        "inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.08em] uppercase",
         meta.text,
         className,
       )}

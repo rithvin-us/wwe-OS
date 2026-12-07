@@ -22,7 +22,7 @@ export const metadata = { title: "Site" };
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="space-y-1">
-      <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+      <p className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
         {label}
       </p>
       <p className="text-lg font-semibold tabular-nums">{value}</p>

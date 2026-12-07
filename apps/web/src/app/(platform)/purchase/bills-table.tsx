@@ -30,14 +30,14 @@ function StatusBadge({ bill }: { bill: PurchaseBill }) {
     return (
       <div className="flex items-center gap-1.5">
         <Badge variant="success">{STATUS_LABEL[bill.status]}</Badge>
-        <span className="font-mono text-[10px] text-muted-foreground">{confPercent}%</span>
+        <span className="font-mono text-xs text-muted-foreground">{confPercent}%</span>
       </div>
     );
   }
   return (
     <div className="flex items-center gap-1.5">
       <Badge variant="warning">{STATUS_LABEL[bill.status]}</Badge>
-      <span className="font-mono text-[10px] text-muted-foreground">{confPercent}%</span>
+      <span className="font-mono text-xs text-muted-foreground">{confPercent}%</span>
     </div>
   );
 }
@@ -90,7 +90,7 @@ function RowActions({
   return (
     <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
       <Button size="sm" variant="secondary" onClick={() => onViewDetails(bill)}>
-        <Eye className="size-3.5 mr-1.5" />
+        <Eye aria-hidden className="size-3.5 mr-1.5" />
         Preview
       </Button>
 
@@ -106,23 +106,49 @@ function RowActions({
             <div className="space-y-1">
               <p className="text-sm font-medium">Review purchase record</p>
               <p className="text-xs text-muted-foreground">
-                Correct OCR values before finalizing the purchase record.
+                Fix anything that was read wrongly, then save.
               </p>
             </div>
             <div className="space-y-2">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Vendor name</label>
-                <Input value={vendorName} onChange={(e) => setVendorName(e.target.value)} />
-              </div>
-              <div>
-                <label className="text-xs font-medium text-muted-foreground">Invoice number</label>
-                <Input value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
-              </div>
-              <div>
-                <label className="text-xs font-medium text-muted-foreground">
-                  Total Amount (₹)
+                <label
+                  htmlFor={`vendor-${bill.id}`}
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Vendor name
                 </label>
-                <Input value={totalRate} onChange={(e) => setTotalRate(e.target.value)} />
+                <Input
+                  id={`vendor-${bill.id}`}
+                  value={vendorName}
+                  onChange={(e) => setVendorName(e.target.value)}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor={`invoice-${bill.id}`}
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Invoice number
+                </label>
+                <Input
+                  id={`invoice-${bill.id}`}
+                  value={invoiceNumber}
+                  onChange={(e) => setInvoiceNumber(e.target.value)}
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor={`total-${bill.id}`}
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Total amount (₹)
+                </label>
+                <Input
+                  id={`total-${bill.id}`}
+                  inputMode="decimal"
+                  value={totalRate}
+                  onChange={(e) => setTotalRate(e.target.value)}
+                />
               </div>
             </div>
             <Button size="sm" className="w-full" onClick={handleSave} disabled={pending}>
@@ -133,13 +159,14 @@ function RowActions({
       )}
 
       <Button
-        size="sm"
+        size="icon-sm"
         variant="ghost"
-        className="text-destructive hover:bg-destructive/10 hover:text-destructive px-2.5"
+        className="ml-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
         onClick={() => onConfirmDelete(bill)}
+        aria-label={`Delete bill from ${bill.seller_name || "this vendor"}`}
         title="Delete bill"
       >
-        <Trash className="size-3.5" />
+        <Trash aria-hidden className="size-3.5" />
       </Button>
     </div>
   );
@@ -189,24 +216,21 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
       accessorKey: "seller_name",
       header: "Vendor",
       cell: ({ row }) => (
-        <div
-          className="cursor-pointer hover:underline py-1"
+        <button
+          type="button"
+          className="rounded-sm py-1 text-left hover:underline focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
           onClick={() => handleViewDetails(row.original)}
         >
-          <div className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5">
             <span className="font-medium text-foreground text-sm">{row.original.seller_name}</span>
-            {row.original.is_duplicate && (
-              <Badge variant="destructive" className="text-[10px]">
-                Duplicate
-              </Badge>
-            )}
-          </div>
+            {row.original.is_duplicate && <Badge variant="destructive">Duplicate</Badge>}
+          </span>
           {row.original.invoice_number && (
-            <p className="font-mono text-[11px] text-muted-foreground">
-              Inv: #{row.original.invoice_number}
-            </p>
+            <span className="block font-mono text-xs text-muted-foreground">
+              Invoice #{row.original.invoice_number}
+            </span>
           )}
-        </div>
+        </button>
       ),
     },
     {
@@ -231,7 +255,7 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
           <span className="capitalize text-muted-foreground font-medium block">
             {row.original.source_channel}
           </span>
-          <span className="text-[10px] font-mono text-muted-foreground">
+          <span className="text-xs font-mono text-muted-foreground">
             {row.original.telegram_username
               ? `@${row.original.telegram_username}`
               : row.original.telegram_user_id

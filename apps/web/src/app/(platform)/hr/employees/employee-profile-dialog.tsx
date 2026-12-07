@@ -183,7 +183,7 @@ export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
 function DetailBox({ label, value }: { label: string; value: string | null | undefined }) {
   return (
     <div className="space-y-0.5 p-2 rounded-lg bg-muted/30 border border-border/50">
-      <div className="text-[11px] text-muted-foreground font-medium">{label}</div>
+      <div className="text-xs text-muted-foreground font-medium">{label}</div>
       <div className="font-semibold text-foreground truncate">{value || "—"}</div>
     </div>
   );

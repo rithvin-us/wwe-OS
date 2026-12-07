@@ -355,7 +355,7 @@ function ItemCard({
             <p className="font-mono text-base font-semibold text-foreground">
               {formatRupees(total)}
             </p>
-            {dirty ? <p className="text-[11px] text-warning">unsaved — save to update</p> : null}
+            {dirty ? <p className="text-xs text-warning">unsaved — save to update</p> : null}
           </div>
         ) : null}
       </div>

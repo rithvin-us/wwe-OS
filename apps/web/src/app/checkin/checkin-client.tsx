@@ -58,7 +58,7 @@ function StatusChip({
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between border-b border-border py-2.5 last:border-b-0">
-      <span className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
+      <span className="font-mono text-xs tracking-[0.06em] text-muted-foreground uppercase">
         {label}
       </span>
       <span className="text-sm font-semibold text-foreground">{value}</span>

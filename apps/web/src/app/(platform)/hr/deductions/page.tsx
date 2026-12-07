@@ -90,7 +90,7 @@ export default async function DeductionsPage({
                       {d.employee_name || d.employee_code || d.employee}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-warning/10 text-warning border border-warning/20">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono uppercase tracking-wider bg-warning/10 text-warning border border-warning/20">
                         {d.type}
                       </span>
                     </td>
@@ -98,7 +98,7 @@ export default async function DeductionsPage({
                       ₹{Number.parseFloat(String(d.amount)).toLocaleString("en-IN")}
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{d.notes || "—"}</td>
-                    <td className="px-4 py-3 font-mono text-muted-foreground text-[11px]">
+                    <td className="px-4 py-3 font-mono text-muted-foreground text-xs">
                       {d.created_at ? new Date(d.created_at).toLocaleDateString() : "—"}
                     </td>
                   </tr>

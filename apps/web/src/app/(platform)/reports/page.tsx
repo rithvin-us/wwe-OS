@@ -75,7 +75,7 @@ export default async function ReportsPage() {
           <p className="text-2xl font-semibold font-display">
             <AnimatedCounter value={catalog.length} />
           </p>
-          <p className="text-[11px] text-muted-foreground">Ready to run on demand or on schedule</p>
+          <p className="text-xs text-muted-foreground">Ready to run on demand or on schedule</p>
         </div>
 
         <div className="rounded-xl border border-border bg-card p-4 space-y-1 shadow-xs">
@@ -86,7 +86,7 @@ export default async function ReportsPage() {
           <p className="text-2xl font-semibold font-display">
             <AnimatedCounter value={history.length} />
           </p>
-          <p className="text-[11px] text-muted-foreground">Recorded across the company</p>
+          <p className="text-xs text-muted-foreground">Recorded across the company</p>
         </div>
 
         <div className="rounded-xl border border-border bg-card p-4 space-y-1 shadow-xs">
@@ -97,7 +97,7 @@ export default async function ReportsPage() {
           <p className="text-2xl font-semibold font-display capitalize text-primary">
             {topCategory ? topCategory.module : "—"}
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {topCategory ? `${topCategory.pct}% of exports` : "No exports yet"}
           </p>
         </div>
@@ -121,14 +121,14 @@ export default async function ReportsPage() {
       </ChartCard>
 
       <section className="space-y-3">
-        <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        <h2 className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
           Available reports
         </h2>
         <ReportCatalog reports={catalog} allTags={allTags} />
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        <h2 className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
           Recent exports
         </h2>
         {history.length === 0 ? (

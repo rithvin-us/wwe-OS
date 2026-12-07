@@ -20,7 +20,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
       {/* Total Documents & Storage */}
       <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
             Total Documents
           </span>
           <Folder className="h-4 w-4 text-primary" />
@@ -29,7 +29,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {total}
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
             <HardDrive className="h-3 w-3" /> {formattedStorage}
           </span>
         </div>
@@ -38,7 +38,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
       {/* Active Documents */}
       <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
             Active Files
           </span>
           <CheckCircle2 className="h-4 w-4 text-primary" />
@@ -47,7 +47,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {active}
           </span>
-          <span className="text-[11px] font-medium text-primary">
+          <span className="text-xs font-medium text-primary">
             {total > 0 ? Math.round((active / total) * 100) : 0}% active
           </span>
         </div>
@@ -56,7 +56,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
       {/* AI Summarized */}
       <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
             AI Summarized
           </span>
           <Sparkles className="h-4 w-4 text-warning" />
@@ -65,7 +65,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {summarized}
           </span>
-          <span className="text-[11px] font-medium text-warning">
+          <span className="text-xs font-medium text-warning">
             {total > 0 ? Math.round((summarized / total) * 100) : 0}% processed
           </span>
         </div>
@@ -74,7 +74,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
       {/* Archived */}
       <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-xs">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-medium tracking-[0.1em] text-muted-foreground uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.1em] text-muted-foreground uppercase">
             Archived
           </span>
           <Archive className="h-4 w-4 text-muted-foreground" />
@@ -83,7 +83,7 @@ export function DMSStatTiles({ documents }: { documents: DocumentRecord[] }) {
           <span className="font-display text-2xl font-semibold tracking-tight tabular-nums text-foreground">
             {archived}
           </span>
-          <span className="text-[11px] font-medium text-muted-foreground">Historical</span>
+          <span className="text-xs font-medium text-muted-foreground">Historical</span>
         </div>
       </div>
     </div>

@@ -104,7 +104,7 @@ export function NotificationCenter() {
                     {item.body ? (
                       <p className="line-clamp-2 text-xs text-muted-foreground">{item.body}</p>
                     ) : null}
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {formatRelative(item.created_at)}
                     </p>
                   </div>

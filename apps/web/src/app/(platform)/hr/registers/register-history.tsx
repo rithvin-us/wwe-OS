@@ -61,7 +61,7 @@ export function RegisterHistory({ registers }: { registers: GenerationLog[] }) {
                 </td>
                 <td className="px-3 py-2 text-muted-foreground">{log.generated_by_name || "—"}</td>
                 <td className="px-3 py-2">
-                  <code className="font-mono text-[10px] text-muted-foreground">
+                  <code className="font-mono text-xs text-muted-foreground">
                     {log.file_hash.slice(0, 16)}…
                   </code>
                 </td>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 function StatTile({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-lg border border-border bg-card px-4 py-3">
-      <p className="font-mono text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+      <p className="font-mono text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
         {label}
       </p>
       <p className="mt-1 font-display text-xl font-semibold tabular-nums">{value}</p>
