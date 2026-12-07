@@ -37,7 +37,7 @@ function isActive(href: string, pathname: string): boolean {
 }
 
 const ROW =
-  "relative flex h-8 w-full items-center rounded-md text-sm transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 focus-visible:outline-none";
+  "relative flex h-9 w-full items-center rounded-md pointer-coarse:h-11 text-sm transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-sidebar-ring focus-visible:outline-none";
 
 /**
  * One sidebar entry. An entry with sub-pages is a disclosure: the row opens
@@ -245,7 +245,7 @@ export function AppSidebar({
           height: "calc(var(--layout-header-height) + env(safe-area-inset-top))",
         }}
         className={cn(
-          "flex shrink-0 items-center gap-3 border-b border-sidebar-border focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 focus-visible:outline-none",
+          "flex shrink-0 items-center gap-3 border-b border-sidebar-border focus-visible:ring-[3px] focus-visible:ring-sidebar-ring focus-visible:outline-none",
           collapsed ? "justify-center px-2" : "px-4",
         )}
       >

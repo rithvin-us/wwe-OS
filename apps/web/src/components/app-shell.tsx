@@ -323,7 +323,7 @@ export function AppShell({
             sidebarCollapsed={sidebarCollapsed}
             accountName={accountName}
           />
-          <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 md:px-6 lg:px-8">
+          <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-6 lg:px-8">
             <div
               key={pathname}
               className="animate-in fade-in duration-(--duration-base) ease-out-quart"

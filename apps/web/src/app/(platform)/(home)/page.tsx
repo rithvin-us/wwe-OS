@@ -1,5 +1,5 @@
 import {
-  ArrowRight,
+  CalendarClock,
   ChevronRight,
   CircleCheck,
   CircleDollarSign,
@@ -42,8 +42,16 @@ import {
   windowDescription,
   windowMonths,
 } from "@/config/dashboard";
-import type { AttendanceTrendPoint, LiveFinancials, LivePurchaseStats } from "@/config/dashboard";
+import type {
+  AlertItem,
+  AttendanceTrendPoint,
+  LiveFinancials,
+  LivePurchaseStats,
+} from "@/config/dashboard";
+import type { WorklistItem } from "@/config/workspace";
 import { activityLabel, getTodayActivity } from "@/lib/audit";
+import { timelineHref } from "@/lib/audit-helpers";
+import { getWorkspace } from "@/lib/briefing";
 import { getContracts } from "@/lib/contracts";
 import { getAttendanceTrends } from "@/lib/hr";
 import { getImpactInsight, getImpactSummary } from "@/lib/impact";
@@ -92,6 +100,33 @@ async function loadContractsExpiringCount(): Promise<number | null> {
   } catch {
     return null;
   }
+}
+
+/** Approvals and deadlines waiting on the operator — the same worklist the
+ * Focus page shows, so "Needs attention" here and there never disagree. */
+async function loadWorklist(): Promise<WorklistItem[] | null> {
+  try {
+    const workspace = await getWorkspace();
+    return workspace.worklist;
+  } catch {
+    return null;
+  }
+}
+
+const WORKLIST_PREVIEW = 4;
+
+const TODAY_FORMAT = new Intl.DateTimeFormat("en-IN", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
+/** The hero says what the day holds, not a slogan. */
+function dayHeadline(count: number): string {
+  if (count === 0) {
+    return "Nothing needs you today.";
+  }
+  return `${count} ${count === 1 ? "thing needs" : "things need"} you today.`;
 }
 
 async function loadAttendanceTrend(months: number): Promise<AttendanceTrendPoint[] | null> {
@@ -185,6 +220,7 @@ export default async function DashboardPage({
     activityEntries,
     impactSummary,
     impactInsight,
+    worklist,
   ] = await Promise.all([
     loadPurchaseStats(),
     getPurchaseInsights(),
@@ -195,6 +231,7 @@ export default async function DashboardPage({
     getTodayActivity(6),
     getImpactSummary(30),
     getImpactInsight(30),
+    loadWorklist(),
   ]);
 
   const financials: LiveFinancials = {
@@ -227,23 +264,28 @@ export default async function DashboardPage({
   const dataAsOf = new Date().toISOString();
   const kpis = buildKpis(purchaseStats, financials, lastMonth);
   const impactKpis = buildImpactKpis(impactSummary);
-  const alerts = operationalAlerts(purchaseStats, contractsExpiringCount);
-  const activity = recentActivity(activityEntries, activityLabel);
+  const alerts: AlertItem[] = operationalAlerts(purchaseStats, contractsExpiringCount);
+  if (worklist === null) {
+    alerts.unshift({
+      id: "worklist-unavailable",
+      message: "Couldn't load approvals and deadlines just now",
+      severity: "warning",
+      area: "Focus",
+      href: "/briefing",
+    });
+  }
+  const pending = worklist ?? [];
+  const attentionCount = pending.length + alerts.length;
+  const activity = recentActivity(activityEntries, activityLabel, timelineHref);
 
   return (
     <PullToRefresh>
       <div className="mx-auto w-full max-w-5xl space-y-12 pb-12">
         {/* Hero: where the day starts */}
-        <header className="flex flex-col items-center gap-6 pt-4 text-center md:pt-10">
-          <Link
-            href="/briefing"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
-          >
-            Open today&rsquo;s focus
-            <ArrowRight aria-hidden className="size-3.5 text-muted-foreground" />
-          </Link>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            Pick up where you left off.
+        <header className="space-y-1 pt-4 md:pt-8">
+          <p className="text-sm text-muted-foreground">{TODAY_FORMAT.format(new Date())}</p>
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-balance text-foreground md:text-3xl">
+            {dayHeadline(attentionCount)}
           </h1>
         </header>
 
@@ -251,8 +293,8 @@ export default async function DashboardPage({
           <HomeSearch />
 
           <div className="grid gap-8 md:grid-cols-3 md:gap-6">
-            <HomeColumn title="Needs attention" href="/approvals">
-              {alerts.length === 0 ? (
+            <HomeColumn title="Needs attention" href="/briefing">
+              {attentionCount === 0 ? (
                 <HomeEmpty icon={<CircleCheck aria-hidden className="size-4" />}>
                   Nothing needs you right now
                 </HomeEmpty>
@@ -261,6 +303,24 @@ export default async function DashboardPage({
                   {alerts.map((alert) => (
                     <AlertRow key={alert.id} alert={alert} />
                   ))}
+                  {pending.slice(0, WORKLIST_PREVIEW).map((item) => (
+                    <HomeRow
+                      key={`${item.source}-${item.object_id}`}
+                      href={item.url || "/briefing"}
+                      icon={<CalendarClock aria-hidden className="size-4" />}
+                    >
+                      {item.title}
+                      <span className="text-muted-foreground"> · {item.timing}</span>
+                    </HomeRow>
+                  ))}
+                  {pending.length > WORKLIST_PREVIEW ? (
+                    <HomeRow
+                      href="/briefing"
+                      icon={<CalendarClock aria-hidden className="size-4" />}
+                    >
+                      {pending.length - WORKLIST_PREVIEW} more in Focus
+                    </HomeRow>
+                  ) : null}
                 </ul>
               )}
             </HomeColumn>
@@ -289,11 +349,12 @@ export default async function DashboardPage({
                   {activity.map((item) => (
                     <HomeRow
                       key={item.id}
-                      href="/timeline"
+                      href={item.href}
                       icon={<History aria-hidden className="size-4" />}
                     >
                       <span className="text-muted-foreground">{item.area} / </span>
                       {item.summary}
+                      <span className="text-muted-foreground"> · {item.at}</span>
                     </HomeRow>
                   ))}
                 </ul>

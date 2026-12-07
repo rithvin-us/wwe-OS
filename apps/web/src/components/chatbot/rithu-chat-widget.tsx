@@ -298,7 +298,7 @@ export function RithuChatWidget() {
       <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileInputChange} />
 
       {/* Floating Action Trigger Button - Compact & Non-Intrusive */}
-      <div className="fixed right-4 bottom-4 z-30">
+      <div className="fixed right-4 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-(--z-sticky)">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
@@ -314,7 +314,7 @@ export function RithuChatWidget() {
 
       {/* Floating chat window */}
       {open && (
-        <div className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex h-[520px] max-h-[calc(100svh-7rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-border bg-card shadow-xl animate-in slide-in-from-bottom-4 duration-(--duration-base) ease-out-quart overflow-hidden">
+        <div className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-(--z-modal) flex h-[520px] max-h-[calc(100svh-7rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-border bg-card shadow-lg animate-in slide-in-from-bottom-4 duration-(--duration-base) ease-out-quart overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div>

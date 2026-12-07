@@ -69,7 +69,7 @@ export function MobileFabDock() {
         className="fixed inset-x-0 z-(--z-sticky) flex justify-center lg:hidden"
         style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}
       >
-        <div className="flex items-center gap-2 rounded-full border border-border bg-card/95 p-1.5 shadow-xl backdrop-blur-md max-md:backdrop-blur-none">
+        <div className="flex items-center gap-2 rounded-full border border-border bg-card/95 p-1.5 shadow-lg backdrop-blur-md max-md:backdrop-blur-none">
           <Button
             type="button"
             size="icon-lg"

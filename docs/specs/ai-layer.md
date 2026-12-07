@@ -140,7 +140,7 @@ mobile-first surface for this layer — chat is a phone-native interaction.
 
 "AI insights" panel — once daily-insight generation exists, this is its
 direct consumer; currently an honest empty state
-(`apps/web/src/app/(platform)/page.tsx`).
+(`apps/web/src/app/(platform)/(home)/page.tsx`).
 
 ## 20. Future scalability
 

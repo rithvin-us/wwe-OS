@@ -1,7 +1,7 @@
 # Executive Dashboard
 
 **Status: shell built, data not wired.** The landing page
-(`apps/web/src/app/(platform)/page.tsx`) is a real, verified UI: KPI tiles,
+(`apps/web/src/app/(platform)/(home)/page.tsx`) is a real, verified UI: KPI tiles,
 financial/procurement/inventory/people/contracts summaries, recent activity,
 pending approvals, operational alerts, AI insights, quick actions — all
 rendering from a single typed data contract
@@ -48,7 +48,7 @@ DashboardPage → dashboard.ts contract → { KPIS, *_SUMMARY, PENDING_APPROVALS
 apps/web/src/config/dashboard.ts          The data contract (typed, documented).
 apps/web/src/components/dashboard/        greeting.tsx, kpi-tile.tsx,
                                            quick-actions.tsx, section-card.tsx
-apps/web/src/app/(platform)/page.tsx      Composes the above.
+apps/web/src/app/(platform)/(home)/page.tsx      Composes the above.
 ```
 
 ## 6. Backend architecture (target)

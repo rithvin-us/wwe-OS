@@ -246,6 +246,8 @@ export interface ActivityItem {
   summary: string;
   area: string;
   at: string;
+  /** The record the event is about, or the timeline when it has none. */
+  href: string;
 }
 
 const RELATIVE_TIME = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
@@ -282,12 +284,14 @@ const MODULE_LABEL: Record<string, string> = {
 export function recentActivity(
   entries: AuditLogEntry[],
   describe: (entry: AuditLogEntry) => string,
+  link: (entry: AuditLogEntry) => string | null = () => null,
 ): ActivityItem[] {
   return entries.map((entry) => ({
     id: entry.id,
     summary: describe(entry),
     area: MODULE_LABEL[entry.module] ?? entry.module,
     at: formatRelative(entry.created_at),
+    href: link(entry) ?? "/timeline",
   }));
 }
 

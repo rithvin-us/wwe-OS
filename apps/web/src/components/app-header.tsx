@@ -4,17 +4,16 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { PanelLeft, PanelLeftClose, Search } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 
+import { AccountMenu } from "@/components/account-menu";
 import { ActivityTicker } from "@/components/activity-ticker";
 import { NotificationCenter } from "@/components/notification-center";
 import { QuickActionsMenu } from "@/components/quick-actions-menu";
-import { SignOutButton } from "@/components/sign-out-button";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 const noopSubscribe = () => () => {};
 
 /**
  * The one header. Fixed height from the design system; hosts search,
- * notifications, clock, user status, and the theme switch.
+ * notifications, clock, and the account menu (appearance and sign-out).
  */
 export function AppHeader({
   onOpenPalette,
@@ -41,13 +40,12 @@ export function AppHeader({
   useEffect(() => {
     function updateClock() {
       const d = new Date();
-      const datePart = d.toLocaleDateString("en-US", {
+      const datePart = d.toLocaleDateString("en-IN", {
         weekday: "short",
-        day: "2-digit",
+        day: "numeric",
         month: "short",
-        year: "numeric",
       });
-      const timePart = d.toLocaleTimeString("en-US", {
+      const timePart = d.toLocaleTimeString("en-IN", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: true,
@@ -117,19 +115,9 @@ export function AppHeader({
           </time>
         )}
 
-        {accountName && (
-          <span
-            className="hidden max-w-40 truncate px-2 text-sm text-foreground sm:block"
-            title={`Signed in as ${accountName}`}
-          >
-            {accountName}
-          </span>
-        )}
-
         <QuickActionsMenu />
         <NotificationCenter />
-        <ThemeToggle />
-        <SignOutButton />
+        <AccountMenu accountName={accountName} />
       </div>
     </header>
   );
