@@ -77,11 +77,14 @@ export function LoginFeatureShowcase() {
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-linear-to-t from-overlay-scrim via-overlay-scrim/70 to-overlay-scrim/30" />
+          {/* Top band: the caption and slide controls sit on sky, the
+              brightest part of most photos. */}
+          <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-overlay-scrim/80 to-transparent" />
         </motion.div>
       </AnimatePresence>
 
       <div className="relative z-10 flex items-center justify-between gap-4">
-        <span className="font-mono text-xs text-overlay-ink-muted">
+        <span className="font-mono text-xs text-overlay-ink">
           {COMPANY.name} · {COMPANY.caption}
         </span>
 

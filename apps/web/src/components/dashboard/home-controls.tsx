@@ -3,7 +3,7 @@
 import { RefreshCw, Search } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useSyncExternalStore, useTransition } from "react";
 
 import { OPEN_PALETTE_EVENT } from "@/components/command-palette";
 
@@ -19,7 +19,15 @@ function Keycap({ children }: { children: React.ReactNode }) {
  * The dashboard's hero search. It looks like a field but opens the one
  * command palette, so there is never a second search surface.
  */
+const noopSubscribe = () => () => {};
+
 export function HomeSearch() {
+  // Server renders "Ctrl"; Apple devices switch to ⌘ after hydration.
+  const modifier = useSyncExternalStore(
+    noopSubscribe,
+    () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl"),
+    () => "Ctrl",
+  );
   return (
     <div className="rounded-xl border border-border bg-muted/60 p-1">
       <button
@@ -30,7 +38,7 @@ export function HomeSearch() {
         <Search aria-hidden className="size-4 shrink-0" />
         <span className="flex-1">Search</span>
         <span className="hidden items-center gap-1 sm:flex">
-          <Keycap>Ctrl</Keycap>
+          <Keycap>{modifier}</Keycap>
           <Keycap>K</Keycap>
         </span>
       </button>

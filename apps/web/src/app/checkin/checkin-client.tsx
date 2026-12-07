@@ -31,10 +31,10 @@ interface CheckInResult {
   message: string;
 }
 
-// The app's existing status-chip signature (design-bible.md §"signature"):
-// monospace, uppercase, 1px ring, tinted fill — reused here rather than
-// invented fresh, so this page still reads as the same product.
-function StatusChip({
+// The check-in outcome (business result: checked in, flagged, not
+// verified) in semantic colours. Deliberately not @bop/ui's StatusChip,
+// which is reserved for module lifecycle status (design bible §3).
+function ResultChip({
   tone,
   children,
 }: {
@@ -171,14 +171,14 @@ export function PublicMobileCheckIn() {
                   <CheckCircle2 aria-hidden className="size-8 text-success" />
                 </div>
                 <div className="space-y-1">
-                  <StatusChip tone="success">
+                  <ResultChip tone="success">
                     {result.direction === "in" ? (
                       <LogIn className="size-3" />
                     ) : (
                       <LogOut className="size-3" />
                     )}
                     Checked {result.direction}
-                  </StatusChip>
+                  </ResultChip>
                   <p className="pt-2 text-xl font-semibold text-foreground">
                     {result.employee_name}
                   </p>
@@ -201,7 +201,7 @@ export function PublicMobileCheckIn() {
                   <ShieldAlert className="size-8 text-warning" />
                 </div>
                 <div className="space-y-1">
-                  <StatusChip tone="warning">Flagged for review</StatusChip>
+                  <ResultChip tone="warning">Flagged for review</ResultChip>
                   <p className="pt-2 text-xl font-semibold text-foreground">
                     {result.employee_name}
                   </p>
@@ -219,7 +219,7 @@ export function PublicMobileCheckIn() {
                 <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-destructive/10">
                   <AlertCircle className="size-8 text-destructive" />
                 </div>
-                <StatusChip tone="error">Not verified</StatusChip>
+                <ResultChip tone="error">Not verified</ResultChip>
                 <p className="text-sm text-foreground leading-relaxed">{errorMessage}</p>
               </div>
             )}
