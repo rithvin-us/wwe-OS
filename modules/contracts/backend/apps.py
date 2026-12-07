@@ -22,6 +22,10 @@ class ContractsConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from contracts.backend import sample
+
+        sample.register()
+
         from contracts.backend.collectible import register_collectible
         from contracts.backend.deadlines import register_deadlines
         from contracts.backend.events.subscribers import register_subscribers

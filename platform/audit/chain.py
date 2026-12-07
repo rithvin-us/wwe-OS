@@ -92,7 +92,7 @@ def notify_chain_failures(report: dict[str, Any]) -> int:
         tid = failure["tenant_id"]
         if tid == "global":
             continue
-        tenant = Tenant.objects.filter(id=tid).first()
+        tenant = Tenant.all_objects.filter(id=tid).first()
         if tenant is None:
             continue
         owners = [

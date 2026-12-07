@@ -8,7 +8,11 @@ manager plus the tenant middleware.
 from __future__ import annotations
 
 from django.db import models
-from shared.models import BaseModel
+from shared.models import AllObjectsManager, BaseModel, SoftDeleteManager
+
+# Tenant.config key marking a sample company (tenancy.sample): its value is
+# the real tenant's id.
+SAMPLE_OF_KEY = "sample_of"
 
 
 class TenantStatus(models.TextChoices):
@@ -18,8 +22,20 @@ class TenantStatus(models.TextChoices):
     CLOSED = "closed", "Closed"
 
 
+class CompanyManager(SoftDeleteManager):
+    """Real companies only. Single-operator code resolves "the company" with
+    `Tenant.objects` (`.first()`, `.count()`, ingestion, check-in); a sample
+    company must never be the one it finds. `Tenant.all_objects` sees both."""
+
+    def get_queryset(self):
+        return super().get_queryset().exclude(config__has_key=SAMPLE_OF_KEY)
+
+
 class Tenant(BaseModel):
     """An isolated customer/company workspace."""
+
+    objects = CompanyManager()
+    all_objects = AllObjectsManager()
 
     name = models.CharField(max_length=200)
     slug = models.SlugField(max_length=80, unique=True)

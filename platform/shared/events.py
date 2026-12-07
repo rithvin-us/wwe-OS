@@ -56,6 +56,10 @@ class Events:
     ROLE_ASSIGNED = "role.assigned"
     PERMISSION_ASSIGNED = "permission.assigned"
     TENANT_CREATED = "tenant.created"
+    # Published inside the sample company's tenant context when its sample
+    # data is (re)filled. Each module seeds its own records, idempotently;
+    # payload: tenant, owner (the sample company's user), today (date).
+    SAMPLE_DATA_REQUESTED = "tenant.sample_data_requested"
     NOTIFICATION_CREATED = "notification.created"
     AUDIT_RECORDED = "audit.recorded"
     WORKFLOW_STARTED = "workflow.started"

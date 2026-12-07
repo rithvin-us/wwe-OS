@@ -31,6 +31,10 @@ class PurchaseConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from purchase.backend import sample
+
+        sample.register()
+
         # In-memory registrations (safe at import; no DB access).
         from purchase.backend.approvals import register_approvals
         from purchase.backend.collectible import register_collectible

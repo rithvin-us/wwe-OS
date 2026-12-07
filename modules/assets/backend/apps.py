@@ -22,6 +22,10 @@ class AssetsConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from assets.backend import sample
+
+        sample.register()
+
         from assets.backend.collectible import register_collectible
         from assets.backend.events.subscribers import register_subscribers
         from assets.backend.reports import register_reports

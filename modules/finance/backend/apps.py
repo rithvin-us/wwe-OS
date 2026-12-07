@@ -28,6 +28,10 @@ class FinanceConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from finance.backend import sample
+
+        sample.register()
+
         # In-memory registrations (safe at import; no DB access).
         from finance.backend.approvals import register_approvals
         from finance.backend.deadlines import register_deadlines

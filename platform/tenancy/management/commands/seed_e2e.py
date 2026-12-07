@@ -49,7 +49,7 @@ class Command(BaseCommand):
                 "registration_number": gstin,
                 "contact_email": options["email"],
                 "city": "Coimbatore",
-                "country": "India",
+                "country": "IN",
             },
         )
 

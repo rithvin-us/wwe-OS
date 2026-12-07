@@ -31,6 +31,10 @@ class HrConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from hr.backend import sample
+
+        sample.register()
+
         # In-memory registration (safe at import; no DB access).
         from audit.redaction import register_redacted_fields
 

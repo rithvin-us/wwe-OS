@@ -2,10 +2,15 @@ from __future__ import annotations
 
 from rest_framework.generics import RetrieveUpdateAPIView
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.request import Request
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from shared import context
 from shared.exceptions import NotFoundError
 from shared.permissions import HasPlatformPermission
 
 from tenancy.models import CompanyProfile
+from tenancy.sample import SampleCompanyService
 from tenancy.serializers import CompanyProfileSerializer, TenantSettingsSerializer
 
 
@@ -41,3 +46,19 @@ class CurrentCompanyProfileView(RetrieveUpdateAPIView):
             raise NotFoundError("No tenant is associated with this account.")
         profile, _ = CompanyProfile.objects.get_or_create(tenant=tenant)
         return profile
+
+
+class SampleCompanyView(APIView):
+    """POST: open the sample company (seeding it if needed) and return a
+    token pair for its sample-only user. The web app parks the real session
+    while sample data is on and restores it when the switch goes off."""
+
+    permission_classes = [IsAuthenticated, HasPlatformPermission]
+    required_permissions = "settings.view"
+
+    def post(self, request: Request) -> Response:
+        ctx = context.get_context()
+        tokens = SampleCompanyService().enter(
+            user=request.user, ip=ctx.ip_address, user_agent=ctx.user_agent or ""
+        )
+        return Response(tokens)

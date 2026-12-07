@@ -25,6 +25,10 @@ class DocumentsConfig(AppConfig):
     def ready(self) -> None:
         post_migrate.connect(_sync_permissions, sender=self)
 
+        from documents.backend import sample
+
+        sample.register()
+
         # In-memory registrations (safe at import; no DB access).
         from documents.backend.collectible import register_collectible
         from documents.backend.document_types import register_document_types
