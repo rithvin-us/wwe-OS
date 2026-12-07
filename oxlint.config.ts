@@ -36,13 +36,16 @@ export default defineConfig({
     // The codebase writes T[] throughout (360 sites); Array<T> would be churn
     // with no safety gain.
     "typescript/array-type": "off",
+    // Its fix needs ES2025 iterator helpers (.values().filter().map()), which
+    // the Capacitor Android WebView may lack; the flagged lists are a few
+    // items long.
+    "quality/no-array-filter-map": "off",
     // END kept off
 
     "@nkzw/no-instanceof": "off",
     "import/export": "off",
     "import/no-namespace": "off",
     "no-console": "off",
-    "quality/no-array-filter-map": "off",
     "quality/no-chained-type-assertions": "off",
     "quality/no-conditional-empty-object-spread": "off",
     "quality/no-known-value-widening": "off",
