@@ -32,7 +32,9 @@ export function ActivityTicker() {
       }
     }
     load();
-    const interval = setInterval(load, POLL_MS);
+    const interval = setInterval(() => {
+      void load();
+    }, POLL_MS);
     return () => {
       active = false;
       clearInterval(interval);

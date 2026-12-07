@@ -208,7 +208,9 @@ export function AppSidebar({
       }
     };
     void probe();
-    const timer = setInterval(probe, 30_000);
+    const timer = setInterval(() => {
+      void probe();
+    }, 30_000);
     return () => {
       active = false;
       clearInterval(timer);

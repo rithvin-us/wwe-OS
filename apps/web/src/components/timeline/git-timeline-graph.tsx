@@ -163,7 +163,9 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
       }
     };
 
-    const timer = setInterval(fetchLatest, pollIntervalSec * 1000);
+    const timer = setInterval(() => {
+      void fetchLatest();
+    }, pollIntervalSec * 1000);
     return () => clearInterval(timer);
   }, [isLive, pollIntervalSec, selectedModuleFilter]);
 

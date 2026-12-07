@@ -48,7 +48,6 @@ export default defineConfig({
     "quality/no-unsafe-dictionary-type": "off",
     "react/set-state-in-effect": "off",
     "typescript/no-floating-promises": "off",
-    "typescript/no-misused-promises": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
@@ -88,6 +87,13 @@ export default defineConfig({
     {
       files: ["scripts/**", "apps/*/scripts/**", "apps/web/src/app/api/**"],
       rules: { "no-console": "off" },
+    },
+    // React event props may be async; handlers catch their own rejections.
+    {
+      files: ["**/*.tsx"],
+      rules: {
+        "typescript/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
+      },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {

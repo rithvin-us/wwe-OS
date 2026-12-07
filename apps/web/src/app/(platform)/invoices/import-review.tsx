@@ -85,7 +85,9 @@ export function ImportReview({
     if (!anyProcessing) {
       return;
     }
-    const timer = setInterval(refetch, 3000);
+    const timer = setInterval(() => {
+      void refetch();
+    }, 3000);
     return () => clearInterval(timer);
   }, [anyProcessing, refetch]);
 

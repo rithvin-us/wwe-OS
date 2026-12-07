@@ -58,7 +58,9 @@ export function PlatformStatusBadge({
       }
     };
     void probe();
-    const timer = setInterval(probe, 30_000);
+    const timer = setInterval(() => {
+      void probe();
+    }, 30_000);
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;

@@ -57,7 +57,9 @@ export default function EmployeesScreen() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => load(search), 250);
+    const timer = setTimeout(() => {
+      void load(search);
+    }, 250);
     return () => clearTimeout(timer);
   }, [search, load]);
 

@@ -154,41 +154,45 @@ export function EnrollFaceDialog({
     }
 
     exportCanvas.toBlob(
-      async (blob) => {
-        if (!blob) {
-          toast.error("Failed to process cropped face image.");
-          setLoading(false);
-          return;
-        }
-
-        const formData = new FormData();
-        formData.append("file", blob, "cropped_face.jpg");
-
-        try {
-          const resp = await fetch(`/api/hr/employees/${employeeId}/enroll`, {
-            method: "POST",
-            body: formData,
-          });
-          const res = await resp.json().catch(() => null);
-          setLoading(false);
-
-          if (resp.ok && res?.ok) {
-            toast.success(`Face photo enrolled successfully for ${employeeName}!`);
-            setOpen(false);
-            setSelectedFile(null);
-            setImageObj(null);
-            router.refresh();
-          } else {
-            toast.error(res?.message || "Face enrollment failed.");
-          }
-        } catch (error: unknown) {
-          setLoading(false);
-          toast.error(error instanceof Error ? error.message : "Network error.");
-        }
+      (blob) => {
+        void uploadCroppedFace(blob);
       },
       "image/jpeg",
       0.95,
     );
+  }
+
+  async function uploadCroppedFace(blob: Blob | null) {
+    if (!blob) {
+      toast.error("Failed to process cropped face image.");
+      setLoading(false);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", blob, "cropped_face.jpg");
+
+    try {
+      const resp = await fetch(`/api/hr/employees/${employeeId}/enroll`, {
+        method: "POST",
+        body: formData,
+      });
+      const res = await resp.json().catch(() => null);
+      setLoading(false);
+
+      if (resp.ok && res?.ok) {
+        toast.success(`Face photo enrolled successfully for ${employeeName}!`);
+        setOpen(false);
+        setSelectedFile(null);
+        setImageObj(null);
+        router.refresh();
+      } else {
+        toast.error(res?.message || "Face enrollment failed.");
+      }
+    } catch (error: unknown) {
+      setLoading(false);
+      toast.error(error instanceof Error ? error.message : "Network error.");
+    }
   }
 
   return (

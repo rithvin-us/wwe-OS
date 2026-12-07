@@ -16,11 +16,14 @@ export function SessionRefresh() {
 
   useEffect(() => {
     // 1. Keep session token alive silently
-    const id = setInterval(async () => {
+    async function refreshSession() {
       const response = await fetch("/api/auth/refresh", { method: "POST" });
       if (!response.ok) {
         router.push("/login");
       }
+    }
+    const id = setInterval(() => {
+      void refreshSession();
     }, REFRESH_INTERVAL_MS);
 
     // 2. Auto-refresh live data when mobile app resumes or regains window focus
