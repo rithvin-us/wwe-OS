@@ -73,7 +73,6 @@ export default defineConfig({
     "unicorn/catch-error-name": "off",
     "unicorn/consistent-function-scoping": "off",
     "unicorn/no-hex-escape": "off",
-    "unicorn/numeric-separators-style": "off",
     "unicorn/prefer-at": "off",
     "unicorn/prefer-node-protocol": "off",
     "unicorn/prefer-number-properties": "off",

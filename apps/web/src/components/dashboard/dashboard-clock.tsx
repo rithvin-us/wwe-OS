@@ -23,7 +23,7 @@ export function DashboardClock({ dataAsOf }: { dataAsOf: string }) {
 
     const interval = setInterval(() => {
       setNow(new Date());
-    }, 60000);
+    }, 60_000);
     return () => clearInterval(interval);
   }, []);
 

@@ -540,7 +540,7 @@ export function GenerateInvoiceDialog({
                   const rate = Number.parseFloat(item.rate) || 0;
                   return acc + qty * rate;
                 }, 0);
-                const highValue = currentSubtotal > 1000000;
+                const highValue = currentSubtotal > 1_000_000;
                 return (
                   <div className="mt-3 space-y-2">
                     <div className="flex items-center justify-between px-1 font-mono text-xs">

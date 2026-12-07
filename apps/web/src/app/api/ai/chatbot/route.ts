@@ -303,7 +303,7 @@ Return your response strictly as a JSON object matching this schema:
       method: "POST",
       body: JSON.stringify({
         system: systemPromptParts.join("\n\n").slice(0, 8000),
-        user: userPrompt.slice(0, 32000),
+        user: userPrompt.slice(0, 32_000),
         model: preferredModel || undefined,
         use_case: "rithu_chat",
         max_tokens: 1024,

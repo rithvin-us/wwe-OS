@@ -40,7 +40,7 @@ describe("formatRelative", () => {
   const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
 
   it("buckets into just-now / minutes / hours / days", () => {
-    expect(formatRelative(ago(5_000))).toBe("just now");
+    expect(formatRelative(ago(5000))).toBe("just now");
     expect(formatRelative(ago(5 * 60_000))).toBe("5m ago");
     expect(formatRelative(ago(3 * 3_600_000))).toBe("3h ago");
     expect(formatRelative(ago(2 * 86_400_000))).toBe("2d ago");

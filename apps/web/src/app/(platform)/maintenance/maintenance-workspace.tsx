@@ -45,7 +45,7 @@ interface MaintenanceWorkspaceProps {
 
 function timeAgo(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
-  const mins = Math.round(diffMs / 60000);
+  const mins = Math.round(diffMs / 60_000);
   if (mins < 1) {
     return "just now";
   }
