@@ -60,7 +60,6 @@ export default defineConfig({
     "typescript/await-thenable": "off",
     "typescript/no-duplicate-type-constituents": "off",
     "typescript/no-floating-promises": "off",
-    "typescript/no-import-type-side-effects": "off",
     "typescript/no-misused-promises": "off",
     "typescript/no-non-null-assertion": "off",
     "typescript/no-unnecessary-type-assertion": "off",
