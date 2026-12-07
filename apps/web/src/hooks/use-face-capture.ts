@@ -21,18 +21,18 @@ export interface FaceCaptureBurst {
   frames: Blob[];
 }
 
-/**
- * Shared camera + liveness-burst + geolocation capture for the two
- * self-service check-in kiosks. Camera and geolocation permissions are
- * requested together on mount; geolocation failure is silent (soft signal —
- * see docs/superpowers/specs/2026-08-13-attendance-geo-burst-capture-design.md).
- */
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
 }
 
+/**
+ * Shared camera + liveness-burst + geolocation capture for the two
+ * self-service check-in kiosks. Camera and geolocation permissions are
+ * requested together on mount; geolocation failure is silent (soft signal —
+ * see docs/superpowers/specs/2026-08-13-attendance-geo-burst-capture-design.md).
+ */
 export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
   const [cameraActive, setCameraActive] = useState(false);
   const [geo, setGeo] = useState<GeoFix | null>(null);

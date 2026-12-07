@@ -3,16 +3,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PlatformStatusBadge } from "./platform-status-badge";
 
+function mockProbe(body: unknown) {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => body }));
+}
+
 /**
  * These guard a product rule, not an implementation detail: status
  * indicators must reflect a real probe. The badge this replaced was
  * hardcoded to "operational" and could never go red, which is exactly the
  * kind of regression worth failing a build over.
  */
-function mockProbe(body: unknown) {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => body }));
-}
-
 describe("PlatformStatusBadge", () => {
   afterEach(() => {
     vi.restoreAllMocks();
