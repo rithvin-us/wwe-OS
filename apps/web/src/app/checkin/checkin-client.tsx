@@ -42,13 +42,13 @@ function StatusChip({
   children: React.ReactNode;
 }) {
   const toneClasses = {
-    success: "bg-primary/10 text-primary ring-primary/30",
+    success: "bg-success/10 text-success ring-success/30",
     warning: "bg-warning/10 text-warning ring-warning/30",
     error: "bg-destructive/10 text-destructive ring-destructive/30",
   }[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase ring-1 ${toneClasses}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold tracking-[0.08em] uppercase ring-1 ${toneClasses}`}
     >
       {children}
     </span>
@@ -164,11 +164,11 @@ export function PublicMobileCheckIn() {
           // page with it — a banner squeezed above the viewfinder could end up
           // scrolled out of view on a short mobile screen with no way to tell
           // it had ever appeared. This can't be missed.
-          <div className="rounded-2xl border border-border bg-white shadow-sm overflow-hidden">
+          <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
             {result?.decision === "auto_approved" ? (
               <div className="p-6 text-center space-y-4">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
-                  <CheckCircle2 className="size-8 text-primary" />
+                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-success/10">
+                  <CheckCircle2 aria-hidden className="size-8 text-success" />
                 </div>
                 <div className="space-y-1">
                   <StatusChip tone="success">
@@ -246,22 +246,22 @@ export function PublicMobileCheckIn() {
 
               {!cameraActive ? (
                 <div className="flex flex-col items-center justify-center p-8 text-center text-muted-foreground space-y-3">
-                  <p className="text-xs text-muted-foreground">Camera feed initializing...</p>
+                  <p className="text-xs text-muted-foreground">Starting the camera…</p>
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-muted hover:bg-muted-foreground text-white text-xs font-medium transition-colors cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-input bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none cursor-pointer"
                   >
-                    <RefreshCw className="size-3.5" /> Enable Camera
+                    <RefreshCw aria-hidden className="size-4" /> Enable camera
                   </button>
                 </div>
               ) : null}
 
               {scanning ? (
-                <div className="absolute inset-0 bg-overlay-scrim/70 backdrop-blur-xs flex flex-col items-center justify-center text-white space-y-2">
-                  <RefreshCw className="size-8 animate-spin text-primary" />
+                <div className="absolute inset-0 bg-overlay-scrim/70 backdrop-blur-xs flex flex-col items-center justify-center text-overlay-ink space-y-2">
+                  <RefreshCw aria-hidden className="size-8 animate-spin text-overlay-ink" />
                   <span className="text-sm font-semibold tracking-wide">
-                    Hold still, checking in...
+                    Hold still, checking in…
                   </span>
                 </div>
               ) : null}
@@ -271,10 +271,10 @@ export function PublicMobileCheckIn() {
               type="button"
               onClick={() => captureAndPunch()}
               disabled={scanning || !cameraActive}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#047857] hover:bg-[#065f46] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+              className="w-full py-3.5 px-4 rounded-xl bg-success hover:bg-success/90 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-success-foreground font-semibold focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none text-base flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
             >
               <MapPin className="size-5" />
-              {scanning ? "Checking in..." : "Check in / out"}
+              {scanning ? "Checking in…" : "Check in / out"}
             </button>
           </>
         )}

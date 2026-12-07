@@ -391,7 +391,7 @@ function TabButton({
             ? variant === "success"
               ? "bg-primary/15 text-primary"
               : variant === "warning"
-                ? "bg-warning/15 text-warning"
+                ? "bg-warning/10 text-warning"
                 : variant === "destructive"
                   ? "bg-destructive/15 text-destructive"
                   : "bg-primary/15 text-primary"

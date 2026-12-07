@@ -99,7 +99,7 @@ export function AppHeader({
       <button
         type="button"
         onClick={onOpenPalette}
-        className="flex h-8 w-full max-w-xs items-center gap-2 rounded-md border border-input bg-card px-3 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="flex h-8 w-full max-w-xs items-center gap-2 rounded-md border border-input bg-card px-3 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
       >
         <Search aria-hidden className="size-3.5" />
         <span className="flex-1 text-left">Search</span>

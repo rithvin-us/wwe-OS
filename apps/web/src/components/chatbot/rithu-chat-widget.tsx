@@ -303,7 +303,7 @@ export function RithuChatWidget() {
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           className={cn(
-            "flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-colors duration-(--duration-fast) ease-out-quart hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+            "flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-colors duration-(--duration-fast) ease-out-quart hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
           )}
           title="Rithu assistant"
           aria-label={open ? "Close the assistant" : "Open the assistant"}

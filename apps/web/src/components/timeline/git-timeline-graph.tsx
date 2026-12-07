@@ -20,7 +20,7 @@ const MODULE_THEMES: Record<
 > = {
   purchase: {
     label: "Purchase",
-    color: "text-chart-1",
+    color: "text-foreground",
     border: "border-chart-1/30",
     bg: "bg-chart-1/10",
     dot: "bg-chart-1",
@@ -28,23 +28,23 @@ const MODULE_THEMES: Record<
   },
   hr: {
     label: "HR & Payroll",
-    color: "text-chart-2",
+    color: "text-foreground",
     border: "border-chart-2/30",
     bg: "bg-chart-2/10",
     dot: "bg-chart-2",
     trackColor: "var(--chart-2)",
   },
   documents: {
-    label: "DMS",
-    color: "text-chart-3",
+    label: "Documents",
+    color: "text-foreground",
     border: "border-chart-3/30",
     bg: "bg-chart-3/10",
     dot: "bg-chart-3",
     trackColor: "var(--chart-3)",
   },
   assets: {
-    label: "Assets",
-    color: "text-chart-4",
+    label: "Delivery challans",
+    color: "text-foreground",
     border: "border-chart-4/30",
     bg: "bg-chart-4/10",
     dot: "bg-chart-4",
@@ -52,7 +52,7 @@ const MODULE_THEMES: Record<
   },
   contracts: {
     label: "Contracts",
-    color: "text-chart-5",
+    color: "text-foreground",
     border: "border-chart-5/30",
     bg: "bg-chart-5/10",
     dot: "bg-chart-5",
@@ -60,11 +60,11 @@ const MODULE_THEMES: Record<
   },
   automation: {
     label: "Automation",
-    color: "text-chart-3",
-    border: "border-chart-3/30",
-    bg: "bg-chart-3/10",
-    dot: "bg-chart-3",
-    trackColor: "var(--chart-3)",
+    color: "text-foreground",
+    border: "border-muted-foreground/30",
+    bg: "bg-muted-foreground/10",
+    dot: "bg-muted-foreground",
+    trackColor: "var(--muted-foreground)",
   },
   system: {
     label: "System",

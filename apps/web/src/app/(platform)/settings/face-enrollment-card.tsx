@@ -233,14 +233,14 @@ export function FaceEnrollmentCard() {
                   />
 
                   {!cameraActive && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-overlay-scrim/80 text-white p-4 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-overlay-scrim/80 text-overlay-ink p-4 text-center">
                       <Camera className="size-8 text-muted-foreground mb-2" />
                       <p className="text-xs">Initializing webcam...</p>
                     </div>
                   )}
 
                   {isSaving && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-overlay-scrim/80 text-white">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-overlay-scrim/80 text-overlay-ink">
                       <ScanFace className="size-8 animate-pulse text-primary" />
                       <p className="text-xs font-medium">Enrolling face profile…</p>
                     </div>

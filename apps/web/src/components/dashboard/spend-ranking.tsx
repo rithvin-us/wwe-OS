@@ -16,7 +16,7 @@ export function SpendRanking({ items, limit = 5 }: { items: SpendRankingItem[]; 
 
   return (
     <ol className="space-y-4">
-      {top.map((item, index) => (
+      {top.map((item) => (
         <li key={item.name} className="space-y-1.5">
           <div className="flex items-baseline justify-between gap-4">
             <span className="min-w-0 truncate text-sm text-foreground">{item.name}</span>
@@ -26,7 +26,7 @@ export function SpendRanking({ items, limit = 5 }: { items: SpendRankingItem[]; 
           </div>
           <div className="h-1 w-full rounded-sm bg-muted">
             <div
-              className={index === 0 ? "h-1 rounded-sm bg-chart-1" : "h-1 rounded-sm bg-chart-1/40"}
+              className="h-1 rounded-sm bg-chart-3"
               style={{ width: `${Math.max((item.value / max) * 100, 2)}%` }}
             />
           </div>

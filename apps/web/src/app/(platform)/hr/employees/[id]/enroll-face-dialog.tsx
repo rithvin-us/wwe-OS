@@ -236,7 +236,7 @@ export function EnrollFaceDialog({
 
                 {/* Overlay Instruction */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[10px] text-white/90 backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-overlay-scrim/70 px-2.5 py-1 text-xs text-overlay-ink backdrop-blur-xs">
                     <Move className="size-3" /> Drag to align face
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export function EnrollFaceDialog({
                   step="0.05"
                   value={zoom}
                   onChange={(e) => setZoom(Number.parseFloat(e.target.value))}
-                  className="w-full accent-blue-600 cursor-pointer h-1.5 bg-muted rounded-lg"
+                  className="w-full accent-primary cursor-pointer h-1.5 bg-muted rounded-lg"
                 />
               </div>
 

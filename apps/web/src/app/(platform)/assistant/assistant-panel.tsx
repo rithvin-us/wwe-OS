@@ -126,7 +126,7 @@ function TurnView({ turn }: { turn: Turn }) {
                 <li key={`${source.index}-${source.url}-${source.title}`}>
                   <Link
                     href={source.url || "/search"}
-                    className="group flex items-start gap-3 px-4 py-3 transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="group flex items-start gap-3 px-4 py-3 transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                   >
                     <span className="mt-0.5 w-4 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
                       {index + 1}
@@ -218,7 +218,7 @@ export function AssistantPanel() {
                 <button
                   type="button"
                   onClick={() => ask(item.question)}
-                  className="group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 py-3 text-left text-sm transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 py-3 text-left text-sm transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <FileText aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 flex-1 truncate text-foreground">{item.question}</span>

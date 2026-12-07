@@ -285,7 +285,7 @@ export function LoginForm() {
                   <DialogTrigger asChild>
                     <button
                       type="button"
-                      className="rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                     >
                       Forgot password?
                     </button>
@@ -408,7 +408,7 @@ export function LoginForm() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="size-4 rounded-sm border-border accent-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="size-4 rounded-sm border-border accent-primary focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                 />
                 <span>Remember this device</span>
               </label>

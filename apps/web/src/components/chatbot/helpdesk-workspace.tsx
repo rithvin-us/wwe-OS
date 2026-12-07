@@ -84,7 +84,7 @@ function ChoiceRow({
       <span
         aria-hidden
         className={cn(
-          "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50",
+          "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring",
           selected ? "border-primary bg-primary" : "border-input bg-card",
         )}
       >
@@ -344,7 +344,7 @@ export function HelpdeskWorkspace({
                   aria-checked={tone === option.id}
                   onClick={() => setTone(option.id)}
                   className={cn(
-                    "rounded-md px-3 py-1 text-sm transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                    "rounded-md px-3 py-1 text-sm transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
                     tone === option.id
                       ? "bg-card text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground",

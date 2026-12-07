@@ -44,22 +44,34 @@ Defined in OKLCH. Semantic tokens only — components reference `--primary`,
 | Canvas  | `--background`  | `oklch(0.985 0.003 245)`      | `oklch(0.155 0.01 250)` |
 | Surface | `--card`        | white                         | `oklch(0.19 0.012 250)` |
 | Text    | `--foreground`  | `oklch(0.18 0.015 250)`       | `oklch(0.93 0.005 240)` |
-| Brand   | `--primary`     | `oklch(0.55 0.14 230)`        | `oklch(0.72 0.09 210)`  |
+| Brand   | `--primary`     | `oklch(0.5 0.14 240)`         | `oklch(0.72 0.11 230)`  |
 | Line    | `--border`      | `oklch(0.905 0.005 245)`      | `oklch(0.26 0.012 250)` |
-| Danger  | `--destructive` | `oklch(0.55 0.2 25)`          | `oklch(0.65 0.18 25)`   |
+| Field   | `--input`       | `oklch(0.66 0.012 245)`       | `oklch(0.5 0.014 250)`  |
+| Danger  | `--destructive` | `oklch(0.53 0.2 25)`          | `oklch(0.65 0.18 25)`   |
+
+The palette is **blue-led by choice** (confirmed 2026-12-07): brand, links and
+the first chart series are blue. Meaning is never carried by blue alone. Brand
+stays one hue in both themes (240 light, 230 dark). `--border` is decorative;
+anything a person types into uses `--input`, which clears 3:1 on `--card`.
+Focus rings use `ring-ring` at full opacity, never a faded ring.
 
 **Status colors** (the signature — never repurpose):
 
 | Status          | Token                            | Meaning                |
 | --------------- | -------------------------------- | ---------------------- |
-| Operational     | `--status-operational` (emerald) | Live and serving users |
+| Operational     | `--status-operational` (teal)    | Live and serving users |
 | In development  | `--status-building` (amber)      | Actively being built   |
 | Planned         | `--status-planned` (slate)       | Designed, not started  |
 | Needs attention | `--status-attention` (red)       | Requires intervention  |
 
-Rules: brand petrol is for primary actions and active states only — not for
-status, not for illustration. Status colors are for status only. Charts use
-`--chart-1..5` exclusively.
+Rules: brand blue is for primary actions and active states only — not for
+status, not for illustration. Status colors are for status only, and each
+status keeps its hue in both themes. Charts use `--chart-1..5` exclusively
+(there are no per-module colour tokens). One metric keeps one colour
+everywhere: money in `--chart-1`, money out `--chart-3`, attendance
+`--chart-2`. Series are split by lightness as well as hue; a chart with four
+or more series labels them directly, because series 1 and 4 converge under
+protanopia.
 
 **Semantic colors** (business data state — a KPI trending up, a bill
 confirmed/rejected — distinct from the status language above, which is
@@ -67,8 +79,13 @@ reserved for module lifecycle only):
 
 | Role    | Token       | Light                   | Dark                  |
 | ------- | ----------- | ----------------------- | --------------------- |
-| Success | `--success` | `oklch(0.545 0.13 160)` | `oklch(0.7 0.13 160)` |
-| Warning | `--warning` | `oklch(0.565 0.14 75)`  | `oklch(0.76 0.13 80)` |
+| Success | `--success` | `oklch(0.5 0.09 190)`   | `oklch(0.74 0.1 190)` |
+| Warning | `--warning` | `oklch(0.53 0.13 65)`   | `oklch(0.76 0.13 80)` |
+
+Success is a deep teal, not emerald: it stays inside the blue-led palette but
+sits far enough from `--primary` in hue and lightness that "good" never reads
+as a link, and it always travels with an icon or a word. Soft badges tint at
+10% (`bg-success/10`), which keeps the text above 4.5:1.
 
 **Photography overlay** — text and controls laid over a photograph use
 `--overlay-ink` / `--overlay-ink-muted` for ink and `--overlay-scrim` for the

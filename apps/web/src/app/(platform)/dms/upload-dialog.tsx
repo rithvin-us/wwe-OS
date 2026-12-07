@@ -27,7 +27,7 @@ import { DOCUMENT_CATEGORIES } from "@/lib/dms-constants";
 // Native select styled to match the platform Input — @bop/ui has no Select
 // primitive yet, and a labelled native control is accessible and on-pattern.
 const SELECT_CLASS =
-  "h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";
+  "h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring dark:bg-input/30";
 
 const PRESET_TAGS = [
   "Auditor",

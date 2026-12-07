@@ -37,7 +37,7 @@ export const viewport: Viewport = {
   // Tints the browser/OS chrome around an installed window. Resolved sRGB of
   // the --primary and --background tokens; see app/manifest.ts.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7fdff" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
     { media: "(prefers-color-scheme: dark)", color: "#090d10" },
   ],
 };

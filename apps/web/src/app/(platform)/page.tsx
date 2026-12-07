@@ -120,7 +120,7 @@ function HomeColumn({
         {href ? (
           <Link
             href={href}
-            className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
           >
             {title}
             <ChevronRight aria-hidden className="size-3.5" />
@@ -140,7 +140,7 @@ function HomeRow({ href, icon, children }: { href: string; icon: ReactNode; chil
     <li className="border-b border-border last:border-b-0">
       <Link
         href={href}
-        className="group -mx-2 flex min-h-12 items-center gap-3 rounded-md px-2 py-3 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="group -mx-2 flex min-h-12 items-center gap-3 rounded-md px-2 py-3 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
       >
         <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
           {icon}
@@ -237,7 +237,7 @@ export default async function DashboardPage({
         <header className="flex flex-col items-center gap-6 pt-4 text-center md:pt-10">
           <Link
             href="/briefing"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm text-foreground transition-colors duration-(--duration-fast) hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
           >
             Open today&rsquo;s focus
             <ArrowRight aria-hidden className="size-3.5 text-muted-foreground" />

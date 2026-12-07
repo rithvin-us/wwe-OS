@@ -116,7 +116,7 @@ export default async function ReportsPage() {
           xAxisKey="name"
           height={180}
           valueSuffix="runs"
-          series={[{ key: "runsCount", name: "Run Count", color: "var(--module-reports)" }]}
+          series={[{ key: "runsCount", name: "Run Count", color: "var(--chart-1)" }]}
         />
       </ChartCard>
 

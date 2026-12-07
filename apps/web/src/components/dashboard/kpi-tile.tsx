@@ -71,7 +71,7 @@ export function KpiTile({ kpi }: { kpi: Kpi; index?: number }) {
         href={kpi.href}
         className={cn(
           cellClasses,
-          "hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+          "hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
         )}
       >
         {content}

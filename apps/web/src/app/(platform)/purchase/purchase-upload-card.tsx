@@ -133,7 +133,7 @@ export function PurchaseUploadCard() {
               onClick={() => setStatus("idle")}
               className={cn(
                 "rounded-sm text-xs font-medium text-primary transition-colors hover:underline",
-                "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+                "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
               )}
             >
               Scan another

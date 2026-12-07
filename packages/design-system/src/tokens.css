@@ -17,8 +17,8 @@
   --popover-foreground: oklch(0.18 0.015 250);
 
   /* --- Brand: crisp control-plane blue --- */
-  --primary: oklch(0.55 0.14 230);
-  --primary-foreground: oklch(0.99 0.005 230);
+  --primary: oklch(0.5 0.14 240);
+  --primary-foreground: oklch(0.99 0.005 240);
   --secondary: oklch(0.955 0.006 245);
   --secondary-foreground: oklch(0.2 0.015 250);
   --muted: oklch(0.96 0.004 245);
@@ -31,54 +31,53 @@
   --muted-foreground-subtle: oklch(0.53 0.012 245);
   --accent: oklch(0.955 0.006 245);
   --accent-foreground: oklch(0.18 0.015 250);
-  --destructive: oklch(0.55 0.2 25);
+  --destructive: oklch(0.53 0.2 25);
   --destructive-foreground: oklch(0.98 0.01 25);
 
   /* --- Lines & focus --- */
   --border: oklch(0.905 0.005 245);
-  --input: oklch(0.905 0.005 245);
-  --ring: oklch(0.55 0.14 230);
+  /* Field edges must read as controls (WCAG 1.4.11, 3:1 on --card), so
+     --input is much darker than the decorative --border. */
+  --input: oklch(0.66 0.012 245);
+  --ring: oklch(0.5 0.14 240);
 
-  /* --- Charts (categorical, muted-industrial) --- */
-  --chart-1: oklch(0.5 0.09 215);
-  --chart-2: oklch(0.6 0.12 215);
-  --chart-3: oklch(0.7 0.13 80);
-  --chart-4: oklch(0.55 0.07 275);
-  --chart-5: oklch(0.62 0.1 25);
+  /* --- Charts (categorical, blue-led). Series are separated by lightness
+     as well as hue so they survive colour-blindness; each is >= 3:1 on
+     --card. Series 4 and 5 are close to 1 under protanopia: a chart with
+     four or more series labels them directly. --- */
+  --chart-1: oklch(0.42 0.12 255);
+  --chart-2: oklch(0.66 0.11 215);
+  --chart-3: oklch(0.6 0.15 55);
+  --chart-4: oklch(0.5 0.15 310);
+  --chart-5: oklch(0.58 0.11 170);
 
   /* --- Sidebar --- */
   --sidebar: oklch(0.975 0.003 245);
   --sidebar-foreground: oklch(0.2 0.015 250);
-  --sidebar-primary: oklch(0.55 0.14 230);
-  --sidebar-primary-foreground: oklch(0.99 0.005 230);
-  --sidebar-accent: oklch(0.945 0.006 245);
+  --sidebar-primary: oklch(0.5 0.14 240);
+  --sidebar-primary-foreground: oklch(0.99 0.005 240);
+  --sidebar-accent: oklch(0.925 0.014 240);
   --sidebar-accent-foreground: oklch(0.18 0.015 250);
   --sidebar-border: oklch(0.905 0.005 245);
-  --sidebar-ring: oklch(0.55 0.14 230);
+  --sidebar-ring: oklch(0.5 0.14 240);
 
   /* --- Module status (the platform signature) --- */
-  --status-operational: oklch(0.58 0.13 230);
-
-  /* --- Module Design Tokens --- */
-  --module-dashboard: oklch(0.55 0.13 230);
-  --module-hr: oklch(0.55 0.14 215);
-  --module-purchases: oklch(0.52 0.15 245);
-  --module-documents: oklch(0.55 0.15 225);
-  --module-reports: oklch(0.58 0.15 235);
-  --module-automation: oklch(0.58 0.16 210);
-  --status-building: oklch(0.66 0.13 220);
+  --status-operational: oklch(0.5 0.09 190);
+  --status-building: oklch(0.53 0.13 65);
   --status-planned: oklch(0.55 0.02 250);
-  --status-attention: oklch(0.55 0.2 25);
+  --status-attention: oklch(0.53 0.2 25);
 
   /* --- Semantic (business data state — success/warning, distinct from the
      module-status language above; used by badges, alerts, form feedback).
      Lightness values checked against real WCAG contrast math (not eyeballed)
-     — 0.58/0.66 read fine but measured 3.0-4.0:1 as small text on white,
-     short of the 4.5:1 body-text floor; darkened to clear ~4.6:1. --- */
-  --success: oklch(0.545 0.13 230);
-  --success-foreground: oklch(0.98 0.01 230);
-  --warning: oklch(0.565 0.14 75);
-  --warning-foreground: oklch(0.2 0.03 75);
+     Success is a deep teal: inside the blue-led palette, but far enough
+     from --primary (lightness and hue) that "good" never reads as a link;
+     it always travels with an icon or a word. Each clears 4.5:1 as text on
+     --card, on --background, and on its own 10% badge tint. --- */
+  --success: oklch(0.5 0.09 190);
+  --success-foreground: oklch(0.99 0.005 190);
+  --warning: oklch(0.53 0.13 65);
+  --warning-foreground: oklch(0.99 0.005 65);
 
   /* --- Ink and scrim for content laid over photography. Fixed in both
      themes on purpose: a photograph's own light does not follow the UI
@@ -118,8 +117,8 @@
   --popover: oklch(0.19 0.012 250);
   --popover-foreground: oklch(0.93 0.005 240);
 
-  --primary: oklch(0.72 0.09 210);
-  --primary-foreground: oklch(0.16 0.03 215);
+  --primary: oklch(0.72 0.11 230);
+  --primary-foreground: oklch(0.16 0.03 230);
   --secondary: oklch(0.235 0.012 250);
   --secondary-foreground: oklch(0.9 0.008 240);
   --muted: oklch(0.235 0.012 250);
@@ -128,34 +127,34 @@
   --accent: oklch(0.26 0.02 220);
   --accent-foreground: oklch(0.9 0.01 220);
   --destructive: oklch(0.65 0.18 25);
-  --destructive-foreground: oklch(0.97 0.01 25);
+  --destructive-foreground: oklch(0.18 0.03 25);
 
   --border: oklch(0.26 0.012 250);
-  --input: oklch(0.28 0.012 250);
-  --ring: oklch(0.62 0.09 210);
+  --input: oklch(0.5 0.014 250);
+  --ring: oklch(0.72 0.11 230);
 
-  --chart-1: oklch(0.68 0.1 210);
-  --chart-2: oklch(0.68 0.12 215);
-  --chart-3: oklch(0.75 0.12 80);
-  --chart-4: oklch(0.65 0.08 275);
-  --chart-5: oklch(0.68 0.11 25);
+  --chart-1: oklch(0.6 0.14 255);
+  --chart-2: oklch(0.84 0.09 215);
+  --chart-3: oklch(0.78 0.14 65);
+  --chart-4: oklch(0.68 0.15 310);
+  --chart-5: oklch(0.74 0.12 170);
 
   --sidebar: oklch(0.135 0.01 250);
   --sidebar-foreground: oklch(0.88 0.005 240);
-  --sidebar-primary: oklch(0.72 0.09 210);
-  --sidebar-primary-foreground: oklch(0.16 0.03 215);
-  --sidebar-accent: oklch(0.225 0.015 240);
+  --sidebar-primary: oklch(0.72 0.11 230);
+  --sidebar-primary-foreground: oklch(0.16 0.03 230);
+  --sidebar-accent: oklch(0.27 0.03 235);
   --sidebar-accent-foreground: oklch(0.93 0.005 240);
   --sidebar-border: oklch(0.24 0.012 250);
-  --sidebar-ring: oklch(0.62 0.09 210);
+  --sidebar-ring: oklch(0.72 0.11 230);
 
-  --status-operational: oklch(0.7 0.13 220);
+  --status-operational: oklch(0.74 0.1 190);
   --status-building: oklch(0.76 0.13 80);
   --status-planned: oklch(0.65 0.015 250);
   --status-attention: oklch(0.66 0.18 25);
 
-  --success: oklch(0.7 0.13 220);
-  --success-foreground: oklch(0.16 0.03 220);
+  --success: oklch(0.74 0.1 190);
+  --success-foreground: oklch(0.16 0.03 190);
   --warning: oklch(0.76 0.13 80);
   --warning-foreground: oklch(0.18 0.03 80);
   /* --- Ink and scrim for content laid over photography. Fixed in both

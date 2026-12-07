@@ -121,7 +121,7 @@ export function BulkImportDialog() {
                     <button
                       type="button"
                       onClick={() => removeAt(index)}
-                      className="shrink-0 rounded-sm text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                      className="shrink-0 rounded-sm text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
                       aria-label={`Remove ${file.name}`}
                     >
                       <X aria-hidden className="size-4" />

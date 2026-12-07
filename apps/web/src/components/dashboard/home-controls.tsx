@@ -25,7 +25,7 @@ export function HomeSearch() {
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-        className="flex h-11 w-full items-center gap-3 rounded-lg border border-border bg-card px-3 text-left text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:border-ring/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="flex h-11 w-full items-center gap-3 rounded-lg border border-border bg-card px-3 text-left text-sm text-muted-foreground transition-colors duration-(--duration-fast) hover:border-ring/40 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
       >
         <Search aria-hidden className="size-4 shrink-0" />
         <span className="flex-1">Search</span>

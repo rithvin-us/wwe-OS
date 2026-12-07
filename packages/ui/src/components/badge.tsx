@@ -6,7 +6,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@bop/ui/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
@@ -19,8 +19,8 @@ const badgeVariants = cva(
         // Soft/translucent style: the semantic hue itself as text, tinted
         // background — --success-foreground/--warning-foreground are for
         // text on a SOLID semantic surface, not this one.
-        success: "bg-success/15 text-success [a&]:hover:bg-success/25",
-        warning: "bg-warning/20 text-warning [a&]:hover:bg-warning/30",
+        success: "bg-success/10 text-success [a&]:hover:bg-success/20",
+        warning: "bg-warning/10 text-warning [a&]:hover:bg-warning/20",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
       },

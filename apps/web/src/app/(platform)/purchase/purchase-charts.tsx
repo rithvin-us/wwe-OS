@@ -30,7 +30,7 @@ export function PurchaseCharts({ vendorAnalysis = [], trend = [] }: PurchaseChar
           xAxisKey="month"
           height={180}
           valueFormat="currency"
-          series={[{ key: "spend", name: "Spend", color: "var(--module-purchases)" }]}
+          series={[{ key: "spend", name: "Spend", color: "var(--chart-3)" }]}
         />
       </ChartCard>
 

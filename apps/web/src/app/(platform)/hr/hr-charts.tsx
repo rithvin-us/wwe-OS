@@ -30,7 +30,7 @@ export function HrCharts({
           xAxisKey="department"
           height={180}
           valueSuffix="%"
-          series={[{ key: "attendanceRate", name: "Attendance %", color: "var(--module-hr)" }]}
+          series={[{ key: "attendanceRate", name: "Attendance %", color: "var(--chart-2)" }]}
         />
       </ChartCard>
 

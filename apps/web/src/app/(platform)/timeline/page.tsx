@@ -61,7 +61,7 @@ export default async function TimelinePage({
           xAxisKey="module"
           height={160}
           valueSuffix="events"
-          series={[{ key: "events", name: "Event Count", color: "var(--module-dashboard)" }]}
+          series={[{ key: "events", name: "Event Count", color: "var(--chart-1)" }]}
         />
       </ChartCard>
 

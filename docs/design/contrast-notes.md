@@ -47,3 +47,25 @@ can realistically sit on (background and card, both themes) before it
 ships. A token that only works as a background fill with a paired
 foreground color (like the module-status dots) doesn't need this — only
 tokens used as the text color itself.
+
+## 2026-12-07 re-verification (blue-led palette)
+
+A design critique measured several light-mode pairs short, including the
+primary button that this file had recorded as passing. Re-measured with the
+same OKLCH → sRGB → WCAG method:
+
+| Pair (light)                         | Before | After  |
+| ------------------------------------ | ------ | ------ |
+| `--primary-foreground` on `--primary` | 4.41:1 | 5.60:1 |
+| same, hover (`primary/90`)            | 3.78:1 | 4.64:1 |
+| `--success` on its badge tint         | 3.83:1 | 4.94:1 |
+| `--warning` on its badge tint         | 3.58:1 | 4.75:1 |
+| `--input` on `--card` (field edge)    | 1.33:1 | 3.0:1  |
+| focus ring on `--background`          | 2.00:1 | 5.51:1 |
+| `--chart-3` on `--card`               | 2.71:1 | 4.15:1 |
+
+Dark mode: `--input` on `--card` 1.27 → 3.08:1, unread badge
+(`--destructive-foreground` on `--destructive`) 3.22 → 6.05:1. Chart series
+were also checked for colour-vision deficiency (ΔE in OKLab ×100 under
+Machado 2009 simulation); every pair clears 8 except series 1 vs 4 under
+protanopia, which is why four-series charts label directly.

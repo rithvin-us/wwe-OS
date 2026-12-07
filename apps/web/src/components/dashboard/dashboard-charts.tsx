@@ -10,11 +10,12 @@ import {
 } from "@/components/charts";
 import { SpendRanking } from "@/components/dashboard/spend-ranking";
 
-/** Series colours come from the chart ramp only (design bible §3). Revenue
- * leads in the first chart colour; every other series on the dashboard sits
- * in a quieter step of the same ramp, so one line is clearly the subject. */
+/** One colour per metric, everywhere it appears (design bible §3): money in
+ * is chart-1, money out is chart-3, attendance is chart-2. Money out is never
+ * a red, so spending doesn't read as an error. */
 const REVENUE_COLOR = "var(--chart-1)";
-const EXPENSES_COLOR = "var(--chart-5)";
+const EXPENSES_COLOR = "var(--chart-3)";
+const ATTENDANCE_COLOR = "var(--chart-2)";
 
 export interface DashboardChartsProps {
   loading?: boolean;
@@ -108,7 +109,7 @@ export function SupportingAnalyticsGrid({
           xAxisKey="month"
           height={180}
           valueFormat="currency"
-          series={[{ key: "spend", name: "Spend", color: REVENUE_COLOR }]}
+          series={[{ key: "spend", name: "Spend", color: EXPENSES_COLOR }]}
         />
       </ChartCard>
 
@@ -127,7 +128,7 @@ export function SupportingAnalyticsGrid({
           xAxisKey="month"
           height={180}
           valueSuffix="%"
-          series={[{ key: "attendanceRate", name: "Attendance", color: REVENUE_COLOR }]}
+          series={[{ key: "attendanceRate", name: "Attendance", color: ATTENDANCE_COLOR }]}
         />
       </ChartCard>
 

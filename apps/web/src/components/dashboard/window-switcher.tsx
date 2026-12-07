@@ -26,7 +26,7 @@ export function WindowSwitcher({ current }: { current: DashboardWindow }) {
             aria-current={active ? "page" : undefined}
             title={item.description}
             className={cn(
-              "rounded-md px-2.5 py-1 text-xs tabular-nums transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+              "rounded-md px-2.5 py-1 text-xs tabular-nums transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
               active
                 ? "bg-accent font-medium text-foreground"
                 : "text-muted-foreground hover:text-foreground",

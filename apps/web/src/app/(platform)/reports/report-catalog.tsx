@@ -18,7 +18,7 @@ import type { ReportCatalogEntry } from "@/lib/reports";
 const FORMATS = ["csv", "xlsx", "pdf", "html"] as const;
 
 const SELECT_CLASS =
-  "h-8 rounded-md border border-input bg-transparent px-2 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30";
+  "h-8 rounded-md border border-input bg-transparent px-2 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring dark:bg-input/30";
 
 function ReportRow({ report, filters }: { report: ReportCatalogEntry; filters: ReportFilters }) {
   const [format, setFormat] = useState<string>("csv");
