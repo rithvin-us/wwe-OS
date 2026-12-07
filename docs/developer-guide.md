@@ -124,6 +124,7 @@ API docs are served at http://localhost:8000/api/v1/docs/. Face-AI also needs `s
 CI runs these on every push and pull request. Run them before opening a PR:
 
 ```bash
+pnpm exec oxlint .
 pnpm exec biome ci .
 pnpm --filter web lint
 pnpm exec tsc --noEmit -p apps/web/tsconfig.json
@@ -134,7 +135,7 @@ python -m ruff check . && python -m ruff format --check .
 cd platform && python manage.py check && pytest
 ```
 
-`python -m pre_commit run --all-files` runs Ruff, Biome, Gitleaks and the hygiene hooks locally.
+`python -m pre_commit run --all-files` runs Ruff, Oxlint, Biome, Gitleaks and the hygiene hooks locally.
 
 ### Repository layout
 

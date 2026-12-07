@@ -25,10 +25,12 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Biome replaces the old prettier + root eslint pair (format + lint in one).
-      - name: Biome (format + lint)
+      # Biome formats; Oxlint (@cloudflare/oxlint-config) lints.
+      - name: Biome (format)
         run: pnpm exec biome ci .
-      # eslint-config-next is kept for the Next.js/React rules Biome does not
+      - name: Oxlint
+        run: pnpm exec oxlint .
+      # eslint-config-next is kept for the Next.js/React rules Oxlint does not
       # cover (no-img-element, no-html-link-for-pages, react-hooks/*).
       #
       # Blocking. The 28-error backlog this surfaced when it was first

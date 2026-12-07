@@ -62,8 +62,8 @@ Full plan: `docs/roadmap/single-operator-plan.md`.
 | Help site (docs)         | `pnpm --filter docs dev` (http://localhost:3001) · build: `pnpm --filter docs build` — public user help + troubleshooting for docs.water-works.in; content in `apps/docs/content/docs` |
 | Typecheck web            | `pnpm exec tsc --noEmit -p apps/web/tsconfig.json`                      |
 | Test web                 | `pnpm --filter web test` (Vitest)                                       |
-| Lint / format (JS+TS)    | `pnpm lint` / `pnpm format` (**Biome**); `pnpm lint:fix` to autofix     |
-| Next.js-specific lint    | `pnpm --filter web lint` (ESLint — rules Biome doesn't cover)           |
+| Lint / format (JS+TS)    | `pnpm lint` (**Oxlint**) / `pnpm format` (**Biome**); `pnpm lint:fix` to autofix |
+| Next.js-specific lint    | `pnpm --filter web lint` (ESLint — rules Oxlint doesn't cover)          |
 | Lint / format Python     | `python -m ruff check .` / `python -m ruff format .`                    |
 | Backend dev server       | `cd platform && python manage.py runserver` (http://localhost:8000)     |
 | Backend migrate          | `cd platform && python manage.py migrate` (seeds permissions+roles)     |
@@ -73,10 +73,11 @@ Full plan: `docs/roadmap/single-operator-plan.md`.
 | Full stack (Docker)      | `docker compose up -d --build` (adds the `backend` service on :8000)    |
 | Hooks                    | `python -m pre_commit run --all-files`                                  |
 
-**Tooling note:** JavaScript/TypeScript lint+format is now **Biome** (`biome.json`,
-one tool for both) at the repo root; Python stays on **Ruff**. Pre-commit runs
-ruff, biome, gitleaks, and the standard hygiene hooks. Biome ignores `platform/`,
-`database/`, and all `*.py`/`*.html` (see `biome.json` `files.includes`).
+**Tooling note:** JavaScript/TypeScript linting is **Oxlint** with
+`@cloudflare/oxlint-config` (`oxlint.config.ts`, needs Node ≥ 22.18);
+formatting is **Biome** (`biome.json`, linter disabled). Python stays on
+**Ruff**. Pre-commit runs ruff, oxlint, biome, gitleaks, and the standard
+hygiene hooks. Both JS tools ignore `platform/` and `database/`.
 
 ## Architecture (non-negotiable rules)
 
@@ -273,7 +274,7 @@ exactly, not reinvent them, and only get added to `MODULE_APPS` once real.
   load-bearing and change their arithmetic only deliberately
   (`docs/specs/hr-migration.md` § 3).
 - **Verify before claiming done.** The CI gates (`.github/workflows/ci.yml`)
-  are the bar: Biome (`pnpm exec biome ci .`) + Next lint, `pnpm --filter web
-  build`, `tsc --noEmit`, `pnpm --filter web test`, `ruff check .` +
+  are the bar: Oxlint (`pnpm exec oxlint .`) + Biome format (`pnpm exec
+  biome ci .`) + Next lint, `pnpm --filter web build`, `tsc --noEmit`, `pnpm --filter web test`, `ruff check .` +
   `ruff format --check .`, `python manage.py check` + `pytest`, plus gitleaks/
   audit security scans. Run the relevant ones and report their actual output.

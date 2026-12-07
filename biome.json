@@ -52,40 +52,7 @@
     }
   },
   "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "none",
-      "complexity": {
-        "noUselessTypeConstraint": "error",
-        "noArguments": "error"
-      },
-      "correctness": {
-        "noUnusedVariables": {
-          "level": "error",
-          "options": {
-            "ignoreRestSiblings": true
-          }
-        }
-      },
-      "style": {
-        "noCommonJs": "error",
-        "noNamespace": "error",
-        "useArrayLiterals": "error",
-        "useAsConstAssertion": "error",
-        "useConst": "error",
-        "useSpreadOverApply": "error"
-      },
-      "suspicious": {
-        "noDuplicateEnumValues": "error",
-        "noExplicitAny": "error",
-        "noExtraNonNullAssertion": "error",
-        "noMisleadingInstantiator": "error",
-        "noNonNullAssertedOptionalChain": "error",
-        "noUnsafeDeclarationMerging": "error",
-        "useNamespaceKeyword": "error",
-        "noVar": "error"
-      }
-    }
+    "enabled": false
   },
   "assist": {
     "enabled": true,
@@ -95,28 +62,6 @@
       }
     }
   },
-  "overrides": [
-    {
-      "includes": ["**/scripts/**/*.js", "**/*.cjs"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noCommonJs": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["apps/web/src/components/charts/**"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noExplicitAny": "off"
-          }
-        }
-      }
-    }
-  ],
   "css": {
     "parser": {
       "tailwindDirectives": true

@@ -2,24 +2,27 @@
   "name": "business-operations-platform",
   "version": "0.75.0",
   "private": true,
-  "description": "Enterprise Business Operations Platform \u2014 modular monorepo",
+  "description": "Enterprise Business Operations Platform — modular monorepo",
   "packageManager": "pnpm@9.15.9",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "node scripts/dev.js",
     "dev:all": "node scripts/dev.js",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --write",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
     "lint:next": "pnpm --filter web lint",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "check": "biome check .",
+    "check": "oxlint . && biome check .",
     "build:web": "pnpm --filter web build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@cloudflare/oxlint-config": "0.2.0",
+    "oxlint": "^1.94.0",
+    "tsrs": "^7.1.0-beta.tsrs2",
     "typescript": "^5.7.0"
   },
   "pnpm": {

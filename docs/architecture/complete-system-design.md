@@ -390,7 +390,7 @@ When the operator asks a question in the chat widget or `/assistant`:
 ### Local & CI Verification Gates
 
 Every change is verified against both JS/TS and Python toolchains:
-- **Frontend:** `pnpm exec biome ci .`, `pnpm --filter web lint`, `pnpm exec tsc --noEmit -p apps/web/tsconfig.json`, `pnpm --filter web test` (Vitest), `pnpm --filter web build`.
+- **Frontend:** `pnpm exec oxlint .`, `pnpm exec biome ci .`, `pnpm --filter web lint`, `pnpm exec tsc --noEmit -p apps/web/tsconfig.json`, `pnpm --filter web test` (Vitest), `pnpm --filter web build`.
 - **Backend:** `python -m ruff check .`, `python -m ruff format --check .`, `cd platform && python manage.py check && pytest`.
 
 ---

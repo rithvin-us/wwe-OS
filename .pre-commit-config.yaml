@@ -18,6 +18,16 @@ repos:
       - id: biome-check
         additional_dependencies: ["@biomejs/biome@2.5.10"]
 
+  # Oxlint loads the repo's @cloudflare/oxlint-config preset from
+  # node_modules, so it runs from the workspace install (`pnpm install`).
+  - repo: local
+    hooks:
+      - id: oxlint
+        name: oxlint
+        entry: pnpm exec oxlint
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
