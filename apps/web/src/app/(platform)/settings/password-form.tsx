@@ -2,173 +2,140 @@
 
 import { useRef, useState, useTransition } from "react";
 import type { FormEvent } from "react";
-import { Check, Circle, Lock, KeyRound, ShieldCheck, Save, Eye, EyeOff } from "@bop/icons";
+import { Eye, EyeOff, KeyRound } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
+import { DetailItem, DetailList } from "@bop/ui/components/detail-list";
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { toast } from "sonner";
 
 import { changePasswordAction } from "@/app/(platform)/settings/actions";
+import { SettingsSection } from "@/app/(platform)/settings/settings-section";
 
+/** Password: hidden behind "Change password"; a change signs other devices out. */
 export function PasswordForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [show, setShow] = useState(false);
   const [pending, startTransition] = useTransition();
-  const [newPassword, setNewPassword] = useState("");
-  const [showPass, setShowPass] = useState(false);
+
+  function close() {
+    formRef.current?.reset();
+    setError(null);
+    setOpen(false);
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const current = String(form.get("current_password") ?? "");
     const next = String(form.get("new_password") ?? "");
-    const confirm = String(form.get("confirm") ?? "");
-
     if (next.length < 8) {
-      setError("Password must be at least 8 characters long.");
+      setError("Use at least 8 characters.");
       return;
     }
-
-    if (next !== confirm) {
-      setError("The new passwords do not match.");
+    if (next !== String(form.get("confirm") ?? "")) {
+      setError("The two new passwords are different. Type the same one twice.");
       return;
     }
-
     setError(null);
     startTransition(async () => {
       const result = await changePasswordAction({ current_password: current, new_password: next });
       if (result.ok) {
         toast.success(result.message);
-        formRef.current?.reset();
-        setNewPassword("");
+        close();
       } else {
-        toast.error(result.message);
+        setError(result.message);
       }
     });
   }
 
-  // Password strength indicators
-  const hasMinLength = newPassword.length >= 8;
-  const hasNumber = /\d/.test(newPassword);
-  const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(newPassword);
-
   return (
-    <form ref={formRef} onSubmit={submit} className="space-y-6">
-      <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex items-start gap-3">
-        <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-        <div className="space-y-1 text-xs">
-          <h4 className="font-semibold text-foreground">Password security policy</h4>
-          <p className="text-muted-foreground leading-relaxed">
-            Changing your password terminates active sessions on other devices. Use at least 8
-            characters with numbers and special symbols for maximum security.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="s-current" className="text-xs font-semibold flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-            Current Password
-          </Label>
-          <Input
-            id="s-current"
-            name="current_password"
-            type="password"
-            autoComplete="current-password"
-            required
-            className="text-xs font-mono"
-            placeholder="Enter your current account password"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="s-new" className="text-xs font-semibold flex items-center gap-1.5">
-              <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
-              New Password
-            </Label>
-            <button
-              type="button"
-              onClick={() => setShowPass(!showPass)}
-              className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
-            >
-              {showPass ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-              {showPass ? "Hide" : "Show"}
-            </button>
+    <SettingsSection
+      title="Password"
+      description="Changing it signs you out on every other device."
+      action={
+        open ? null : (
+          <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+            <KeyRound aria-hidden />
+            Change password
+          </Button>
+        )
+      }
+    >
+      {open ? (
+        <form ref={formRef} onSubmit={submit} className="space-y-4 py-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="s-current">Current password</Label>
+            <Input
+              id="s-current"
+              name="current_password"
+              type="password"
+              autoComplete="current-password"
+              required
+              autoFocus
+            />
           </div>
-          <Input
-            id="s-new"
-            name="new_password"
-            type={showPass ? "text" : "password"}
-            autoComplete="new-password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required
-            className="text-xs font-mono"
-            placeholder="Min. 8 characters"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="s-confirm" className="text-xs font-semibold flex items-center gap-1.5">
-            <KeyRound className="h-3.5 w-3.5 text-muted-foreground" />
-            Confirm New Password
-          </Label>
-          <Input
-            id="s-confirm"
-            name="confirm"
-            type={showPass ? "text" : "password"}
-            autoComplete="new-password"
-            required
-            className="text-xs font-mono"
-            placeholder="Re-type new password"
-          />
-        </div>
-      </div>
-
-      {/* Password Strength Checks */}
-      {newPassword ? (
-        <ul className="flex flex-wrap gap-3 rounded-lg border border-border bg-muted/20 p-3 text-xs">
-          {[
-            { met: hasMinLength, label: "At least 8 characters" },
-            { met: hasNumber, label: "A number" },
-            { met: hasSpecial, label: "A symbol" },
-          ].map((rule) => (
-            <li
-              key={rule.label}
-              className={`inline-flex items-center gap-1.5 ${
-                rule.met ? "font-medium text-success" : "text-muted-foreground"
-              }`}
-            >
-              {rule.met ? (
-                <Check aria-hidden className="size-3.5" />
-              ) : (
-                <Circle aria-hidden className="size-3.5" />
-              )}
-              {rule.label}
-              <span className="sr-only">{rule.met ? "(done)" : "(not yet)"}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {error ? (
-        <p className="text-xs text-destructive font-semibold bg-destructive/10 p-2.5 rounded-lg border border-destructive/20">
-          {error}
-        </p>
-      ) : null}
-
-      <div className="flex justify-end pt-2 border-t border-border/40">
-        <Button
-          type="submit"
-          disabled={pending}
-          className="gap-2 bg-primary hover:bg-primary text-primary-foreground font-medium text-xs"
-        >
-          <Save className="h-3.5 w-3.5" />
-          {pending ? "Updating..." : "Update account password"}
-        </Button>
-      </div>
-    </form>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="s-new">New password</Label>
+              <div className="relative">
+                <Input
+                  id="s-new"
+                  name="new_password"
+                  type={show ? "text" : "password"}
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                  aria-describedby="s-new-hint"
+                  className="pr-10"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="absolute inset-y-0 right-0 my-auto"
+                  aria-label={show ? "Hide password" : "Show password"}
+                  onClick={() => setShow((value) => !value)}
+                >
+                  {show ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
+                </Button>
+              </div>
+              <p id="s-new-hint" className="text-xs text-muted-foreground">
+                At least 8 characters. A number or symbol makes it harder to guess.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="s-confirm">New password again</Label>
+              <Input
+                id="s-confirm"
+                name="confirm"
+                type={show ? "text" : "password"}
+                autoComplete="new-password"
+                required
+              />
+            </div>
+          </div>
+          {error ? (
+            <p role="alert" className="text-xs text-destructive">
+              {error}
+            </p>
+          ) : null}
+          <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+            <Button type="button" variant="ghost" onClick={close} disabled={pending}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={pending}>
+              {pending ? "Changing…" : "Change password"}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <DetailList>
+          <DetailItem label="Password">Set. Only you know it.</DetailItem>
+        </DetailList>
+      )}
+    </SettingsSection>
   );
 }

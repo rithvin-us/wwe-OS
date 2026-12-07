@@ -57,9 +57,9 @@ export function PushNotificationsCard() {
   return (
     <Card>
       <CardHeader className="border-b border-border/40 pb-4">
-        <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Bell className="h-4 w-4 text-primary" />
-          Push Notifications
+        <CardTitle className="flex items-center gap-2 text-sm font-medium">
+          <Bell aria-hidden className="size-4 text-muted-foreground" />
+          Notifications on this device
         </CardTitle>
         <CardDescription>
           Get a popup on this device for approvals, alerts, and reminders — even when the tab

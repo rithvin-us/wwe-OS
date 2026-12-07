@@ -133,16 +133,16 @@ export function FaceEnrollmentCard() {
   };
 
   return (
-    <Card className="border border-primary/20 shadow-sm">
+    <Card>
       <CardHeader>
-        <CardTitle className="text-base flex items-center justify-between">
+        <CardTitle className="flex items-center justify-between text-sm font-medium">
           <div className="flex items-center gap-2">
-            <ScanFace className="size-5 text-primary" />
-            Account Face ID Profiles
+            <ScanFace aria-hidden className="size-4 text-muted-foreground" />
+            Face sign-in
           </div>
           {status?.count ? (
-            <span className="text-xs font-mono font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
-              {status.count} {status.count === 1 ? "Profile enrolled" : "Profiles enrolled"}
+            <span className="text-xs font-normal text-muted-foreground tabular-nums">
+              {status.count} {status.count === 1 ? "face saved" : "faces saved"}
             </span>
           ) : null}
         </CardTitle>

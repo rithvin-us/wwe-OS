@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { SampleDataNotice } from "@/components/sample-data-notice";
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
 import { RithuChatWidget } from "@/components/chatbot/rithu-chat-widget";
@@ -33,9 +34,12 @@ const DEFAULT_SIDEBAR_WIDTH = 264;
 export function AppShell({
   children,
   accountName,
+  sampleData = false,
 }: {
   children: React.ReactNode;
   accountName: string | null;
+  /** The Settings "Sample data" switch is on: every page says so. */
+  sampleData?: boolean;
 }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -332,6 +336,7 @@ export function AppShell({
             accountName={accountName}
           />
           <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-6 lg:px-8">
+            {sampleData ? <SampleDataNotice /> : null}
             <div
               key={pathname}
               className="animate-in fade-in duration-(--duration-base) ease-out-quart"

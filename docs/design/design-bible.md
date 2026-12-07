@@ -145,6 +145,11 @@ DropdownMenu, Tooltip) manage their own stacking correctly by portaling to
   (status.tsx), `PageHeader`, `EmptyState`, `DataTable` (data-table.tsx —
   sticky header, sortable, empty-state-first; the one table component).
   Use them — never re-implement.
+- **Settings read-then-edit**: a setting shows as a `DetailList`/`DetailItem`
+  (detail-list.tsx: label, value, "Not set" when empty) and becomes a form
+  only after the section's Edit button; Cancel or Escape throws the edit
+  away. A setting that takes effect at once (no Save) is a `Switch`
+  (switch.tsx).
 - **Section tabs**: `TileTabs`/`TileTab` (tile-tabs.tsx) for a page that
   switches between a few sections (Settings, Maintenance, the Focus /
   Approvals / Deadlines / Assistant row). Icon, label, one-line description;

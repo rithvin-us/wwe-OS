@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/app-shell";
 import { djangoFetch, isAuthenticated } from "@/lib/api/server";
+import { isSampleSession } from "@/lib/auth/sample-session";
 import { redirect } from "next/navigation";
 
 export default async function PlatformLayout({
@@ -17,5 +18,9 @@ export default async function PlatformLayout({
     .then((me) => me.user.username)
     .catch(() => null);
 
-  return <AppShell accountName={accountName}>{children}</AppShell>;
+  return (
+    <AppShell accountName={accountName} sampleData={await isSampleSession()}>
+      {children}
+    </AppShell>
+  );
 }

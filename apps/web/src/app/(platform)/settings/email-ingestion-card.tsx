@@ -110,10 +110,10 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
   };
 
   return (
-    <Card className="border border-primary/20 shadow-sm">
+    <Card>
       <CardHeader>
-        <CardTitle className="text-base flex items-center gap-2">
-          <Mail className="size-5 text-primary" />
+        <CardTitle className="flex items-center gap-2 text-sm font-medium">
+          <Mail aria-hidden className="size-4 text-muted-foreground" />
           Email Ingestion & VIP Sender Rules
         </CardTitle>
         <CardDescription>

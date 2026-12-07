@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { ApiRequestError } from "@/lib/api/envelope";
 import { djangoFetch, internalApiUrl } from "@/lib/api/server";
+import { enterSampleSession, leaveSampleSession } from "@/lib/auth/sample-session";
 
 export interface ActionResult {
   ok: boolean;
@@ -35,7 +36,10 @@ export async function saveCompanyAction(
     contact_email: string;
     phone: string;
     address_line1: string;
+    address_line2: string;
     city: string;
+    state: string;
+    postal_code: string;
     country: string;
   },
 ): Promise<ActionResult> {
@@ -189,4 +193,22 @@ function message(error: unknown): string {
     return error.message;
   }
   return "Something went wrong. Try again.";
+}
+
+/** Settings "Sample data" switch (see `lib/auth/sample-session.ts`). */
+export async function setSampleDataAction(on: boolean): Promise<ActionResult> {
+  try {
+    if (on) {
+      await enterSampleSession();
+    } else {
+      await leaveSampleSession();
+    }
+    revalidatePath("/", "layout");
+    return {
+      ok: true,
+      message: on ? "Showing sample data." : "Back to your company's records.",
+    };
+  } catch (error) {
+    return { ok: false, message: message(error) };
+  }
 }
