@@ -15,10 +15,11 @@ summarised below. Phases 0 and 1 are merged (PRs #83, #84, #85).
   The self-hosted stack runs migrations automatically on start.
 - [ ] **Set `COMPANY_GSTIN`** on the backend. Until it is set, invoices to
   customers in other states still get CGST+SGST instead of IGST.
-- [ ] **Find the real web URL.** `web-vert-six-63.vercel.app` and
-  `wwe-os.vercel.app` both return 404. Once known, put it in:
-  - the `CAP_SERVER_URL` repo variable (Android build);
-  - `CORS_ALLOWED_ORIGINS` (in `render.yaml` / `.env.prod`).
+- [x] **Real web URL is `https://www.water-works.in`** (2026-12-08). It is
+  now the Android app's default server URL (`apps/web/capacitor.config.ts`),
+  so the `CAP_SERVER_URL` repo variable is optional. `render.yaml` CORS now
+  lists it too (the browser only calls the web app's own `/api` routes, so
+  CORS was never on the request path).
 - [ ] **Check the first image build** from `deploy.yml`. It ran after
   PR #85 merged and is the first real Docker build: nothing has been built
   locally.

@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 import { COMPANY } from "@/config/company";
+import { NativeSplash } from "@/components/native-splash";
 import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
       >
         <Providers>{children}</Providers>
         <ServiceWorkerRegister />
+        <NativeSplash />
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // CAP_SERVER_URL to the production web URL when running `cap sync`.
 // CAP_DEBUG=1 (debug builds only) turns on WebView debugging and lets the
 // wrapper load plain-HTTP pages, e.g. a dev server on the local network.
-const SERVER_URL = process.env.CAP_SERVER_URL || "https://web-vert-six-63.vercel.app";
+const SERVER_URL = process.env.CAP_SERVER_URL || "https://www.water-works.in";
 const DEBUG = process.env.CAP_DEBUG === "1";
 
 const config: CapacitorConfig = {

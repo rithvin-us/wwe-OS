@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetTitle } from "@bop/ui/components/sheet";
 import { cn } from "@bop/ui/lib/utils";
 import { Capacitor } from "@capacitor/core";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
-import { SplashScreen } from "@capacitor/splash-screen";
 import { Style, StatusBar } from "@capacitor/status-bar";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -116,16 +115,6 @@ export function AppShell({
     void StatusBar.setOverlaysWebView({ overlay: true });
     void StatusBar.setStyle({ style: resolvedTheme === "dark" ? Style.Dark : Style.Light });
   }, [resolvedTheme]);
-
-  // Hide the splash only once the shell itself has painted, not on first
-  // script execution — launchAutoHide is off in capacitor.config.ts so this
-  // is the one place that decides the app is actually ready to show.
-  useEffect(() => {
-    if (!Capacitor.isNativePlatform()) {
-      return;
-    }
-    void SplashScreen.hide();
-  }, []);
 
   // Light tap feedback on every button — @bop/ui's Button always sets
   // data-slot="button", so this covers every button app-wide (submit,
