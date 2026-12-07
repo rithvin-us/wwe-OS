@@ -55,13 +55,13 @@ export default function AssistantScreen() {
     try {
       const result = await askAssistant(text);
       setMessages((prev) => [...prev, { id: makeId(), role: "assistant", text: result.text }]);
-    } catch (err) {
+    } catch (error) {
       setMessages((prev) => [
         ...prev,
         {
           id: makeId(),
           role: "error",
-          text: err instanceof ApiRequestError ? err.message : "Couldn't reach the assistant.",
+          text: error instanceof ApiRequestError ? error.message : "Couldn't reach the assistant.",
         },
       ]);
     } finally {

@@ -53,8 +53,8 @@ export default function InvoicesScreen() {
     try {
       setError(null);
       setInvoices(await getInvoices());
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load invoices.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load invoices.");
     }
   }, []);
 

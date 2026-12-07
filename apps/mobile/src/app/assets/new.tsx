@@ -81,8 +81,8 @@ export default function NewDeliveryChallanScreen() {
           })),
       });
       router.replace("/assets");
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't generate this DC.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't generate this DC.");
     } finally {
       setSubmitting(false);
     }

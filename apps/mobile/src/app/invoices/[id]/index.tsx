@@ -34,8 +34,8 @@ export default function InvoiceDetailScreen() {
     try {
       setError(null);
       setInvoice(await getInvoice(id));
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load this invoice."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load this invoice."));
     }
   }, [id]);
 
@@ -50,8 +50,8 @@ export default function InvoiceDetailScreen() {
     setOpening(kind);
     try {
       await (kind === "pdf" ? openInvoicePdf(invoice.id) : openInvoiceWorkbook(invoice.id));
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't open that file."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't open that file."));
     } finally {
       setOpening(null);
     }
@@ -67,8 +67,8 @@ export default function InvoiceDetailScreen() {
       const updated = await cancelInvoice(invoice.id, cancelReason.trim());
       setInvoice(updated);
       setShowCancel(false);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't cancel this invoice."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't cancel this invoice."));
     } finally {
       setCancelling(false);
     }

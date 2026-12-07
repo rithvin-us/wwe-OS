@@ -67,8 +67,8 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
         videoRef.current.srcObject = stream;
       }
       setCameraActive(true);
-    } catch (err) {
-      console.warn("Camera access failed:", err);
+    } catch (error) {
+      console.warn("Camera access failed:", error);
       setCameraActive(false);
     }
   }

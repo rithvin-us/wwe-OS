@@ -94,8 +94,10 @@ export default function LeaveScreen() {
       setError(null);
       const all = await getLeaveRequests();
       setRequests(all);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load leave requests.");
+    } catch (error_) {
+      setError(
+        error_ instanceof ApiRequestError ? error_.message : "Couldn't load leave requests.",
+      );
     }
   }, []);
 

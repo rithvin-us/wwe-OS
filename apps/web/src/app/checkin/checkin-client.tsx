@@ -139,9 +139,9 @@ export function PublicMobileCheckIn() {
         // silently falling through to a generic fallback.
         setErrorMessage(data.error || "Check-in failed. Please try again.");
       }
-    } catch (err) {
+    } catch (error) {
       setScanning(false);
-      setErrorMessage(err instanceof Error ? err.message : "Network error during check-in.");
+      setErrorMessage(error instanceof Error ? error.message : "Network error during check-in.");
     }
   }
 

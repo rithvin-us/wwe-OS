@@ -40,8 +40,8 @@ export default function EmployeeDetailScreen() {
       setError(null);
       const result = await getEmployee(id);
       setEmployee(result);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load this employee.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load this employee.");
     }
   }, [id]);
 
@@ -78,8 +78,8 @@ export default function EmployeeDetailScreen() {
       });
       setEnrollMessage(`Enrolled ${response.employee_name}.`);
       load();
-    } catch (err) {
-      setEnrollMessage(err instanceof ApiRequestError ? err.message : "Enrollment failed.");
+    } catch (error_) {
+      setEnrollMessage(error_ instanceof ApiRequestError ? error_.message : "Enrollment failed.");
     } finally {
       setEnrolling(false);
     }

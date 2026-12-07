@@ -39,8 +39,8 @@ export default function DocumentDetailScreen() {
     try {
       setError(null);
       setDoc(await getDocument(id));
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load this document."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load this document."));
     }
   }, [id]);
 
@@ -55,8 +55,8 @@ export default function DocumentDetailScreen() {
     setOpening(true);
     try {
       await openDocument(doc.id);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't open this document."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't open this document."));
     } finally {
       setOpening(false);
     }
@@ -69,8 +69,8 @@ export default function DocumentDetailScreen() {
     setSummarizing(true);
     try {
       setDoc(await summarizeDocument(doc.id));
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't generate a summary."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't generate a summary."));
     } finally {
       setSummarizing(false);
     }
@@ -83,8 +83,8 @@ export default function DocumentDetailScreen() {
     setArchiving(true);
     try {
       setDoc(await archiveDocument(doc.id));
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't archive this document."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't archive this document."));
     } finally {
       setArchiving(false);
     }
@@ -103,8 +103,8 @@ export default function DocumentDetailScreen() {
           try {
             await deleteDocument(doc.id);
             router.back();
-          } catch (err) {
-            setError(errorMessage(err, "Couldn't delete this document."));
+          } catch (error_) {
+            setError(errorMessage(error_, "Couldn't delete this document."));
           }
         },
       },

@@ -74,8 +74,8 @@ export async function subscribeToPush(): Promise<{ ok: boolean; error?: string }
       return { ok: false, error: body.error || "Could not save the subscription." };
     }
     return { ok: true };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Subscription failed." };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "Subscription failed." };
   }
 }
 
@@ -93,7 +93,7 @@ export async function unsubscribeFromPush(): Promise<{ ok: boolean; error?: stri
       body: JSON.stringify({ endpoint }),
     });
     return { ok: true };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Could not unsubscribe." };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "Could not unsubscribe." };
   }
 }

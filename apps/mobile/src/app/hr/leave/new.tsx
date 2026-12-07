@@ -81,8 +81,10 @@ export default function NewLeaveRequestScreen() {
         reason: reason || undefined,
       });
       router.back();
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't submit this request.");
+    } catch (error_) {
+      setError(
+        error_ instanceof ApiRequestError ? error_.message : "Couldn't submit this request.",
+      );
     } finally {
       setSubmitting(false);
     }

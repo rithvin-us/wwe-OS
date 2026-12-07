@@ -181,9 +181,9 @@ export function EnrollFaceDialog({
           } else {
             toast.error(res?.message || "Face enrollment failed.");
           }
-        } catch (err: unknown) {
+        } catch (error: unknown) {
           setLoading(false);
-          toast.error(err instanceof Error ? err.message : "Network error.");
+          toast.error(error instanceof Error ? error.message : "Network error.");
         }
       },
       "image/jpeg",

@@ -75,8 +75,8 @@ export async function POST(request: Request) {
       { ok: false, error: errJson?.detail || errJson?.message || "Document parsing failed." },
       { status: res.status || 502 },
     );
-  } catch (err) {
-    console.error("[/api/finance/po-parse] backend OCR error:", err);
+  } catch (error) {
+    console.error("[/api/finance/po-parse] backend OCR error:", error);
     return NextResponse.json(
       { ok: false, error: "Document OCR service is unreachable." },
       { status: 503 },

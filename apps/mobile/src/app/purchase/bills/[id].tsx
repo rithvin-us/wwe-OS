@@ -50,8 +50,8 @@ export default function BillDetailScreen() {
       setInvoiceNumber(result.invoice_number);
       setTotalRate(result.total_rate);
       setGstNumber(result.gst_number);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load this bill."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load this bill."));
     }
   }, [id]);
 
@@ -73,8 +73,8 @@ export default function BillDetailScreen() {
         gst_number: gstNumber,
       });
       setBill(updated);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't save these changes."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't save these changes."));
     } finally {
       setSaving(false);
     }
@@ -92,8 +92,8 @@ export default function BillDetailScreen() {
           ? await unmarkBillPaid(bill.id)
           : await markBillPaid(bill.id);
       setBill(updated);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't update payment status."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't update payment status."));
     } finally {
       setPaymentBusy(false);
     }
@@ -112,8 +112,8 @@ export default function BillDetailScreen() {
           try {
             await deleteBill(bill.id);
             router.back();
-          } catch (err) {
-            setError(errorMessage(err, "Couldn't delete this bill."));
+          } catch (error_) {
+            setError(errorMessage(error_, "Couldn't delete this bill."));
           }
         },
       },
@@ -127,8 +127,8 @@ export default function BillDetailScreen() {
     setOpening(true);
     try {
       await openBillFile(bill.id);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't open the document."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't open the document."));
     } finally {
       setOpening(false);
     }

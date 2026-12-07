@@ -43,8 +43,10 @@ export default function HrOverviewScreen() {
     const { year, month } = currentPeriod();
     getWorkforceSummary(year, month)
       .then(setSummary)
-      .catch((err) =>
-        setError(err instanceof ApiRequestError ? err.message : "Couldn't load workforce summary."),
+      .catch((error_) =>
+        setError(
+          error_ instanceof ApiRequestError ? error_.message : "Couldn't load workforce summary.",
+        ),
       );
   }, []);
 

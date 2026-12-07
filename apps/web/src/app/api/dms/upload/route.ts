@@ -103,9 +103,10 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ ok: true, message: "Document uploaded.", data: body });
-  } catch (err: unknown) {
-    console.error("[/api/dms/upload] Upstream fetch error:", err);
-    const message = err instanceof Error ? err.message : "Could not reach the platform backend.";
+  } catch (error: unknown) {
+    console.error("[/api/dms/upload] Upstream fetch error:", error);
+    const message =
+      error instanceof Error ? error.message : "Could not reach the platform backend.";
     return NextResponse.json({ ok: false, message }, { status: 503 });
   }
 }

@@ -74,7 +74,7 @@ describe("djangoFetch", () => {
         }),
       ),
     );
-    const error = await djangoFetch("/a/").catch((e: unknown) => e);
+    const error = await djangoFetch("/a/").catch((error_: unknown) => error_);
     expect(error).toBeInstanceOf(ApiRequestError);
     expect(error).toMatchObject({ status: 422, code: "validation_error", message: "Bad total." });
     expect(isAuthError(error)).toBe(false);
@@ -82,7 +82,7 @@ describe("djangoFetch", () => {
 
   it("maps a non-JSON 401 to an auth error", async () => {
     fetchMock.mockResolvedValue(reply(401, "<html>"));
-    const error = await djangoFetch("/a/").catch((e: unknown) => e);
+    const error = await djangoFetch("/a/").catch((error_: unknown) => error_);
     expect(error).toMatchObject({ code: "not_authenticated" });
     expect(isAuthError(error)).toBe(true);
   });

@@ -78,8 +78,8 @@ export default function CustomersScreen() {
     try {
       setError(null);
       setCustomers(await getBillingCustomers());
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load customers."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load customers."));
     }
   }, []);
 
@@ -98,8 +98,8 @@ export default function CustomersScreen() {
       setForm(emptyForm());
       setShowForm(false);
       load();
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't save this customer."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't save this customer."));
     } finally {
       setSaving(false);
     }
@@ -109,8 +109,8 @@ export default function CustomersScreen() {
     try {
       await deleteCustomer(id);
       load();
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't delete this customer."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't delete this customer."));
     }
   }
 

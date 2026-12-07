@@ -24,8 +24,8 @@ export default function EditInvoiceScreen() {
     }
     try {
       setInvoice(await getInvoice(id));
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load this invoice.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load this invoice.");
     }
   }, [id]);
 

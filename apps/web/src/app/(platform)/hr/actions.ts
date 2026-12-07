@@ -54,8 +54,8 @@ export async function saveAttendance(input: {
     });
     revalidatePath("/hr/attendance");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -70,8 +70,8 @@ export async function runPayroll(year: number, month: number): Promise<ActionRes
     revalidatePath("/hr/payroll");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -86,8 +86,8 @@ export async function generateRegisters(year: number, month: number): Promise<Ac
     revalidatePath("/hr/registers");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -99,8 +99,8 @@ export async function verifyRegister(
       `/api/v1/hr/registers/${id}/verify/`,
     );
     return { ok: true, valid: result.valid, filename: result.filename };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Verification failed." };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "Verification failed." };
   }
 }
 
@@ -119,8 +119,8 @@ export async function decideLeave(
     revalidatePath("/hr/leave");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -139,8 +139,8 @@ export async function decideExpense(
     revalidatePath("/hr/expenses");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -152,8 +152,8 @@ export async function completeTask(id: string): Promise<ActionResult> {
     revalidatePath("/hr/employees");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -162,8 +162,8 @@ export async function reopenTask(id: string): Promise<ActionResult> {
     await djangoFetch(`/api/v1/hr/checklists/tasks/${id}/reopen/`, { method: "POST" });
     revalidatePath("/hr/employees");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -207,8 +207,8 @@ export async function createEmployee(data: {
     revalidatePath("/hr/employees");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -228,8 +228,8 @@ export async function createDeduction(data: {
     revalidatePath("/hr/deductions");
     revalidatePath("/hr");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }
 
@@ -241,7 +241,7 @@ export async function revokeEnrollment(id: string): Promise<ActionResult> {
     revalidatePath(`/hr/employees/${id}`);
     revalidatePath("/hr/employees");
     return { ok: true };
-  } catch (err) {
-    return failed(err);
+  } catch (error) {
+    return failed(error);
   }
 }

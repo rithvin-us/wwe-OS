@@ -41,8 +41,8 @@ export default function ScanBillScreen() {
       const bill = await uploadBill({ uri, name: "bill.jpg", type: "image/jpeg" });
       setResult(bill);
       setPhase("result");
-    } catch (err) {
-      setError(errorMessage(err));
+    } catch (error_) {
+      setError(errorMessage(error_));
       setPhase("result");
     }
   }

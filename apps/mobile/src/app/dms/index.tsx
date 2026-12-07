@@ -51,8 +51,8 @@ export default function DocumentsScreen() {
     try {
       setError(null);
       setDocuments(await getDocuments(status ? { status } : {}));
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load documents.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load documents.");
     }
   }, []);
 

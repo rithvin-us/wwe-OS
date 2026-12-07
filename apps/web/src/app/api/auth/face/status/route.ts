@@ -17,8 +17,8 @@ export async function GET() {
   try {
     const data = await djangoFetch<FaceStatus>("/api/v1/auth/face/");
     return NextResponse.json(data);
-  } catch (err) {
-    const error = err instanceof ApiRequestError ? err : null;
+  } catch (error_) {
+    const error = error_ instanceof ApiRequestError ? error_ : null;
     return NextResponse.json(
       { message: error?.message ?? "Could not load face enrollment status.", code: error?.code },
       { status: error?.status ?? 500 },

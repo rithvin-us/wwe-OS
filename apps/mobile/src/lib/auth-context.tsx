@@ -56,11 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (active) {
           setUser(me.user);
         }
-      } catch (err) {
+      } catch (error) {
         // An access token that fails `me()` after the SDK's own refresh
         // retry is a dead session, not a transient error — clear it so the
         // operator lands on the sign-in screen instead of a stuck spinner.
-        if (isAuthError(err)) {
+        if (isAuthError(error)) {
           await secureTokenStorage.clearTokens();
         }
       } finally {

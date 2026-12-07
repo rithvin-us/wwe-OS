@@ -40,8 +40,10 @@ export default function PurchaseOverviewScreen() {
   useEffect(() => {
     getPurchaseBillStats()
       .then(setStats)
-      .catch((err) =>
-        setError(err instanceof ApiRequestError ? err.message : "Couldn't load purchase stats."),
+      .catch((error_) =>
+        setError(
+          error_ instanceof ApiRequestError ? error_.message : "Couldn't load purchase stats.",
+        ),
       );
   }, []);
 

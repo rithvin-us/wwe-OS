@@ -96,8 +96,10 @@ export default function ExpensesScreen() {
     try {
       setError(null);
       setClaims(await getExpenseClaims());
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load expense claims.");
+    } catch (error_) {
+      setError(
+        error_ instanceof ApiRequestError ? error_.message : "Couldn't load expense claims.",
+      );
     }
   }, []);
 

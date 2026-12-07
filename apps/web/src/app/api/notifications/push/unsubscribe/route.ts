@@ -14,9 +14,9 @@ export async function POST(request: Request): Promise<Response> {
       body: JSON.stringify({ endpoint: body.endpoint || "" }),
     });
     return Response.json({ ok: true });
-  } catch (err) {
+  } catch (error) {
     return Response.json(
-      { ok: false, error: err instanceof Error ? err.message : "Unsubscribe failed." },
+      { ok: false, error: error instanceof Error ? error.message : "Unsubscribe failed." },
       { status: 500 },
     );
   }

@@ -100,8 +100,8 @@ export default function NewExpenseClaimScreen() {
         receipt ?? undefined,
       );
       router.back();
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't submit this claim.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't submit this claim.");
     } finally {
       setSubmitting(false);
     }

@@ -42,8 +42,8 @@ function CatalogRow({ entry }: { entry: ReportCatalogEntry }) {
       } else {
         setError("Report ran but produced no file.");
       }
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't run this report."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't run this report."));
     } finally {
       setRunning(false);
     }
@@ -165,8 +165,8 @@ export default function ReportsScreen() {
       ]);
       setCatalog(catalogResult);
       setHistory(historyResult);
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load reports."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load reports."));
     }
   }, []);
 

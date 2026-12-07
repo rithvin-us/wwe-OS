@@ -104,8 +104,8 @@ export default function DeliveryChallansScreen() {
     try {
       setError(null);
       setDcs(await getDCs());
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load delivery challans."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load delivery challans."));
     }
   }, []);
 

@@ -82,8 +82,10 @@ export default function UploadDocumentScreen() {
         tags,
       });
       router.replace(`/dms/${doc.id}` as never);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't upload this document.");
+    } catch (error_) {
+      setError(
+        error_ instanceof ApiRequestError ? error_.message : "Couldn't upload this document.",
+      );
     } finally {
       setUploading(false);
     }

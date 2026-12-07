@@ -148,8 +148,8 @@ export function InvoiceForm({ initial, onSubmit, submitLabel }: Props) {
         payload.consignee_name = consigneeName.trim();
       }
       await onSubmit(payload);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't save this invoice.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't save this invoice.");
     } finally {
       setSubmitting(false);
     }

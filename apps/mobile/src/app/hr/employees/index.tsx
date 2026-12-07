@@ -51,8 +51,8 @@ export default function EmployeesScreen() {
       setError(null);
       const result = await getEmployees(query ? { search: query } : {});
       setEmployees(result);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load employees.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load employees.");
     }
   }, []);
 

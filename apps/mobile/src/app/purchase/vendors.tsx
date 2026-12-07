@@ -60,8 +60,8 @@ export default function VendorsScreen() {
     try {
       setError(null);
       setVendors(await getVendors());
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't load vendors."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't load vendors."));
     }
   }, []);
 
@@ -80,8 +80,8 @@ export default function VendorsScreen() {
       setName("");
       setGst("");
       load();
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't add this vendor."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't add this vendor."));
     } finally {
       setCreating(false);
     }
@@ -91,8 +91,8 @@ export default function VendorsScreen() {
     try {
       await updateVendor(vendor.id, { is_active: !vendor.is_active });
       load();
-    } catch (err) {
-      setError(errorMessage(err, "Couldn't update this vendor."));
+    } catch (error_) {
+      setError(errorMessage(error_, "Couldn't update this vendor."));
     }
   }
 

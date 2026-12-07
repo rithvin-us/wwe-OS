@@ -54,9 +54,9 @@ export function ConfigForm({
       } else {
         toast.error(`Failed to save configuration: ${res.error}`);
       }
-    } catch (err: unknown) {
+    } catch (error: unknown) {
       toast.error(
-        `Failed to save configuration: ${err instanceof Error ? err.message : "Unknown error"}`,
+        `Failed to save configuration: ${error instanceof Error ? error.message : "Unknown error"}`,
       );
     } finally {
       setLoading(false);

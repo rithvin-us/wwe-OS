@@ -91,8 +91,8 @@ export function FaceEnrollmentCard() {
       toast.success("Face profile enrolled");
       handleStopWebcam();
       fetchStatus();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Face enrollment failed.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Face enrollment failed.");
     } finally {
       setIsSaving(false);
     }
@@ -110,8 +110,8 @@ export function FaceEnrollmentCard() {
       setFaceLabel("");
       toast.success("Face photo uploaded and registered.");
       fetchStatus();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Face enrollment failed.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Face enrollment failed.");
     } finally {
       setIsSaving(false);
       e.target.value = "";

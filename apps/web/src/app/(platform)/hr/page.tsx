@@ -96,9 +96,9 @@ export default async function HrPage({
     if (fetchedAnomalies) {
       anomalyReport = fetchedAnomalies;
     }
-  } catch (err) {
+  } catch (error) {
     fetchError =
-      err instanceof Error ? err.message : "Could not load HR overview from the backend.";
+      error instanceof Error ? error.message : "Could not load HR overview from the backend.";
   }
 
   const period = `${MONTH_NAMES[month - 1]} ${year}`;

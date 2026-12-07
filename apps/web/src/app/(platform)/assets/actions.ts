@@ -17,17 +17,17 @@ export async function generateDCAction(data: {
       body: JSON.stringify(data),
     });
     return { success: true, res };
-  } catch (err: unknown) {
-    if (err instanceof ApiRequestError) {
+  } catch (error: unknown) {
+    if (error instanceof ApiRequestError) {
       return {
         success: false,
-        error: err.message,
-        details: err.details,
+        error: error.message,
+        details: error.details,
       };
     }
     return {
       success: false,
-      error: err instanceof Error ? err.message : "Failed to generate DC",
+      error: error instanceof Error ? error.message : "Failed to generate DC",
     };
   }
 }
@@ -38,17 +38,17 @@ export async function deleteDCAction(id: string) {
       method: "DELETE",
     });
     return { success: true };
-  } catch (err: unknown) {
-    if (err instanceof ApiRequestError) {
+  } catch (error: unknown) {
+    if (error instanceof ApiRequestError) {
       return {
         success: false,
-        error: err.message,
-        details: err.details,
+        error: error.message,
+        details: error.details,
       };
     }
     return {
       success: false,
-      error: err instanceof Error ? err.message : "Failed to delete DC",
+      error: error instanceof Error ? error.message : "Failed to delete DC",
     };
   }
 }

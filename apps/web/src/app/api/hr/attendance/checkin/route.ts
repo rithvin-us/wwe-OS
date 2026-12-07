@@ -75,8 +75,8 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ ok: true, data: body });
-  } catch (err: unknown) {
-    console.error("[/api/hr/attendance/checkin] Upstream fetch error:", err);
+  } catch (error: unknown) {
+    console.error("[/api/hr/attendance/checkin] Upstream fetch error:", error);
     return NextResponse.json(
       { ok: false, error: "Could not reach platform API." },
       { status: 503 },

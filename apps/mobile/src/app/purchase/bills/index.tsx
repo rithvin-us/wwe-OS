@@ -54,8 +54,8 @@ export default function BillsScreen() {
     try {
       setError(null);
       setBills(await getPurchaseBills(status ? { status } : {}));
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load bills.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load bills.");
     }
   }, []);
 

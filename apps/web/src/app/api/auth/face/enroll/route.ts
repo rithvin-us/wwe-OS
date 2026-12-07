@@ -23,8 +23,8 @@ export async function POST(request: Request) {
       body: formData,
     });
     return NextResponse.json(data);
-  } catch (err) {
-    const error = err instanceof ApiRequestError ? err : null;
+  } catch (error_) {
+    const error = error_ instanceof ApiRequestError ? error_ : null;
     return NextResponse.json(
       { message: error?.message ?? "Could not enroll face profile.", code: error?.code },
       { status: error?.status ?? 500 },
@@ -36,8 +36,8 @@ export async function DELETE() {
   try {
     await djangoFetch("/api/v1/auth/face/enroll/", { method: "DELETE" });
     return NextResponse.json({ success: true });
-  } catch (err) {
-    const error = err instanceof ApiRequestError ? err : null;
+  } catch (error_) {
+    const error = error_ instanceof ApiRequestError ? error_ : null;
     return NextResponse.json(
       { message: error?.message ?? "Could not remove face profile.", code: error?.code },
       { status: error?.status ?? 500 },

@@ -101,9 +101,9 @@ export function FaceKioskDialog() {
       } else {
         toast.error(res?.error || "Face recognition check-in failed.");
       }
-    } catch (err: unknown) {
+    } catch (error: unknown) {
       setScanning(false);
-      toast.error(err instanceof Error ? err.message : "Network error.");
+      toast.error(error instanceof Error ? error.message : "Network error.");
     }
   }
 

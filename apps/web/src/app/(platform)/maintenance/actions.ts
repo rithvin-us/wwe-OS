@@ -29,10 +29,10 @@ export async function updateTenantConfigAction(data: { config: Record<string, un
       body: JSON.stringify({ config: stripSecretKeys(data.config) }),
     });
     return { success: true, data: res };
-  } catch (err: unknown) {
+  } catch (error: unknown) {
     return {
       success: false,
-      error: err instanceof Error ? err.message : "Failed to update configuration",
+      error: error instanceof Error ? error.message : "Failed to update configuration",
     };
   }
 }

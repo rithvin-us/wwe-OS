@@ -68,8 +68,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
 
     return NextResponse.json({ ok: true, message: "Face enrolled successfully." });
-  } catch (err: unknown) {
-    console.error("[/api/hr/employees/enroll] Upstream fetch error:", err);
+  } catch (error: unknown) {
+    console.error("[/api/hr/employees/enroll] Upstream fetch error:", error);
     return NextResponse.json(
       { ok: false, message: "Could not reach platform API." },
       { status: 503 },

@@ -110,8 +110,10 @@ export function UploadDialog() {
       } else {
         toast.error(result?.message ?? `Upload failed (HTTP ${response.status}).`);
       }
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Network error — check your connection.");
+    } catch (error: unknown) {
+      toast.error(
+        error instanceof Error ? error.message : "Network error — check your connection.",
+      );
     } finally {
       setPending(false);
     }

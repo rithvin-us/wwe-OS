@@ -58,8 +58,8 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
       if (resData?.pdf_url) {
         window.location.href = resData.pdf_url;
       }
-    } catch (err: unknown) {
-      alert("Failed to generate DC: " + (err instanceof Error ? err.message : String(err)));
+    } catch (error: unknown) {
+      alert("Failed to generate DC: " + (error instanceof Error ? error.message : String(error)));
     } finally {
       setLoading(false);
     }

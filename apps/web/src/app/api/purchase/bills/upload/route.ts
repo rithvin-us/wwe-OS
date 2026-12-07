@@ -40,8 +40,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: msg }, { status: upstream.status });
     }
     return NextResponse.json(json?.data ?? json ?? { success: true }, { status: upstream.status });
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Bill upload failed.";
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Bill upload failed.";
     return NextResponse.json({ message }, { status: 503 });
   }
 }

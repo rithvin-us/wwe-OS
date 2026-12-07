@@ -29,8 +29,8 @@ export default function LoginScreen() {
     setError(null);
     try {
       await signIn(email.trim(), password);
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn’t sign in. Try again.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn’t sign in. Try again.");
     }
   }
 

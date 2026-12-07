@@ -54,11 +54,11 @@ async function fetchEnvelope<T>(path: string, init: RequestInit = {}): Promise<A
       headers,
       cache: "no-store",
     });
-  } catch (err: unknown) {
+  } catch (error: unknown) {
     throw new ApiRequestError(503, {
       code: "service_unavailable",
       message: "Unable to connect to platform API server. Please ensure the backend is running.",
-      details: err instanceof Error ? err.message : String(err),
+      details: error instanceof Error ? error.message : String(error),
     });
   }
 

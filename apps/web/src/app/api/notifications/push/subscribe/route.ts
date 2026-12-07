@@ -14,9 +14,9 @@ export async function POST(request: Request): Promise<Response> {
       body: JSON.stringify(body),
     });
     return Response.json({ ok: true });
-  } catch (err) {
+  } catch (error) {
     return Response.json(
-      { ok: false, error: err instanceof Error ? err.message : "Subscribe failed." },
+      { ok: false, error: error instanceof Error ? error.message : "Subscribe failed." },
       { status: 500 },
     );
   }

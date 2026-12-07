@@ -77,8 +77,8 @@ export default function CheckInScreen() {
       );
       setResult(response);
       setPhase("result");
-    } catch (err) {
-      setError(extractErrorMessage(err));
+    } catch (error_) {
+      setError(extractErrorMessage(error_));
       setPhase("result");
     }
   }

@@ -99,8 +99,8 @@ export default function TimelineScreen() {
     try {
       setError(null);
       setEntries(await getTimeline(module ? { module } : {}));
-    } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Couldn't load activity.");
+    } catch (error_) {
+      setError(error_ instanceof ApiRequestError ? error_.message : "Couldn't load activity.");
     }
   }, []);
 

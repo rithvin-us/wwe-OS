@@ -84,9 +84,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     }
 
     return NextResponse.json({ ok: true, message: "File attached." });
-  } catch (err: unknown) {
-    console.error("[/api/contracts/attach] Upstream fetch error:", err);
-    const message = err instanceof Error ? err.message : "Could not reach the platform backend.";
+  } catch (error: unknown) {
+    console.error("[/api/contracts/attach] Upstream fetch error:", error);
+    const message =
+      error instanceof Error ? error.message : "Could not reach the platform backend.";
     return NextResponse.json({ ok: false, message }, { status: 503 });
   }
 }

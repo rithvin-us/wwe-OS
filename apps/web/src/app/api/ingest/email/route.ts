@@ -35,8 +35,8 @@ export async function POST(request: Request) {
 
     const data = await upstream.json().catch(() => null);
     return NextResponse.json(data || { success: upstream.ok }, { status: upstream.status });
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Email ingestion failed.";
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Email ingestion failed.";
     return NextResponse.json({ message }, { status: 503 });
   }
 }
