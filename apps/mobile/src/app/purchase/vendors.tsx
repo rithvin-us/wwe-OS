@@ -17,7 +17,13 @@ function errorMessage(err: unknown, fallback: string): string {
   return err instanceof ApiRequestError ? err.message : fallback;
 }
 
-function VendorRow({ vendor, onToggle }: { vendor: Vendor; onToggle: (v: Vendor) => void }) {
+function VendorRow({
+  vendor,
+  onToggle,
+}: {
+  vendor: Vendor;
+  onToggle: (v: Vendor) => Promise<void>;
+}) {
   const theme = useTheme();
   const [busy, setBusy] = useState(false);
 

@@ -17,7 +17,7 @@ function LeaveRow({
   onDecide,
 }: {
   item: LeaveRequest;
-  onDecide?: (id: string, status: "approved" | "rejected") => void;
+  onDecide?: (id: string, status: "approved" | "rejected") => Promise<void>;
 }) {
   const theme = useTheme();
   const [deciding, setDeciding] = useState<"approved" | "rejected" | null>(null);
