@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { spawn, execSync } = require("child_process");
-const path = require("path");
+const { spawn, execSync } = require("node:child_process");
+const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 
