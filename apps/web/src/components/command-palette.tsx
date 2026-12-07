@@ -124,8 +124,8 @@ export function CommandPalette({
   const [badges, setBadges] = useState<NavBadges | null>(null);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads recent searches from storage when the palette opens
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- loads recent searches from storage when the palette opens
       setRecent(loadRecentSearches());
     }
   }, [open]);

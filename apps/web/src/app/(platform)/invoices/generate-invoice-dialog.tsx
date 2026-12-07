@@ -117,9 +117,8 @@ export function GenerateInvoiceDialog({
     if (searchParams?.get("action") === "new" || searchParams?.get("action") === "generate") {
       if (isControlled && onOpenChangeOverride) {
         onOpenChangeOverride(true);
-      }
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
-      else {
+      } else {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
         setInternalOpen(true);
       }
     }
@@ -188,8 +187,8 @@ export function GenerateInvoiceDialog({
 
   useEffect(() => {
     if (initialDraft) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
       if (initialDraft.invoiceType) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
         setInvoiceType(initialDraft.invoiceType);
       }
       if (initialDraft.customerId) {
