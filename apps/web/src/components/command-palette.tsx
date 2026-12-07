@@ -120,6 +120,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [response, setResponse] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [recent, setRecent] = useState<RecentSearch[]>([]);
   const [badges, setBadges] = useState<NavBadges | null>(null);
 
@@ -167,13 +168,20 @@ export function CommandPalette({
       // eslint-disable-next-line react-hooks/set-state-in-effect -- clears stale results when the query drops below the search threshold
       setResponse(null);
       setLoading(false);
+      setFailed(false);
       return;
     }
     let active = true;
     setLoading(true);
+    setFailed(false);
     const timer = setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { cache: "no-store" })
-        .then((res) => res.json() as Promise<SearchResponse>)
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(String(res.status));
+          }
+          return res.json() as Promise<SearchResponse>;
+        })
         .then((data) => {
           if (active) {
             setResponse(data);
@@ -182,6 +190,7 @@ export function CommandPalette({
         .catch(() => {
           if (active) {
             setResponse(null);
+            setFailed(true);
           }
         })
         .finally(() => {
@@ -237,6 +246,10 @@ export function CommandPalette({
               <div className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" aria-hidden />
                 Searching…
+              </div>
+            ) : failed ? (
+              <div className="py-6 text-center text-sm text-muted-foreground">
+                Search isn&apos;t reachable right now. Check your connection and try again.
               </div>
             ) : groups.length === 0 ? (
               <CommandEmpty>Nothing matches &ldquo;{trimmed}&rdquo;.</CommandEmpty>

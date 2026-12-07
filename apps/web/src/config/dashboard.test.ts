@@ -8,7 +8,9 @@ import {
   financialSummary,
   financialTrend,
   monthlyAmountFor,
+  operationalAlerts,
   parseDashboardWindow,
+  procurementSummary,
   sliceMonthlySeries,
   spendTrend,
   windowDescription,
@@ -69,13 +71,17 @@ describe("categoryBreakdown", () => {
 });
 
 describe("buildKpis", () => {
-  it("wires revenue/expenses live and ranks live tiles ahead of unwired", () => {
+  it("wires revenue/expenses live", () => {
     const kpis = buildKpis(purchase, { revenueMonth: 250_000, expensesMonth: 90_000 });
     const revenue = kpis.find((k) => k.key === "revenue");
     expect(revenue?.value).toBe(250_000);
     expect(revenue?.status).toBe("live");
-    // service-equipment has no backend yet → still unwired, sorted last.
-    expect(kpis.at(-1)?.key).toBe("service-equipment");
+  });
+
+  it("shows a failed purchase source as an error, never a live 0", () => {
+    const digitized = buildKpis(null).find((k) => k.key === "digitized-purchases");
+    expect(digitized?.value).toBeNull();
+    expect(digitized?.status).toBe("error");
   });
 
   it("marks a money KPI as error (not a live 0) when its source failed", () => {
@@ -83,6 +89,25 @@ describe("buildKpis", () => {
     const revenue = kpis.find((k) => k.key === "revenue");
     expect(revenue?.value).toBeNull();
     expect(revenue?.status).toBe("error");
+  });
+});
+
+describe("operationalAlerts", () => {
+  it("raises an alert for each source that failed to load", () => {
+    const ids = operationalAlerts(null, null).map((a) => a.id);
+    expect(ids).toEqual(["purchase-unavailable", "contracts-unavailable"]);
+  });
+
+  it("raises no failure alerts when every source loaded", () => {
+    const ids = operationalAlerts(purchase, 0).map((a) => a.id);
+    expect(ids).not.toContain("purchase-unavailable");
+    expect(ids).not.toContain("contracts-unavailable");
+  });
+});
+
+describe("procurementSummary", () => {
+  it("leaves figures blank, not zero, when purchases failed to load", () => {
+    expect(procurementSummary(null, null).every((row) => row.value === null)).toBe(true);
   });
 });
 

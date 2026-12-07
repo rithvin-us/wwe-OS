@@ -57,6 +57,7 @@ export function Dropzone({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <button
         type="button"
+        data-dropzone
         disabled={disabled}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => {

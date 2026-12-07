@@ -28,8 +28,12 @@ export default function Error({
   return (
     <EmptyState
       icon={TriangleAlert}
-      title="Something went wrong"
-      description="This page hit a snag loading. It's usually temporary — try again, or head back to the dashboard."
+      title="This page couldn't load"
+      description={
+        error.digest
+          ? `Usually a dropped connection or a server that is restarting. Try again in a moment. If it keeps happening, note reference ${error.digest}.`
+          : "Usually a dropped connection or a server that is restarting. Try again in a moment."
+      }
       className="py-20"
       action={
         <div className="flex items-center justify-center gap-2">

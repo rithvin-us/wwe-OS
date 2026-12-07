@@ -1,12 +1,4 @@
-import {
-  Boxes,
-  CircleDollarSign,
-  FilePlus2,
-  History,
-  ShoppingCart,
-  Target,
-  Wallet,
-} from "@bop/icons";
+import { CircleDollarSign, FilePlus2, History, ShoppingCart, Target, Wallet } from "@bop/icons";
 import type { LucideIcon } from "@bop/icons";
 import type { AuditLogEntry } from "@/lib/audit";
 import type { ImpactSummary } from "@/lib/impact";
@@ -109,22 +101,11 @@ export function buildKpis(
       label: "Digitized purchases",
       icon: ShoppingCart,
       format: "count",
-      value: purchase?.processed ?? 0,
+      value: purchase?.processed ?? null,
       deltaPct: null,
       source: "Purchases",
       status: purchaseFetchFailed ? "error" : "live",
       href: "/purchase",
-    },
-    {
-      key: "service-equipment",
-      label: "Service equipment",
-      icon: Boxes,
-      format: "count",
-      value: 0,
-      deltaPct: null,
-      source: "Inventory & Assets",
-      status: "unwired",
-      href: "/assets",
     },
   ];
   const rank: Record<KpiStatus, number> = { live: 0, error: 1, unwired: 2 };
@@ -170,22 +151,22 @@ export function procurementSummary(
   return [
     {
       label: "Processed purchases",
-      value: purchase?.processed ?? 0,
+      value: purchase?.processed ?? null,
       format: "count",
     },
     {
       label: "Needs attention",
-      value: purchase?.needsAttention ?? 0,
+      value: purchase?.needsAttention ?? null,
       format: "count",
     },
     {
       label: "Unpaid purchases",
-      value: purchase?.unpaid ?? 0,
+      value: purchase?.unpaid ?? null,
       format: "count",
     },
     {
       label: "Via Telegram (7d)",
-      value: telegramRecentCount ?? 0,
+      value: telegramRecentCount,
       format: "count",
     },
   ];
@@ -201,9 +182,29 @@ export interface AlertItem {
 
 export function operationalAlerts(
   purchase: LivePurchaseStats | null,
-  contractsExpiringCount = 0,
+  contractsExpiringCount: number | null = 0,
 ): AlertItem[] {
   const alerts: AlertItem[] = [];
+  // A source that failed to load is itself something to know about: without
+  // these, an outage would read as "nothing needs attention".
+  if (purchase === null) {
+    alerts.push({
+      id: "purchase-unavailable",
+      message: "Couldn't load purchases just now, so bills needing attention may be missing",
+      severity: "warning",
+      area: "Purchases",
+      href: "/purchase",
+    });
+  }
+  if (contractsExpiringCount === null) {
+    alerts.push({
+      id: "contracts-unavailable",
+      message: "Couldn't check contract expiry dates just now",
+      severity: "warning",
+      area: "Contracts",
+      href: "/contracts",
+    });
+  }
   if (purchase !== null && purchase.needsAttention > 0) {
     alerts.push({
       id: "purchase-needs-attention",
@@ -226,7 +227,7 @@ export function operationalAlerts(
       href: "/purchase",
     });
   }
-  if (contractsExpiringCount > 0) {
+  if (contractsExpiringCount !== null && contractsExpiringCount > 0) {
     alerts.push({
       id: "contracts-expiring",
       message: `${contractsExpiringCount} contract${

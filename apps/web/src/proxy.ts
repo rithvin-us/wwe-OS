@@ -42,10 +42,10 @@ export const config = {
   matcher: [
     /*
      * Every route except public pages (/login, /checkin, /privacy), /api/*,
-     * PWA/manifest/static assets, and Next.js internals.
+     * PWA/manifest/offline fallback, static images, and Next.js internals.
      */
     // Next reads `config` statically: the matcher must stay a plain string literal.
     // oxlint-disable-next-line unicorn/prefer-string-raw
-    "/((?!login|checkin|privacy|api|_next/static|_next/image|favicon\\.ico|sw\\.js|manifest\\.webmanifest|robots\\.txt|.*\\.png$).*)",
+    "/((?!login|checkin|privacy|api|_next/static|_next/image|favicon\\.ico|sw\\.js|manifest\\.webmanifest|robots\\.txt|offline\\.html|images/|.*\\.(?:png|jpg|jpeg|webp|avif|gif|svg|ico)$).*)",
   ],
 };

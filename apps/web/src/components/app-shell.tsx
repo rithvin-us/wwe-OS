@@ -170,17 +170,24 @@ export function AppShell({
 
     let dragCounter = 0;
 
+    // A page's own upload area owns its drops: a bill dropped on the
+    // Purchases dropzone must never be rerouted to the assistant.
+    function isOverDropzone(e: DragEvent): boolean {
+      return e.target instanceof Element && e.target.closest("[data-dropzone]") !== null;
+    }
+
     function onDragEnter(e: DragEvent) {
       if (e.dataTransfer?.types?.includes("Files")) {
         e.preventDefault();
         dragCounter++;
-        setIsDraggingOver(true);
+        setIsDraggingOver(!isOverDropzone(e));
       }
     }
 
     function onDragOver(e: DragEvent) {
       if (e.dataTransfer?.types?.includes("Files")) {
         e.preventDefault();
+        setIsDraggingOver(!isOverDropzone(e));
       }
     }
 
@@ -196,10 +203,13 @@ export function AppShell({
     }
 
     function onDrop(e: DragEvent) {
+      dragCounter = 0;
+      setIsDraggingOver(false);
+      if (isOverDropzone(e)) {
+        return;
+      }
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         e.preventDefault();
-        dragCounter = 0;
-        setIsDraggingOver(false);
 
         const file = e.dataTransfer.files[0];
         const reader = new FileReader();
@@ -213,7 +223,8 @@ export function AppShell({
                 type: file.type || "application/octet-stream",
                 size: file.size,
                 dataUrl,
-                autoSubmit: true,
+                // Attach only: the operator reviews and sends it themselves.
+                autoSubmit: false,
               },
             }),
           );
@@ -248,14 +259,14 @@ export function AppShell({
     <div className="relative min-h-svh">
       {/* Global Drag & Drop Overlay Zone */}
       {isDraggingOver && (
-        <div className="fixed inset-0 z-(--z-modal) flex items-center justify-center bg-background/90 animate-in fade-in duration-(--duration-fast) ease-out-quart">
+        <div className="pointer-events-none fixed inset-0 z-(--z-modal) flex items-center justify-center bg-background/90 animate-in fade-in duration-(--duration-fast) ease-out-quart">
           <div className="mx-4 flex max-w-sm flex-col items-center gap-3 rounded-lg border-2 border-dashed border-primary bg-card px-8 py-10 text-center">
             <UploadCloud aria-hidden className="size-6 text-primary" />
             <h2 className="font-display text-lg font-medium text-foreground">
-              Drop to send to Rithu AI
+              Drop to attach to Rithu AI
             </h2>
             <p className="text-sm text-muted-foreground">
-              The file opens in the assistant, which reads it and replies
+              The file is added to the assistant. Nothing is sent until you press send.
             </p>
           </div>
         </div>

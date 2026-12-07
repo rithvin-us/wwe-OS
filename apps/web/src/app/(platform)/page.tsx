@@ -82,7 +82,7 @@ async function loadTelegramCount(): Promise<number | null> {
   }
 }
 
-async function loadContractsExpiringCount(): Promise<number> {
+async function loadContractsExpiringCount(): Promise<number | null> {
   try {
     const contracts = await getContracts({ status: "active" });
     const cutoff = Date.now() + CONTRACT_EXPIRY_WINDOW_DAYS * DAY_MS;
@@ -90,7 +90,7 @@ async function loadContractsExpiringCount(): Promise<number> {
       (contract) => contract.end_date && new Date(contract.end_date).getTime() <= cutoff,
     ).length;
   } catch {
-    return 0;
+    return null;
   }
 }
 

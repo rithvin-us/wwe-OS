@@ -1,14 +1,14 @@
 "use client";
 
-import { Bell } from "@bop/icons";
+import { AlertTriangle, Bell } from "@bop/icons";
 import { Button } from "@bop/ui/components/button";
 import { Separator } from "@bop/ui/components/separator";
 import { Popover, PopoverContent, PopoverTrigger } from "@bop/ui/components/popover";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
 
+import { useNotifications, useRefreshNotifications } from "@/hooks/use-notifications";
 import { formatRelative, notificationHref } from "@/lib/notifications-constants";
-import type { NotificationRecord } from "@/lib/notifications-constants";
 
 /**
  * The one notification center. Every app publishes into this surface — no app
@@ -16,57 +16,45 @@ import type { NotificationRecord } from "@/lib/notifications-constants";
  * this same system, not a second center.
  */
 export function NotificationCenter() {
-  const [items, setItems] = useState<NotificationRecord[]>([]);
-  const [unread, setUnread] = useState(0);
+  const { data, isError, refetch } = useNotifications();
+  const refresh = useRefreshNotifications();
+  const items = data?.items ?? [];
+  const unread = data?.unread ?? 0;
 
-  const load = useCallback(async () => {
+  async function mark(url: string) {
     try {
-      const response = await fetch("/api/notifications", { cache: "no-store" });
-      const data = (await response.json()) as { items: NotificationRecord[]; unread: number };
-      setItems(data.items);
-      setUnread(data.unread);
-    } catch {
-      // Leave the last-known state; the bell should never break the header.
-    }
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    void (async () => {
-      try {
-        const response = await fetch("/api/notifications", { cache: "no-store" });
-        const data = (await response.json()) as { items: NotificationRecord[]; unread: number };
-        if (active) {
-          setItems(data.items);
-          setUnread(data.unread);
-        }
-      } catch {
-        // Keep the last-known state; the bell must never break the header.
+      const response = await fetch(url, { method: "POST" });
+      if (!response.ok) {
+        throw new Error(String(response.status));
       }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function markAll() {
-    await fetch("/api/notifications/read-all", { method: "POST" });
-    void load();
+    } catch {
+      toast.error("Couldn't mark as read. Try again in a moment.");
+    }
+    void refresh();
   }
 
-  async function markOne(id: string) {
-    await fetch(`/api/notifications/${id}/read`, { method: "POST" });
-    void load();
-  }
+  const markAll = () => mark("/api/notifications/read-all");
+  const markOne = (id: string) => mark(`/api/notifications/${id}/read`);
 
   return (
-    <Popover onOpenChange={(open) => open && load()}>
+    <Popover
+      onOpenChange={(open) => {
+        if (open) {
+          void refetch();
+        }
+      }}
+    >
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label="Notifications" className="relative">
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
+          className="relative"
+        >
           <Bell aria-hidden className="size-4" />
           {unread > 0 ? (
             <span
-              aria-label={`${unread} unread`}
+              aria-hidden
               className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-destructive-foreground tabular-nums"
             >
               {unread > 9 ? "9+" : unread}
@@ -78,13 +66,22 @@ export function NotificationCenter() {
         <div className="flex items-center justify-between px-4 py-3">
           <p className="text-sm font-medium">Notifications</p>
           {unread > 0 ? (
-            <Button variant="ghost" size="xs" onClick={markAll}>
+            <Button variant="ghost" size="xs" onClick={() => void markAll()}>
               Mark all read
             </Button>
           ) : null}
         </div>
         <Separator />
-        {items.length === 0 ? (
+        {isError && items.length === 0 ? (
+          <div className="flex flex-col items-center gap-1.5 px-6 py-8 text-center">
+            <AlertTriangle aria-hidden className="mb-1 size-5 text-warning" />
+            <p className="text-sm font-medium">Couldn&apos;t load notifications</p>
+            <p className="text-xs text-muted-foreground">Check your connection, then try again.</p>
+            <Button variant="outline" size="sm" className="mt-2" onClick={() => void refetch()}>
+              Try again
+            </Button>
+          </div>
+        ) : items.length === 0 ? (
           <div className="flex flex-col items-center gap-1.5 px-6 py-8 text-center">
             <Bell aria-hidden className="mb-1 size-5 text-muted-foreground" />
             <p className="text-sm font-medium">You&apos;re all caught up</p>
@@ -117,7 +114,7 @@ export function NotificationCenter() {
                 <Link
                   key={item.id}
                   href={href}
-                  onClick={() => markOne(item.id)}
+                  onClick={() => void markOne(item.id)}
                   className="block transition-colors hover:bg-accent"
                 >
                   {body}
@@ -126,7 +123,7 @@ export function NotificationCenter() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => markOne(item.id)}
+                  onClick={() => void markOne(item.id)}
                   className="block w-full transition-colors hover:bg-accent"
                 >
                   {body}

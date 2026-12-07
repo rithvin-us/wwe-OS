@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Radio } from "@bop/icons";
 
+import { useNotifications } from "@/hooks/use-notifications";
 import { formatRelative, notificationHref } from "@/lib/notifications-constants";
-import type { NotificationRecord } from "@/lib/notifications-constants";
-
-const POLL_MS = 20_000;
 
 /**
  * Ambient "the company is alive" pointer — the freshest event, always
@@ -16,30 +13,8 @@ const POLL_MS = 20_000;
  * in NotificationCenter alone, so this never becomes a second bell.
  */
 export function ActivityTicker() {
-  const [latest, setLatest] = useState<NotificationRecord | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      try {
-        const response = await fetch("/api/notifications", { cache: "no-store" });
-        const data = (await response.json()) as { items: NotificationRecord[] };
-        if (active) {
-          setLatest(data.items?.[0] ?? null);
-        }
-      } catch {
-        // Stay on the last-known event; the ticker never breaks the header.
-      }
-    }
-    void load();
-    const interval = setInterval(() => {
-      void load();
-    }, POLL_MS);
-    return () => {
-      active = false;
-      clearInterval(interval);
-    };
-  }, []);
+  const { data } = useNotifications();
+  const latest = data?.items[0] ?? null;
 
   if (!latest) {
     return null;
@@ -50,7 +25,7 @@ export function ActivityTicker() {
       href={notificationHref(latest) ?? "/timeline"}
       className="hidden min-w-0 max-w-[15rem] items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1 text-xs transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none xl:flex"
     >
-      <span aria-hidden className="size-1.5 shrink-0 bg-success" />
+      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-primary" />
       <span className="truncate text-muted-foreground">
         <span className="font-medium text-foreground">{latest.title}</span>
         {" · "}
