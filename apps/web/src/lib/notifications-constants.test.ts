@@ -36,9 +36,9 @@ describe("notificationHref", () => {
   });
 });
 
-describe("formatRelative", () => {
-  const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
+const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
 
+describe("formatRelative", () => {
   it("buckets into just-now / minutes / hours / days", () => {
     expect(formatRelative(ago(5000))).toBe("just now");
     expect(formatRelative(ago(5 * 60_000))).toBe("5m ago");

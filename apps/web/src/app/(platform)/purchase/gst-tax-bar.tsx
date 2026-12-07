@@ -10,15 +10,15 @@ interface GstTaxBarProps {
   billsCount: number;
 }
 
+function formatINR(val: number): string {
+  return `₹${val.toLocaleString("en-IN")}`;
+}
+
 export function GstTaxBar({ totalGst, cgst, sgst, igst, billsCount }: GstTaxBarProps) {
   const total = cgst + sgst + igst || 1;
   const cgstPct = Math.round((cgst / total) * 100);
   const sgstPct = Math.round((sgst / total) * 100);
   const igstPct = Math.round((igst / total) * 100);
-
-  function formatINR(val: number): string {
-    return `₹${val.toLocaleString("en-IN")}`;
-  }
 
   if (billsCount === 0 && totalGst === 0) {
     return (

@@ -105,6 +105,10 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
+function handleSendEmail(to: string) {
+  toast.success(`Email draft dispatched to ${to}!`);
+}
+
 export function RithuChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -280,10 +284,6 @@ export function RithuChatWidget() {
     setCopiedId(id);
     toast.success("Email text copied");
     setTimeout(() => setCopiedId(null), 2000);
-  }
-
-  function handleSendEmail(to: string) {
-    toast.success(`Email draft dispatched to ${to}!`);
   }
 
   const filteredSlashCommands = SLASH_COMMANDS.filter((c) =>

@@ -27,6 +27,12 @@ export interface FaceCaptureBurst {
  * requested together on mount; geolocation failure is silent (soft signal —
  * see docs/superpowers/specs/2026-08-13-attendance-geo-burst-capture-design.md).
  */
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
 export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
   const [cameraActive, setCameraActive] = useState(false);
   const [geo, setGeo] = useState<GeoFix | null>(null);
@@ -115,12 +121,6 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     return new Promise((resolve) => {
       canvas.toBlob(resolve, "image/jpeg", 0.92);
-    });
-  }
-
-  function wait(ms: number): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(resolve, ms);
     });
   }
 
