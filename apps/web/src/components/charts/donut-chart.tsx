@@ -77,9 +77,9 @@ export function DonutChartComponent({
             contentStyle={{
               backgroundColor: "var(--card)",
               borderColor: "var(--border)",
-              borderRadius: "8px",
+              borderRadius: "var(--radius-lg)",
               fontSize: "12px",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+              boxShadow: "var(--shadow-md)",
             }}
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter={(value: any, name: any) => [formatVal(value), String(name)]}

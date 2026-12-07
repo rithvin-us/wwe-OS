@@ -194,7 +194,8 @@ above — don't hand-roll dialog/popover animation. Route changes crossfade
 which needs a canary React build this app doesn't pin (confirmed by checking
 the installed package directly). Lists that benefit from it stagger in via
 `animationDelay` per index, capped around 40ms/item so five-plus items don't
-read as sluggish (`KpiTile` is the reference). No parallax, no scroll
+read as sluggish. Dashboard figures (`KpiTile`) do not stagger: numbers an
+operator scans every morning appear at once. No parallax, no scroll
 effects, no orchestrated page-load sequences — product register, not brand.
 
 **Reduced motion**: a global rule in `globals.css` collapses all animation/

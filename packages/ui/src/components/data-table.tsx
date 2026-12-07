@@ -7,8 +7,8 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronsUpDown } from "@bop/icons";
+import type { LucideIcon } from "@bop/icons";
 import { useState } from "react";
 
 import {

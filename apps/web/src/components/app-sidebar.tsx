@@ -156,6 +156,9 @@ function SidebarItem({
       href={item.href}
       onClick={onNavigate}
       title={collapsed ? item.name : undefined}
+      aria-label={
+        collapsed ? (badgeCount > 0 ? `${item.name}, ${badgeCount} waiting` : item.name) : undefined
+      }
       aria-current={active ? "page" : undefined}
       className={cn(ROW, collapsed ? "h-9 justify-center px-0" : "gap-3 px-3", tone)}
     >

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="relative min-h-svh bg-background font-sans antialiased">
-      <header className="absolute top-0 right-0 z-30 flex items-center gap-4 p-6">
+      <header className="absolute top-0 right-0 z-(--z-sticky) flex items-center gap-4 p-6">
         {/* One status indicator, not one per breakpoint. */}
         <span className="hidden items-center gap-2 sm:flex">
           <PlatformStatusBadge />

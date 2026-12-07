@@ -8,9 +8,9 @@ import type { Kpi } from "@/config/dashboard";
 /**
  * A single company KPI rendered as a crisp cell inside the overview strip:
  * label, live figure, month-over-month delta, and source. Flat control-plane
- * styling with zero stagger animation so telemetry scans immediately.
+ * styling with no stagger, so the figures read at once (design bible §7).
  */
-export function KpiTile({ kpi }: { kpi: Kpi; index?: number }) {
+export function KpiTile({ kpi }: { kpi: Kpi }) {
   const display = formatValue(kpi.value, kpi.format);
   const hasValue = kpi.value !== null;
   const isError = kpi.status === "error";

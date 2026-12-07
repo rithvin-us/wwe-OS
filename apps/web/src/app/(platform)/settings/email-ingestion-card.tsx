@@ -143,7 +143,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             }`}
           >
             <span
-              className={`pointer-events-none inline-block size-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-(--duration-base) ease-in-out ${
+              className={`pointer-events-none inline-block size-5 transform rounded-full bg-card shadow-sm ring-0 transition duration-(--duration-base) ease-in-out ${
                 settings.enabled ? "translate-x-5" : "translate-x-0"
               }`}
             />

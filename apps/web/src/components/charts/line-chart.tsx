@@ -1,5 +1,6 @@
 "use client";
 
+import { compactTick } from "./types";
 import {
   CartesianGrid,
   Line,
@@ -59,7 +60,7 @@ export function LineChartComponent({
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <RechartsLineChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+        <RechartsLineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
@@ -70,20 +71,22 @@ export function LineChartComponent({
             dataKey={xAxisKey}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
           />
           <YAxis
             tickLine={false}
+            width={48}
+            tickFormatter={compactTick}
             axisLine={false}
-            tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
           />
           <Tooltip
             contentStyle={{
               backgroundColor: "var(--card)",
               borderColor: "var(--border)",
-              borderRadius: "8px",
+              borderRadius: "var(--radius-lg)",
               fontSize: "12px",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+              boxShadow: "var(--shadow-md)",
             }}
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter={(value: any, name: any) => [formatVal(value), String(name)]}

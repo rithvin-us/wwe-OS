@@ -24,6 +24,8 @@ const SIDEBAR_HINT_SEEN_KEY = "wwe-os-sidebar-collapse-hint-seen";
 const SIDEBAR_WIDTH_KEY = "wwe-os-sidebar-custom-width";
 const MIN_SIDEBAR_WIDTH = 180;
 const MAX_SIDEBAR_WIDTH = 480;
+/** --layout-sidebar-width (16.5rem) in pixels, for keyboard resizing. */
+const DEFAULT_SIDEBAR_WIDTH = 264;
 
 /**
  * The platform shell: one sidebar, one header, one command palette.
@@ -286,7 +288,24 @@ export function AppShell({
           <div
             role="separator"
             aria-label="Resize sidebar"
+            aria-orientation="vertical"
+            aria-valuemin={MIN_SIDEBAR_WIDTH}
+            aria-valuemax={MAX_SIDEBAR_WIDTH}
+            aria-valuenow={sidebarWidthPx ?? DEFAULT_SIDEBAR_WIDTH}
             tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") {
+                return;
+              }
+              e.preventDefault();
+              const step = e.key === "ArrowRight" ? 16 : -16;
+              const next = Math.max(
+                MIN_SIDEBAR_WIDTH,
+                Math.min(MAX_SIDEBAR_WIDTH, (sidebarWidthPx ?? DEFAULT_SIDEBAR_WIDTH) + step),
+              );
+              setSidebarWidthPx(next);
+              localStorage.setItem(SIDEBAR_WIDTH_KEY, String(next));
+            }}
             onMouseDown={(e) => {
               e.preventDefault();
               setIsResizingSidebar(true);
@@ -297,10 +316,10 @@ export function AppShell({
             }}
             className={cn(
               "absolute top-0 right-0 bottom-0 z-(--z-dropdown) w-1 cursor-col-resize transition-colors duration-(--duration-fast)",
-              "hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-none active:bg-primary/60",
+              "hover:bg-primary/40 focus-visible:w-1.5 focus-visible:bg-primary focus-visible:outline-none active:bg-primary/60",
               isResizingSidebar && "bg-primary/60",
             )}
-            title="Drag to resize, double-click to reset"
+            title="Drag or use the arrow keys to resize; double-click to reset"
           />
         )}
       </aside>

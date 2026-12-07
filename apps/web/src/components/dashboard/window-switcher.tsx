@@ -12,7 +12,8 @@ import type { DashboardWindow } from "@/config/dashboard";
  */
 export function WindowSwitcher({ current }: { current: DashboardWindow }) {
   return (
-    <nav
+    <div
+      role="group"
       aria-label="Time range"
       className="inline-flex h-9 items-center gap-0.5 rounded-lg border border-border bg-card p-1"
     >
@@ -23,7 +24,7 @@ export function WindowSwitcher({ current }: { current: DashboardWindow }) {
           <Link
             key={item.value}
             href={item.value === "6m" ? "/" : `/?window=${item.value}`}
-            aria-current={active ? "page" : undefined}
+            aria-current={active ? "true" : undefined}
             title={item.description}
             className={cn(
               "rounded-md px-2.5 py-1 text-xs tabular-nums transition-colors duration-(--duration-fast) focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none",
@@ -36,6 +37,6 @@ export function WindowSwitcher({ current }: { current: DashboardWindow }) {
           </Link>
         );
       })}
-    </nav>
+    </div>
   );
 }

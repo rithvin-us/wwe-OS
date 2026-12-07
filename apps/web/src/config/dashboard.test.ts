@@ -7,6 +7,7 @@ import {
   currentPeriod,
   financialSummary,
   financialTrend,
+  monthLabel,
   monthlyAmountFor,
   operationalAlerts,
   parseDashboardWindow,
@@ -108,6 +109,14 @@ describe("operationalAlerts", () => {
 describe("procurementSummary", () => {
   it("leaves figures blank, not zero, when purchases failed to load", () => {
     expect(procurementSummary(null, null).every((row) => row.value === null)).toBe(true);
+  });
+});
+
+describe("monthLabel", () => {
+  it("names the month, and marks where a year starts", () => {
+    expect(monthLabel("2026-07")).toBe("Jul");
+    expect(monthLabel("2027-01")).toBe("Jan ’27");
+    expect(monthLabel("bad")).toBe("bad");
   });
 });
 

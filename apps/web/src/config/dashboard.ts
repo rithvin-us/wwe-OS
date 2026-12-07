@@ -327,9 +327,16 @@ const MONTH_ABBR = [
   "Dec",
 ];
 
-function monthLabel(period: string): string {
-  const month = Number(period.split("-")[1]);
-  return MONTH_ABBR[month - 1] ?? period;
+/** "2026-07" → "Jul". January carries its year ("Jan ’26") so a 12- or
+ * 24-month axis shows where each year starts. */
+export function monthLabel(period: string): string {
+  const [year, monthPart] = period.split("-");
+  const month = Number(monthPart);
+  const name = MONTH_ABBR[month - 1];
+  if (!name) {
+    return period;
+  }
+  return month === 1 && year ? `${name} ’${year.slice(2)}` : name;
 }
 
 /** Current month as "YYYY-MM", to pick this month's figure out of a series. */

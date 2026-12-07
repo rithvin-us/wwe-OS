@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "@bop/icons";
 import type { ReactNode } from "react";
 
 import { cn } from "@bop/ui/lib/utils";

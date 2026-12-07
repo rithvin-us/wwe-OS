@@ -223,7 +223,7 @@ export function FaceEnrollmentCard() {
                   />
                 </div>
 
-                <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 shadow-inner flex items-center justify-center min-h-[220px]">
+                <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 flex items-center justify-center min-h-[220px]">
                   <video
                     ref={videoRef}
                     autoPlay

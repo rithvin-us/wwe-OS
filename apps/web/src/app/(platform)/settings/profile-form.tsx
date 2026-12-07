@@ -38,7 +38,7 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
       {/* Profile Header Badge */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-primary/20 bg-primary/5">
         <div className="flex items-center gap-4">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-primary/40 bg-primary/10 text-primary font-semibold text-lg shadow-inner">
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-primary/40 bg-primary/10 text-primary font-semibold text-lg">
             {initials}
             <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Check aria-hidden className="size-3" />

@@ -222,7 +222,7 @@ export function EnrollFaceDialog({
           {imageObj ? (
             <div className="flex flex-col items-center gap-3">
               {/* Interactive Canvas Viewfinder */}
-              <div className="relative group rounded-xl overflow-hidden border border-border bg-muted p-2 shadow-inner">
+              <div className="relative group rounded-xl overflow-hidden border border-border bg-muted p-2">
                 <canvas
                   ref={canvasRef}
                   width={CANVAS_SIZE}

@@ -156,7 +156,7 @@ export function FaceKioskDialog() {
           ) : null}
 
           {/* Live Camera Viewfinder */}
-          <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 shadow-inner flex items-center justify-center min-h-[260px]">
+          <div className="relative overflow-hidden rounded-xl border border-border bg-muted p-2 flex items-center justify-center min-h-[260px]">
             <video
               ref={videoRef}
               autoPlay
