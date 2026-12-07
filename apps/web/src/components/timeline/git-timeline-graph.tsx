@@ -413,7 +413,12 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                         ) : null}
                       </div>
 
-                      <span className="text-xs text-muted-foreground font-mono">
+                      {/* "12s ago" is measured against the clock at render, so the
+                          server's text and the phone's differ by design. */}
+                      <span
+                        className="text-xs text-muted-foreground font-mono"
+                        suppressHydrationWarning
+                      >
                         {relativeTime}
                       </span>
                     </div>
@@ -434,10 +439,13 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
 
                       <div className="flex items-center gap-3">
                         <span className="text-xs font-mono text-muted-foreground">
-                          {new Date(entry.created_at).toLocaleTimeString([], {
+                          {new Date(entry.created_at).toLocaleTimeString("en-IN", {
                             hour: "2-digit",
                             minute: "2-digit",
                             second: "2-digit",
+                            // Pinned so the server (UTC) and the phone render the
+                            // same text; the company runs on Indian time.
+                            timeZone: "Asia/Kolkata",
                           })}
                         </span>
 
