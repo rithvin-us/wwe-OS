@@ -1,4 +1,4 @@
-import { CircleDollarSign, FilePlus2, History, ShoppingCart, Target, Wallet } from "@bop/icons";
+import { CircleDollarSign, ShoppingCart, Wallet } from "@bop/icons";
 import type { LucideIcon } from "@bop/icons";
 import type { AuditLogEntry } from "@/lib/audit";
 import type { ImpactSummary } from "@/lib/impact";
@@ -299,18 +299,6 @@ export interface Insight {
   id: string;
   text: string;
 }
-
-export interface QuickAction {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-}
-export const QUICK_ACTIONS: QuickAction[] = [
-  { label: "New purchase", href: "/purchase", icon: ShoppingCart },
-  { label: "Upload document", href: "/dms", icon: FilePlus2 },
-  { label: "Business timeline", href: "/timeline", icon: History },
-  { label: "Today's focus", href: "/briefing", icon: Target },
-];
 
 // --- Trends -------------------------------------------------------------- //
 // Real monthly series from the purchase (spend) and finance (revenue) stats

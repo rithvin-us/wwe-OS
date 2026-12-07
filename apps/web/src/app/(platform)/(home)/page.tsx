@@ -34,7 +34,6 @@ import {
   operationalAlerts,
   parseDashboardWindow,
   previousPeriod,
-  QUICK_ACTIONS,
   procurementSummary,
   recentActivity,
   sliceMonthlySeries,
@@ -48,6 +47,7 @@ import type {
   LiveFinancials,
   LivePurchaseStats,
 } from "@/config/dashboard";
+import { DAILY_ACTIONS } from "@/config/actions";
 import type { WorklistItem } from "@/config/workspace";
 import { activityLabel, getTodayActivity } from "@/lib/audit";
 import { timelineHref } from "@/lib/audit-helpers";
@@ -327,9 +327,9 @@ export default async function DashboardPage({
 
             <HomeColumn title="Quick actions">
               <ul>
-                {QUICK_ACTIONS.map((action) => (
+                {DAILY_ACTIONS.map((action) => (
                   <HomeRow
-                    key={action.href + action.label}
+                    key={action.key}
                     href={action.href}
                     icon={<action.icon aria-hidden className="size-4" />}
                   >

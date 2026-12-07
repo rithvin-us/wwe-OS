@@ -257,14 +257,16 @@ come from tokens (§2, §3), never from literal colours.
    - **Brand:** the company mark in a solid `--sidebar-primary` tile beside the
      company name in the display face. No gradient, glow or terminal subtitle.
    - **Section grouping:** navigation is grouped under quiet sentence-case
-     labels (`Core modules`, `System`) — `text-xs
-     text-muted-foreground`, not uppercase mono. Mono is reserved for status,
-     IDs and figures (§4).
-   - **Rows:** one height (`h-9`) and one icon column for every entry. The
-     active row is a surface step (`bg-sidebar-accent`) with a 2px
-     `--sidebar-primary` left rail, drawn on a border every row carries so
-     selection never shifts the layout. Badge counts are quiet mono text, not
-     filled pills.
+     labels — `text-xs text-muted-foreground`, not uppercase mono. Order:
+     Dashboard and Focus (unlabelled), `Business` (the apps), then one
+     Settings group holding Assistant, Backups and Maintenance. Every page an
+     operator can reach has a sidebar entry (Contracts under Documents,
+     Customers and Sites under Invoices). Mono is reserved for status, IDs and
+     figures (§4).
+   - **Rows:** one height (`h-9`, `h-11` on touch screens) and one icon column
+     for every entry. The active row is a surface step (`bg-sidebar-accent`)
+     plus medium weight and a `--sidebar-primary` icon; no side rail. Badge
+     counts are quiet mono text, not filled pills.
    - **Status footer:** real connectivity from a live probe, as a square status
      dot plus a sentence-case label (`Connected` / `Degraded` / `Offline` /
      `Checking`). The dot never pulses; nothing is asserted before the first

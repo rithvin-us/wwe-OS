@@ -1,14 +1,14 @@
-import { Bot, DatabaseBackup, LayoutDashboard, Settings, Wrench } from "@bop/icons";
+import { LayoutDashboard, Settings, Target } from "@bop/icons";
 import type { LucideIcon } from "@bop/icons";
 
 import { APPS } from "@/config/modules";
 
 /**
  * The one sidebar. Deliberately simple for a single-operator company: Home,
- * the apps, and System (Settings). Focus, Approvals, Deadlines and Assistant
- * are not listed here: they open from the dashboard, the command palette and
- * the tab row on each of those pages (`WorkspaceHeaderTabs`). App entries resolve from the registry so
- * name and icon never drift between nav, launcher, pages.
+ * Focus (the daily worklist; Approvals, Deadlines and Assistant sit in its
+ * tab row, `WorkspaceHeaderTabs`), the apps, and one Settings group that
+ * holds the rarely used system pages. App entries resolve from the registry
+ * so name and icon never drift between nav, launcher, pages.
  *
  * Multi-user administration (Users, Roles, Permissions, Audit) is intentionally
  * hidden — one operator does everything, so there are no access gates to manage.
@@ -43,7 +43,13 @@ const APP_CHILDREN: Record<string, NavChild[]> = {
   ],
   invoices: [
     { name: "All invoices", href: "/invoices" },
+    { name: "Customers", href: "/customers" },
+    { name: "Sites", href: "/sites" },
     { name: "Import", href: "/invoices/import" },
+  ],
+  dms: [
+    { name: "All documents", href: "/dms" },
+    { name: "Contracts", href: "/contracts" },
   ],
 };
 
@@ -83,9 +89,15 @@ export function getAdminPage(slug: string): AdminPage | undefined {
 
 export const NAVIGATION: NavGroup[] = [
   {
-    label: "Core modules",
+    label: null,
     items: [
       { name: "Dashboard", href: "/", icon: LayoutDashboard },
+      { name: "Focus", href: "/briefing", icon: Target },
+    ],
+  },
+  {
+    label: "Business",
+    items: [
       ...APPS.map((app) => ({
         name: app.name,
         href: `/${app.slug}`,
@@ -95,12 +107,20 @@ export const NAVIGATION: NavGroup[] = [
     ],
   },
   {
-    label: "System",
+    label: null,
     items: [
-      { name: "Assistant settings", href: "/chatbot", icon: Bot, subtle: true },
-      { name: "Backups", href: "/backups", icon: DatabaseBackup, subtle: true },
-      { name: "Maintenance", href: "/maintenance", icon: Wrench, subtle: true },
-      { name: "Settings", href: "/settings", icon: Settings, subtle: true },
+      {
+        name: "Settings",
+        href: "/settings",
+        icon: Settings,
+        subtle: true,
+        children: [
+          { name: "Company & preferences", href: "/settings" },
+          { name: "Assistant", href: "/chatbot" },
+          { name: "Backups", href: "/backups" },
+          { name: "Maintenance", href: "/maintenance" },
+        ],
+      },
     ],
   },
 ];

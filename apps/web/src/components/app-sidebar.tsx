@@ -57,7 +57,11 @@ function SidebarItem({
   onNavigate?: () => void;
   badgeCount: number;
 }) {
-  const active = isActive(item.href, pathname);
+  // A group is active when any of its pages is, even one outside its own
+  // path (Contracts sits under Documents).
+  const active =
+    isActive(item.href, pathname) ||
+    (item.children?.some((child) => isActive(child.href, pathname)) ?? false);
   const hasChildren = !collapsed && (item.children?.length ?? 0) > 0;
   const [open, setOpen] = useState(active);
   const [lastActive, setLastActive] = useState(active);

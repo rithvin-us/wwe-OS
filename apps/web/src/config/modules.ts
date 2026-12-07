@@ -1,4 +1,4 @@
-import { FileSearch, FileText, Folder, History, Landmark, ShoppingCart, Users } from "@bop/icons";
+import { FileSearch, FileText, Folder, History, ShoppingCart, Truck, Users } from "@bop/icons";
 import type { LucideIcon } from "@bop/icons";
 
 /**
@@ -44,21 +44,21 @@ export const APPS: PlatformApp[] = [
     slug: "invoices",
     name: "Invoices",
     icon: FileText,
-    tagline: "In-house invoice generation and sales billing.",
+    tagline: "Raise invoices and track what customers owe.",
     availability: "ready",
   },
   {
     slug: "dms",
     name: "Documents",
     icon: Folder,
-    tagline: "Outside incoming files, contracts, and email attachments.",
+    tagline: "Incoming files, contracts, and email attachments.",
     availability: "ready",
   },
   {
     slug: "assets",
-    name: "Delivery Challans",
-    icon: Landmark,
-    tagline: "Generate and track Delivery Challans.",
+    name: "Delivery challans",
+    icon: Truck,
+    tagline: "Generate and track delivery challans.",
     availability: "ready",
   },
   {
@@ -70,7 +70,7 @@ export const APPS: PlatformApp[] = [
   },
   {
     slug: "timeline",
-    name: "Business Timeline",
+    name: "Business timeline",
     icon: History,
     tagline: "Everything that happened across the company, in one feed.",
     availability: "ready",

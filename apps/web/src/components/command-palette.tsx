@@ -26,6 +26,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { ACTIONS } from "@/config/actions";
 import { APPS } from "@/config/modules";
 import { ADMIN_PAGES } from "@/config/navigation";
 import { indexLabel } from "@/config/search";
@@ -323,6 +324,22 @@ export function CommandPalette({
                 <CommandSeparator />
               </>
             ) : null}
+            <CommandGroup heading="Actions">
+              {ACTIONS.map((action) => (
+                <CommandItem
+                  key={action.key}
+                  value={`action-${action.key}`}
+                  onSelect={() => go(action.href)}
+                >
+                  <action.icon aria-hidden />
+                  <span className="flex-1">{action.label}</span>
+                  <span className="ml-auto shrink-0 text-xs text-muted-foreground">
+                    {action.area}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+            <CommandSeparator />
             <CommandGroup heading="Apps">
               {APPS.map((app) => {
                 const count = badges?.[app.slug as keyof NavBadges] ?? 0;
@@ -347,7 +364,7 @@ export function CommandPalette({
             <CommandGroup heading="Workspace">
               <CommandItem value="workspace-briefing" onSelect={() => go("/briefing")}>
                 <Newspaper aria-hidden />
-                Briefing
+                Focus
               </CommandItem>
               <CommandItem value="workspace-assistant" onSelect={() => go("/assistant")}>
                 <Sparkles aria-hidden />
