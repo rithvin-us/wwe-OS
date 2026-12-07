@@ -33,7 +33,9 @@ export function GenerateRegistersButton({
     setConfirming(false);
     startTransition(async () => {
       const result = await generateRegisters(year, month);
-      if (!result.ok) setError(result.error);
+      if (!result.ok) {
+        setError(result.error);
+      }
     });
   }
 

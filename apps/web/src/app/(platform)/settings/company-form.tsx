@@ -50,8 +50,11 @@ export function CompanyForm({
           country: get("country").toUpperCase(),
         },
       );
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 

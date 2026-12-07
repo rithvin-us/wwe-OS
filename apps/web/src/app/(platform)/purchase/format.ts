@@ -2,7 +2,9 @@
  * identically in bills-table.tsx and bill-details-dialog.tsx. */
 export function formatMoney(amount: string | number, currency = "INR"): string {
   const value = Number(amount);
-  if (Number.isNaN(value)) return `₹${amount}`;
+  if (Number.isNaN(value)) {
+    return `₹${amount}`;
+  }
   const curr = (currency || "INR").toUpperCase();
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -12,7 +14,9 @@ export function formatMoney(amount: string | number, currency = "INR"): string {
 }
 
 export function formatDate(iso: string): string {
-  if (!iso) return "—";
+  if (!iso) {
+    return "—";
+  }
   return new Date(iso).toLocaleDateString("en-IN", {
     year: "numeric",
     month: "short",

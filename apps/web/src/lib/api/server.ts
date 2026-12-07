@@ -21,7 +21,9 @@ export function internalApiUrl(): string {
     process.env.API_URL ??
     "http://localhost:8000";
   let trimmed = url;
-  while (trimmed.endsWith("/")) trimmed = trimmed.slice(0, -1);
+  while (trimmed.endsWith("/")) {
+    trimmed = trimmed.slice(0, -1);
+  }
   return trimmed;
 }
 
@@ -40,7 +42,9 @@ async function fetchEnvelope<T>(path: string, init: RequestInit = {}): Promise<A
   if (!(init.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
 
   let response: Response;
   try {

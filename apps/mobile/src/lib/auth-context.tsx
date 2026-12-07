@@ -53,19 +53,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             // real login screen, same as with the flag off.
           }
         }
-        if (active) setIsLoading(false);
+        if (active) {
+          setIsLoading(false);
+        }
         return;
       }
       try {
         const me = await api.me();
-        if (active) setUser(me.user);
+        if (active) {
+          setUser(me.user);
+        }
       } catch (err) {
         // An access token that fails `me()` after the SDK's own refresh
         // retry is a dead session, not a transient error — clear it so the
         // operator lands on the sign-in screen instead of a stuck spinner.
-        if (isAuthError(err)) await secureTokenStorage.clearTokens();
+        if (isAuthError(err)) {
+          await secureTokenStorage.clearTokens();
+        }
       } finally {
-        if (active) setIsLoading(false);
+        if (active) {
+          setIsLoading(false);
+        }
       }
     }
     hydrate();
@@ -100,6 +108,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthState {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
+  if (!ctx) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
   return ctx;
 }

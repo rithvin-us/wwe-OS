@@ -164,7 +164,9 @@ export function FocusCockpit({ cockpit }: { cockpit: WorkspaceCockpit }) {
   }
 
   function confirmReject() {
-    if (!rejecting) return;
+    if (!rejecting) {
+      return;
+    }
     if (!note.trim()) {
       toast.error("Say why it's being rejected — it goes on the record.");
       return;

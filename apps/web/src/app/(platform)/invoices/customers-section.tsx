@@ -82,7 +82,9 @@ export function CustomersSection({ customers }: { customers: BillingCustomer[] }
   }
 
   async function handleDelete() {
-    if (!pendingDelete) return;
+    if (!pendingDelete) {
+      return;
+    }
     setBusy(true);
     const result = await deleteCustomerAction(pendingDelete.id);
     setBusy(false);
@@ -92,7 +94,9 @@ export function CustomersSection({ customers }: { customers: BillingCustomer[] }
     }
     toast.success(result.message);
     setPendingDelete(null);
-    if (open) setOpen(false);
+    if (open) {
+      setOpen(false);
+    }
     router.refresh();
   }
 

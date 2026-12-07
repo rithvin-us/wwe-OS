@@ -60,9 +60,13 @@ export function formatQty(quantity: string, unit: string): string {
 }
 
 export function formatMoney(value: string | null, currency: string): string {
-  if (value === null || value === "") return "—";
+  if (value === null || value === "") {
+    return "—";
+  }
   const amount = Number(value);
-  if (Number.isNaN(amount)) return `${currency} ${value}`;
+  if (Number.isNaN(amount)) {
+    return `${currency} ${value}`;
+  }
   return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
 }
 

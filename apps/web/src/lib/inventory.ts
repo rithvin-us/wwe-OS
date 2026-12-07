@@ -10,7 +10,9 @@ export * from "@/lib/inventory-constants";
 
 export async function getItems(params: { category?: string } = {}) {
   const query = new URLSearchParams({ page_size: "100", ordering: "name" });
-  if (params.category) query.set("category", params.category);
+  if (params.category) {
+    query.set("category", params.category);
+  }
   return djangoFetch<InventoryItemRecord[]>(`/api/v1/inventory/items/?${query.toString()}`);
 }
 

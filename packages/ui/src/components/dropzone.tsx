@@ -36,7 +36,9 @@ export function Dropzone({
   const [error, setError] = React.useState<string | null>(null);
 
   function acceptFiles(fileList: FileList | null) {
-    if (!fileList || fileList.length === 0) return;
+    if (!fileList || fileList.length === 0) {
+      return;
+    }
     const files = Array.from(fileList);
     if (maxSizeBytes) {
       const tooLarge = files.find((f) => f.size > maxSizeBytes);
@@ -59,13 +61,17 @@ export function Dropzone({
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
-          if (!disabled) setIsDragging(true);
+          if (!disabled) {
+            setIsDragging(true);
+          }
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={(e) => {
           e.preventDefault();
           setIsDragging(false);
-          if (!disabled) acceptFiles(e.dataTransfer.files);
+          if (!disabled) {
+            acceptFiles(e.dataTransfer.files);
+          }
         }}
         className={cn(
           "flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-6 py-8 text-center transition-colors duration-(--duration-base) ease-out-quart",

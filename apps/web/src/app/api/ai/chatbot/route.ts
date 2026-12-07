@@ -69,7 +69,9 @@ interface AIPreferencesConfig {
 
 function parseSlashCommand(raw: string): { intent: SlashIntent | null; text: string } {
   const match = raw.trim().match(/^(\/[a-zA-Z]+)\s*([\s\S]*)$/);
-  if (!match) return { intent: null, text: raw.trim() };
+  if (!match) {
+    return { intent: null, text: raw.trim() };
+  }
   const intent = SLASH_COMMAND_INTENTS[match[1].toLowerCase()] ?? null;
   return { intent, text: match[2].trim() };
 }
@@ -77,16 +79,22 @@ function parseSlashCommand(raw: string): { intent: SlashIntent | null; text: str
 function lastAttachmentFromHistory(
   history: HistoryTurn[] | undefined,
 ): { name: string; type: string } | null {
-  if (!history) return null;
+  if (!history) {
+    return null;
+  }
   for (let i = history.length - 1; i >= 0; i--) {
     const att = history[i].fileAttachment;
-    if (att) return att;
+    if (att) {
+      return att;
+    }
   }
   return null;
 }
 
 function formatHistoryForPrompt(history: HistoryTurn[] | undefined): string {
-  if (!history || history.length === 0) return "";
+  if (!history || history.length === 0) {
+    return "";
+  }
   const lines = history.map((turn) => {
     const who = turn.sender === "user" ? "User" : "Rithu";
     const fileNote = turn.fileAttachment ? ` [attached: ${turn.fileAttachment.name}]` : "";

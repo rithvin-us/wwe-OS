@@ -42,10 +42,16 @@ export function AreaChartComponent({
 }: AreaChartProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const formatVal = (val: any) => {
-    if (valueFormatter) return valueFormatter(val);
+    if (valueFormatter) {
+      return valueFormatter(val);
+    }
     const num = Number(val || 0);
-    if (valueFormat === "currency") return `₹${num.toLocaleString("en-IN")}`;
-    if (valueFormat === "percent") return `${num}%`;
+    if (valueFormat === "currency") {
+      return `₹${num.toLocaleString("en-IN")}`;
+    }
+    if (valueFormat === "percent") {
+      return `${num}%`;
+    }
     const str = isNaN(num) ? String(val ?? "") : num.toLocaleString("en-IN");
     return `${valuePrefix || ""}${str}${valueSuffix ? ` ${valueSuffix}` : ""}`;
   };

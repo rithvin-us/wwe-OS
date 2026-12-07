@@ -52,7 +52,9 @@ export function TagPicker({ tags, allTags, onChange, disabled, className }: TagP
   }
 
   function createAndAttach() {
-    if (!trimmedQuery) return;
+    if (!trimmedQuery) {
+      return;
+    }
     onChange({ tagIds: tags.map((t) => t.id), tagNames: [trimmedQuery] });
     setQuery("");
     setOpen(false);
@@ -68,7 +70,9 @@ export function TagPicker({ tags, allTags, onChange, disabled, className }: TagP
           open={open}
           onOpenChange={(next) => {
             setOpen(next);
-            if (!next) setQuery("");
+            if (!next) {
+              setQuery("");
+            }
           }}
         >
           <PopoverTrigger asChild>

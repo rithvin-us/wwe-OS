@@ -9,13 +9,19 @@ import { BACKUP_KIND_LABELS, type BackupArea, formatBytes, getBackupStatus } fro
 export const metadata: Metadata = { title: "Backups" };
 
 function StatusBadge({ area }: { area: BackupArea }) {
-  if (area.status === "not_configured") return <Badge variant="secondary">Not configured</Badge>;
-  if (area.status === "stale") return <Badge variant="warning">Stale</Badge>;
+  if (area.status === "not_configured") {
+    return <Badge variant="secondary">Not configured</Badge>;
+  }
+  if (area.status === "stale") {
+    return <Badge variant="warning">Stale</Badge>;
+  }
   return <Badge variant="success">Healthy</Badge>;
 }
 
 function formatDate(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) {
+    return "—";
+  }
   return new Date(iso).toLocaleString(undefined, {
     dateStyle: "medium",
     timeStyle: "short",

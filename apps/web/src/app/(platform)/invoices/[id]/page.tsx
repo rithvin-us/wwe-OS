@@ -41,7 +41,9 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
   try {
     invoice = await getInvoiceCached(id);
   } catch (error) {
-    if (error instanceof ApiRequestError && error.status === 404) notFound();
+    if (error instanceof ApiRequestError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
 

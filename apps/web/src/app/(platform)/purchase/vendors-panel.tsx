@@ -75,7 +75,9 @@ function VendorFormDialog({
       open={open}
       onOpenChange={(next) => {
         onOpenChange(next);
-        if (!next) reset();
+        if (!next) {
+          reset();
+        }
       }}
     >
       <DialogContent>

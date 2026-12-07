@@ -30,7 +30,11 @@ export function deadlineKindLabel(kind: string): string {
 }
 
 export function deadlineTiming(row: DeadlineRow): string {
-  if (row.is_overdue) return `Overdue by ${Math.abs(row.days_remaining)}d`;
-  if (row.days_remaining === 0) return "Due today";
+  if (row.is_overdue) {
+    return `Overdue by ${Math.abs(row.days_remaining)}d`;
+  }
+  if (row.days_remaining === 0) {
+    return "Due today";
+  }
   return `In ${row.days_remaining}d`;
 }

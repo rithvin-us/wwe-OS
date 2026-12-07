@@ -62,7 +62,9 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
 
   const handleAddSender = () => {
     const trimmed = newSender.trim().toLowerCase();
-    if (!trimmed) return;
+    if (!trimmed) {
+      return;
+    }
     if (settings.allowedSenders.includes(trimmed)) {
       toast.error("Email ID or domain already in the list.");
       return;

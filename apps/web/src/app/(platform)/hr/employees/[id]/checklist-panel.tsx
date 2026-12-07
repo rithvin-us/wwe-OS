@@ -24,7 +24,9 @@ export function ChecklistPanel({ title, tasks }: { title: string; tasks: Employe
     startTransition(async () => {
       const result =
         task.status === "completed" ? await reopenTask(task.id) : await completeTask(task.id);
-      if (!result.ok) setError(result.error);
+      if (!result.ok) {
+        setError(result.error);
+      }
     });
   }
 

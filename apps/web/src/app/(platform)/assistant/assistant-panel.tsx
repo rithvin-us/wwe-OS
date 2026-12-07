@@ -166,12 +166,16 @@ export function AssistantPanel() {
   const busy = turns.some((turn) => turn.answer === null && turn.error === null);
 
   useEffect(() => {
-    if (turns.length > 0) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (turns.length > 0) {
+      endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
   }, [turns]);
 
   async function ask(raw: string) {
     const trimmed = raw.trim();
-    if (!trimmed || busy) return;
+    if (!trimmed || busy) {
+      return;
+    }
     const id = nextId.current++;
     setTurns((prev) => [...prev, { id, question: trimmed, answer: null, error: null }]);
     setQuestion("");
@@ -185,8 +189,11 @@ export function AssistantPanel() {
         body: JSON.stringify({ question: trimmed }),
       });
       const data = await response.json();
-      if (response.ok) answer = data as Answer;
-      else error = data.error ?? "The assistant can't answer right now";
+      if (response.ok) {
+        answer = data as Answer;
+      } else {
+        error = data.error ?? "The assistant can't answer right now";
+      }
     } catch {
       error = "The assistant can't answer right now";
     }

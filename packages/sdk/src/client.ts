@@ -53,7 +53,9 @@ async function parseEnvelope<T>(response: Response): Promise<T> {
 
 export function createApiClient({ baseUrl, storage }: ApiClientOptions): ApiClient {
   let base = baseUrl;
-  while (base.endsWith("/")) base = base.slice(0, -1);
+  while (base.endsWith("/")) {
+    base = base.slice(0, -1);
+  }
   // Dedupes concurrent 401s into one refresh call instead of one per request.
   let refreshing: Promise<string> | null = null;
 
@@ -69,7 +71,9 @@ export function createApiClient({ baseUrl, storage }: ApiClientOptions): ApiClie
     if (!(init.body instanceof FormData)) {
       headers.set("Content-Type", "application/json");
     }
-    if (token) headers.set("Authorization", `Bearer ${token}`);
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
     return fetch(`${base}${path}`, { ...init, headers });
   }
 
@@ -90,12 +94,13 @@ export function createApiClient({ baseUrl, storage }: ApiClientOptions): ApiClie
 
   async function doRefresh(): Promise<string> {
     const refreshToken = await storage.getRefreshToken();
-    if (!refreshToken)
+    if (!refreshToken) {
       throw new ApiRequestError(401, {
         code: "not_authenticated",
         message: "Signed out.",
         details: null,
       });
+    }
 
     const response = await fetch(`${base}/api/v1/auth/refresh/`, {
       method: "POST",

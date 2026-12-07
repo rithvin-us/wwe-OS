@@ -169,7 +169,9 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
   }
 
   function handleExecuteDelete() {
-    if (!billToDelete) return;
+    if (!billToDelete) {
+      return;
+    }
     startTransition(async () => {
       const result = await deleteBillAction(billToDelete.id);
       if (result.ok) {

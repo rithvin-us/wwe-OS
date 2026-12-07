@@ -11,10 +11,14 @@ function RootNavigator() {
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
-    if (!isLoading) SplashScreen.hideAsync();
+    if (!isLoading) {
+      SplashScreen.hideAsync();
+    }
   }, [isLoading]);
 
-  if (isLoading) return null;
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

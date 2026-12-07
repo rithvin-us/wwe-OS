@@ -6,6 +6,8 @@ export * from "@/lib/notifications-constants";
 
 export async function getNotifications(params: { status?: NotificationStatus } = {}) {
   const query = new URLSearchParams({ page_size: "100", ordering: "-created_at" });
-  if (params.status) query.set("status", params.status);
+  if (params.status) {
+    query.set("status", params.status);
+  }
   return djangoFetch<NotificationRecord[]>(`/api/v1/notifications/?${query.toString()}`);
 }

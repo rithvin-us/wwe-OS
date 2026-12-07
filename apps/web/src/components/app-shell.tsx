@@ -62,7 +62,9 @@ export function AppShell({
   // Handle drag-to-resize sidebar
   const handleMouseMove = useCallback(
     (e: MouseEvent) => {
-      if (!isResizingSidebar) return;
+      if (!isResizingSidebar) {
+        return;
+      }
       const newWidth = Math.max(MIN_SIDEBAR_WIDTH, Math.min(MAX_SIDEBAR_WIDTH, e.clientX));
       setSidebarWidthPx(newWidth);
       localStorage.setItem(SIDEBAR_WIDTH_KEY, String(newWidth));
@@ -92,8 +94,12 @@ export function AppShell({
   // First time the rail collapses to icon-only, explain what happened and
   // how to undo it — after that the user already knows, never show again.
   useEffect(() => {
-    if (!sidebarCollapsed) return;
-    if (window.localStorage.getItem(SIDEBAR_HINT_SEEN_KEY)) return;
+    if (!sidebarCollapsed) {
+      return;
+    }
+    if (window.localStorage.getItem(SIDEBAR_HINT_SEEN_KEY)) {
+      return;
+    }
     window.localStorage.setItem(SIDEBAR_HINT_SEEN_KEY, "1");
     toast.info("Sidebar collapsed to icons only", {
       description: "Press Ctrl/Cmd+B anytime to switch it back.",
@@ -102,7 +108,9 @@ export function AppShell({
 
   // Match the Android status bar to the app's theme — no-ops in the browser.
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform()) {
+      return;
+    }
     void StatusBar.setOverlaysWebView({ overlay: true });
     void StatusBar.setStyle({ style: resolvedTheme === "dark" ? Style.Dark : Style.Light });
   }, [resolvedTheme]);
@@ -111,7 +119,9 @@ export function AppShell({
   // script execution — launchAutoHide is off in capacitor.config.ts so this
   // is the one place that decides the app is actually ready to show.
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform()) {
+      return;
+    }
     void SplashScreen.hide();
   }, []);
 
@@ -120,7 +130,9 @@ export function AppShell({
   // check-in, approvals) without touching the shared component, which
   // other non-Capacitor apps in the monorepo also render.
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform()) {
+      return;
+    }
     function onClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
       if (target?.closest('[data-slot="button"]')) {

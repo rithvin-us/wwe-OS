@@ -70,7 +70,9 @@ export default function VendorsScreen() {
   }, [load]);
 
   async function handleCreate() {
-    if (!name.trim()) return;
+    if (!name.trim()) {
+      return;
+    }
     setCreating(true);
     setError(null);
     try {

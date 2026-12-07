@@ -20,7 +20,9 @@ async function resolveVendorNames(entries: AuditLogEntry[]): Promise<TimelineEnt
         .map((e) => e.object_id),
     ),
   ];
-  if (billIds.length === 0) return entries;
+  if (billIds.length === 0) {
+    return entries;
+  }
 
   const names = new Map<string, string>();
   await Promise.all(
@@ -60,8 +62,12 @@ export async function getTimeline(
   } else {
     params.set("module__in", TIMELINE_MODULES.join(","));
   }
-  if (filters.dateFrom) params.set("created_at__gte", filters.dateFrom);
-  if (filters.dateTo) params.set("created_at__lte", filters.dateTo);
+  if (filters.dateFrom) {
+    params.set("created_at__gte", filters.dateFrom);
+  }
+  if (filters.dateTo) {
+    params.set("created_at__lte", filters.dateTo);
+  }
 
   const entries = await api.request<AuditLogEntry[]>(`/api/v1/audit/?${params}`);
   return resolveVendorNames(entries);
@@ -82,15 +88,21 @@ const MODULE_DETAIL_HREF: Record<string, (id: string) => string> = {
 /** Best link for an entry — a real detail route if one exists on mobile, else the module's list, else none. */
 export function timelineHref(entry: TimelineEntry): string | null {
   const detail = MODULE_DETAIL_HREF[entry.module];
-  if (detail) return detail(entry.object_id);
+  if (detail) {
+    return detail(entry.object_id);
+  }
   return MODULE_LIST_HREF[entry.module] ?? null;
 }
 
 export function describeEntry(entry: TimelineEntry): string {
   const changes = entry.changes as Record<string, unknown>;
   const title = changes?.title ?? changes?.name ?? changes?.asset_tag ?? changes?.sku;
-  if (typeof title === "string" && title) return title;
-  if (entry.vendorName) return entry.vendorName;
+  if (typeof title === "string" && title) {
+    return title;
+  }
+  if (entry.vendorName) {
+    return entry.vendorName;
+  }
   return entry.object_type || entry.module;
 }
 

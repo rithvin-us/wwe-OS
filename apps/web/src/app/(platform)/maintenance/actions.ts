@@ -14,7 +14,9 @@ function stripSecretKeys(obj: Record<string, unknown>): Record<string, unknown> 
   // ever loosened.
   const kept = Object.entries(obj).filter(([k]) => {
     const lower = k.toLowerCase();
-    if (FORBIDDEN_KEYS.has(lower)) return false;
+    if (FORBIDDEN_KEYS.has(lower)) {
+      return false;
+    }
     return !SECRET_KEY_SUFFIXES.some((suffix) => lower.endsWith(suffix));
   });
   return Object.fromEntries(kept);

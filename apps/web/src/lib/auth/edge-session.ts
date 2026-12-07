@@ -43,7 +43,9 @@ async function verifies(
   tokenType: "access" | "refresh",
   key: CryptoKey,
 ): Promise<boolean> {
-  if (!token) return false;
+  if (!token) {
+    return false;
+  }
   try {
     const { payload } = await jwtVerify(token, key, { algorithms: ["RS256"] });
     return payload.token_type === tokenType;
@@ -57,7 +59,9 @@ export async function checkSession(
   publicKeyPem: string | undefined = process.env.JWT_PUBLIC_KEY,
 ): Promise<SessionVerdict> {
   if (!publicKeyPem) {
-    if (cookies.access) return "valid";
+    if (cookies.access) {
+      return "valid";
+    }
     return cookies.refresh ? "refreshable" : "none";
   }
   let key: CryptoKey;
@@ -67,7 +71,11 @@ export async function checkSession(
     // A malformed key is a configuration error; fail closed.
     return "none";
   }
-  if (await verifies(cookies.access, "access", key)) return "valid";
-  if (await verifies(cookies.refresh, "refresh", key)) return "refreshable";
+  if (await verifies(cookies.access, "access", key)) {
+    return "valid";
+  }
+  if (await verifies(cookies.refresh, "refresh", key)) {
+    return "refreshable";
+  }
   return "none";
 }

@@ -71,10 +71,14 @@ export function EnrollFaceDialog({
 
   // Draw crop preview on canvas whenever image, zoom, or offset changes
   useEffect(() => {
-    if (!canvasRef.current || !imageObj) return;
+    if (!canvasRef.current || !imageObj) {
+      return;
+    }
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      return;
+    }
 
     ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
@@ -102,7 +106,9 @@ export function EnrollFaceDialog({
   }
 
   function handleMouseMove(e: React.MouseEvent<HTMLCanvasElement>) {
-    if (!isDragging) return;
+    if (!isDragging) {
+      return;
+    }
     setOffset({
       x: e.clientX - dragStartRef.current.x,
       y: e.clientY - dragStartRef.current.y,

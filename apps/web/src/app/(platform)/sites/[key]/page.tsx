@@ -71,7 +71,9 @@ export default async function SiteOverviewPage({ params }: { params: Promise<{ k
   try {
     data = await getSiteOverview(name);
   } catch (error) {
-    if (error instanceof ApiRequestError && error.status === 404) notFound();
+    if (error instanceof ApiRequestError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
 

@@ -307,12 +307,16 @@ export const INVOICE_PREVIEW_URL = "/api/finance/invoice-preview";
 /** Indian rupee formatting for on-screen figures. The workbook does its own. */
 export function formatRupees(value: string | number): string {
   const amount = typeof value === "number" ? value : Number.parseFloat(value || "0");
-  if (Number.isNaN(amount)) return "—";
+  if (Number.isNaN(amount)) {
+    return "—";
+  }
   return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function formatInvoiceDate(iso: string): string {
-  if (!iso) return "—";
+  if (!iso) {
+    return "—";
+  }
   return new Date(iso).toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",

@@ -61,13 +61,26 @@ export async function getTimeline(filters: TimelineFilters = {}): Promise<Timeli
   // A vendor only means anything on purchase bills — filtering by vendor
   // implicitly scopes the query to the purchase module.
   const effectiveModule = filters.vendor ? "purchase" : filters.module;
-  if (effectiveModule) params.set("module", effectiveModule);
-  else params.set("module__in", TIMELINE_MODULES.join(","));
-  if (filters.objectType) params.set("object_type", filters.objectType);
-  if (filters.objectId) params.set("object_id", filters.objectId);
-  if (filters.dateFrom) params.set("created_at__gte", filters.dateFrom);
-  if (filters.dateTo) params.set("created_at__lte", filters.dateTo);
-  if (filters.page) params.set("page", String(filters.page));
+  if (effectiveModule) {
+    params.set("module", effectiveModule);
+  } else {
+    params.set("module__in", TIMELINE_MODULES.join(","));
+  }
+  if (filters.objectType) {
+    params.set("object_type", filters.objectType);
+  }
+  if (filters.objectId) {
+    params.set("object_id", filters.objectId);
+  }
+  if (filters.dateFrom) {
+    params.set("created_at__gte", filters.dateFrom);
+  }
+  if (filters.dateTo) {
+    params.set("created_at__lte", filters.dateTo);
+  }
+  if (filters.page) {
+    params.set("page", String(filters.page));
+  }
 
   const { data, meta } = await djangoFetchPage<AuditLogEntry[]>(
     `/api/v1/audit/?${params.toString()}`,
@@ -111,7 +124,9 @@ async function resolveVendorNames(billIds: string[]): Promise<Map<string, string
         `/api/v1/purchase/bills/vendor-names/?ids=${chunk.map(encodeURIComponent).join(",")}`,
       );
       for (const [id, name] of Object.entries(resolved)) {
-        if (name) names.set(id, name);
+        if (name) {
+          names.set(id, name);
+        }
       }
     } catch {
       // Timeline rows simply show no vendor when the lookup fails.
@@ -142,7 +157,9 @@ const MODULE_LIST_HREF: Record<TimelineModule, string> = {
 export function timelineHref(entry: Pick<AuditLogEntry, "module" | "object_id">): string | null {
   const entryModule = entry.module as TimelineModule;
   const detail = MODULE_DETAIL_HREF[entryModule];
-  if (detail && entry.object_id) return detail(entry.object_id);
+  if (detail && entry.object_id) {
+    return detail(entry.object_id);
+  }
   return MODULE_LIST_HREF[entryModule] ?? null;
 }
 
@@ -151,7 +168,9 @@ export function timelineHref(entry: Pick<AuditLogEntry, "module" | "object_id">)
 export function describeEntry(entry: TimelineEntry): string {
   const changes = entry.changes;
   const candidate = changes.title ?? changes.name ?? changes.asset_tag ?? changes.sku;
-  if (typeof candidate === "string" && candidate.trim()) return candidate;
+  if (typeof candidate === "string" && candidate.trim()) {
+    return candidate;
+  }
   return entry.object_type || entry.module;
 }
 

@@ -33,7 +33,9 @@ export default function DocumentDetailScreen() {
   const [archiving, setArchiving] = useState(false);
 
   const load = useCallback(async () => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     try {
       setError(null);
       setDoc(await getDocument(id));
@@ -47,7 +49,9 @@ export default function DocumentDetailScreen() {
   }, [load]);
 
   async function handleOpen() {
-    if (!doc) return;
+    if (!doc) {
+      return;
+    }
     setOpening(true);
     try {
       await openDocument(doc.id);
@@ -59,7 +63,9 @@ export default function DocumentDetailScreen() {
   }
 
   async function handleSummarize() {
-    if (!doc) return;
+    if (!doc) {
+      return;
+    }
     setSummarizing(true);
     try {
       setDoc(await summarizeDocument(doc.id));
@@ -71,7 +77,9 @@ export default function DocumentDetailScreen() {
   }
 
   async function handleArchive() {
-    if (!doc) return;
+    if (!doc) {
+      return;
+    }
     setArchiving(true);
     try {
       setDoc(await archiveDocument(doc.id));
@@ -83,7 +91,9 @@ export default function DocumentDetailScreen() {
   }
 
   function confirmDelete() {
-    if (!doc) return;
+    if (!doc) {
+      return;
+    }
     Alert.alert("Delete this document?", "This removes it permanently.", [
       { text: "Cancel", style: "cancel" },
       {

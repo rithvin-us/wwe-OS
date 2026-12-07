@@ -15,7 +15,9 @@ export function fileFormData(
   // Blob — the RN fetch polyfill turns it into a real multipart file part.
   form.append(field, { uri: file.uri, name: file.name, type: file.type } as unknown as Blob);
   if (extra) {
-    for (const [key, value] of Object.entries(extra)) form.append(key, value);
+    for (const [key, value] of Object.entries(extra)) {
+      form.append(key, value);
+    }
   }
   return form;
 }

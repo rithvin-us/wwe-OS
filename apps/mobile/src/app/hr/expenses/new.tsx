@@ -69,17 +69,23 @@ export default function NewExpenseClaimScreen() {
 
   async function attachReceipt() {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
+    if (!permission.granted) {
+      return;
+    }
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
       quality: 0.85,
     });
-    if (picked.canceled || !picked.assets[0]) return;
+    if (picked.canceled || !picked.assets[0]) {
+      return;
+    }
     setReceipt({ uri: picked.assets[0].uri, name: "receipt.jpg", type: "image/jpeg" });
   }
 
   async function handleSubmit() {
-    if (!employeeId) return;
+    if (!employeeId) {
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {

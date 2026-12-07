@@ -67,6 +67,8 @@ async function post(path: string, success: string, id: string): Promise<ActionRe
 }
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiRequestError) return error.message;
+  if (error instanceof ApiRequestError) {
+    return error.message;
+  }
   return "Something went wrong. Try again.";
 }

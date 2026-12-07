@@ -52,7 +52,9 @@ export function CreateContractDialog() {
       if (result.ok) {
         toast.success(result.message);
         setOpen(false);
-        if (result.id) router.push(`/contracts/${result.id}`);
+        if (result.id) {
+          router.push(`/contracts/${result.id}`);
+        }
       } else {
         toast.error(result.message);
       }

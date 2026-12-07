@@ -61,9 +61,13 @@ export function VoiceNoteSheet({
       return;
     }
     stopStream();
-    if (timerRef.current) clearInterval(timerRef.current);
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
     setAudioUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
+      if (prev) {
+        URL.revokeObjectURL(prev);
+      }
       return null;
     });
   }, [open]);
@@ -81,7 +85,9 @@ export function VoiceNoteSheet({
       chunksRef.current = [];
 
       recorder.ondataavailable = (event) => {
-        if (event.data.size > 0) chunksRef.current.push(event.data);
+        if (event.data.size > 0) {
+          chunksRef.current.push(event.data);
+        }
       };
       recorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: "audio/webm" });
@@ -104,14 +110,18 @@ export function VoiceNoteSheet({
   }
 
   function stopRecording() {
-    if (timerRef.current) clearInterval(timerRef.current);
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
     mediaRecorderRef.current?.stop();
     stopStream();
   }
 
   function discardRecording() {
     setAudioUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
+      if (prev) {
+        URL.revokeObjectURL(prev);
+      }
       return null;
     });
     setElapsedMs(0);
@@ -119,7 +129,9 @@ export function VoiceNoteSheet({
   }
 
   async function submitRecording() {
-    if (!chunksRef.current.length) return;
+    if (!chunksRef.current.length) {
+      return;
+    }
     setState("submitting");
     const blob = new Blob(chunksRef.current, { type: "audio/webm" });
     const formData = new FormData();

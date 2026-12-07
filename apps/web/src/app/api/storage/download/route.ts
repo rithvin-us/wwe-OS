@@ -9,7 +9,9 @@ import { internalApiUrl } from "@/lib/api/server";
  */
 export async function GET(request: Request): Promise<Response> {
   const token = new URL(request.url).searchParams.get("token");
-  if (!token) return new Response("Missing token.", { status: 400 });
+  if (!token) {
+    return new Response("Missing token.", { status: 400 });
+  }
 
   const upstream = await fetch(
     `${internalApiUrl()}/api/v1/storage/download/?token=${encodeURIComponent(token)}`,
@@ -22,7 +24,11 @@ export async function GET(request: Request): Promise<Response> {
   const headers = new Headers();
   const contentType = upstream.headers.get("content-type");
   const disposition = upstream.headers.get("content-disposition");
-  if (contentType) headers.set("content-type", contentType);
-  if (disposition) headers.set("content-disposition", disposition);
+  if (contentType) {
+    headers.set("content-type", contentType);
+  }
+  if (disposition) {
+    headers.set("content-disposition", disposition);
+  }
   return new Response(upstream.body, { status: 200, headers });
 }

@@ -39,7 +39,9 @@ export default function BillDetailScreen() {
   const [opening, setOpening] = useState(false);
 
   const load = useCallback(async () => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     try {
       setError(null);
       const result = await getPurchaseBill(id);
@@ -58,7 +60,9 @@ export default function BillDetailScreen() {
   }, [load]);
 
   async function handleSave() {
-    if (!bill) return;
+    if (!bill) {
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
@@ -77,7 +81,9 @@ export default function BillDetailScreen() {
   }
 
   async function togglePaid() {
-    if (!bill) return;
+    if (!bill) {
+      return;
+    }
     setPaymentBusy(true);
     setError(null);
     try {
@@ -94,7 +100,9 @@ export default function BillDetailScreen() {
   }
 
   function confirmDelete() {
-    if (!bill) return;
+    if (!bill) {
+      return;
+    }
     Alert.alert("Delete this bill?", "This removes the digitized record permanently.", [
       { text: "Cancel", style: "cancel" },
       {
@@ -113,7 +121,9 @@ export default function BillDetailScreen() {
   }
 
   async function handleViewFile() {
-    if (!bill) return;
+    if (!bill) {
+      return;
+    }
     setOpening(true);
     try {
       await openBillFile(bill.id);

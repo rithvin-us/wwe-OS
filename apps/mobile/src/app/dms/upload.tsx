@@ -35,7 +35,9 @@ export default function UploadDocumentScreen() {
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       ],
     });
-    if (result.canceled || !result.assets[0]) return;
+    if (result.canceled || !result.assets[0]) {
+      return;
+    }
     const asset = result.assets[0];
     setFile({
       uri: asset.uri,
@@ -43,12 +45,16 @@ export default function UploadDocumentScreen() {
       type: asset.mimeType ?? "application/octet-stream",
       size: asset.size,
     });
-    if (!title) setTitle(asset.name.replace(/\.[^.]+$/, ""));
+    if (!title) {
+      setTitle(asset.name.replace(/\.[^.]+$/, ""));
+    }
   }
 
   function addTag() {
     const trimmed = tagInput.trim().replace(/^,|,$/g, "");
-    if (!trimmed) return;
+    if (!trimmed) {
+      return;
+    }
     if (!tags.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
       setTags((prev) => [...prev, trimmed]);
     }
@@ -62,7 +68,9 @@ export default function UploadDocumentScreen() {
   const canSubmit = !!file && title.trim().length > 0 && !uploading;
 
   async function handleUpload() {
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     setUploading(true);
     setError(null);
     try {

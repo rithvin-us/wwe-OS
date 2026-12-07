@@ -88,7 +88,9 @@ export default async function CustomerOverviewPage({
   try {
     data = await getCustomerOverview(id);
   } catch (error) {
-    if (error instanceof ApiRequestError && error.status === 404) notFound();
+    if (error instanceof ApiRequestError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
 

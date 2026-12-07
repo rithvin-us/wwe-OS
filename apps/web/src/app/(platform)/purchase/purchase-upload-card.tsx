@@ -55,7 +55,9 @@ export function PurchaseUploadCard() {
 
   async function handleFiles(files: File[]) {
     const file = files[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     setStatus("scanning");
     setResult(null);
 

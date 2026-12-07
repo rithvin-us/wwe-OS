@@ -99,7 +99,9 @@ export const TONE_OPTIONS: ToneOption[] = [
 ];
 
 export function toneFor(temperature: number | undefined): ToneOption["id"] {
-  if (typeof temperature !== "number") return "balanced";
+  if (typeof temperature !== "number") {
+    return "balanced";
+  }
   let best = TONE_OPTIONS[1];
   for (const option of TONE_OPTIONS) {
     if (Math.abs(option.temperature - temperature) < Math.abs(best.temperature - temperature)) {

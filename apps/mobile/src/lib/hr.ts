@@ -123,7 +123,9 @@ export async function checkInFace(
   if (location) {
     form.append("lat", String(location.lat));
     form.append("lon", String(location.lon));
-    if (location.accuracy !== undefined) form.append("accuracy", String(location.accuracy));
+    if (location.accuracy !== undefined) {
+      form.append("accuracy", String(location.accuracy));
+    }
   }
   return api.request<CheckInResponse>("/api/v1/hr/attendance/checkin/", {
     method: "POST",

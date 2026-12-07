@@ -9,8 +9,12 @@ export async function GET(request: NextRequest) {
   const pageSize = sp.get("page_size") || "50";
 
   const params = new URLSearchParams({ ordering: "-created_at", page_size: pageSize });
-  if (objectType) params.set("object_type", objectType);
-  if (objectId) params.set("object_id", objectId);
+  if (objectType) {
+    params.set("object_type", objectType);
+  }
+  if (objectId) {
+    params.set("object_id", objectId);
+  }
 
   try {
     const { data, meta } = await djangoFetchPage<AuditLogEntry[]>(

@@ -63,22 +63,30 @@ const MONEY_FIELDS = new Set([
 ]);
 
 function fieldLabel(key: string): string {
-  if (FIELD_LABELS[key]) return FIELD_LABELS[key];
+  if (FIELD_LABELS[key]) {
+    return FIELD_LABELS[key];
+  }
   return key.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 }
 
 function formatDiffValue(key: string, val: unknown): string {
-  if (val === null || val === undefined || val === "") return "empty";
+  if (val === null || val === undefined || val === "") {
+    return "empty";
+  }
   if (MONEY_FIELDS.has(key) && !Number.isNaN(Number(val))) {
     return `₹${Number(val).toLocaleString("en-IN")}`;
   }
-  if (typeof val === "object") return JSON.stringify(val);
+  if (typeof val === "object") {
+    return JSON.stringify(val);
+  }
   return String(val);
 }
 
 function formatTimestamp(iso: string): string {
   const dt = new Date(iso);
-  if (Number.isNaN(dt.getTime())) return iso;
+  if (Number.isNaN(dt.getTime())) {
+    return iso;
+  }
   return dt.toLocaleString("en-IN", {
     day: "numeric",
     month: "short",
@@ -106,8 +114,12 @@ export function formatHistoryLines(entry: RecordHistoryEntry): string[] {
   const lines: string[] = [];
 
   for (const [key, raw] of Object.entries(changes)) {
-    if (key === "corrected_fields" || key === "correction_count" || key === "revision") continue;
-    if (!isDiffChange(raw)) continue;
+    if (key === "corrected_fields" || key === "correction_count" || key === "revision") {
+      continue;
+    }
+    if (!isDiffChange(raw)) {
+      continue;
+    }
 
     const label = fieldLabel(key);
     if (raw.redacted) {
@@ -143,26 +155,36 @@ export function RecordHistory({
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    if (!objectType || !objectId) return;
+    if (!objectType || !objectId) {
+      return;
+    }
     let cancelled = false;
     setLoading(true);
     setError(null);
     const params = new URLSearchParams({ object_type: objectType, object_id: objectId });
     fetch(`${endpoint}?${params.toString()}`)
       .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
         return res.json();
       })
       .then((json) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         const rows = Array.isArray(json?.data) ? json.data : [];
         setEntries(rows);
       })
       .catch(() => {
-        if (!cancelled) setError("Could not load history.");
+        if (!cancelled) {
+          setError("Could not load history.");
+        }
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
     return () => {
       cancelled = true;

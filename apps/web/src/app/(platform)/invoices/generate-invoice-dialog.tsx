@@ -112,9 +112,13 @@ export function GenerateInvoiceDialog({
 
   useEffect(() => {
     if (searchParams?.get("action") === "new" || searchParams?.get("action") === "generate") {
-      if (isControlled && onOpenChangeOverride) onOpenChangeOverride(true);
+      if (isControlled && onOpenChangeOverride) {
+        onOpenChangeOverride(true);
+      }
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
-      else setInternalOpen(true);
+      else {
+        setInternalOpen(true);
+      }
     }
   }, [searchParams, isControlled, onOpenChangeOverride]);
 
@@ -152,14 +156,18 @@ export function GenerateInvoiceDialog({
   // Object URLs are a browser resource, not garbage — release them.
   useEffect(() => {
     return () => {
-      if (documentUrl) URL.revokeObjectURL(documentUrl);
+      if (documentUrl) {
+        URL.revokeObjectURL(documentUrl);
+      }
     };
   }, [documentUrl]);
 
   function clearDerived() {
     setPreview(null);
     setDocumentUrl((current) => {
-      if (current) URL.revokeObjectURL(current);
+      if (current) {
+        URL.revokeObjectURL(current);
+      }
       return null;
     });
   }
@@ -178,17 +186,30 @@ export function GenerateInvoiceDialog({
   useEffect(() => {
     if (initialDraft) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected record
-      if (initialDraft.invoiceType) setInvoiceType(initialDraft.invoiceType);
-      if (initialDraft.customerId) setCustomerId(initialDraft.customerId);
-      if (initialDraft.gstRate) setGstRate(initialDraft.gstRate);
-      if (initialDraft.lines && initialDraft.lines.length > 0) setLines(initialDraft.lines);
+      if (initialDraft.invoiceType) {
+        setInvoiceType(initialDraft.invoiceType);
+      }
+      if (initialDraft.customerId) {
+        setCustomerId(initialDraft.customerId);
+      }
+      if (initialDraft.gstRate) {
+        setGstRate(initialDraft.gstRate);
+      }
+      if (initialDraft.lines && initialDraft.lines.length > 0) {
+        setLines(initialDraft.lines);
+      }
     }
   }, [initialDraft]);
 
   function handleOpenChange(next: boolean) {
-    if (isControlled && onOpenChangeOverride) onOpenChangeOverride(next);
-    else setInternalOpen(next);
-    if (!next) reset();
+    if (isControlled && onOpenChangeOverride) {
+      onOpenChangeOverride(next);
+    } else {
+      setInternalOpen(next);
+    }
+    if (!next) {
+      reset();
+    }
   }
 
   function updateLine(index: number, field: keyof InvoiceLineDraft, value: string) {
@@ -220,8 +241,12 @@ export function GenerateInvoiceDialog({
   }
 
   function validate(): string | null {
-    if (!customerId) return "Choose the customer or site this bill is for.";
-    if (!lines.some((line) => line.description.trim())) return "Add at least one line item.";
+    if (!customerId) {
+      return "Choose the customer or site this bill is for.";
+    }
+    if (!lines.some((line) => line.description.trim())) {
+      return "Add at least one line item.";
+    }
     return null;
   }
 
@@ -260,7 +285,9 @@ export function GenerateInvoiceDialog({
       }
       const blob = await response.blob();
       setDocumentUrl((current) => {
-        if (current) URL.revokeObjectURL(current);
+        if (current) {
+          URL.revokeObjectURL(current);
+        }
         return URL.createObjectURL(blob);
       });
     } finally {

@@ -22,8 +22,12 @@ export function EmployeeTable({ employees }: { employees: Employee[] }) {
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return employees.filter((employee) => {
-      if (!showLeft && !employee.is_active) return false;
-      if (!needle) return true;
+      if (!showLeft && !employee.is_active) {
+        return false;
+      }
+      if (!needle) {
+        return true;
+      }
       return (
         employee.employee_name.toLowerCase().includes(needle) ||
         employee.employee_code.toLowerCase().includes(needle) ||

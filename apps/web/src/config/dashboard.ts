@@ -65,7 +65,9 @@ function moneyStatus(value: number | null): KpiStatus {
  * is not a change, and a KPI with no comparable prior month says nothing
  * rather than implying one. */
 export function deltaPct(current: number | null, previous: number | null): number | null {
-  if (current === null || previous === null || previous === 0) return null;
+  if (current === null || previous === null || previous === 0) {
+    return null;
+  }
   return Math.round(((current - previous) / previous) * 100);
 }
 
@@ -248,12 +250,18 @@ export interface ActivityItem {
 const RELATIVE_TIME = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
 
 export function formatRelative(iso: string): string {
-  if (!iso) return "recently";
+  if (!iso) {
+    return "recently";
+  }
   const diffMs = new Date(iso).getTime() - Date.now();
   const diffMinutes = Math.round(diffMs / 60_000);
-  if (Math.abs(diffMinutes) < 60) return RELATIVE_TIME.format(diffMinutes, "minute");
+  if (Math.abs(diffMinutes) < 60) {
+    return RELATIVE_TIME.format(diffMinutes, "minute");
+  }
   const diffHours = Math.round(diffMinutes / 60);
-  if (Math.abs(diffHours) < 24) return RELATIVE_TIME.format(diffHours, "hour");
+  if (Math.abs(diffHours) < 24) {
+    return RELATIVE_TIME.format(diffHours, "hour");
+  }
   const diffDays = Math.round(diffHours / 24);
   return RELATIVE_TIME.format(diffDays, "day");
 }
@@ -358,7 +366,9 @@ export const DASHBOARD_WINDOWS: Array<{
 
 export function parseDashboardWindow(raw: string | string[] | undefined): DashboardWindow {
   const value = Array.isArray(raw) ? raw[0] : raw;
-  if (value === "1m" || value === "3m" || value === "6m") return value;
+  if (value === "1m" || value === "3m" || value === "6m") {
+    return value;
+  }
   return "6m";
 }
 
@@ -374,7 +384,9 @@ export function sliceMonthlySeries(
   series: MonthlyPoint[] | null,
   months: number,
 ): MonthlyPoint[] | null {
-  if (series === null) return null;
+  if (series === null) {
+    return null;
+  }
   const sorted = [...series].sort((a, b) => a.period.localeCompare(b.period));
   return sorted.slice(-Math.max(1, months));
 }
@@ -382,7 +394,9 @@ export function sliceMonthlySeries(
 /** This month's amount from a monthly series: a live 0 when the month has no
  * entry, `null` only when the series itself is missing (its fetch failed). */
 export function monthlyAmountFor(series: MonthlyPoint[] | null, period: string): number | null {
-  if (series === null) return null;
+  if (series === null) {
+    return null;
+  }
   return series.find((point) => point.period === period)?.amount ?? 0;
 }
 
@@ -421,7 +435,9 @@ export interface AttendanceTrendPoint {
 export function attendanceTrend(
   points: AttendanceTrendPoint[] | null,
 ): Array<{ month: string; attendanceRate: number }> {
-  if (!points || points.every((point) => point.working_units === 0)) return [];
+  if (!points || points.every((point) => point.working_units === 0)) {
+    return [];
+  }
   return points.map((point) => ({
     month: point.label.split(" ")[0],
     attendanceRate: point.attendance_pct,
@@ -446,7 +462,9 @@ export function categoryBreakdown(
 }
 
 export function formatValue(value: number | null, format: KpiFormat): string {
-  if (value === null) return "—";
+  if (value === null) {
+    return "—";
+  }
   if (format === "currency") {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",

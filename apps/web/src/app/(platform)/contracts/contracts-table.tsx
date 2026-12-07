@@ -25,12 +25,16 @@ const STATUS_FILTERS: { value: ContractStatus | "all"; label: string }[] = [
 ];
 
 function StatusBadge({ contract }: { contract: ContractRecord }) {
-  if (contract.status === "active") return <Badge variant="success">{contract.status_label}</Badge>;
+  if (contract.status === "active") {
+    return <Badge variant="success">{contract.status_label}</Badge>;
+  }
 
-  if (contract.status === "expired")
+  if (contract.status === "expired") {
     return <Badge variant="destructive">{contract.status_label}</Badge>;
-  if (contract.status === "terminated")
+  }
+  if (contract.status === "terminated") {
     return <Badge variant="secondary">{contract.status_label}</Badge>;
+  }
   return <Badge variant="outline">{contract.status_label}</Badge>;
 }
 

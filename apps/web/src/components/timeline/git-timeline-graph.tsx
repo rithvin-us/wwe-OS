@@ -80,7 +80,9 @@ function getModuleTheme(moduleName: string) {
 }
 
 function generateShortHash(id: string): string {
-  if (id.length <= 7) return id;
+  if (id.length <= 7) {
+    return id;
+  }
   let hash = 0;
   for (let i = 0; i < id.length; i++) {
     hash = (hash << 5) - hash + id.charCodeAt(i);
@@ -91,12 +93,20 @@ function generateShortHash(id: string): string {
 
 function getRelativeTime(isoString: string): string {
   const seconds = Math.floor((Date.now() - new Date(isoString).getTime()) / 1000);
-  if (seconds < 10) return "just now";
-  if (seconds < 60) return `${seconds}s ago`;
+  if (seconds < 10) {
+    return "just now";
+  }
+  if (seconds < 60) {
+    return `${seconds}s ago`;
+  }
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) {
+    return `${minutes}m ago`;
+  }
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) {
+    return `${hours}h ago`;
+  }
   const days = Math.floor(hours / 24);
   return `${days}d ago`;
 }
@@ -113,14 +123,18 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
   const [newlyAddedIds, setNewlyAddedIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    if (!isLive) return;
+    if (!isLive) {
+      return;
+    }
 
     const fetchLatest = async () => {
       try {
         const res = await fetch(
           `/api/timeline${selectedModuleFilter !== "all" ? `?module=${selectedModuleFilter}` : ""}`,
         );
-        if (!res.ok) return;
+        if (!res.ok) {
+          return;
+        }
         const json = await res.json();
         if (json.success && json.data?.entries) {
           const fetched: TimelineEntry[] = json.data.entries;
@@ -153,7 +167,9 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
   }, [isLive, pollIntervalSec, selectedModuleFilter]);
 
   const filteredEntries = entries.filter((entry) => {
-    if (selectedModuleFilter !== "all" && entry.module !== selectedModuleFilter) return false;
+    if (selectedModuleFilter !== "all" && entry.module !== selectedModuleFilter) {
+      return false;
+    }
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
       const hash = generateShortHash(entry.id).toLowerCase();
@@ -270,7 +286,9 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
           {Object.entries(MODULE_THEMES).map(([mod, theme]) => {
             const count = entries.filter((e) => e.module === mod).length;
             // Automation was retired; its filter only shows for old events.
-            if (mod === "system" || (mod === "automation" && count === 0)) return null;
+            if (mod === "system" || (mod === "automation" && count === 0)) {
+              return null;
+            }
             return (
               <button
                 key={mod}

@@ -69,7 +69,9 @@ function saveRecentSearch(entry: RecentSearch) {
 }
 
 function humanize(value: unknown): string | null {
-  if (typeof value !== "string" || !value) return null;
+  if (typeof value !== "string" || !value) {
+    return null;
+  }
   return value.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
@@ -123,17 +125,23 @@ export function CommandPalette({
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loads recent searches from storage when the palette opens
-    if (open) setRecent(loadRecentSearches());
+    if (open) {
+      setRecent(loadRecentSearches());
+    }
   }, [open]);
 
   useEffect(() => {
-    if (!open || badges) return;
+    if (!open || badges) {
+      return;
+    }
     let active = true;
     void (async () => {
       try {
         const res = await fetch("/api/nav-badges", { cache: "no-store" });
         const data = (await res.json()) as NavBadges;
-        if (active) setBadges(data);
+        if (active) {
+          setBadges(data);
+        }
       } catch {
         // Palette works fine without badges.
       }
@@ -167,13 +175,19 @@ export function CommandPalette({
       fetch(`/api/search?q=${encodeURIComponent(trimmed)}`, { cache: "no-store" })
         .then((res) => res.json() as Promise<SearchResponse>)
         .then((data) => {
-          if (active) setResponse(data);
+          if (active) {
+            setResponse(data);
+          }
         })
         .catch(() => {
-          if (active) setResponse(null);
+          if (active) {
+            setResponse(null);
+          }
         })
         .finally(() => {
-          if (active) setLoading(false);
+          if (active) {
+            setLoading(false);
+          }
         });
     }, DEBOUNCE_MS);
     return () => {

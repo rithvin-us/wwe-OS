@@ -41,11 +41,17 @@ export function BulkImportDialog() {
   }
 
   async function upload() {
-    if (files.length === 0) return;
+    if (files.length === 0) {
+      return;
+    }
     setBusy(true);
     const form = new FormData();
-    for (const file of files) form.append("files", file);
-    if (label.trim()) form.set("label", label.trim());
+    for (const file of files) {
+      form.append("files", file);
+    }
+    if (label.trim()) {
+      form.set("label", label.trim());
+    }
 
     try {
       const response = await fetch("/api/finance/invoice-imports", { method: "POST", body: form });

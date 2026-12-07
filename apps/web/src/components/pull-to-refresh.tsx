@@ -23,12 +23,16 @@ export function PullToRefresh({ children }: { children: ReactNode }) {
   const startY = useRef<number | null>(null);
 
   function onTouchStart(event: TouchEvent) {
-    if (window.scrollY > 0 || refreshing) return;
+    if (window.scrollY > 0 || refreshing) {
+      return;
+    }
     startY.current = event.touches[0].clientY;
   }
 
   function onTouchMove(event: TouchEvent) {
-    if (startY.current === null) return;
+    if (startY.current === null) {
+      return;
+    }
     const delta = event.touches[0].clientY - startY.current;
     if (delta <= 0) {
       setPull(0);

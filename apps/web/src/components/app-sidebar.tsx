@@ -63,7 +63,9 @@ function SidebarItem({
   if (active !== lastActive) {
     // Opening the group when you navigate into it; leaving does not close it.
     setLastActive(active);
-    if (active) setOpen(true);
+    if (active) {
+      setOpen(true);
+    }
   }
 
   const icon = (
@@ -193,11 +195,15 @@ export function AppSidebar({
       try {
         const response = await fetch("/api/platform-status", { cache: "no-store" });
         const data = (await response.json()) as { state: PlatformState };
-        if (active) setPlatformState(data.state);
+        if (active) {
+          setPlatformState(data.state);
+        }
       } catch {
         // The probe itself failing is indistinguishable from the kernel being
         // unreachable, so report it as down rather than leaving a stale dot.
-        if (active) setPlatformState("down");
+        if (active) {
+          setPlatformState("down");
+        }
       }
     };
     void probe();
@@ -214,7 +220,9 @@ export function AppSidebar({
       try {
         const response = await fetch("/api/nav-badges", { cache: "no-store" });
         const data = (await response.json()) as NavBadges;
-        if (active) setBadges(data);
+        if (active) {
+          setBadges(data);
+        }
       } catch {
         // Sidebar renders fine without badges; never block navigation on this.
       }

@@ -36,7 +36,9 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 function match(item: NotificationRecord, filter: Filter): boolean {
-  if (filter === "all") return item.status !== "archived";
+  if (filter === "all") {
+    return item.status !== "archived";
+  }
   return item.status === filter;
 }
 

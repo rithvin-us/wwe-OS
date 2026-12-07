@@ -67,7 +67,9 @@ export default function NewLeaveRequestScreen() {
   const canSubmit = employeeId && leaveTypeId && startDate && endDate && !submitting;
 
   async function handleSubmit() {
-    if (!employeeId || !leaveTypeId) return;
+    if (!employeeId || !leaveTypeId) {
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {

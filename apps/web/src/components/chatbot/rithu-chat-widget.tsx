@@ -119,7 +119,9 @@ export function RithuChatWidget() {
 
   const triggerSendWithAttachment = useCallback(
     async (promptText: string, attachmentToUse?: FileAttachment | null) => {
-      if (busy) return;
+      if (busy) {
+        return;
+      }
 
       const fileToAttach = attachmentToUse !== undefined ? attachmentToUse : attachedFile;
       const userMsg: ChatMessage = {
@@ -209,7 +211,9 @@ export function RithuChatWidget() {
   }, [messages, busy]);
 
   useEffect(() => {
-    if (open && !busy) inputRef.current?.focus();
+    if (open && !busy) {
+      inputRef.current?.focus();
+    }
   }, [open, busy]);
 
   function handleInputChange(text: string) {
@@ -227,7 +231,9 @@ export function RithuChatWidget() {
     } else {
       setInput((prev) => {
         const lastAt = prev.lastIndexOf("@");
-        if (lastAt !== -1) return prev.slice(0, lastAt) + `${cmd.key} `;
+        if (lastAt !== -1) {
+          return prev.slice(0, lastAt) + `${cmd.key} `;
+        }
         return `${prev} ${cmd.key} `;
       });
     }
@@ -237,7 +243,9 @@ export function RithuChatWidget() {
 
   async function handleSend() {
     const promptText = input.trim();
-    if (!promptText && !attachedFile) return;
+    if (!promptText && !attachedFile) {
+      return;
+    }
 
     const defaultPrompt = attachedFile
       ? `Inspect attached file "${attachedFile.name}" and explain what it is.`
@@ -248,7 +256,9 @@ export function RithuChatWidget() {
 
   function handleFileInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (ev) => {

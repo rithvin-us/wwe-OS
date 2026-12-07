@@ -100,7 +100,9 @@ export function FaceEnrollmentCard() {
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     setIsSaving(true);
     try {
       const next = await submitFace(file, faceLabel || file.name.split(".")[0]);

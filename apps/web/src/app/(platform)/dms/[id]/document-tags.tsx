@@ -29,7 +29,9 @@ export function DocumentTags({
         next.tagNames,
         [`/dms/${documentId}`, "/dms"],
       );
-      if (!result.ok) toast.error(result.message);
+      if (!result.ok) {
+        toast.error(result.message);
+      }
     });
   }
 

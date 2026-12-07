@@ -36,8 +36,12 @@ export function uploadDocument(input: UploadDocumentInput) {
   } as unknown as Blob);
   form.append("title", input.title);
   form.append("category", input.category);
-  if (input.description) form.append("description", input.description);
-  for (const tag of input.tags ?? []) form.append("tags", tag);
+  if (input.description) {
+    form.append("description", input.description);
+  }
+  for (const tag of input.tags ?? []) {
+    form.append("tags", tag);
+  }
 
   return api.request<DocumentRecord>(`${BASE}/`, { method: "POST", body: form });
 }

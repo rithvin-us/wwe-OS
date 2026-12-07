@@ -33,7 +33,9 @@ export function DCTable({
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function handleDelete(id: string) {
-    if (!confirm("Are you sure you want to delete this Delivery Challan?")) return;
+    if (!confirm("Are you sure you want to delete this Delivery Challan?")) {
+      return;
+    }
     setDeletingId(id);
     try {
       const res = await deleteDCAction(id);

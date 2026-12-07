@@ -21,15 +21,18 @@ interface PageModel {
 function resolve(segments: string[]): PageModel | undefined {
   const slug = segments.join("/");
   const app = getApp(slug);
-  if (app)
+  if (app) {
     return {
       name: app.name,
       line: app.tagline,
       icon: app.icon,
       badge: AVAILABILITY_LABEL[app.availability],
     };
+  }
   const admin = getAdminPage(slug);
-  if (admin) return { name: admin.name, line: admin.purpose, icon: admin.icon, badge: null };
+  if (admin) {
+    return { name: admin.name, line: admin.purpose, icon: admin.icon, badge: null };
+  }
   return undefined;
 }
 
@@ -53,7 +56,9 @@ export async function generateMetadata({
 export default async function AppPage({ params }: { params: Promise<{ segments: string[] }> }) {
   const { segments } = await params;
   const model = resolve(segments);
-  if (!model) notFound();
+  if (!model) {
+    notFound();
+  }
 
   return (
     <div className="space-y-8">

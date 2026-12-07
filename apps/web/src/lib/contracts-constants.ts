@@ -74,14 +74,20 @@ export const CONTRACT_CATEGORIES: { value: ContractCategory; label: string }[] =
 ];
 
 export function formatMoney(value: string | null, currency: string): string {
-  if (value === null || value === "") return "—";
+  if (value === null || value === "") {
+    return "—";
+  }
   const amount = Number(value);
-  if (Number.isNaN(amount)) return `${currency} ${value}`;
+  if (Number.isNaN(amount)) {
+    return `${currency} ${value}`;
+  }
   return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
 }
 
 export function formatDate(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) {
+    return "—";
+  }
   return new Date(iso).toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",

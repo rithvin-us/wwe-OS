@@ -30,8 +30,11 @@ export function DocumentActions({ id, status }: { id: string; status: DocumentSt
   function run(action: () => Promise<{ ok: boolean; message: string }>) {
     startTransition(async () => {
       const result = await action();
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 

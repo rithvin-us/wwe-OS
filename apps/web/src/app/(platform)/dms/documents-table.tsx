@@ -36,8 +36,9 @@ const STATUS_FILTERS: { value: DocumentStatus | "all"; label: string }[] = [
 ];
 
 function StatusBadge({ document }: { document: DocumentRecord }) {
-  if (document.status === "archived")
+  if (document.status === "archived") {
     return <Badge variant="secondary">{document.status_label}</Badge>;
+  }
   return <Badge variant="outline">{document.status_label}</Badge>;
 }
 
@@ -117,7 +118,9 @@ function DeleteConfirmDialog({
   const [pending, startTransition] = useTransition();
 
   function handleDelete() {
-    if (!document) return;
+    if (!document) {
+      return;
+    }
     startTransition(async () => {
       const res = await deleteDocumentAction(document.id);
       if (res.ok) {
@@ -210,7 +213,9 @@ function buildColumns(
       enableSorting: false,
       cell: ({ row }) => {
         const tags = row.original.tags;
-        if (tags.length === 0) return <span className="text-xs text-muted-foreground">—</span>;
+        if (tags.length === 0) {
+          return <span className="text-xs text-muted-foreground">—</span>;
+        }
         const shown = tags.slice(0, 2);
         const overflow = tags.length - shown.length;
         return (
@@ -278,10 +283,18 @@ export function DocumentsTable({ documents }: { documents: DocumentRecord[] }) {
   const rows = documents
     .filter((d) => !deletedIds.includes(d.id))
     .filter((d) => {
-      if (statusFilter !== "all" && d.status !== statusFilter) return false;
-      if (categoryFilter !== "all" && d.category !== categoryFilter) return false;
-      if (aiFilter === "ready" && d.summary_status !== "ready") return false;
-      if (aiFilter === "pending" && d.summary_status === "ready") return false;
+      if (statusFilter !== "all" && d.status !== statusFilter) {
+        return false;
+      }
+      if (categoryFilter !== "all" && d.category !== categoryFilter) {
+        return false;
+      }
+      if (aiFilter === "ready" && d.summary_status !== "ready") {
+        return false;
+      }
+      if (aiFilter === "pending" && d.summary_status === "ready") {
+        return false;
+      }
 
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -290,7 +303,9 @@ export function DocumentsTable({ documents }: { documents: DocumentRecord[] }) {
         const matchFile = (d.file_name || "").toLowerCase().includes(q);
         const matchSummary = (d.ai_summary || "").toLowerCase().includes(q);
         const matchTags = d.tags.some((tag) => tag.name.toLowerCase().includes(q));
-        if (!matchTitle && !matchDesc && !matchFile && !matchSummary && !matchTags) return false;
+        if (!matchTitle && !matchDesc && !matchFile && !matchSummary && !matchTags) {
+          return false;
+        }
       }
 
       return true;

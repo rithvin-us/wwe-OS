@@ -88,7 +88,9 @@ export default function CustomersScreen() {
   }, [load]);
 
   async function handleSave() {
-    if (!form.name.trim()) return;
+    if (!form.name.trim()) {
+      return;
+    }
     setSaving(true);
     setError(null);
     try {

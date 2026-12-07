@@ -35,7 +35,9 @@ export function AnimatedCounter({
     const endValue = value;
 
     function step(timestamp: number) {
-      if (!startTimestamp) startTimestamp = timestamp;
+      if (!startTimestamp) {
+        startTimestamp = timestamp;
+      }
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
       // Ease out expo: 1 - Math.pow(2, -10 * progress)
       const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);

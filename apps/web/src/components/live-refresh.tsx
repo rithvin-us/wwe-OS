@@ -8,9 +8,13 @@ const MIN_GAP_MS = 30_000;
 
 function isInputActive(): boolean {
   const active = document.activeElement;
-  if (!active) return false;
+  if (!active) {
+    return false;
+  }
   const tag = active.tagName.toUpperCase();
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+    return true;
+  }
   return "isContentEditable" in active && (active as HTMLElement).isContentEditable;
 }
 
@@ -39,9 +43,15 @@ export function LiveRefresh({ intervalMs }: { intervalMs?: number }) {
     let last = Date.now();
 
     function refresh() {
-      if (document.visibilityState !== "visible") return;
-      if (isInputActive() || isDialogOpen()) return;
-      if (Date.now() - last < MIN_GAP_MS) return;
+      if (document.visibilityState !== "visible") {
+        return;
+      }
+      if (isInputActive() || isDialogOpen()) {
+        return;
+      }
+      if (Date.now() - last < MIN_GAP_MS) {
+        return;
+      }
       last = Date.now();
       router.refresh();
     }
@@ -51,7 +61,9 @@ export function LiveRefresh({ intervalMs }: { intervalMs?: number }) {
 
     return () => {
       document.removeEventListener("visibilitychange", refresh);
-      if (timer) clearInterval(timer);
+      if (timer) {
+        clearInterval(timer);
+      }
     };
   }, [router, intervalMs]);
 

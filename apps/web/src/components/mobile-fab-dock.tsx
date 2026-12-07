@@ -38,7 +38,9 @@ export function MobileFabDock() {
         return;
       }
       toast.success(`Bill scanned — ${data.seller_name || "Purchases"} added.`);
-      if (pathname.startsWith("/purchase")) router.refresh();
+      if (pathname.startsWith("/purchase")) {
+        router.refresh();
+      }
     } catch {
       toast.error("Upload failed. Check your connection and try again.");
     } finally {
@@ -57,7 +59,9 @@ export function MobileFabDock() {
         onChange={(e) => {
           const file = e.target.files?.[0];
           e.target.value = "";
-          if (file) void handleReceiptFile(file);
+          if (file) {
+            void handleReceiptFile(file);
+          }
         }}
       />
 

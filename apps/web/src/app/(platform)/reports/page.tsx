@@ -36,9 +36,13 @@ function reportUsage(history: ReportExportRecord[]): { name: string; runsCount: 
 }
 
 function mostActiveModule(history: ReportExportRecord[]): { module: string; pct: number } | null {
-  if (history.length === 0) return null;
+  if (history.length === 0) {
+    return null;
+  }
   const counts = new Map<string, number>();
-  for (const row of history) counts.set(row.module, (counts.get(row.module) ?? 0) + 1);
+  for (const row of history) {
+    counts.set(row.module, (counts.get(row.module) ?? 0) + 1);
+  }
   const [module, n] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
   return { module, pct: Math.round((n / history.length) * 100) };
 }

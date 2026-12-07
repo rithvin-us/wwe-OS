@@ -23,7 +23,9 @@ export function Mermaid({ chart }: { chart: string }) {
         fontFamily: "inherit",
       });
       const result = await mermaid.render(id, chart.trim());
-      if (!cancelled) setSvg(result.svg);
+      if (!cancelled) {
+        setSvg(result.svg);
+      }
     })();
     return () => {
       cancelled = true;

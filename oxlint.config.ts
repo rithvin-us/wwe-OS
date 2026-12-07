@@ -33,7 +33,6 @@ export default defineConfig({
     "import/no-commonjs": "error",
 
     "@nkzw/no-instanceof": "off",
-    curly: "off",
     eqeqeq: "off",
     "import/consistent-type-specifier-style": "off",
     "import/export": "off",

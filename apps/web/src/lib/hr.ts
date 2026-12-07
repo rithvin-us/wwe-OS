@@ -32,8 +32,12 @@ export async function getEmployees(params?: {
   status?: string;
 }): Promise<Employee[]> {
   const query = new URLSearchParams({ page_size: "200" });
-  if (params?.search) query.set("search", params.search);
-  if (params?.status) query.set("status", params.status);
+  if (params?.search) {
+    query.set("search", params.search);
+  }
+  if (params?.status) {
+    query.set("status", params.status);
+  }
   return djangoFetch<Employee[]>(`/api/v1/hr/employees/?${query}`);
 }
 
@@ -78,7 +82,9 @@ export async function getLeaveTypes(): Promise<LeaveType[]> {
 
 export async function getLeaveRequests(status?: LeaveStatus): Promise<LeaveRequest[]> {
   const query = new URLSearchParams({ page_size: "200" });
-  if (status) query.set("status", status);
+  if (status) {
+    query.set("status", status);
+  }
   return djangoFetch<LeaveRequest[]>(`/api/v1/hr/leave/requests/?${query}`);
 }
 
@@ -90,7 +96,9 @@ export async function getLeaveBalances(year: number): Promise<LeaveBalance[]> {
 
 export async function getExpenseClaims(status?: ClaimStatus): Promise<ExpenseClaim[]> {
   const query = new URLSearchParams({ page_size: "200" });
-  if (status) query.set("status", status);
+  if (status) {
+    query.set("status", status);
+  }
   return djangoFetch<ExpenseClaim[]>(`/api/v1/hr/expenses/?${query}`);
 }
 
@@ -101,8 +109,12 @@ export async function getDeductions(
   month?: number,
 ): Promise<Record<string, unknown>[]> {
   const query = new URLSearchParams({ page_size: "200" });
-  if (year) query.set("year", year.toString());
-  if (month) query.set("month", month.toString());
+  if (year) {
+    query.set("year", year.toString());
+  }
+  if (month) {
+    query.set("month", month.toString());
+  }
   return djangoFetch<Record<string, unknown>[]>(`/api/v1/hr/deductions/?${query}`);
 }
 
@@ -113,8 +125,12 @@ export async function getEmployeeTasks(params?: {
   status?: string;
 }): Promise<EmployeeTask[]> {
   const query = new URLSearchParams({ page_size: "200" });
-  if (params?.employee) query.set("employee", params.employee);
-  if (params?.status) query.set("status", params.status);
+  if (params?.employee) {
+    query.set("employee", params.employee);
+  }
+  if (params?.status) {
+    query.set("status", params.status);
+  }
   return djangoFetch<EmployeeTask[]>(`/api/v1/hr/checklists/tasks/?${query}`);
 }
 

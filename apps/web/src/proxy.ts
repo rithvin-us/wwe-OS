@@ -28,8 +28,12 @@ export async function proxy(request: NextRequest) {
   }
   const response = NextResponse.redirect(loginUrl);
   // Forged or expired cookies are dropped, so /login starts clean.
-  if (request.cookies.has("access_token")) response.cookies.delete("access_token");
-  if (request.cookies.has("refresh_token")) response.cookies.delete("refresh_token");
+  if (request.cookies.has("access_token")) {
+    response.cookies.delete("access_token");
+  }
+  if (request.cookies.has("refresh_token")) {
+    response.cookies.delete("refresh_token");
+  }
   return response;
 }
 

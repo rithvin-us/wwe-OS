@@ -118,7 +118,9 @@ function TryPanel({ dirty }: { dirty: boolean }) {
 
   async function send() {
     const text = input.trim();
-    if (!text || busy) return;
+    if (!text || busy) {
+      return;
+    }
     const stamp = new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
     setMessages((prev) => [
       ...prev,

@@ -33,7 +33,9 @@ export default function EmployeeDetailScreen() {
   const [enrollMessage, setEnrollMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     try {
       setError(null);
       const result = await getEmployee(id);
@@ -48,7 +50,9 @@ export default function EmployeeDetailScreen() {
   }, [load]);
 
   async function handleEnroll() {
-    if (!employee) return;
+    if (!employee) {
+      return;
+    }
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
       setEnrollMessage("Photo library access is needed to enroll a face.");
@@ -60,7 +64,9 @@ export default function EmployeeDetailScreen() {
       aspect: [1, 1],
       quality: 0.9,
     });
-    if (picked.canceled || !picked.assets[0]) return;
+    if (picked.canceled || !picked.assets[0]) {
+      return;
+    }
 
     setEnrolling(true);
     setEnrollMessage(null);

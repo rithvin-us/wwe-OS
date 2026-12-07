@@ -47,7 +47,9 @@ function decodeCell(value: string): { status: string; shift?: ShiftCode } {
 }
 
 function encodeCell(status: string, shift: ShiftCode): string {
-  if (!status) return "";
+  if (!status) {
+    return "";
+  }
   return status === "P" ? `P-${shift}` : status;
 }
 
@@ -72,10 +74,14 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
 
   function cellValue(employeeId: string, day: number, fallbackShift: ShiftCode): string {
     const edited = edits[employeeId]?.[day];
-    if (edited !== undefined) return edited;
+    if (edited !== undefined) {
+      return edited;
+    }
     const row = grid.rows.find((r) => r.employee_id === employeeId);
     const stored = row?.days[String(day)];
-    if (!stored) return "";
+    if (!stored) {
+      return "";
+    }
     return encodeCell(stored.status, (stored.shift || fallbackShift) as ShiftCode);
   }
 
@@ -96,13 +102,17 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
         days: Object.entries(dayMap).map(([day, value]) => {
           const decoded = decodeCell(value);
           const input: AttendanceDayInput = { day: Number(day), status: decoded.status };
-          if (decoded.shift) input.shift = decoded.shift;
+          if (decoded.shift) {
+            input.shift = decoded.shift;
+          }
           return input;
         }),
       }))
       .filter((record) => record.days.length > 0);
 
-    if (records.length === 0) return;
+    if (records.length === 0) {
+      return;
+    }
 
     startTransition(async () => {
       const result = await saveAttendance({ year: grid.year, month: grid.month, records });

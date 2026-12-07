@@ -25,8 +25,9 @@ import { listTags } from "@/lib/tags";
 const getDocumentCached = cache(getDocument);
 
 function StatusBadge({ document }: { document: DocumentRecord }) {
-  if (document.status === "archived")
+  if (document.status === "archived") {
     return <Badge variant="secondary">{document.status_label}</Badge>;
+  }
   return <Badge variant="outline">{document.status_label}</Badge>;
 }
 
@@ -59,7 +60,9 @@ export default async function DocumentDetailPage({ params }: { params: Promise<{
   try {
     document = await getDocumentCached(id);
   } catch (error) {
-    if (error instanceof ApiRequestError && error.status === 404) notFound();
+    if (error instanceof ApiRequestError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
   const [allTags, versions] = await Promise.all([listTags(), getDocumentVersions(id)]);

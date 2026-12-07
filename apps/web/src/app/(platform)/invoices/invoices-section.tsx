@@ -71,10 +71,15 @@ export function InvoicesSection({
 
   // Filtered List
   const filteredInvoices = invoices.filter((inv) => {
-    if (activeTab === "approved") return inv.status === "approved" || inv.status === "issued";
-    if (activeTab === "on_hold") return inv.status === "on_hold";
-    if (activeTab === "declined_cancelled")
+    if (activeTab === "approved") {
+      return inv.status === "approved" || inv.status === "issued";
+    }
+    if (activeTab === "on_hold") {
+      return inv.status === "on_hold";
+    }
+    if (activeTab === "declined_cancelled") {
       return inv.status === "declined" || inv.status === "cancelled";
+    }
     return true;
   });
 

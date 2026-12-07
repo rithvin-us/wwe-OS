@@ -22,8 +22,11 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
         timezone: String(form.get("timezone") ?? "UTC").trim() || "UTC",
         language: String(form.get("language") ?? "en-us").trim() || "en-us",
       });
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 

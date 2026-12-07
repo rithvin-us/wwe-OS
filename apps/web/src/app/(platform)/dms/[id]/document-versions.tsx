@@ -12,8 +12,12 @@ import type { DocumentVersionRecord } from "@/lib/dms";
 import { addVersionAction, restoreVersionAction, shareDocumentAction } from "../actions";
 
 function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  if (bytes < 1024) {
+    return `${bytes} B`;
+  }
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(0)} KB`;
+  }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
@@ -32,7 +36,9 @@ export function DocumentVersions({
 
   function onUpload(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     const formData = new FormData();
     formData.append("file", file);
     startTransition(async () => {
@@ -43,7 +49,9 @@ export function DocumentVersions({
       } else {
         toast.error(result.message);
       }
-      if (fileRef.current) fileRef.current.value = "";
+      if (fileRef.current) {
+        fileRef.current.value = "";
+      }
     });
   }
 

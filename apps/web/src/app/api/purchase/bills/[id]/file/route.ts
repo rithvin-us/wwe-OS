@@ -21,7 +21,9 @@ function allowedDocumentHosts(): Set<string> {
     process.env.STORAGE_S3_ENDPOINT_URL,
     process.env.DOCUMENT_STORAGE_URL,
   ]) {
-    if (!origin) continue;
+    if (!origin) {
+      continue;
+    }
     try {
       hosts.add(new URL(origin).hostname.toLowerCase());
     } catch {
@@ -37,7 +39,9 @@ function isPrivateHost(hostname: string): boolean {
     return true;
   }
   const parts = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
-  if (!parts) return false;
+  if (!parts) {
+    return false;
+  }
   const a = Number(parts[1]);
   const b = Number(parts[2]);
   return (
@@ -51,21 +55,29 @@ function isPrivateHost(hostname: string): boolean {
 }
 
 function isAllowedDocumentUrl(docUrl: unknown): docUrl is string {
-  if (typeof docUrl !== "string" || !docUrl) return false;
+  if (typeof docUrl !== "string" || !docUrl) {
+    return false;
+  }
   let parsed: URL;
   try {
     parsed = new URL(docUrl);
   } catch {
     return false;
   }
-  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    return false;
+  }
 
   const host = parsed.hostname.toLowerCase();
   const allowed = allowedDocumentHosts();
   // Allowlist first: local dev legitimately points the API origin at 127.0.0.1.
-  if (allowed.has(host)) return true;
+  if (allowed.has(host)) {
+    return true;
+  }
   // Anything not explicitly configured must not be a private/link-local target.
-  if (isPrivateHost(host)) return false;
+  if (isPrivateHost(host)) {
+    return false;
+  }
   return Array.from(allowed).some((allowedHost) => host.endsWith(`.${allowedHost}`));
 }
 

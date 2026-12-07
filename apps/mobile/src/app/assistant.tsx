@@ -45,7 +45,9 @@ export default function AssistantScreen() {
 
   async function handleSend() {
     const text = input.trim();
-    if (!text || sending) return;
+    if (!text || sending) {
+      return;
+    }
     setInput("");
     const userMessage: Message = { id: makeId(), role: "user", text };
     setMessages((prev) => [...prev, userMessage]);

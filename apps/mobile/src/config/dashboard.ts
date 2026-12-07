@@ -16,7 +16,9 @@ export interface Kpi {
 }
 
 export function formatValue(value: number | null, format: KpiFormat): string {
-  if (value === null) return "—";
+  if (value === null) {
+    return "—";
+  }
   if (format === "currency") {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",

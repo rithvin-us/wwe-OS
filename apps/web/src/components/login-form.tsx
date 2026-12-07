@@ -168,7 +168,9 @@ export function LoginForm() {
 
   async function handleForgotPasswordSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!resetEmail || !resetEmail.includes("@")) return;
+    if (!resetEmail || !resetEmail.includes("@")) {
+      return;
+    }
 
     setIsResetting(true);
     setResetError(null);
@@ -274,7 +276,9 @@ export function LoginForm() {
                   open={forgotPasswordOpen}
                   onOpenChange={(open) => {
                     setForgotPasswordOpen(open);
-                    if (open) setResetError(null);
+                    if (open) {
+                      setResetError(null);
+                    }
                   }}
                 >
                   <DialogTrigger asChild>

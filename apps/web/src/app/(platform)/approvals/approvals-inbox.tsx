@@ -24,10 +24,16 @@ import type { ApprovalRow } from "@/lib/approvals";
 import { decideApprovalAction } from "./actions";
 
 function timeAgo(iso: string | null): string {
-  if (!iso) return "";
+  if (!iso) {
+    return "";
+  }
   const days = Math.round((Date.now() - new Date(iso).getTime()) / 86_400_000);
-  if (days <= 0) return "today";
-  if (days === 1) return "1 day ago";
+  if (days <= 0) {
+    return "today";
+  }
+  if (days === 1) {
+    return "1 day ago";
+  }
   return `${days} days ago`;
 }
 
@@ -54,7 +60,9 @@ export function ApprovalsInbox({ approvals }: { approvals: ApprovalRow[] }) {
   }
 
   function confirmReject() {
-    if (!rejecting) return;
+    if (!rejecting) {
+      return;
+    }
     if (!note.trim()) {
       toast.error("Say why it's being rejected — it goes on the record.");
       return;

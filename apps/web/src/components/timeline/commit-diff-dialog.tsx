@@ -20,7 +20,9 @@ interface CommitDiffDialogProps {
 }
 
 function getCommitHash(id: string): string {
-  if (id.length <= 8) return id;
+  if (id.length <= 8) {
+    return id;
+  }
   let hash = 0;
   for (let i = 0; i < id.length; i++) {
     hash = (hash << 5) - hash + id.charCodeAt(i);
@@ -32,7 +34,9 @@ function getCommitHash(id: string): string {
 export function CommitDiffDialog({ entry, open, onOpenChange }: CommitDiffDialogProps) {
   const [copied, setCopied] = useState(false);
 
-  if (!entry) return null;
+  if (!entry) {
+    return null;
+  }
 
   const commitHash = getCommitHash(entry.id);
   const href = timelineHref(entry);

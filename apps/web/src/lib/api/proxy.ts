@@ -39,7 +39,9 @@ export async function proxyToDjango(
     );
   }
   const headers = new Headers(init.headers);
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
 
   let upstream: Response;
   try {
@@ -57,7 +59,11 @@ export async function proxyToDjango(
   const out = new Headers(options.extraHeaders);
   const contentType = upstream.headers.get("content-type");
   const disposition = upstream.headers.get("content-disposition");
-  if (contentType) out.set("content-type", contentType);
-  if (disposition) out.set("content-disposition", disposition);
+  if (contentType) {
+    out.set("content-type", contentType);
+  }
+  if (disposition) {
+    out.set("content-disposition", disposition);
+  }
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }

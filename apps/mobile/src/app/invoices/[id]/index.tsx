@@ -28,7 +28,9 @@ export default function InvoiceDetailScreen() {
   const [showCancel, setShowCancel] = useState(false);
 
   const load = useCallback(async () => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     try {
       setError(null);
       setInvoice(await getInvoice(id));
@@ -42,7 +44,9 @@ export default function InvoiceDetailScreen() {
   }, [load]);
 
   async function handleOpen(kind: "pdf" | "workbook") {
-    if (!invoice) return;
+    if (!invoice) {
+      return;
+    }
     setOpening(kind);
     try {
       await (kind === "pdf" ? openInvoicePdf(invoice.id) : openInvoiceWorkbook(invoice.id));
@@ -54,7 +58,9 @@ export default function InvoiceDetailScreen() {
   }
 
   async function handleCancel() {
-    if (!invoice || !cancelReason.trim()) return;
+    if (!invoice || !cancelReason.trim()) {
+      return;
+    }
     setCancelling(true);
     setError(null);
     try {

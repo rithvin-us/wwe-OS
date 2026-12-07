@@ -25,7 +25,9 @@ export function RunPayrollButton({
     setError(null);
     startTransition(async () => {
       const result = await runPayroll(year, month);
-      if (!result.ok) setError(result.error);
+      if (!result.ok) {
+        setError(result.error);
+      }
     });
   }
 

@@ -65,7 +65,9 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
   const [fullEditorOpen, setFullEditorOpen] = useState(false);
 
   function matchCustomer(extractedName: string, extractedGstin: string): string {
-    if (!extractedName && !extractedGstin) return "";
+    if (!extractedName && !extractedGstin) {
+      return "";
+    }
     const nameLower = extractedName.toLowerCase().trim();
     const gstinClean = extractedGstin.replace(/[^A-Z0-9]/gi, "").toUpperCase();
 
@@ -73,7 +75,9 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
       const gstinMatch = customers.find(
         (c) => c.gstin && c.gstin.toUpperCase().includes(gstinClean),
       );
-      if (gstinMatch) return gstinMatch.id;
+      if (gstinMatch) {
+        return gstinMatch.id;
+      }
     }
 
     if (nameLower) {
@@ -81,7 +85,9 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
         const cName = c.name.toLowerCase();
         return cName.includes(nameLower) || nameLower.includes(cName);
       });
-      if (nameMatch) return nameMatch.id;
+      if (nameMatch) {
+        return nameMatch.id;
+      }
     }
 
     return "";
@@ -89,7 +95,9 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
 
   async function handleFiles(files: File[]) {
     const file = files[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     setScanning(true);
     const formData = new FormData();
@@ -170,14 +178,19 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
   function toggleTick(index: number) {
     setTickedIndices((prev) => {
       const next = new Set(prev);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
       return next;
     });
   }
 
   function toggleAllTicks() {
-    if (!draft) return;
+    if (!draft) {
+      return;
+    }
     if (tickedIndices.size === draft.lines.length) {
       setTickedIndices(new Set());
     } else {
@@ -186,14 +199,18 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
   }
 
   function updateLineHsn(index: number, hsn: string) {
-    if (!draft) return;
+    if (!draft) {
+      return;
+    }
     const updated = [...draft.lines];
     updated[index] = { ...updated[index], hsn };
     setDraft({ ...draft, lines: updated });
   }
 
   async function handleOneClickGenerate() {
-    if (!draft) return;
+    if (!draft) {
+      return;
+    }
     if (!selectedCustomerId) {
       toast.error("Please choose the customer or site for this bill.");
       return;
@@ -483,7 +500,9 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
           openOverride={fullEditorOpen}
           onOpenChangeOverride={(next) => {
             setFullEditorOpen(next);
-            if (!next) setDraft(null);
+            if (!next) {
+              setDraft(null);
+            }
           }}
         />
       ) : null}

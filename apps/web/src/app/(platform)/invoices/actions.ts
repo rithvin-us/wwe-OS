@@ -146,6 +146,8 @@ export async function deleteInvoiceAction(id: string): Promise<ActionResult<null
 }
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiRequestError) return error.message;
+  if (error instanceof ApiRequestError) {
+    return error.message;
+  }
   return "Something went wrong. Try again.";
 }

@@ -20,14 +20,20 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = atob(base64);
   const bytes = new Uint8Array(rawData.length);
-  for (let i = 0; i < rawData.length; i++) bytes[i] = rawData.charCodeAt(i);
+  for (let i = 0; i < rawData.length; i++) {
+    bytes[i] = rawData.charCodeAt(i);
+  }
   return bytes;
 }
 
 export async function getExistingSubscription(): Promise<PushSubscription | null> {
-  if (!isPushSupported()) return null;
+  if (!isPushSupported()) {
+    return null;
+  }
   const registration = await navigator.serviceWorker.getRegistration("/");
-  if (!registration) return null;
+  if (!registration) {
+    return null;
+  }
   return registration.pushManager.getSubscription();
 }
 
@@ -76,7 +82,9 @@ export async function subscribeToPush(): Promise<{ ok: boolean; error?: string }
 export async function unsubscribeFromPush(): Promise<{ ok: boolean; error?: string }> {
   try {
     const subscription = await getExistingSubscription();
-    if (!subscription) return { ok: true };
+    if (!subscription) {
+      return { ok: true };
+    }
     const endpoint = subscription.endpoint;
     await subscription.unsubscribe();
     await fetch("/api/notifications/push/unsubscribe", {

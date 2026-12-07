@@ -13,7 +13,9 @@ import { useEffect } from "react";
  */
 export function ServiceWorkerRegister() {
   useEffect(() => {
-    if (!("serviceWorker" in navigator)) return;
+    if (!("serviceWorker" in navigator)) {
+      return;
+    }
     const register = () => {
       navigator.serviceWorker.register("/sw.js").catch(() => {
         // A failed registration only costs offline support and installability;
@@ -21,8 +23,9 @@ export function ServiceWorkerRegister() {
       });
     };
     // Wait for load so registration never competes with first paint.
-    if (document.readyState === "complete") register();
-    else {
+    if (document.readyState === "complete") {
+      register();
+    } else {
       window.addEventListener("load", register, { once: true });
       return () => window.removeEventListener("load", register);
     }

@@ -43,7 +43,9 @@ const PRESET_TAGS = [
 const TAG_COLORS: TagColor[] = ["blue", "green", "amber", "violet", "rose"];
 function getTagColor(name: string): TagColor {
   let hash = 0;
-  for (let i = 0; i < name.length; i++) hash += name.charCodeAt(i);
+  for (let i = 0; i < name.length; i++) {
+    hash += name.charCodeAt(i);
+  }
   return TAG_COLORS[Math.abs(hash) % TAG_COLORS.length];
 }
 
@@ -75,7 +77,9 @@ export function UploadDialog() {
 
   function addCustomTag() {
     const trimmed = customTagInput.trim().replace(/^,|,$/g, "");
-    if (!trimmed) return;
+    if (!trimmed) {
+      return;
+    }
     if (!selectedTags.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
       setSelectedTags((prev) => [...prev, trimmed]);
     }
@@ -116,7 +120,9 @@ export function UploadDialog() {
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        if (!next) resetFormState();
+        if (!next) {
+          resetFormState();
+        }
       }}
     >
       <DialogTrigger asChild>

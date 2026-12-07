@@ -16,7 +16,9 @@ export default async function ImportBatchPage({
 }) {
   const { batchId } = await params;
   const [batch, customers] = await Promise.all([getInvoiceImport(batchId), getBillingCustomers()]);
-  if (!batch) notFound();
+  if (!batch) {
+    notFound();
+  }
 
   return <ImportReview initialBatch={batch} customers={customers} />;
 }

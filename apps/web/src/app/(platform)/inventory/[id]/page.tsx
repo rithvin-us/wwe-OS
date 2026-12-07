@@ -75,7 +75,9 @@ export default async function InventoryItemPage({ params }: { params: Promise<{ 
   try {
     item = await getItemCached(id);
   } catch (error) {
-    if (error instanceof ApiRequestError && error.status === 404) notFound();
+    if (error instanceof ApiRequestError && error.status === 404) {
+      notFound();
+    }
     throw error;
   }
   const movements = await getItemMovements(id);

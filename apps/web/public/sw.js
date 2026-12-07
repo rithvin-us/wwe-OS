@@ -29,7 +29,9 @@ self.addEventListener("activate", (event) => {
 // the browser's error page. Non-navigation requests are left entirely alone —
 // Next's own asset hashing and the CDN already handle those correctly.
 self.addEventListener("fetch", (event) => {
-  if (event.request.mode !== "navigate") return;
+  if (event.request.mode !== "navigate") {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request).catch(async () => {
@@ -43,7 +45,9 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   let payload = { title: "Water Works Engineering", body: "" };
   try {
-    if (event.data) payload = { ...payload, ...event.data.json() };
+    if (event.data) {
+      payload = { ...payload, ...event.data.json() };
+    }
   } catch {
     // Non-JSON push payload — fall back to the default title/body.
   }
@@ -65,9 +69,13 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
-        if ("focus" in client) return client.focus();
+        if ("focus" in client) {
+          return client.focus();
+        }
       }
-      if (self.clients.openWindow) return self.clients.openWindow(url);
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(url);
+      }
     }),
   );
 });

@@ -75,12 +75,16 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   const [dueDate, setDueDate] = useState(bill?.due_date || "");
 
   useEffect(() => {
-    if (!open || !bill) return;
+    if (!open || !bill) {
+      return;
+    }
     getObjectTagsAction(TAG_MODULE, TAG_OBJECT_TYPE, bill.id).then(setTags);
   }, [open, bill]);
 
   useEffect(() => {
-    if (!open || !bill) return;
+    if (!open || !bill) {
+      return;
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- syncs form state to the selected bill
     setVendorName(bill.seller_name);
     setInvoiceNumber(bill.invoice_number);
@@ -94,7 +98,9 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }, [open, bill]);
 
   function handleTagsChange(next: TagPickerChange) {
-    if (!bill) return;
+    if (!bill) {
+      return;
+    }
     startTagsTransition(async () => {
       const result = await setObjectTagsAction(
         TAG_MODULE,
@@ -104,12 +110,17 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
         next.tagNames,
         "/purchase",
       );
-      if (result.ok) setTags(result.tags);
-      else toast.error(result.message);
+      if (result.ok) {
+        setTags(result.tags);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 
-  if (!bill) return null;
+  if (!bill) {
+    return null;
+  }
 
   const confPercent = Math.round(Number(bill.confidence_score) * 100);
   const senderDisplay = bill.telegram_username
@@ -168,16 +179,22 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   function handleApprove() {
     startTransition(async () => {
       const result = await approveBillAction(bill!.id);
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 
   function handleReject() {
     startTransition(async () => {
       const result = await rejectBillAction(bill!.id, "Returned for review");
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 

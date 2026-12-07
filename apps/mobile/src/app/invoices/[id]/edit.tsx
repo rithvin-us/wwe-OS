@@ -19,7 +19,9 @@ export default function EditInvoiceScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
     try {
       setInvoice(await getInvoice(id));
     } catch (err) {

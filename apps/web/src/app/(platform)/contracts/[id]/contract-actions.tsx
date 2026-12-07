@@ -48,8 +48,11 @@ export function ContractActions({
   function run(action: ActionFn) {
     startTransition(async () => {
       const result = await action();
-      if (result.ok) toast.success(result.message);
-      else toast.error(result.message);
+      if (result.ok) {
+        toast.success(result.message);
+      } else {
+        toast.error(result.message);
+      }
     });
   }
 

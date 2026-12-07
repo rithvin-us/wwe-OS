@@ -61,14 +61,18 @@ export function ImportReview({
   const refetch = useCallback(async () => {
     try {
       const res = await fetch(`/api/finance/invoice-imports/${initialBatch.id}`);
-      if (!res.ok) return;
+      if (!res.ok) {
+        return;
+      }
       const fresh = unwrap<ImportBatchDetail>(await res.json());
       // Never clobber a row the operator has already moved on from — only rows
       // still being read take the fresh copy.
       setItems((prev) =>
         fresh.items.map((freshItem) => {
           const local = prev.find((p) => p.id === freshItem.id);
-          if (local && !PROCESSING.includes(local.status)) return local;
+          if (local && !PROCESSING.includes(local.status)) {
+            return local;
+          }
           return freshItem;
         }),
       );
@@ -78,7 +82,9 @@ export function ImportReview({
   }, [initialBatch.id]);
 
   useEffect(() => {
-    if (!anyProcessing) return;
+    if (!anyProcessing) {
+      return;
+    }
     const timer = setInterval(refetch, 3000);
     return () => clearInterval(timer);
   }, [anyProcessing, refetch]);
@@ -110,9 +116,12 @@ export function ImportReview({
       const result = unwrap<{ committed: unknown[]; failed: unknown[] }>(json);
       const done = result.committed?.length ?? 0;
       const failed = result.failed?.length ?? 0;
-      if (done > 0)
+      if (done > 0) {
         toast.success(`Committed ${done} invoice${done === 1 ? "" : "s"} to the register.`);
-      if (failed > 0) toast.error(`${failed} could not be committed — check the flagged rows.`);
+      }
+      if (failed > 0) {
+        toast.error(`${failed} could not be committed — check the flagged rows.`);
+      }
       await refetch();
     } catch {
       toast.error("Could not commit the batch. Try again.");
@@ -267,7 +276,9 @@ function ItemCard({
     setCommitting(true);
     try {
       // Commit always reflects the latest edits, so save first.
-      if (dirty && !(await save())) return;
+      if (dirty && !(await save())) {
+        return;
+      }
       const res = await fetch(`/api/finance/invoice-import-items/${item.id}/commit/`, {
         method: "POST",
       });

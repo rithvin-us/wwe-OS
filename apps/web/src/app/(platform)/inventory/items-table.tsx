@@ -72,14 +72,20 @@ export function ItemsTable({ items }: { items: InventoryItemRecord[] }) {
   const [filter, setFilter] = useState<Filter>("all");
 
   const rows = items.filter((item) => {
-    if (filter === "active" && !item.is_active) return false;
-    if (filter === "inactive" && item.is_active) return false;
+    if (filter === "active" && !item.is_active) {
+      return false;
+    }
+    if (filter === "inactive" && item.is_active) {
+      return false;
+    }
 
     if (search.trim()) {
       const q = search.toLowerCase();
       const matchName = item.name.toLowerCase().includes(q);
       const matchSku = item.sku.toLowerCase().includes(q);
-      if (!matchName && !matchSku) return false;
+      if (!matchName && !matchSku) {
+        return false;
+      }
     }
 
     return true;

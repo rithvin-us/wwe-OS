@@ -211,7 +211,9 @@ export async function getCurrentPeriod(): Promise<CurrentPeriod | null> {
     const res = await djangoFetch<CurrentPeriod & { data?: null }>(
       `/api/v1/periods/${year}/${month}/`,
     );
-    if (!res || res.data === null) return null;
+    if (!res || res.data === null) {
+      return null;
+    }
     return res;
   } catch {
     return null;

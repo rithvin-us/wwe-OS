@@ -34,7 +34,9 @@ export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        if (next) setActiveTab("details");
+        if (next) {
+          setActiveTab("details");
+        }
       }}
     >
       <DialogTrigger asChild>

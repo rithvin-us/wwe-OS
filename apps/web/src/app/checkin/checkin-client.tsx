@@ -67,7 +67,9 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 function formatShift(shift: string): string {
-  if (!shift) return "—";
+  if (!shift) {
+    return "—";
+  }
   return shift.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 

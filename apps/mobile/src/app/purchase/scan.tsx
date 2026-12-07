@@ -48,19 +48,27 @@ export default function ScanBillScreen() {
   }
 
   async function capture() {
-    if (!cameraRef.current) return;
+    if (!cameraRef.current) {
+      return;
+    }
     const photo = await cameraRef.current.takePictureAsync({ quality: 0.85 });
-    if (photo) await submit(photo.uri);
+    if (photo) {
+      await submit(photo.uri);
+    }
   }
 
   async function pickFromLibrary() {
     const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permissionResult.granted) return;
+    if (!permissionResult.granted) {
+      return;
+    }
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
       quality: 0.85,
     });
-    if (picked.canceled || !picked.assets[0]) return;
+    if (picked.canceled || !picked.assets[0]) {
+      return;
+    }
     await submit(picked.assets[0].uri);
   }
 

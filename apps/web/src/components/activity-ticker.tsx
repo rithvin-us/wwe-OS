@@ -27,7 +27,9 @@ export function ActivityTicker() {
       try {
         const response = await fetch("/api/notifications", { cache: "no-store" });
         const data = (await response.json()) as { items: NotificationRecord[] };
-        if (active) setLatest(data.items?.[0] ?? null);
+        if (active) {
+          setLatest(data.items?.[0] ?? null);
+        }
       } catch {
         // Stay on the last-known event; the ticker never breaks the header.
       }
@@ -40,7 +42,9 @@ export function ActivityTicker() {
     };
   }, []);
 
-  if (!latest) return null;
+  if (!latest) {
+    return null;
+  }
 
   return (
     <Link

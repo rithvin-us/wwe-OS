@@ -20,7 +20,9 @@ function extractErrorMessage(err: unknown): string {
     if (err.details && typeof err.details === "object") {
       const values = Object.values(err.details as Record<string, unknown>).flat();
       const first = values.find((v) => typeof v === "string");
-      if (first) return first;
+      if (first) {
+        return first;
+      }
     }
     return err.message;
   }
@@ -43,12 +45,16 @@ export default function CheckInScreen() {
   const [error, setError] = useState<string | null>(null);
 
   async function capture() {
-    if (!cameraRef.current) return;
+    if (!cameraRef.current) {
+      return;
+    }
     setPhase("submitting");
     setError(null);
     try {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.8 });
-      if (!photo) throw new Error("Camera did not return a photo.");
+      if (!photo) {
+        throw new Error("Camera did not return a photo.");
+      }
 
       let location: { lat: number; lon: number; accuracy?: number } | undefined;
       const locationPermission = await Location.requestForegroundPermissionsAsync();

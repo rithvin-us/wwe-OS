@@ -11,7 +11,9 @@ import type { ImpactBaseline } from "@/lib/impact";
 
 function toNumericOrNull(raw: string): number | null {
   const trimmed = raw.trim();
-  if (!trimmed) return null;
+  if (!trimmed) {
+    return null;
+  }
   const n = Number(trimmed);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }

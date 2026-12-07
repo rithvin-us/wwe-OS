@@ -37,7 +37,9 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
   }, []);
 
   function requestGeolocation() {
-    if (typeof navigator === "undefined" || !navigator.geolocation) return;
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      return;
+    }
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setGeo({
@@ -96,13 +98,19 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
 
   async function snapshot(): Promise<Blob | null> {
     const video = videoRef.current;
-    if (!video) return null;
-    if (!(await waitForVideoReady(video))) return null;
+    if (!video) {
+      return null;
+    }
+    if (!(await waitForVideoReady(video))) {
+      return null;
+    }
     const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth || 640;
     canvas.height = video.videoHeight || 480;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
+    if (!ctx) {
+      return null;
+    }
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
   }
@@ -118,13 +126,17 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
    */
   async function captureBurst(): Promise<FaceCaptureBurst | null> {
     const primary = await snapshot();
-    if (!primary) return null;
+    if (!primary) {
+      return null;
+    }
 
     const frames: Blob[] = [];
     for (let i = 1; i < BURST_FRAME_COUNT; i++) {
       await wait(BURST_INTERVAL_MS);
       const frame = await snapshot();
-      if (frame) frames.push(frame);
+      if (frame) {
+        frames.push(frame);
+      }
     }
 
     return { primary, frames };

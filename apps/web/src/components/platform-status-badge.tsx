@@ -40,15 +40,21 @@ export function PlatformStatusBadge({
       try {
         const response = await fetch("/api/platform-status", { cache: "no-store" });
         const data = (await response.json()) as { state: PlatformState };
-        if (active) setState(data.state);
+        if (active) {
+          setState(data.state);
+        }
       } catch {
-        if (active) setState("down");
+        if (active) {
+          setState("down");
+        }
       }
     };
     // Re-probe on a timer and when the tab regains focus: a backend that was
     // asleep at first paint must not stay "Offline" until a full reload.
     const onVisible = () => {
-      if (document.visibilityState === "visible") void probe();
+      if (document.visibilityState === "visible") {
+        void probe();
+      }
     };
     void probe();
     const timer = setInterval(probe, 30_000);
