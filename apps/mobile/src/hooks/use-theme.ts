@@ -8,7 +8,8 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export function useTheme() {
   const scheme = useColorScheme();
-  const theme = scheme === "unspecified" ? "light" : scheme;
+  // null/undefined means the device gave no preference: fall back to light.
+  const theme = scheme === "dark" ? "dark" : "light";
 
   return Colors[theme];
 }

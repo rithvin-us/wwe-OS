@@ -7,5 +7,8 @@
       "@/assets/*": ["./assets/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx"],
+  // Capacitor CLI config, read by `npx cap` (not installed here); it is not
+  // part of the Expo app's TypeScript build.
+  "exclude": ["node_modules", "capacitor.config.ts"]
 }
