@@ -74,7 +74,6 @@ export default defineConfig({
     "unicorn/consistent-function-scoping": "off",
     "unicorn/prefer-number-properties": "off",
     "unicorn/prefer-set-has": "off",
-    "unicorn/text-encoding-identifier-case": "off",
   },
   overrides: [
     {

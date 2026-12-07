@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const MINIMAL_PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n", "utf-8");
+const MINIMAL_PDF = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n", "utf8");
 
 test("bulk invoice import upload and review grid with FakeProvider", async ({ page }) => {
   await page.goto("/invoices/import");
