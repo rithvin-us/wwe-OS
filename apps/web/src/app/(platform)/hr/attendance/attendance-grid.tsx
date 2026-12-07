@@ -192,7 +192,7 @@ export function AttendanceGridEditor({ grid, locked }: { grid: AttendanceGrid; l
                                 stored.in_time && stored.out_time
                                   ? `${stored.in_time}–${stored.out_time}`
                                   : null,
-                                stored.worked_hours != null
+                                stored.worked_hours !== null && stored.worked_hours !== undefined
                                   ? `${stored.worked_hours}h worked`
                                   : null,
                                 stored.ot_hours ? `${stored.ot_hours}h OT` : null,

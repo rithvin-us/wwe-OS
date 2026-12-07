@@ -105,7 +105,7 @@ export function GenerateInvoiceDialog({
   triggerLabel?: string;
   triggerVariant?: "default" | "outline" | "secondary";
 }) {
-  const editing = invoice != null;
+  const editing = invoice !== null && invoice !== undefined;
   const router = useRouter();
   const searchParams = useSearchParams();
   const [internalOpen, setInternalOpen] = useState(false);

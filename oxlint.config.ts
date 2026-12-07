@@ -39,7 +39,6 @@ export default defineConfig({
     // END kept off
 
     "@nkzw/no-instanceof": "off",
-    eqeqeq: "off",
     "import/export": "off",
     "import/no-namespace": "off",
     "no-console": "off",
