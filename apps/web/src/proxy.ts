@@ -44,6 +44,6 @@ export const config = {
      * Every route except public pages (/login, /checkin, /privacy), /api/*,
      * PWA/manifest/static assets, and Next.js internals.
      */
-    "/((?!login|checkin|privacy|api|_next/static|_next/image|favicon\\.ico|sw\\.js|manifest\\.webmanifest|robots\\.txt|.*\\.png$).*)",
+    String.raw`/((?!login|checkin|privacy|api|_next/static|_next/image|favicon\.ico|sw\.js|manifest\.webmanifest|robots\.txt|.*\.png$).*)`,
   ],
 };

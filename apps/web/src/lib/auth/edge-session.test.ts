@@ -32,8 +32,8 @@ describe("checkSession with a public key", () => {
     expect(await checkSession({ access: await token(pair, "access") }, publicPem)).toBe("valid");
   });
 
-  it("accepts the key stored on one line with literal \\n", async () => {
-    const oneLine = publicPem.replaceAll("\n", "\\n");
+  it(String.raw`accepts the key stored on one line with literal \n`, async () => {
+    const oneLine = publicPem.replaceAll("\n", String.raw`\n`);
     expect(await checkSession({ access: await token(pair, "access") }, oneLine)).toBe("valid");
   });
 

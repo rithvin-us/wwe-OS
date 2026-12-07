@@ -34,7 +34,7 @@ let cachedKey: { pem: string; key: Promise<CryptoKey> } | null = null;
 function publicKey(pem: string): Promise<CryptoKey> {
   if (cachedKey?.pem !== pem) {
     // Env files keep the PEM on one line with literal "\n".
-    cachedKey = { pem, key: importSPKI(pem.replaceAll("\\n", "\n"), "RS256") };
+    cachedKey = { pem, key: importSPKI(pem.replaceAll(String.raw`\n`, "\n"), "RS256") };
   }
   return cachedKey.key;
 }
