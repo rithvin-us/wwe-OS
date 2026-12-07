@@ -75,7 +75,7 @@ export function AddDeductionDialog({ employees, year, month }: AddDeductionDialo
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Record Salary Deduction</DialogTitle>
+          <DialogTitle>Record salary deduction</DialogTitle>
           <DialogDescription>
             Record salary advance, fine, damage loss, or loan repayment for Form B statutory
             records.
@@ -123,11 +123,11 @@ export function AddDeductionDialog({ employees, year, month }: AddDeductionDialo
                 value={type}
                 onChange={(e) => setType(e.target.value)}
               >
-                <option value="Advance">Salary Advance</option>
+                <option value="Advance">Salary advance</option>
                 <option value="Fine">Fine / Disciplinary</option>
                 <option value="Damage">Damage / Loss</option>
-                <option value="Loan">Loan Repayment</option>
-                <option value="Other">Other Deduction</option>
+                <option value="Loan">Loan repayment</option>
+                <option value="Other">Other deduction</option>
               </select>
             </div>
 
@@ -167,7 +167,7 @@ export function AddDeductionDialog({ employees, year, month }: AddDeductionDialo
               disabled={loading || employees.length === 0}
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
-              {loading ? "Saving..." : "Record Deduction"}
+              {loading ? "Saving..." : "Record deduction"}
             </Button>
           </DialogFooter>
         </form>

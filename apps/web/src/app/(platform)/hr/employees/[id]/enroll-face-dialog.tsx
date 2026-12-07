@@ -204,7 +204,7 @@ export function EnrollFaceDialog({
           className="gap-1.5 cursor-pointer"
         >
           <ScanFace className="size-4" />
-          {isEnrolled ? "Re-enroll Face Photo" : "Upload Reference Photo"}
+          {isEnrolled ? "Re-enroll face photo" : "Upload reference photo"}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
@@ -330,7 +330,7 @@ export function EnrollFaceDialog({
                 disabled={loading || !imageObj}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
               >
-                {loading ? "Processing AI Embedding..." : "Enroll Face Photo"}
+                {loading ? "Saving face photo…" : "Enroll face photo"}
               </Button>
             </div>
           </div>

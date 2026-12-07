@@ -90,7 +90,7 @@ export function AddEmployeeDialog() {
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Add New Employee</DialogTitle>
+          <DialogTitle>Add new employee</DialogTitle>
           <DialogDescription>
             Add an employee to the Employee Master. Attendance and payroll will build from this
             record.
@@ -218,7 +218,7 @@ export function AddEmployeeDialog() {
               disabled={loading}
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
-              {loading ? "Saving..." : "Add Employee"}
+              {loading ? "Saving..." : "Add employee"}
             </Button>
           </DialogFooter>
         </form>

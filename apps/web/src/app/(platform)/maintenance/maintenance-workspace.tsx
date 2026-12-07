@@ -142,7 +142,7 @@ export function MaintenanceWorkspace({
     },
     {
       id: "face_checkin" as const,
-      label: "Face Check-in",
+      label: "Face check-in",
       description: "Camera check-in health",
       icon: ScanFace,
     },
@@ -200,7 +200,7 @@ export function MaintenanceWorkspace({
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
-                  <span className="text-sm font-medium">Face Check-in</span>
+                  <span className="text-sm font-medium">Face check-in</span>
                   <StatusChip
                     status={faceStatus}
                     label={faceDiag === null ? "Unreachable" : undefined}
@@ -209,7 +209,7 @@ export function MaintenanceWorkspace({
               </Card>
               <Card>
                 <CardContent className="flex items-center justify-between py-4">
-                  <span className="text-sm font-medium">Current Period</span>
+                  <span className="text-sm font-medium">Current period</span>
                   <StatusChip
                     status={periodStatus}
                     label={period === null ? "Not opened" : period.is_locked ? "Locked" : "Open"}
@@ -381,17 +381,17 @@ export function MaintenanceWorkspace({
               <CardContent className="pt-6">
                 <div className="grid grid-cols-1 gap-4 mb-6 sm:grid-cols-3">
                   <div className="rounded-lg border p-3">
-                    <p className="text-xs font-medium text-muted-foreground">Total API Calls</p>
+                    <p className="text-xs font-medium text-muted-foreground">Total API calls</p>
                     <p className="text-2xl font-semibold">{aiUsage.totals?.calls || 0}</p>
                   </div>
                   <div className="rounded-lg border p-3">
-                    <p className="text-xs font-medium text-muted-foreground">Total Tokens</p>
+                    <p className="text-xs font-medium text-muted-foreground">Total tokens</p>
                     <p className="text-2xl font-semibold">
                       {(aiUsage.totals?.input_tokens || 0) + (aiUsage.totals?.output_tokens || 0)}
                     </p>
                   </div>
                   <div className="rounded-lg border p-3">
-                    <p className="text-xs font-medium text-muted-foreground">Total Cost</p>
+                    <p className="text-xs font-medium text-muted-foreground">Total cost</p>
                     <p className="text-2xl font-semibold">
                       ${Number(aiUsage.totals?.cost_usd || 0).toFixed(4)}
                     </p>
@@ -399,7 +399,7 @@ export function MaintenanceWorkspace({
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="text-sm font-medium border-b pb-2">Usage by Module</h4>
+                  <h4 className="text-sm font-medium border-b pb-2">Usage by module</h4>
                   {!aiUsage.by_module || aiUsage.by_module.length === 0 ? (
                     <p className="text-sm text-muted-foreground">No AI usage recorded yet.</p>
                   ) : (

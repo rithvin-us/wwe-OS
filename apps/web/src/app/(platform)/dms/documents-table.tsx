@@ -25,7 +25,7 @@ import { DOCUMENT_CATEGORIES, formatFileSize } from "@/lib/dms-constants";
 import type { DocumentCategory, DocumentRecord, DocumentStatus } from "@/lib/dms-constants";
 
 const STATUS_FILTERS: { value: DocumentStatus | "all"; label: string }[] = [
-  { value: "all", label: "All Status" },
+  { value: "all", label: "All status" },
   { value: "active", label: "Active" },
   { value: "archived", label: "Archived" },
 ];
@@ -333,7 +333,7 @@ export function DocumentsTable({ documents }: { documents: DocumentRecord[] }) {
             onChange={(e) => setCategoryFilter(e.target.value as DocumentCategory | "all")}
             className="h-9 rounded-md border border-input bg-transparent px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <option value="all">All Categories</option>
+            <option value="all">All categories</option>
             {DOCUMENT_CATEGORIES.map((c) => (
               <option key={c.value} value={c.value}>
                 {c.label}
@@ -347,9 +347,9 @@ export function DocumentsTable({ documents }: { documents: DocumentRecord[] }) {
             onChange={(e) => setAiFilter(e.target.value as "all" | "ready" | "pending")}
             className="h-9 rounded-md border border-input bg-transparent px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
-            <option value="all">All AI States</option>
+            <option value="all">All AI states</option>
             <option value="ready">AI Summarized Only</option>
-            <option value="pending">Pending AI Summary</option>
+            <option value="pending">Pending AI summary</option>
           </select>
 
           {/* Status Buttons */}

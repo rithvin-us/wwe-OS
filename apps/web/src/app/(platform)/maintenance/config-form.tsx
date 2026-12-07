@@ -13,10 +13,10 @@ import { updateTenantConfigAction } from "./actions";
 const INTEGRATION_LABELS: { key: string; label: string; envHint: string }[] = [
   { key: "gemini", label: "Google Gemini AI", envHint: "GEMINI_API_KEY" },
   { key: "anthropic", label: "Anthropic Claude", envHint: "ANTHROPIC_API_KEY" },
-  { key: "telegram", label: "Telegram Bot", envHint: "TELEGRAM_BOT_TOKEN" },
+  { key: "telegram", label: "Telegram bot", envHint: "TELEGRAM_BOT_TOKEN" },
   { key: "smtp", label: "Outbound SMTP", envHint: "SMTP_PASSWORD / SMTP_HOST" },
-  { key: "email_ingest", label: "Email Ingest Webhook", envHint: "EMAIL_INGEST_WEBHOOK_SECRET" },
-  { key: "face_ai", label: "Face AI Service", envHint: "FACE_AI_URL" },
+  { key: "email_ingest", label: "Email ingest webhook", envHint: "EMAIL_INGEST_WEBHOOK_SECRET" },
+  { key: "face_ai", label: "Face AI service", envHint: "FACE_AI_URL" },
 ];
 
 export function ConfigForm({
@@ -112,7 +112,7 @@ export function ConfigForm({
 
       {/* OCR Model Selection */}
       <div className="space-y-1.5">
-        <Label htmlFor="ocr_model">Vision OCR Engine Model</Label>
+        <Label htmlFor="ocr_model">Vision OCR engine model</Label>
         <select
           id="ocr_model"
           name="ocr_model"
@@ -134,14 +134,14 @@ export function ConfigForm({
       {/* Telegram Bot */}
       <div className="space-y-3 border-t border-border pt-4">
         <div>
-          <Label>Telegram Alert Target</Label>
+          <Label>Telegram alert target</Label>
           <p className="text-xs text-muted-foreground">
             Powers bill intake and outbound alerts.
             {telegramBillsCount ? ` ${telegramBillsCount} bill(s) received so far.` : ""}
           </p>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="telegram_chat_id">Alert Chat ID</Label>
+          <Label htmlFor="telegram_chat_id">Alert chat ID</Label>
           <Input
             id="telegram_chat_id"
             name="telegram_chat_id"
@@ -158,7 +158,7 @@ export function ConfigForm({
       {/* Email (SMTP) */}
       <div className="space-y-3 border-t border-border pt-4">
         <div>
-          <Label>Email (SMTP) Routing</Label>
+          <Label>Email (SMTP) routing</Label>
           <p className="text-xs text-muted-foreground">
             Sends platform notifications and reports by email.
             {notificationsSentCount
@@ -197,7 +197,7 @@ export function ConfigForm({
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="smtp_from">From Address</Label>
+          <Label htmlFor="smtp_from">From address</Label>
           <Input
             id="smtp_from"
             name="smtp_from"
@@ -209,7 +209,7 @@ export function ConfigForm({
 
       <div className="flex justify-end pt-2">
         <Button type="submit" disabled={loading}>
-          {loading ? "Saving Configuration..." : "Save Configuration"}
+          {loading ? "Saving configuration..." : "Save configuration"}
         </Button>
       </div>
     </form>

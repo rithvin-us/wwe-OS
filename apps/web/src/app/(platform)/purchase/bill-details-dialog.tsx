@@ -241,7 +241,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
               {bill.approval_status && (
                 <Badge variant={approvalBadgeVariant}>{approvalLabel}</Badge>
               )}
-              {bill.is_duplicate && <Badge variant="destructive">Duplicate Flagged</Badge>}
+              {bill.is_duplicate && <Badge variant="destructive">Duplicate flagged</Badge>}
               <Badge variant="outline" className="text-xs capitalize">
                 Source: {bill.source_channel}
               </Badge>
@@ -270,7 +270,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                 disabled={pending}
               >
                 <Edit className="mr-1.5 size-3.5" aria-hidden />
-                {isEditing ? "Cancel Edit" : "Edit Record"}
+                {isEditing ? "Cancel edit" : "Edit record"}
               </Button>
 
               <Button
@@ -363,7 +363,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                         {/* eslint-disable-next-line @next/next/no-img-element -- private, cookie-authenticated file the Next image optimizer cannot fetch */}
                         <img
                           src={`/api/purchase/bills/${bill.id}/file`}
-                          alt="Receipt Copy"
+                          alt="Receipt copy"
                           className="max-h-[70vh] w-auto rounded-lg border border-border object-contain"
                         />
                         {activeRegion && (
@@ -382,7 +382,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     ) : (
                       <iframe
                         src={`/api/purchase/bills/${bill.id}/file`}
-                        title="Document Preview"
+                        title="Document preview"
                         className="h-[70vh] w-full rounded-lg border border-border bg-background"
                       />
                     )
@@ -479,7 +479,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     </div>
                     <div className="flex gap-2 pt-1">
                       <Button size="sm" onClick={handleSaveEdit} disabled={pending}>
-                        <Check className="mr-1.5 size-3.5" aria-hidden /> Save & Mark Processed
+                        <Check className="mr-1.5 size-3.5" aria-hidden /> Save and mark as checked
                       </Button>
                       <Button size="sm" variant="ghost" onClick={() => setIsEditing(false)}>
                         Cancel
@@ -491,7 +491,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                 {/* Key Financial & Metadata Tiles — click/tap to highlight source region */}
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <GroundedFieldTile
-                    label="Grand Total"
+                    label="Grand total"
                     value={formatMoney(bill.total_rate, bill.currency)}
                     selected={selectedField === "grand_total"}
                     lowConfidence={isLowConfidence("grand_total")}
@@ -501,7 +501,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     valueClassName="font-display text-xl font-semibold tabular-nums"
                   />
                   <GroundedFieldTile
-                    label="Invoice Date"
+                    label="Invoice date"
                     value={formatDate(bill.invoice_date || bill.purchase_date)}
                     selected={selectedField === "invoice_date"}
                     lowConfidence={isLowConfidence("invoice_date")}
@@ -510,7 +510,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
                     onSelect={() => focusFieldOnDocument("invoice_date")}
                   />
                   <GroundedFieldTile
-                    label="Invoice Number"
+                    label="Invoice number"
                     value={bill.invoice_number || "—"}
                     selected={selectedField === "invoice_number"}
                     lowConfidence={isLowConfidence("invoice_number")}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildImpactKpis } from "@/config/dashboard";
+import { buildImpactKpis, formatTimeSaved } from "@/config/dashboard";
 
 describe("buildImpactKpis", () => {
-  it("shows Set a baseline prompt when baseline is missing", () => {
+  it("asks for by-hand times when no baseline is set", () => {
     const kpis = buildImpactKpis({
       window_days: 30,
       documents_processed: 12,
@@ -18,7 +18,7 @@ describe("buildImpactKpis", () => {
     });
     const timeSaved = kpis.find((item) => item.key === "impact-time-saved");
     expect(timeSaved?.displayValue).toBe("Not set");
-    expect(timeSaved?.detail).toContain("Set a baseline");
+    expect(timeSaved?.detail).toContain("by hand");
     expect(timeSaved?.href).toBe("/settings");
   });
 
@@ -37,6 +37,12 @@ describe("buildImpactKpis", () => {
       monthly_trend: [],
     });
     const timeSaved = kpis.find((item) => item.key === "impact-time-saved");
-    expect(timeSaved?.displayValue).toBe("42.5 min");
+    expect(timeSaved?.displayValue).toBe("43 min");
+  });
+
+  it("says long savings in hours", () => {
+    expect(formatTimeSaved(45)).toBe("45 min");
+    expect(formatTimeSaved(210)).toBe("3.5 hours");
+    expect(formatTimeSaved(900)).toBe("15 hours");
   });
 });

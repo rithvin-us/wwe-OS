@@ -60,8 +60,8 @@ export default function LoginPage() {
               <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground">
                 Sign in
               </h1>
-              <p className="text-sm text-muted-foreground">
-                Use your email and password, or sign in with your face
+              <p className="text-sm text-pretty text-muted-foreground">
+                Use your email and password, or sign in with your face.
               </p>
             </div>
 

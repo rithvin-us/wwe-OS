@@ -243,7 +243,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
             className="gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs"
           >
             <Send className="size-3.5" />
-            {testing ? "Testing Ingestion…" : "Test Ingest Sample Attachment"}
+            {testing ? "Testing ingestion…" : "Test ingest sample attachment"}
           </Button>
         </div>
       </CardContent>

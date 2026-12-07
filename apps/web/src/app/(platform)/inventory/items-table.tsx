@@ -14,7 +14,7 @@ import type { InventoryItemRecord } from "@/lib/inventory-constants";
 
 type Filter = "all" | "active" | "inactive";
 const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All Items" },
+  { value: "all", label: "All items" },
   { value: "active", label: "Active" },
   { value: "inactive", label: "Inactive" },
 ];

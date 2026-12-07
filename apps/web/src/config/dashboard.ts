@@ -210,7 +210,7 @@ export function operationalAlerts(
       id: "purchase-needs-attention",
       message: `${purchase.needsAttention} purchase document${
         purchase.needsAttention === 1 ? "" : "s"
-      } flagged for low OCR confidence`,
+      } need checking: some figures were hard to read`,
       severity: "warning",
       area: "Purchases",
       href: "/purchase",
@@ -476,32 +476,41 @@ export interface ImpactTileItem {
   href?: string;
 }
 
+/** Minutes as the operator would say them: "45 min", "3.5 hours". */
+export function formatTimeSaved(minutes: number): string {
+  if (minutes < 60) {
+    return `${Math.round(minutes)} min`;
+  }
+  const hours = minutes / 60;
+  return `${hours.toFixed(hours < 10 ? 1 : 0)} hours`;
+}
+
 export function buildImpactKpis(impact: ImpactSummary | null): ImpactTileItem[] {
   if (!impact) {
     return [
       {
         key: "impact-docs",
-        label: "Documents processed",
+        label: "Bills and documents read",
         displayValue: "—",
-        detail: "Impact metrics unavailable right now",
+        detail: "Couldn't load these figures just now",
       },
       {
         key: "impact-touchless",
-        label: "Touchless rate",
+        label: "Read without corrections",
         displayValue: "—",
-        detail: "Purchase & invoice intake",
+        detail: "Bills and invoices",
       },
       {
         key: "impact-duplicates",
-        label: "Duplicates caught",
+        label: "Duplicate bills stopped",
         displayValue: "—",
-        detail: "Content hash & invoice check",
+        detail: "Same file or same invoice number",
       },
       {
         key: "impact-time-saved",
-        label: "Estimated time saved",
+        label: "Time saved",
         displayValue: "—",
-        detail: "Set a baseline to see time saved",
+        detail: "Set how long these tasks take by hand to see this",
         href: "/settings",
       },
     ];
@@ -510,41 +519,38 @@ export function buildImpactKpis(impact: ImpactSummary | null): ImpactTileItem[] 
   return [
     {
       key: "impact-docs",
-      label: "Documents processed",
-      displayValue: new Intl.NumberFormat().format(impact.documents_processed),
-      detail: `${impact.automated_runs} automated run(s) · ${impact.window_days}d`,
+      label: "Bills and documents read",
+      displayValue: new Intl.NumberFormat("en-IN").format(impact.documents_processed),
+      detail: `In the last ${impact.window_days} days`,
       href: "/reports",
     },
     {
       key: "impact-touchless",
-      label: "Touchless rate",
+      label: "Read without corrections",
       displayValue: impact.touchless_rate_pct !== null ? `${impact.touchless_rate_pct}%` : "—",
       detail:
         impact.median_processing_seconds !== null
-          ? `Median ${impact.median_processing_seconds} s end-to-end`
-          : "No timed documents yet",
+          ? `Usually ready in ${impact.median_processing_seconds} seconds`
+          : "No bills timed yet",
       href: "/purchase",
     },
     {
       key: "impact-duplicates",
-      label: "Duplicates caught",
-      displayValue: new Intl.NumberFormat().format(impact.duplicates_caught),
-      detail:
-        impact.attendance_auto_pct !== null
-          ? `Attendance ${impact.attendance_auto_pct}% auto`
-          : "Hash & invoice-number guards",
+      label: "Duplicate bills stopped",
+      displayValue: new Intl.NumberFormat("en-IN").format(impact.duplicates_caught),
+      detail: "Same file or same invoice number",
       href: "/purchase",
     },
     {
       key: "impact-time-saved",
-      label: "Estimated time saved",
+      label: "Time saved",
       displayValue:
         impact.has_baseline && impact.time_saved_minutes !== null
-          ? `${impact.time_saved_minutes.toFixed(1)} min`
+          ? formatTimeSaved(impact.time_saved_minutes)
           : "Not set",
       detail: impact.has_baseline
-        ? `Compared against Settings baseline`
-        : "Set a baseline to see time saved",
+        ? `Against your by-hand times, last ${impact.window_days} days`
+        : "Set how long these tasks take by hand to see this",
       href: "/settings",
     },
   ];

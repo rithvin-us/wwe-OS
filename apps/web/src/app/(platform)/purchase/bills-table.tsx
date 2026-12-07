@@ -21,7 +21,7 @@ import type { Tag } from "@/lib/tags";
 
 const STATUS_LABEL: Record<PurchaseBill["status"], string> = {
   processed: "Processed",
-  needs_attention: "Needs Attention",
+  needs_attention: "Needs attention",
 };
 
 function StatusBadge({ bill }: { bill: PurchaseBill }) {
@@ -99,23 +99,23 @@ function RowActions({
           <PopoverTrigger asChild>
             <Button size="sm" variant="outline">
               <Edit aria-hidden className="size-3.5 mr-1" />
-              Quick Edit
+              Quick edit
             </Button>
           </PopoverTrigger>
           <PopoverContent align="end" className="w-80 space-y-3">
             <div className="space-y-1">
-              <p className="text-sm font-medium">Review Purchase Record</p>
+              <p className="text-sm font-medium">Review purchase record</p>
               <p className="text-xs text-muted-foreground">
                 Correct OCR values before finalizing the purchase record.
               </p>
             </div>
             <div className="space-y-2">
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Vendor Name</label>
+                <label className="text-xs font-medium text-muted-foreground">Vendor name</label>
                 <Input value={vendorName} onChange={(e) => setVendorName(e.target.value)} />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Invoice Number</label>
+                <label className="text-xs font-medium text-muted-foreground">Invoice number</label>
                 <Input value={invoiceNumber} onChange={(e) => setInvoiceNumber(e.target.value)} />
               </div>
               <div>
@@ -126,7 +126,7 @@ function RowActions({
               </div>
             </div>
             <Button size="sm" className="w-full" onClick={handleSave} disabled={pending}>
-              <Check aria-hidden className="size-3.5 mr-1" /> Save & Mark Processed
+              <Check aria-hidden className="size-3.5 mr-1" /> Save and mark as checked
             </Button>
           </PopoverContent>
         </Popover>
@@ -137,7 +137,7 @@ function RowActions({
         variant="ghost"
         className="text-destructive hover:bg-destructive/10 hover:text-destructive px-2.5"
         onClick={() => onConfirmDelete(bill)}
-        title="Delete Bill"
+        title="Delete bill"
       >
         <Trash className="size-3.5" />
       </Button>
@@ -216,7 +216,7 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
     },
     {
       accessorKey: "total_rate",
-      header: "Grand Total",
+      header: "Grand total",
       cell: ({ row }) => (
         <span className="font-semibold tabular-nums text-foreground text-sm">
           {formatMoney(row.original.total_rate, row.original.currency)}
@@ -225,7 +225,7 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
     },
     {
       accessorKey: "source_channel",
-      header: "Source & Sender",
+      header: "Source & sender",
       cell: ({ row }) => (
         <div>
           <span className="capitalize text-muted-foreground font-medium block">
@@ -236,14 +236,14 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
               ? `@${row.original.telegram_username}`
               : row.original.telegram_user_id
                 ? `ID: ${row.original.telegram_user_id}`
-                : "Direct Upload"}
+                : "Direct upload"}
           </span>
         </div>
       ),
     },
     {
       accessorKey: "status",
-      header: "Status & Confidence",
+      header: "Status & confidence",
       cell: ({ row }) => <StatusBadge bill={row.original} />,
     },
     {

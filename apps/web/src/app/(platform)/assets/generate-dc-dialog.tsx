@@ -83,7 +83,7 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Generate Delivery Challan</DialogTitle>
+          <DialogTitle>Generate delivery challan</DialogTitle>
           <DialogDescription>
             Enter delivery details and products to generate and download a PDF Delivery Challan.
           </DialogDescription>
@@ -125,7 +125,7 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="site_id">Delivery Site Location</Label>
+              <Label htmlFor="site_id">Delivery site location</Label>
               <select
                 id="site_id"
                 name="site_id"
@@ -144,7 +144,7 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label>Products to Deliver</Label>
+              <Label>Products to deliver</Label>
               <Button type="button" variant="outline" size="sm" onClick={addItem}>
                 <Plus className="mr-2 h-4 w-4" /> Add Item
               </Button>
@@ -192,7 +192,7 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
               Cancel
             </Button>
             <Button type="submit" disabled={loading}>
-              {loading ? "Generating..." : "Generate & Download"}
+              {loading ? "Generating..." : "Generate & download"}
             </Button>
           </DialogFooter>
         </form>

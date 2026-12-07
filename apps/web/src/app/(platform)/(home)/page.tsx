@@ -412,14 +412,14 @@ export default async function DashboardPage({
                 Impact
               </h2>
               <p className="text-xs text-muted-foreground">
-                Measured automation throughput and correction rates across the last 30 days.
+                What the automatic bill reading saved you over the last 30 days.
               </p>
             </div>
             <Link
               href="/reports"
-              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
             >
-              Operations impact report
+              Full report
               <ChevronRight aria-hidden className="size-3.5" />
             </Link>
           </div>
@@ -440,7 +440,7 @@ export default async function DashboardPage({
                   <Link
                     key={item.key}
                     href={item.href}
-                    className="flex flex-col justify-between gap-1.5 px-4 py-3.5 transition-colors hover:bg-accent/60"
+                    className="flex flex-col justify-between gap-1.5 px-4 py-3.5 transition-colors hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
                   >
                     {body}
                   </Link>

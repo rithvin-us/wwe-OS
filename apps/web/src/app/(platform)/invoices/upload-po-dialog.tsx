@@ -280,7 +280,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
             {scanning ? (
               <div className="flex flex-col items-center gap-3 py-10 text-center">
                 <ScanText className="size-8 animate-pulse text-primary" />
-                <p className="text-sm font-medium text-foreground">Reading Purchase Order…</p>
+                <p className="text-sm font-medium text-foreground">Reading purchase order…</p>
                 <p className="text-xs text-muted-foreground">
                   Extracting line items, rates, HSN codes, and customer info
                 </p>
@@ -300,7 +300,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                   <div className="flex items-center justify-between font-medium">
                     <span className="flex items-center gap-1.5 text-foreground">
                       <CheckCircle2 className="size-4 text-success" />
-                      PO Extracted: {draft.poNumber ? `PO #${draft.poNumber}` : "Purchase Order"}
+                      Order read: {draft.poNumber ? `PO #${draft.poNumber}` : "Purchase order"}
                     </span>
                     <span className="font-mono text-primary font-semibold">
                       {formatRupees(calculatedSubtotal)} (excl. tax)
@@ -323,7 +323,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                       onClick={toggleAllTicks}
                       className="text-[11px] font-medium text-primary hover:underline"
                     >
-                      {tickedIndices.size === draft.lines.length ? "Deselect All" : "Select All"}
+                      {tickedIndices.size === draft.lines.length ? "Deselect all" : "Select all"}
                     </button>
                   </div>
 
@@ -389,7 +389,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                       value={selectedCustomerId}
                       onChange={(e) => setSelectedCustomerId(e.target.value)}
                     >
-                      <option value="">Select Customer…</option>
+                      <option value="">Select customer…</option>
                       {customers.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.name} {c.is_sez ? "· SEZ" : ""}
@@ -399,7 +399,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="po-type">Bill Type</Label>
+                    <Label htmlFor="po-type">Bill type</Label>
                     <select
                       id="po-type"
                       className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors focus-visible:outline-none"
@@ -407,14 +407,14 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                       onChange={(e) => setInvoiceType(e.target.value as InvoiceType)}
                     >
                       <option value="amc">AMC Bill</option>
-                      <option value="sales">Sales Bill</option>
+                      <option value="sales">Sales bill</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="po-inv-date">Invoice Date</Label>
+                    <Label htmlFor="po-inv-date">Invoice date</Label>
                     <Input
                       id="po-inv-date"
                       type="date"
@@ -428,7 +428,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
 
                   {invoiceType === "amc" ? (
                     <div className="space-y-1.5">
-                      <Label htmlFor="po-month">Billed Month</Label>
+                      <Label htmlFor="po-month">Billed month</Label>
                       <Input
                         id="po-month"
                         type="month"
@@ -473,7 +473,7 @@ export function UploadPoDialog({ customers }: { customers: BillingCustomer[] }) 
                         ? "Generating…"
                         : invoiceType === "amc"
                           ? "Generate AMC Bill"
-                          : "Generate Bill"}
+                          : "Generate bill"}
                     </Button>
                   </div>
                 </div>

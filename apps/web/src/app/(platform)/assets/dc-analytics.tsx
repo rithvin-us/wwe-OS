@@ -98,7 +98,7 @@ export function DCAnalytics({
       {total > 0 && (
         <div className="rounded-lg border border-border bg-card p-3 space-y-1.5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-medium">
-            <span className="text-muted-foreground">Type Breakdown</span>
+            <span className="text-muted-foreground">Type breakdown</span>
             <div className="flex items-center gap-4 text-[11px]">
               <span className="flex items-center gap-1.5 text-primary">
                 <span className="h-2 w-2 rounded-full bg-primary" />

@@ -57,7 +57,7 @@ export function PasswordForm() {
       <div className="p-4 rounded-xl border border-primary/20 bg-primary/5 flex items-start gap-3">
         <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1 text-xs">
-          <h4 className="font-semibold text-foreground">Password Security Policy</h4>
+          <h4 className="font-semibold text-foreground">Password security policy</h4>
           <p className="text-muted-foreground leading-relaxed">
             Changing your password terminates active sessions on other devices. Use at least 8
             characters with numbers and special symbols for maximum security.
@@ -155,7 +155,7 @@ export function PasswordForm() {
           className="gap-2 bg-primary hover:bg-primary text-primary-foreground font-medium text-xs"
         >
           <Save className="h-3.5 w-3.5" />
-          {pending ? "Updating..." : "Update Account Password"}
+          {pending ? "Updating..." : "Update account password"}
         </Button>
       </div>
     </form>

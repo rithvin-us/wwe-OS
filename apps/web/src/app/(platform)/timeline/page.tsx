@@ -50,10 +50,10 @@ export default async function TimelinePage({
 
       {/* Activity Volume Chart */}
       <ChartCard
-        title="Activity Volume by Module"
+        title="Activity volume by module"
         empty={activityByModule.length === 0}
         description="Recorded platform events across operations"
-        badge="Platform Events"
+        badge="Platform events"
         iconName="history"
       >
         <BarChartComponent
@@ -61,7 +61,7 @@ export default async function TimelinePage({
           xAxisKey="module"
           height={160}
           valueSuffix="events"
-          series={[{ key: "events", name: "Event Count", color: "var(--chart-1)" }]}
+          series={[{ key: "events", name: "Event count", color: "var(--chart-1)" }]}
         />
       </ChartCard>
 

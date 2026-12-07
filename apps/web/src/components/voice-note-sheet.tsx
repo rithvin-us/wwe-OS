@@ -211,7 +211,7 @@ export function VoiceNoteSheet({
                   disabled={state === "submitting"}
                   onClick={submitRecording}
                 >
-                  {state === "submitting" ? "Saving…" : "Save to Timeline"}
+                  {state === "submitting" ? "Saving…" : "Save to timeline"}
                 </Button>
               </div>
             </div>

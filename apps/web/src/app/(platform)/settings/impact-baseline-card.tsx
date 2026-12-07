@@ -43,7 +43,7 @@ export function ImpactBaselineCard({ baseline }: { baseline: ImpactBaseline | nu
   return (
     <Card>
       <CardHeader className="border-b border-border/40 pb-4">
-        <CardTitle className="text-base font-semibold">Manual workflow baseline</CardTitle>
+        <CardTitle className="text-base font-semibold">How long these take by hand</CardTitle>
         <CardDescription>
           Record how long a task takes when entered by hand so Home analytics can calculate
           baseline-backed time saved. Guide: time 10 manual entries on a stopwatch and enter the

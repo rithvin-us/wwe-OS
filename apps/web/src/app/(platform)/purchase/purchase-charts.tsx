@@ -18,7 +18,7 @@ export function PurchaseCharts({ vendorAnalysis = [], trend = [] }: PurchaseChar
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2">
       {/* 1. Monthly Purchase Spend Trend */}
       <ChartCard
-        title="Monthly Spend Volume"
+        title="Monthly spend volume"
         description="Total purchase volume over 6 months"
         badge="6 Months"
         icon={TrendingUp}
@@ -36,9 +36,9 @@ export function PurchaseCharts({ vendorAnalysis = [], trend = [] }: PurchaseChar
 
       {/* 2. Top Vendor Spend Share */}
       <ChartCard
-        title="Vendor Spend Distribution"
+        title="Vendor spend distribution"
         description="Share of total spend by top vendors"
-        badge="Top Vendors"
+        badge="Top vendors"
         icon={Wallet}
         empty={vendorChartData.length === 0}
         emptyMessage="No vendor spend distribution data available yet."
@@ -46,7 +46,7 @@ export function PurchaseCharts({ vendorAnalysis = [], trend = [] }: PurchaseChar
         <DonutChartComponent
           data={vendorChartData}
           height={180}
-          centerTitle="Top Vendor"
+          centerTitle="Top vendor"
           centerValue={`${vendorChartData.length}`}
           valueFormat="currency"
         />

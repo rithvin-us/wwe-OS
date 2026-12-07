@@ -126,11 +126,11 @@ export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                 <DetailBox label="Department" value={employee.department || "Production"} />
                 <DetailBox label="Shift" value={SHIFT_NAMES[employee.shift] ?? employee.shift} />
-                <DetailBox label="Skill Category" value={employee.skill_category || "Skilled"} />
+                <DetailBox label="Skill category" value={employee.skill_category || "Skilled"} />
                 <DetailBox label="Location" value={employee.location || "Factory"} />
-                <DetailBox label="Date of Joining" value={employee.date_of_joining} />
+                <DetailBox label="Date of joining" value={employee.date_of_joining} />
                 <DetailBox
-                  label="Monthly Salary"
+                  label="Monthly salary"
                   value={employee.salary > 0 ? `₹${employee.salary.toLocaleString("en-IN")}` : "—"}
                 />
               </div>
@@ -145,7 +145,7 @@ export function EmployeeProfileDialog({ employee }: { employee: Employee }) {
                 <DetailBox label="PF Number" value={employee.pf_number} />
                 <DetailBox label="UAN" value={employee.uan} />
                 <DetailBox label="ESIC Number" value={employee.esic_number} />
-                <DetailBox label="Bank Account" value={employee.bank_account} />
+                <DetailBox label="Bank account" value={employee.bank_account} />
                 <DetailBox label="IFSC Code" value={employee.ifsc_code} />
                 <DetailBox label="Phone" value={employee.phone} />
               </div>

@@ -241,7 +241,7 @@ export function CompanyForm({
           className="gap-2 bg-primary hover:bg-primary text-primary-foreground font-medium text-xs shadow-md"
         >
           <Save className="h-3.5 w-3.5" />
-          {pending ? "Saving..." : "Save Company Details"}
+          {pending ? "Saving..." : "Save company details"}
         </Button>
       </div>
     </form>

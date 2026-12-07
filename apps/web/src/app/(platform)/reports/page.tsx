@@ -69,7 +69,7 @@ export default async function ReportsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-xl border border-border bg-card p-4 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-mono uppercase">
-            <span>Total Catalog Reports</span>
+            <span>Total catalog reports</span>
             <FileSpreadsheet className="size-4 text-primary" />
           </div>
           <p className="text-2xl font-semibold font-display">
@@ -80,7 +80,7 @@ export default async function ReportsPage() {
 
         <div className="rounded-xl border border-border bg-card p-4 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-mono uppercase">
-            <span>Exports Generated</span>
+            <span>Exports generated</span>
             <History className="size-4 text-primary" />
           </div>
           <p className="text-2xl font-semibold font-display">
@@ -91,7 +91,7 @@ export default async function ReportsPage() {
 
         <div className="rounded-xl border border-border bg-card p-4 space-y-1 shadow-xs">
           <div className="flex items-center justify-between text-xs text-muted-foreground font-mono uppercase">
-            <span>Most Active Area</span>
+            <span>Most active area</span>
             <TrendingUp className="size-4 text-primary" />
           </div>
           <p className="text-2xl font-semibold font-display capitalize text-primary">
@@ -105,10 +105,10 @@ export default async function ReportsPage() {
 
       {/* Report Frequency Chart */}
       <ChartCard
-        title="Report Generation Frequency"
+        title="Report generation frequency"
         empty={usageData.length === 0}
         description="Most requested company workbooks"
-        badge="Usage Analytics"
+        badge="Usage analytics"
         iconName="trending-up"
       >
         <BarChartComponent
@@ -116,7 +116,7 @@ export default async function ReportsPage() {
           xAxisKey="name"
           height={180}
           valueSuffix="runs"
-          series={[{ key: "runsCount", name: "Run Count", color: "var(--chart-1)" }]}
+          series={[{ key: "runsCount", name: "Run count", color: "var(--chart-1)" }]}
         />
       </ChartCard>
 

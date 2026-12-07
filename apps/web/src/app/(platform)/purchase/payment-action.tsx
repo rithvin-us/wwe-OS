@@ -80,7 +80,7 @@ export function PaymentAction({
             Cancel
           </Button>
           <Button size="sm" onClick={run} disabled={pending || (!isPaid && !isApproved)}>
-            {isPaid ? "Unmark paid" : "Confirm Paid"}
+            {isPaid ? "Unmark paid" : "Confirm paid"}
           </Button>
         </div>
       </PopoverContent>

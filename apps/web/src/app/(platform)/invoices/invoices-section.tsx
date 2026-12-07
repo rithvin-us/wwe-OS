@@ -118,7 +118,7 @@ export function InvoicesSection({
           <TabButton
             active={activeTab === "all"}
             onClick={() => setActiveTab("all")}
-            label="All Invoices"
+            label="All invoices"
             count={countAll}
           />
           <TabButton
@@ -173,7 +173,7 @@ export function InvoicesSection({
                 <th className="p-3 font-medium">Tax</th>
                 <th className="p-3 text-right font-medium">Total</th>
                 <th className="p-3 font-medium">Status</th>
-                <th className="p-3 text-right font-medium">Actions & Documents</th>
+                <th className="p-3 text-right font-medium">Actions & documents</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -255,7 +255,7 @@ export function InvoicesSection({
                             size="icon"
                             variant="ghost"
                             className="text-warning hover:bg-warning/10 hover:text-warning"
-                            title="Put On Hold"
+                            title="Put on hold"
                             disabled={busyId === invoice.id}
                             onClick={() => handleStatusChange(invoice.id, "on_hold")}
                           >

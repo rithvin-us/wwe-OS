@@ -78,13 +78,13 @@ export default async function InvoicesPage() {
           }
         />
         <SummaryCard
-          label="Amount Received"
+          label="Amount received"
           value={approvedInvoices.length > 0 ? formatRupees(amountReceived) : "—"}
           hint={`${approvedInvoices.length} approved / received invoice${approvedInvoices.length === 1 ? "" : "s"}`}
           highlight="success"
         />
         <SummaryCard
-          label="Amount to be Received"
+          label="Amount to be received"
           value={amountToBeReceived > 0 ? formatRupees(amountToBeReceived) : "—"}
           hint={
             amountToBeReceived > 0

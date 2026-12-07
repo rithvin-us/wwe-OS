@@ -6,7 +6,7 @@ import { GenerateDCDialog } from "./generate-dc-dialog";
 import { DCAnalytics } from "./dc-analytics";
 
 export const metadata: Metadata = {
-  title: "Delivery Challans",
+  title: "Delivery challans",
 };
 
 export default async function DeliveryChallansPage() {
@@ -15,7 +15,7 @@ export default async function DeliveryChallansPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Delivery Challans"
+        title="Delivery challans"
         description="Generate, track, and download Delivery Challans for equipment moved to various sites."
         actions={<GenerateDCDialog sites={sites} />}
       />

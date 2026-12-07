@@ -196,7 +196,7 @@ export function FaceKioskDialog() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 cursor-pointer"
             >
               <Camera className="size-4" />
-              {scanning ? "Scanning..." : "Scan & Punch"}
+              {scanning ? "Scanning..." : "Scan & punch"}
             </Button>
           </div>
         </div>

@@ -131,7 +131,7 @@ export function DMSCharts({ documents }: { documents: DocumentRecord[] }) {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <ChartCard
-        title="Document Distribution by Category"
+        title="Document distribution by category"
         description="Share of stored documents across business modules"
         badge="DMS Storage"
         icon={PieChart}
@@ -143,14 +143,14 @@ export function DMSCharts({ documents }: { documents: DocumentRecord[] }) {
             color: `var(--chart-${(idx % 5) + 1})`,
           }))}
           height={170}
-          centerTitle="Files Stored"
+          centerTitle="Files stored"
           centerValue={`${total}`}
           valueFormatter={(v) => `${v} files`}
         />
       </ChartCard>
 
       <ChartCard
-        title="Storage by Category"
+        title="Storage by category"
         description="Which document types take up the most space"
         badge="DMS Storage"
         icon={HardDrive}
@@ -164,7 +164,7 @@ export function DMSCharts({ documents }: { documents: DocumentRecord[] }) {
               color: `var(--chart-${(idx % 5) + 1})`,
             }))}
           height={170}
-          centerTitle="Total Size"
+          centerTitle="Total size"
           centerValue={formatFileSize(documents.reduce((acc, d) => acc + (d.file_size || 0), 0))}
           valueFormatter={(v) => formatFileSize(Number(v))}
         />

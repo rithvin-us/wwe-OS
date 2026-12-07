@@ -10,7 +10,7 @@ export type LifecycleStage = "generated" | "sent" | "paid" | "overdue" | "cancel
 export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
   issued: "Issued",
   approved: "Approved",
-  on_hold: "On Hold",
+  on_hold: "On hold",
   declined: "Declined",
   cancelled: "Cancelled",
 };

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { COMPANY } from "@/config/company";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy policy",
 };
 
 /**

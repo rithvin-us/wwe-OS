@@ -14,6 +14,9 @@ interface GitTimelineGraphProps {
   initialCount: number;
 }
 
+/** How often the live timeline checks for new events. */
+const POLL_MS = 10_000;
+
 const MODULE_THEMES: Record<
   string,
   { label: string; color: string; border: string; bg: string; dot: string; trackColor: string }
@@ -117,7 +120,6 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
   const [selectedEntry, setSelectedEntry] = useState<TimelineEntry | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isLive, setIsLive] = useState(true);
-  const [pollIntervalSec, setPollIntervalSec] = useState(5);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedModuleFilter, setSelectedModuleFilter] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"graph" | "compact">("graph");
@@ -165,9 +167,9 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
 
     const timer = setInterval(() => {
       void fetchLatest();
-    }, pollIntervalSec * 1000);
+    }, POLL_MS);
     return () => clearInterval(timer);
-  }, [isLive, pollIntervalSec, selectedModuleFilter]);
+  }, [isLive, selectedModuleFilter]);
 
   const filteredEntries = entries.filter((entry) => {
     if (selectedModuleFilter !== "all" && entry.module !== selectedModuleFilter) {
@@ -210,28 +212,21 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
             <span className="text-xs font-medium text-foreground">
               {isLive ? "Updating live" : "Paused"}
             </span>
-            <span className="text-xs text-muted-foreground">every {pollIntervalSec}s</span>
           </div>
 
           <Button
             variant="outline"
             size="sm"
             onClick={() => setIsLive(!isLive)}
-            className="h-8 gap-1.5 text-xs"
+            className="gap-1.5 text-xs"
           >
-            {isLive ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {isLive ? (
+              <Pause aria-hidden className="size-3.5" />
+            ) : (
+              <Play aria-hidden className="size-3.5" />
+            )}
             {isLive ? "Pause" : "Resume"}
           </Button>
-
-          <select
-            value={pollIntervalSec}
-            onChange={(e) => setPollIntervalSec(Number(e.target.value))}
-            className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground outline-none shadow-xs"
-          >
-            <option value={3}>3s refresh</option>
-            <option value={5}>5s refresh</option>
-            <option value={10}>10s refresh</option>
-          </select>
         </div>
 
         {/* Right: Actions & View Switcher */}

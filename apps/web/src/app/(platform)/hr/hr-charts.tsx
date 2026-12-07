@@ -18,9 +18,9 @@ export function HrCharts({
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {/* 1. Department Headcount & Attendance Bar Chart */}
       <ChartCard
-        title="Department Attendance Rate"
+        title="Department attendance rate"
         description="Attendance % across key departments"
-        badge="Current Month"
+        badge="Current month"
         icon={Users}
         empty={deptHeadcount.length === 0}
         emptyMessage="No department attendance data recorded yet."
@@ -36,7 +36,7 @@ export function HrCharts({
 
       {/* 2. Overtime Hours by Department Bar Chart */}
       <ChartCard
-        title="Overtime Hours by Department"
+        title="Overtime hours by department"
         description="Recorded OT hours per department"
         badge="Monthly OT"
         icon={Clock}
@@ -54,7 +54,7 @@ export function HrCharts({
 
       {/* 3. Payroll Cost Breakdown Donut Chart */}
       <ChartCard
-        title="Payroll Cost Structure"
+        title="Payroll cost structure"
         description="Wages, DA, OT & Statutory deductions split"
         badge="Payroll"
         icon={IndianRupee}
@@ -68,7 +68,7 @@ export function HrCharts({
             color: p.color,
           }))}
           height={180}
-          centerTitle="Total Gross"
+          centerTitle="Total gross"
           centerValue={`${payrollBreakdown.reduce((sum, p) => sum + p.amount, 0)}`}
           valueFormat="currency"
         />
