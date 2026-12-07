@@ -35,8 +35,8 @@ import {
   toImportDraft,
 } from "@/config/invoices";
 
-const PROCESSING: ImportItemStatus[] = ["queued", "processing"];
-const REVIEWABLE: ImportItemStatus[] = ["extracted", "needs_attention"];
+const PROCESSING = new Set<ImportItemStatus>(["queued", "processing"]);
+const REVIEWABLE = new Set<ImportItemStatus>(["extracted", "needs_attention"]);
 
 function unwrap<T>(json: unknown): T {
   return (json as { data?: T })?.data ?? (json as T);
@@ -52,7 +52,7 @@ export function ImportReview({
   const [items, setItems] = useState<ImportItem[]>(initialBatch.items);
   const [committingAll, setCommittingAll] = useState(false);
 
-  const anyProcessing = items.some((item) => PROCESSING.includes(item.status));
+  const anyProcessing = items.some((item) => PROCESSING.has(item.status));
 
   const replaceItem = useCallback((updated: ImportItem) => {
     setItems((prev) => prev.map((item) => (item.id === updated.id ? updated : item)));
@@ -70,7 +70,7 @@ export function ImportReview({
       setItems((prev) =>
         fresh.items.map((freshItem) => {
           const local = prev.find((p) => p.id === freshItem.id);
-          if (local && !PROCESSING.includes(local.status)) {
+          if (local && !PROCESSING.has(local.status)) {
             return local;
           }
           return freshItem;
@@ -100,7 +100,7 @@ export function ImportReview({
     };
   }, [items]);
 
-  const readyToCommit = items.filter((i) => REVIEWABLE.includes(i.status)).length;
+  const readyToCommit = items.filter((i) => REVIEWABLE.has(i.status)).length;
 
   async function commitAll() {
     setCommittingAll(true);
@@ -179,7 +179,7 @@ export function ImportReview({
 
       <ul className="space-y-4">
         {items.map((item) =>
-          PROCESSING.includes(item.status) ? (
+          PROCESSING.has(item.status) ? (
             <ProcessingCard key={item.id} item={item} />
           ) : (
             <ItemCard key={item.id} item={item} customers={customers} onChange={replaceItem} />

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getAccessToken, internalApiUrl, isAuthenticated } from "@/lib/api/server";
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const ALLOWED_GST_RATES = ["18", "16", "12", "5", "0"];
+const ALLOWED_GST_RATES = new Set(["18", "16", "12", "5", "0"]);
 
 export interface ParsedPoResult {
   customer_name: string;
@@ -124,5 +124,5 @@ function defaultHsn(description: string, invoiceType: "sales" | "amc"): string {
 
 function normalizeGstRate(value: unknown): string {
   const rounded = String(Math.round(Number.parseFloat(String(value ?? "18")) || 18));
-  return ALLOWED_GST_RATES.includes(rounded) ? rounded : "18";
+  return ALLOWED_GST_RATES.has(rounded) ? rounded : "18";
 }
