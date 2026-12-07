@@ -122,6 +122,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   if (!bill) {
     return null;
   }
+  const billId = bill.id;
 
   const confPercent = Math.round(Number(bill.confidence_score) * 100);
   const senderDisplay = bill.telegram_username
@@ -160,10 +161,6 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleSaveEdit() {
-    if (!bill) {
-      return;
-    }
-    const billId = bill.id;
     startTransition(async () => {
       const result = await updateBillAction(billId, {
         seller_name: vendorName,
@@ -182,10 +179,6 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleApprove() {
-    if (!bill) {
-      return;
-    }
-    const billId = bill.id;
     startTransition(async () => {
       const result = await approveBillAction(billId);
       if (result.ok) {
@@ -197,10 +190,6 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleReject() {
-    if (!bill) {
-      return;
-    }
-    const billId = bill.id;
     startTransition(async () => {
       const result = await rejectBillAction(billId, "Returned for review");
       if (result.ok) {
@@ -212,10 +201,6 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleDelete() {
-    if (!bill) {
-      return;
-    }
-    const billId = bill.id;
     startTransition(async () => {
       const result = await deleteBillAction(billId);
       if (result.ok) {
