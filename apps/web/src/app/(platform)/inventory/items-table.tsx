@@ -5,7 +5,7 @@ import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";
 import { DataTable } from "@bop/ui/components/data-table";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumn } from "@bop/ui/components/data-table";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -19,7 +19,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: "inactive", label: "Inactive" },
 ];
 
-const columns: ColumnDef<InventoryItemRecord, unknown>[] = [
+const columns: DataTableColumn<InventoryItemRecord>[] = [
   {
     accessorKey: "sku",
     header: "SKU",

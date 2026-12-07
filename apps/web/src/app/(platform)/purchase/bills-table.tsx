@@ -4,10 +4,10 @@ import { Check, Edit, Eye, FileText, Trash } from "@bop/icons";
 import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 import { DataTable } from "@bop/ui/components/data-table";
+import type { DataTableColumn } from "@bop/ui/components/data-table";
 import { Dialog, DialogContent, DialogTitle } from "@bop/ui/components/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@bop/ui/components/popover";
 import { Input } from "@bop/ui/components/input";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -211,7 +211,7 @@ export function BillsTable({ bills, allTags }: { bills: PurchaseBill[]; allTags:
     });
   }
 
-  const columns: ColumnDef<PurchaseBill, unknown>[] = [
+  const columns: DataTableColumn<PurchaseBill>[] = [
     {
       accessorKey: "seller_name",
       header: "Vendor",

@@ -4,7 +4,7 @@ import { Download, FileSignature, TriangleAlert } from "@bop/icons";
 import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 import { DataTable } from "@bop/ui/components/data-table";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumn } from "@bop/ui/components/data-table";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -34,7 +34,7 @@ function StatusBadge({ contract }: { contract: ContractRecord }) {
   return <Badge variant="outline">{contract.status_label}</Badge>;
 }
 
-const columns: ColumnDef<ContractRecord, unknown>[] = [
+const columns: DataTableColumn<ContractRecord>[] = [
   {
     accessorKey: "title",
     header: "Title",

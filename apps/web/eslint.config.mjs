@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Capacitor Android project: Gradle copies generated JS into it.
+    "android/**",
   ]),
 ]);
 

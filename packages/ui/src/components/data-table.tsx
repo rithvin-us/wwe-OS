@@ -1,10 +1,15 @@
 "use client";
 
 import {
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "@bop/icons";
@@ -28,8 +33,24 @@ import { cn } from "@bop/ui/lib/utils";
  * resize/pin and multi-row bulk actions are deliberately not in v1 — add
  * them when a real screen needs them, not speculatively.
  */
-export interface DataTableProps<TData> {
-  columns: ColumnDef<TData, unknown>[];
+// Sorting is the only table feature in use. The sort functions are the ones a
+// column's default `"auto"` sort picks from by inspecting its values.
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    basic: sortFn_basic,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+  },
+});
+
+/** A column for {@link DataTable}. */
+export type DataTableColumn<TData extends object> = ColumnDef<typeof features, TData, unknown>;
+
+export interface DataTableProps<TData extends object> {
+  columns: DataTableColumn<TData>[];
   data: TData[];
   /** Shown when `data` is empty — see @bop/ui/components/empty-state. */
   empty: {
@@ -43,7 +64,7 @@ export interface DataTableProps<TData> {
   className?: string;
 }
 
-export function DataTable<TData>({
+export function DataTable<TData extends object>({
   columns,
   data,
   empty,
@@ -52,13 +73,12 @@ export function DataTable<TData>({
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     getRowId,
   });
 
@@ -124,7 +144,7 @@ export function DataTable<TData>({
         <TableBody>
           {table.getRowModel().rows.map((row) => (
             <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
+              {row.getAllCells().map((cell) => (
                 <TableCell key={cell.id} className="text-sm">
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </TableCell>

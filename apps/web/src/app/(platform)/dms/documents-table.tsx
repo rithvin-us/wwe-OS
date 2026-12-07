@@ -5,6 +5,7 @@ import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 import { Input } from "@bop/ui/components/input";
 import { DataTable } from "@bop/ui/components/data-table";
+import type { DataTableColumn } from "@bop/ui/components/data-table";
 import {
   Dialog,
   DialogContent,
@@ -14,7 +15,6 @@ import {
   DialogTitle,
 } from "@bop/ui/components/dialog";
 import { TagPill } from "@bop/ui/components/tag-pill";
-import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
@@ -160,7 +160,7 @@ function DeleteConfirmDialog({
 function buildColumns(
   onPreview: (document: DocumentRecord) => void,
   onDeleteRequest: (document: DocumentRecord) => void,
-): ColumnDef<DocumentRecord, unknown>[] {
+): DataTableColumn<DocumentRecord>[] {
   return [
     {
       accessorKey: "title",

@@ -5,6 +5,7 @@ import { Building2, Pencil, Plus } from "@bop/icons";
 import { Badge } from "@bop/ui/components/badge";
 import { Button } from "@bop/ui/components/button";
 import { DataTable } from "@bop/ui/components/data-table";
+import type { DataTableColumn } from "@bop/ui/components/data-table";
 import {
   Dialog,
   DialogContent,
@@ -16,7 +17,6 @@ import {
 import { Input } from "@bop/ui/components/input";
 import { Label } from "@bop/ui/components/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@bop/ui/components/popover";
-import type { ColumnDef } from "@tanstack/react-table";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -174,7 +174,7 @@ function VendorActions({ vendor }: { vendor: Vendor }) {
   );
 }
 
-const columns: ColumnDef<Vendor, unknown>[] = [
+const columns: DataTableColumn<Vendor>[] = [
   {
     accessorKey: "name",
     header: "Vendor",
