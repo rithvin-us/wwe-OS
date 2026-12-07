@@ -21,6 +21,7 @@ export default function Error({
   unstable_retry: () => void;
 }) {
   useEffect(() => {
+    // oxlint-disable-next-line no-console -- the error boundary reports what it caught.
     console.error(error);
   }, [error]);
 

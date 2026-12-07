@@ -44,7 +44,6 @@ export default defineConfig({
 
     "@nkzw/no-instanceof": "off",
     "import/no-namespace": "off",
-    "no-console": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "react/set-state-in-effect": "off",
@@ -83,6 +82,12 @@ export default defineConfig({
     {
       files: ["apps/mobile/src/lib/**"],
       rules: { "quality/no-chained-type-assertions": "off" },
+    },
+    // Logging is the job here: CLI scripts print progress, and API routes log
+    // upstream failures to the server log.
+    {
+      files: ["scripts/**", "apps/*/scripts/**", "apps/web/src/app/api/**"],
+      rules: { "no-console": "off" },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {

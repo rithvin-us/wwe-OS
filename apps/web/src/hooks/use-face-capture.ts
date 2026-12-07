@@ -56,6 +56,7 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
         });
       },
       (err) => {
+        // oxlint-disable-next-line no-console -- check-in still works without a location; the warning is for support.
         console.warn("Geolocation unavailable:", err.message);
         setGeo(null);
       },
@@ -74,6 +75,7 @@ export function useFaceCapture(videoRef: RefObject<HTMLVideoElement | null>) {
       }
       setCameraActive(true);
     } catch (error) {
+      // oxlint-disable-next-line no-console -- the UI shows the failure; the warning keeps the browser reason.
       console.warn("Camera access failed:", error);
       setCameraActive(false);
     }

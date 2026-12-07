@@ -5,7 +5,9 @@ import { useEffect } from "react";
 import type { ComponentProps } from "react";
 
 if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
+  // oxlint-disable-next-line no-console -- dev-only filter wraps console.error.
   const orig = console.error;
+  // oxlint-disable-next-line no-console -- dev-only filter wraps console.error.
   console.error = (...args: unknown[]) => {
     if (typeof args[0] === "string" && args[0].includes("Encountered a script tag")) {
       return;
