@@ -52,7 +52,7 @@ export function LineChartComponent({
     if (valueFormat === "percent") {
       return `${num}%`;
     }
-    const str = isNaN(num) ? String(val ?? "") : num.toLocaleString("en-IN");
+    const str = Number.isNaN(num) ? String(val ?? "") : num.toLocaleString("en-IN");
     return `${valuePrefix || ""}${str}${valueSuffix ? ` ${valueSuffix}` : ""}`;
   };
 

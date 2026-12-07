@@ -59,7 +59,6 @@ export default defineConfig({
     "typescript/no-unsafe-return": "off",
     "typescript/no-unsafe-type-assertion": "off",
     "unicorn/consistent-function-scoping": "off",
-    "unicorn/prefer-number-properties": "off",
   },
   overrides: [
     {

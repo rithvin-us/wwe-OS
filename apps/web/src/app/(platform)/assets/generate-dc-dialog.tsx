@@ -164,7 +164,7 @@ export function GenerateDCDialog({ sites }: { sites: { id: string; name: string 
                     min="1"
                     className="w-20"
                     value={item.qty}
-                    onChange={(e) => updateItem(index, "qty", parseInt(e.target.value))}
+                    onChange={(e) => updateItem(index, "qty", Number.parseInt(e.target.value))}
                     required
                   />
                   <Input

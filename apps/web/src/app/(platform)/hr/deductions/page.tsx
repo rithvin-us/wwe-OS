@@ -44,7 +44,7 @@ export default async function DeductionsPage({
   }));
 
   const totalDeductions = deductions.reduce(
-    (acc: number, d: DeductionRecord) => acc + (parseFloat(String(d.amount)) || 0),
+    (acc: number, d: DeductionRecord) => acc + (Number.parseFloat(String(d.amount)) || 0),
     0,
   );
 
@@ -105,7 +105,7 @@ export default async function DeductionsPage({
                       </span>
                     </td>
                     <td className="px-4 py-3 font-mono font-semibold text-foreground">
-                      ₹{parseFloat(String(d.amount)).toLocaleString("en-IN")}
+                      ₹{Number.parseFloat(String(d.amount)).toLocaleString("en-IN")}
                     </td>
                     <td className="px-4 py-3 text-muted-foreground">{d.notes || "—"}</td>
                     <td className="px-4 py-3 font-mono text-muted-foreground text-[11px]">

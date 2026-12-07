@@ -51,8 +51,8 @@ export function AppShell({
   useEffect(() => {
     const saved = localStorage.getItem(SIDEBAR_WIDTH_KEY);
     if (saved) {
-      const parsed = parseInt(saved, 10);
-      if (!isNaN(parsed) && parsed >= MIN_SIDEBAR_WIDTH && parsed <= MAX_SIDEBAR_WIDTH) {
+      const parsed = Number.parseInt(saved, 10);
+      if (!Number.isNaN(parsed) && parsed >= MIN_SIDEBAR_WIDTH && parsed <= MAX_SIDEBAR_WIDTH) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- restores the saved sidebar width from localStorage on mount; browser-only, cannot run during SSR
         setSidebarWidthPx(parsed);
       }

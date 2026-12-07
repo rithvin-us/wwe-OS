@@ -255,7 +255,7 @@ export function EnrollFaceDialog({
                   max="3.0"
                   step="0.05"
                   value={zoom}
-                  onChange={(e) => setZoom(parseFloat(e.target.value))}
+                  onChange={(e) => setZoom(Number.parseFloat(e.target.value))}
                   className="w-full accent-blue-600 cursor-pointer h-1.5 bg-muted rounded-lg"
                 />
               </div>

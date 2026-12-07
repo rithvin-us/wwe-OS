@@ -35,7 +35,7 @@ export function AddDeductionDialog({ employees, year, month }: AddDeductionDialo
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!selectedEmp || !amount || parseFloat(amount) <= 0) {
+    if (!selectedEmp || !amount || Number.parseFloat(amount) <= 0) {
       setError("Please select an employee and enter a valid positive amount.");
       return;
     }
@@ -46,7 +46,7 @@ export function AddDeductionDialog({ employees, year, month }: AddDeductionDialo
     const res = await createDeduction({
       employee: selectedEmp,
       type,
-      amount: parseFloat(amount),
+      amount: Number.parseFloat(amount),
       year,
       month,
       notes: notes.trim() || undefined,
