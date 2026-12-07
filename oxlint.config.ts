@@ -48,7 +48,6 @@ export default defineConfig({
     "quality/no-chained-type-assertions": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
-    "react/incompatible-library": "off",
     "react/set-state-in-effect": "off",
     "typescript/no-floating-promises": "off",
     "typescript/no-misused-promises": "off",
@@ -81,7 +80,7 @@ export default defineConfig({
     // reactCompiler); apps/web and packages/ui don't, so these stay off there.
     {
       files: ["apps/web/**", "packages/**"],
-      rules: { "react/purity": "off" },
+      rules: { "react/purity": "off", "react/incompatible-library": "off" },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {
