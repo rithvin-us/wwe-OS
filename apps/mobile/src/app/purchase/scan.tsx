@@ -125,7 +125,7 @@ export default function ScanBillScreen() {
             {error ? (
               <>
                 <ThemedText type="subtitle" themeColor="destructive" style={styles.centerTitle}>
-                  Couldn't digitize this bill
+                  Couldn’t digitize this bill
                 </ThemedText>
                 <ThemedText themeColor="mutedForeground" style={styles.centerBody}>
                   {error}

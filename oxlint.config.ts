@@ -49,7 +49,6 @@ export default defineConfig({
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "react/incompatible-library": "off",
-    "react/no-unescaped-entities": "off",
     "react/purity": "off",
     "react/set-state-in-effect": "off",
     "typescript/no-floating-promises": "off",

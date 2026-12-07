@@ -130,7 +130,7 @@ export default function CheckInScreen() {
             {error ? (
               <>
                 <ThemedText type="subtitle" themeColor="destructive" style={styles.permissionTitle}>
-                  Couldn't check in
+                  Couldn’t check in
                 </ThemedText>
                 <ThemedText themeColor="mutedForeground" style={styles.permissionBody}>
                   {error}
