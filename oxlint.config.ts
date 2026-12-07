@@ -45,7 +45,6 @@ export default defineConfig({
     "@nkzw/no-instanceof": "off",
     "import/no-namespace": "off",
     "no-console": "off",
-    "quality/no-chained-type-assertions": "off",
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "react/set-state-in-effect": "off",
@@ -79,6 +78,12 @@ export default defineConfig({
     {
       files: ["apps/web/**", "packages/**"],
       rules: { "react/purity": "off", "react/incompatible-library": "off" },
+    },
+    // React Native's FormData takes { uri, name, type } file parts, which the
+    // DOM typings only accept through `as unknown as Blob`.
+    {
+      files: ["apps/mobile/src/lib/**"],
+      rules: { "quality/no-chained-type-assertions": "off" },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {

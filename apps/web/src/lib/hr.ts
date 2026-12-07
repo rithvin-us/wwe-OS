@@ -104,10 +104,18 @@ export async function getExpenseClaims(status?: ClaimStatus): Promise<ExpenseCla
 
 // ---------------------------------------------------------------- deductions
 
-export async function getDeductions(
-  year?: number,
-  month?: number,
-): Promise<Record<string, unknown>[]> {
+export interface DeductionRecord {
+  id: string;
+  employee_name?: string;
+  employee_code?: string;
+  employee?: string;
+  type: string;
+  amount: number | string;
+  notes?: string;
+  created_at?: string;
+}
+
+export async function getDeductions(year?: number, month?: number): Promise<DeductionRecord[]> {
   const query = new URLSearchParams({ page_size: "200" });
   if (year) {
     query.set("year", year.toString());
@@ -115,7 +123,7 @@ export async function getDeductions(
   if (month) {
     query.set("month", month.toString());
   }
-  return djangoFetch<Record<string, unknown>[]>(`/api/v1/hr/deductions/?${query}`);
+  return djangoFetch<DeductionRecord[]>(`/api/v1/hr/deductions/?${query}`);
 }
 
 // ---------------------------------------------------------------- checklists

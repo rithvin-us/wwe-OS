@@ -3,21 +3,11 @@ import { MinusCircle } from "@bop/icons";
 import { EmptyState } from "@bop/ui/components/empty-state";
 import { PageHeader } from "@bop/ui/components/page-header";
 
+import type { DeductionRecord } from "@/lib/hr";
 import { getDeductions, getEmployees, periodFromParams } from "@/lib/hr";
 import { PeriodSelector } from "../period-selector";
 
 import { AddDeductionDialog } from "./add-deduction-dialog";
-
-interface DeductionRecord {
-  id: string;
-  employee_name?: string;
-  employee_code?: string;
-  employee?: string;
-  type: string;
-  amount: number | string;
-  notes?: string;
-  created_at?: string;
-}
 
 export const metadata: Metadata = {
   title: "Deductions",
@@ -35,7 +25,7 @@ export default async function DeductionsPage({
     getEmployees().catch(() => []),
   ]);
 
-  const deductions = fetchedDeductions as unknown as DeductionRecord[];
+  const deductions: DeductionRecord[] = fetchedDeductions;
 
   const employees = fetchedEmployees.map((e) => ({
     id: e.id,
