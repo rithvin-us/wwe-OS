@@ -46,11 +46,15 @@ export default defineConfig({
     // packages/ui (shadcn) and apps/mobile import React and Radix primitives
     // as namespaces (import * as React); that is the upstream convention.
     "import/no-namespace": "off",
+    // apps/web is already checked by the Next.js ESLint pass (react-hooks/set-
+    // state-in-effect), with a justification at each site. The mobile hits are
+    // load-on-mount fetches; revisit when mobile moves to TanStack Query.
+    // Needs maintainer review.
+    "react/set-state-in-effect": "off",
     // END kept off
 
     "quality/no-known-value-widening": "off",
     "quality/no-unsafe-dictionary-type": "off",
-    "react/set-state-in-effect": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
