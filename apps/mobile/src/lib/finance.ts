@@ -105,12 +105,13 @@ async function downloadAndShare(path: string): Promise<void> {
  */
 export async function previewInvoiceDocument(input: GenerateInvoiceInput): Promise<void> {
   const token = await secureTokenStorage.getAccessToken();
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
   const response = await fetch(`${API_URL}/api/v1/finance/invoices/preview-document/`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers,
     body: JSON.stringify(input),
   });
   if (!response.ok) {

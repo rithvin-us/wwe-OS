@@ -7,12 +7,13 @@ export async function POST(request: Request): Promise<Response> {
   const token = await getAccessToken();
   const body = await request.text();
 
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
   const upstream = await fetch(`${internalApiUrl()}/api/v1/finance/invoices/preview-document/`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers,
     body,
     cache: "no-store",
   });
