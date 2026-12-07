@@ -51,10 +51,13 @@ export default defineConfig({
     // load-on-mount fetches; revisit when mobile moves to TanStack Query.
     // Needs maintainer review.
     "react/set-state-in-effect": "off",
+    // Flags Record<string, unknown> at JSON boundaries (45 sites). The fix is
+    // typed API models, which belongs with adopting @bop/shared-types in web,
+    // not a lint pass. Needs maintainer review.
+    "quality/no-unsafe-dictionary-type": "off",
     // END kept off
 
     "quality/no-known-value-widening": "off",
-    "quality/no-unsafe-dictionary-type": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
