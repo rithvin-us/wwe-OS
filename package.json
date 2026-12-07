@@ -23,7 +23,7 @@
     "@cloudflare/oxlint-config": "0.2.0",
     "oxlint": "^1.94.0",
     "tsrs": "^7.1.0-beta.tsrs2",
-    "typescript": "^5.7.0"
+    "typescript": "~6.0.3"
   },
   "pnpm": {
     "overrides": {
