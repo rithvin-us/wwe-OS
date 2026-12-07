@@ -32,6 +32,12 @@ export default defineConfig({
     "typescript/no-namespace": "error",
     "import/no-commonjs": "error",
 
+    // Kept off on purpose (reason beside each rule).
+    // The codebase writes T[] throughout (360 sites); Array<T> would be churn
+    // with no safety gain.
+    "typescript/array-type": "off",
+    // END kept off
+
     "@nkzw/no-instanceof": "off",
     eqeqeq: "off",
     "import/consistent-type-specifier-style": "off",
@@ -52,7 +58,6 @@ export default defineConfig({
     "react/no-unescaped-entities": "off",
     "react/purity": "off",
     "react/set-state-in-effect": "off",
-    "typescript/array-type": "off",
     "typescript/await-thenable": "off",
     "typescript/consistent-type-imports": "off",
     "typescript/no-duplicate-type-constituents": "off",
