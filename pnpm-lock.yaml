@@ -19,7 +19,7 @@ overrides:
   brace-expansion@2: '>=2.1.6 <3'
   brace-expansion@5: '>=5.0.11 <6'
   browserslist@4: '>=4.28.7 <5'
-  '@capacitor/android': '>=8.5.1 <9'
+  '@capacitor/android': '>=9.1.1 <10'
   '@xmldom/xmldom@0.8': '>=0.8.15 <0.9'
   '@xmldom/xmldom@0.9': '>=0.9.12 <0.10'
   compression@1: '>=1.8.2 <2'
@@ -292,8 +292,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@capacitor/android':
-        specifier: '>=8.5.1 <9'
-        version: 8.6.3(@capacitor/core@9.1.1)
+        specifier: '>=9.1.1 <10'
+        version: 9.1.1(@capacitor/core@9.1.1)
       '@capacitor/assets':
         specifier: ^4.0.0
         version: 4.0.0(@types/node@20.19.43)
@@ -976,10 +976,10 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@8.6.3':
-    resolution: {integrity: sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ==}
+  '@capacitor/android@9.1.1':
+    resolution: {integrity: sha512-q98zm3KK97K9fpHewx4Tw4KW4G09/lS6cyYKepAHMfJ9vhgHDQ2nWJ2AjDxwH34zM4q110YuCvwNkO9Jw9J/OQ==}
     peerDependencies:
-      '@capacitor/core': ^8.6.0
+      '@capacitor/core': ^9.1.0
 
   '@capacitor/assets@4.0.0':
     resolution: {integrity: sha512-6fi6bYunaawAZ9kkbJheB1Kon7AbqS3AYblQ2ocAnHGyO7YQX3gsgcH7hptklrpbcLT8B6KMyuBZqfDgChCyrw==}
@@ -8867,7 +8867,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@8.6.3(@capacitor/core@9.1.1)':
+  '@capacitor/android@9.1.1(@capacitor/core@9.1.1)':
     dependencies:
       '@capacitor/core': 9.1.1
 

@@ -41,7 +41,7 @@
       "brace-expansion@2": ">=2.1.6 <3",
       "brace-expansion@5": ">=5.0.11 <6",
       "browserslist@4": ">=4.28.7 <5",
-      "@capacitor/android": ">=8.5.1 <9",
+      "@capacitor/android": ">=9.1.1 <10",
       "@xmldom/xmldom@0.8": ">=0.8.15 <0.9",
       "@xmldom/xmldom@0.9": ">=0.9.12 <0.10",
       "compression@1": ">=1.8.2 <2",
