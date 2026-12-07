@@ -98,7 +98,7 @@ function formatTimestamp(iso: string): string {
 
 function humanizeAction(action: string): string {
   const parts = action.split(".");
-  return (parts[parts.length - 1] || action).replaceAll("_", " ");
+  return (parts.at(-1) || action).replaceAll("_", " ");
 }
 
 function isDiffChange(val: unknown): val is DiffChange {
