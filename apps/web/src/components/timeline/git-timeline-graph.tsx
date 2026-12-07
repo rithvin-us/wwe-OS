@@ -1,5 +1,6 @@
 "use client";
 
+import { COMPANY } from "@/config/company";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GitCommit, GitBranch, Play, Pause, Search, User } from "@bop/icons";
@@ -443,9 +444,8 @@ export function GitTimelineGraph({ initialEntries }: GitTimelineGraphProps) {
                             hour: "2-digit",
                             minute: "2-digit",
                             second: "2-digit",
-                            // Pinned so the server (UTC) and the phone render the
-                            // same text; the company runs on Indian time.
-                            timeZone: "Asia/Kolkata",
+                            // Pinned so the server (UTC) and the phone agree.
+                            timeZone: COMPANY.timeZone,
                           })}
                         </span>
 

@@ -23,8 +23,11 @@ html,
 body {
   /* Capacitor's Android WebView is more prone to stray horizontal scroll
      from off-canvas transforms and unclamped table/grid children than
-     desktop Chrome — clip it at the root rather than chasing every source. */
-  overflow-x: hidden;
+     desktop Chrome — clip it at the root rather than chasing every source.
+     `clip`, not `hidden`: `hidden` turns body into a scroll container, so
+     the sticky app header stuck to body (which never scrolls) and scrolled
+     away with the page, leaving content under the Android status bar. */
+  overflow-x: clip;
   max-width: 100vw;
 }
 

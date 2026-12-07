@@ -1,3 +1,4 @@
+import { COMPANY } from "@/config/company";
 import {
   CalendarClock,
   ChevronRight,
@@ -119,6 +120,7 @@ const TODAY_FORMAT = new Intl.DateTimeFormat("en-IN", {
   weekday: "long",
   day: "numeric",
   month: "long",
+  timeZone: COMPANY.timeZone,
 });
 
 /** The hero says what the day holds, not a slogan. */
