@@ -43,7 +43,6 @@ export default defineConfig({
     // END kept off
 
     "@nkzw/no-instanceof": "off",
-    "import/export": "off",
     "import/no-namespace": "off",
     "no-console": "off",
     "quality/no-chained-type-assertions": "off",
@@ -75,6 +74,12 @@ export default defineConfig({
     {
       files: ["apps/web/src/components/charts/**"],
       rules: { "typescript/no-explicit-any": "off" },
+    },
+    // The icon and chart gates re-export CommonJS packages; Oxlint can't see
+    // their named exports and reports `export *` as empty.
+    {
+      files: ["packages/icons/src/index.ts", "packages/charts/src/index.ts"],
+      rules: { "import/export": "off" },
     },
     // Temporary baseline: the preset re-enables this for TypeScript files.
     {
