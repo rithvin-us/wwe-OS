@@ -101,7 +101,7 @@ export async function getTimeline(filters: TimelineFilters = {}): Promise<Timeli
 
   const vendorFiltered = Boolean(filters.vendor);
   if (vendorFiltered) {
-    const needle = filters.vendor!.trim().toLowerCase();
+    const needle = (filters.vendor ?? "").trim().toLowerCase();
     entries = entries.filter((e) => (e.vendorName ?? "").toLowerCase().includes(needle));
   }
 

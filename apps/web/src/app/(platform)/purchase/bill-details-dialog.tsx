@@ -160,8 +160,12 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleSaveEdit() {
+    if (!bill) {
+      return;
+    }
+    const billId = bill.id;
     startTransition(async () => {
-      const result = await updateBillAction(bill!.id, {
+      const result = await updateBillAction(billId, {
         seller_name: vendorName,
         invoice_number: invoiceNumber,
         total_rate: totalRate,
@@ -178,8 +182,12 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleApprove() {
+    if (!bill) {
+      return;
+    }
+    const billId = bill.id;
     startTransition(async () => {
-      const result = await approveBillAction(bill!.id);
+      const result = await approveBillAction(billId);
       if (result.ok) {
         toast.success(result.message);
       } else {
@@ -189,8 +197,12 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleReject() {
+    if (!bill) {
+      return;
+    }
+    const billId = bill.id;
     startTransition(async () => {
-      const result = await rejectBillAction(bill!.id, "Returned for review");
+      const result = await rejectBillAction(billId, "Returned for review");
       if (result.ok) {
         toast.success(result.message);
       } else {
@@ -200,8 +212,12 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
   }
 
   function handleDelete() {
+    if (!bill) {
+      return;
+    }
+    const billId = bill.id;
     startTransition(async () => {
-      const result = await deleteBillAction(bill!.id);
+      const result = await deleteBillAction(billId);
       if (result.ok) {
         toast.success(result.message);
         setConfirmDelete(false);

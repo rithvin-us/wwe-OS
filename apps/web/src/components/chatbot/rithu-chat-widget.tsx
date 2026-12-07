@@ -410,7 +410,7 @@ export function RithuChatWidget() {
                         size="sm"
                         variant="outline"
                         className="h-7 gap-1 px-2 text-xs"
-                        onClick={() => handleCopyEmail(msg.emailDraft!.body, msg.id)}
+                        onClick={() => handleCopyEmail(msg.emailDraft?.body ?? "", msg.id)}
                       >
                         {copiedId === msg.id ? (
                           <Check className="size-3" />
@@ -422,7 +422,7 @@ export function RithuChatWidget() {
                       <Button
                         size="sm"
                         className="h-7 gap-1 px-2 text-xs"
-                        onClick={() => handleSendEmail(msg.emailDraft!.to)}
+                        onClick={() => handleSendEmail(msg.emailDraft?.to ?? "")}
                       >
                         <Send className="size-3" />
                         Send
