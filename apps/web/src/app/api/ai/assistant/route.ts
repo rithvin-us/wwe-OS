@@ -23,7 +23,7 @@ interface AssistantAnswer {
  * source records. No data ever leaves the authenticated server path.
  */
 export async function POST(request: Request): Promise<Response> {
-  let question = "";
+  let question: string;
   try {
     const body = (await request.json()) as { question?: string };
     question = (body.question ?? "").trim();

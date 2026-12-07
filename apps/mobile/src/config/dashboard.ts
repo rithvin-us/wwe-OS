@@ -36,7 +36,7 @@ export function formatValue(value: number | null, format: KpiFormat): string {
  * live figure on both clients, from the same `/bills/stats/` endpoint.
  */
 export async function buildKpis(): Promise<Kpi[]> {
-  let purchase: PurchaseBillStats | null = null;
+  let purchase: PurchaseBillStats | null;
   try {
     purchase = await getPurchaseBillStats();
   } catch {
