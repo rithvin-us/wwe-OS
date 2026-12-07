@@ -45,7 +45,7 @@ export default function DocumentDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleOpen() {

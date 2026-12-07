@@ -44,7 +44,7 @@ export function CommitDiffDialog({ entry, open, onOpenChange }: CommitDiffDialog
   const title = describeEntry(entry);
 
   const handleCopyHash = () => {
-    navigator.clipboard.writeText(commitHash);
+    void navigator.clipboard.writeText(commitHash);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

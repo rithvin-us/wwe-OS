@@ -84,7 +84,7 @@ export default function CustomersScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleSave() {
@@ -97,7 +97,7 @@ export default function CustomersScreen() {
       await saveCustomer(form);
       setForm(emptyForm());
       setShowForm(false);
-      load();
+      void load();
     } catch (error_) {
       setError(errorMessage(error_, "Couldn't save this customer."));
     } finally {
@@ -108,7 +108,7 @@ export default function CustomersScreen() {
   async function handleDelete(id: string) {
     try {
       await deleteCustomer(id);
-      load();
+      void load();
     } catch (error_) {
       setError(errorMessage(error_, "Couldn't delete this customer."));
     }

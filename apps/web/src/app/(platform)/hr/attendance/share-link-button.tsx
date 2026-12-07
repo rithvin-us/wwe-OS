@@ -10,7 +10,7 @@ export function ShareCheckInLinkButton() {
 
   function handleCopy() {
     const url = `${window.location.origin}/checkin`;
-    navigator.clipboard.writeText(url);
+    void navigator.clipboard.writeText(url);
     setCopied(true);
     toast.success("Check-in link copied. Send it to your employees on WhatsApp or Telegram.");
     setTimeout(() => setCopied(false), 3000);

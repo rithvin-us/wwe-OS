@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
     }
-    hydrate();
+    void hydrate();
     return () => {
       active = false;
     };

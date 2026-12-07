@@ -40,7 +40,7 @@ export default function InvoiceDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleOpen(kind: "pdf" | "workbook") {

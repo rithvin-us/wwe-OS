@@ -14,7 +14,7 @@ export function Mermaid({ chart }: { chart: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       const { default: mermaid } = await import("mermaid");
       mermaid.initialize({
         startOnLoad: false,

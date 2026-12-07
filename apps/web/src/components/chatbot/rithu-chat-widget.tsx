@@ -199,7 +199,7 @@ export function RithuChatWidget() {
         toast.success(`Attached "${fileInfo.name}" to Rithu AI!`);
 
         if (customEv.detail.autoSubmit) {
-          triggerSendWithAttachment(
+          void triggerSendWithAttachment(
             `I dropped "${fileInfo.name}". Please inspect this file, explain what it is, and extract key insights.`,
             fileInfo,
           );
@@ -280,7 +280,7 @@ export function RithuChatWidget() {
   }
 
   function handleCopyEmail(bodyText: string, id: string) {
-    navigator.clipboard.writeText(bodyText);
+    void navigator.clipboard.writeText(bodyText);
     setCopiedId(id);
     toast.success("Email text copied");
     setTimeout(() => setCopiedId(null), 2000);
@@ -535,7 +535,7 @@ export function RithuChatWidget() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                handleSend();
+                void handleSend();
               }}
               className="flex items-center gap-1.5"
             >

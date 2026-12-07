@@ -91,7 +91,7 @@ export function EmailIngestionCard({ initialConfig }: { initialConfig?: Record<s
       : "/api/ingest/email";
 
   const handleCopyWebhook = () => {
-    navigator.clipboard.writeText(webhookUrl);
+    void navigator.clipboard.writeText(webhookUrl);
     setCopied(true);
     toast.success("Webhook URL copied to clipboard.");
     setTimeout(() => setCopied(false), 2000);

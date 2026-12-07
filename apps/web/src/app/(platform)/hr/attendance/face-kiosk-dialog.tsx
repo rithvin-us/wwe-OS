@@ -38,7 +38,7 @@ export function FaceKioskDialog() {
   // Start the webcam when the modal opens, stop it when it closes.
   const syncCamera = useEffectEvent((on: boolean) => {
     if (on) {
-      startCamera();
+      void startCamera();
     } else {
       stopCamera();
     }

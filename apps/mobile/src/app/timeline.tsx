@@ -106,7 +106,7 @@ export default function TimelineScreen() {
 
   useEffect(() => {
     setEntries(null);
-    load(moduleFilter);
+    void load(moduleFilter);
   }, [moduleFilter, load]);
 
   const filtered = entries?.filter((e) => {

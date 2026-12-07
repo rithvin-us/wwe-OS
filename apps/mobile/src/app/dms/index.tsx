@@ -58,7 +58,7 @@ export default function DocumentsScreen() {
 
   useEffect(() => {
     setDocuments(null);
-    load(filter);
+    void load(filter);
   }, [filter, load]);
 
   return (

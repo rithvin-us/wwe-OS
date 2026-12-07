@@ -59,7 +59,7 @@ export default function InvoicesScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   const thisFyTotal =

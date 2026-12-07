@@ -84,7 +84,7 @@ export function PublicMobileCheckIn() {
   const startOnMount = useEffectEvent(startCamera);
   const stopOnUnmount = useEffectEvent(stopCamera);
   useEffect(() => {
-    startOnMount();
+    void startOnMount();
     return () => {
       stopOnUnmount();
     };

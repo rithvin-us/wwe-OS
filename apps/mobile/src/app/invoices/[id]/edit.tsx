@@ -30,7 +30,7 @@ export default function EditInvoiceScreen() {
   }, [id]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   if (error) {

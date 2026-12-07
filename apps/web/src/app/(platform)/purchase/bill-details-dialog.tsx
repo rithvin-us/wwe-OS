@@ -79,7 +79,7 @@ export function BillDetailsDialog({ bill, allTags, open, onOpenChange }: BillDet
     if (!open || !bill) {
       return;
     }
-    getObjectTagsAction(TAG_MODULE, TAG_OBJECT_TYPE, bill.id).then(setTags);
+    void getObjectTagsAction(TAG_MODULE, TAG_OBJECT_TYPE, bill.id).then(setTags);
   }, [open, bill]);
 
   useEffect(() => {

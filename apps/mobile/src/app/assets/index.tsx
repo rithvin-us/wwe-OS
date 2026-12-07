@@ -110,7 +110,7 @@ export default function DeliveryChallansScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   const total = dcs?.length ?? 0;

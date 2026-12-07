@@ -5,14 +5,14 @@ import { useColorScheme } from "react-native";
 
 import { AuthProvider, useAuth } from "@/lib/auth-context";
 
-SplashScreen.preventAutoHideAsync();
+void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
   const { user, isLoading } = useAuth();
 
   useEffect(() => {
     if (!isLoading) {
-      SplashScreen.hideAsync();
+      void SplashScreen.hideAsync();
     }
   }, [isLoading]);
 

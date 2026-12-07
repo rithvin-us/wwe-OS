@@ -61,7 +61,7 @@ export default function BillsScreen() {
 
   useEffect(() => {
     setBills(null);
-    load(filter);
+    void load(filter);
   }, [filter, load]);
 
   return (

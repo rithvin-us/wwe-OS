@@ -104,13 +104,13 @@ export default function ExpensesScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleDecide(id: string, status: "approved" | "rejected") {
     try {
       await decideExpense(id, status);
-      load();
+      void load();
     } catch {
       // Refresh already reflects the true state on next load.
     }

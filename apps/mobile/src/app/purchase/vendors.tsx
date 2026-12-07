@@ -72,7 +72,7 @@ export default function VendorsScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleCreate() {
@@ -85,7 +85,7 @@ export default function VendorsScreen() {
       await createVendor({ name: name.trim(), gst_number: gst.trim() });
       setName("");
       setGst("");
-      load();
+      void load();
     } catch (error_) {
       setError(errorMessage(error_, "Couldn't add this vendor."));
     } finally {
@@ -96,7 +96,7 @@ export default function VendorsScreen() {
   async function handleToggle(vendor: Vendor) {
     try {
       await updateVendor(vendor.id, { is_active: !vendor.is_active });
-      load();
+      void load();
     } catch (error_) {
       setError(errorMessage(error_, "Couldn't update this vendor."));
     }

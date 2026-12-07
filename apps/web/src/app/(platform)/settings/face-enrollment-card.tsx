@@ -64,12 +64,12 @@ export function FaceEnrollmentCard() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- camera/device lifecycle side effect
-    fetchStatus();
+    void fetchStatus();
   }, []);
 
   const handleStartWebcam = () => {
     setIsCapturing(true);
-    startCamera();
+    void startCamera();
   };
 
   const handleStopWebcam = () => {
@@ -90,7 +90,7 @@ export function FaceEnrollmentCard() {
       setFaceLabel("");
       toast.success("Face profile enrolled");
       handleStopWebcam();
-      fetchStatus();
+      void fetchStatus();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Face enrollment failed.");
     } finally {
@@ -109,7 +109,7 @@ export function FaceEnrollmentCard() {
       setStatus(next);
       setFaceLabel("");
       toast.success("Face photo uploaded and registered.");
-      fetchStatus();
+      void fetchStatus();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Face enrollment failed.");
     } finally {
@@ -124,7 +124,7 @@ export function FaceEnrollmentCard() {
       const url = id ? `/api/auth/face/enroll?id=${id}` : "/api/auth/face/enroll";
       await fetch(url, { method: "DELETE" });
       toast.info("Face profile removed.");
-      fetchStatus();
+      void fetchStatus();
     } catch {
       toast.error("Could not remove face profile. Please try again.");
     } finally {

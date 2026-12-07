@@ -56,7 +56,7 @@ export default function BillDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleSave() {

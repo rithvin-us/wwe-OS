@@ -77,7 +77,7 @@ export function LoginForm() {
   // Start/Stop camera when switching login methods
   const syncCamera = useEffectEvent((faceLogin: boolean) => {
     if (faceLogin) {
-      startCamera();
+      void startCamera();
     } else {
       stopCamera();
     }

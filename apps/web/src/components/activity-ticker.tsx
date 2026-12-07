@@ -31,7 +31,7 @@ export function ActivityTicker() {
         // Stay on the last-known event; the ticker never breaks the header.
       }
     }
-    load();
+    void load();
     const interval = setInterval(() => {
       void load();
     }, POLL_MS);

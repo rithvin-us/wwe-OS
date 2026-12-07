@@ -102,13 +102,13 @@ export default function LeaveScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleDecide(id: string, status: "approved" | "rejected") {
     try {
       await decideLeave(id, status);
-      load();
+      void load();
     } catch {
       // The row's own state resets on the next load; a silent retry is fine
       // here since the list refresh will show the true current status.

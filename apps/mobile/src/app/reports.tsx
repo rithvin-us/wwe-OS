@@ -171,7 +171,7 @@ export default function ReportsScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   return (

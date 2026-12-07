@@ -51,12 +51,12 @@ export function NotificationCenter() {
 
   async function markAll() {
     await fetch("/api/notifications/read-all", { method: "POST" });
-    load();
+    void load();
   }
 
   async function markOne(id: string) {
     await fetch(`/api/notifications/${id}/read`, { method: "POST" });
-    load();
+    void load();
   }
 
   return (

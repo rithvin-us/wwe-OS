@@ -32,7 +32,7 @@ export default function HomeScreen() {
   }, []);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function onRefresh() {

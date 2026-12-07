@@ -46,7 +46,7 @@ export default function EmployeeDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    load();
+    void load();
   }, [load]);
 
   async function handleEnroll() {
@@ -77,7 +77,7 @@ export default function EmployeeDetailScreen() {
         type: "image/jpeg",
       });
       setEnrollMessage(`Enrolled ${response.employee_name}.`);
-      load();
+      void load();
     } catch (error_) {
       setEnrollMessage(error_ instanceof ApiRequestError ? error_.message : "Enrollment failed.");
     } finally {
