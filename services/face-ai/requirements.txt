@@ -3,7 +3,7 @@
 fastapi==0.165.2
 uvicorn[standard]==0.56.0
 pydantic>=2.14.4,<3
-pydantic-settings>=2.16.3,<3
+pydantic-settings>=2.16.4,<3
 python-multipart==0.0.34
 slowapi==0.1.10         # per-client rate limiting on /enroll-face + /verify-face
 httpx==0.29.0          # FastAPI TestClient + smoke script
