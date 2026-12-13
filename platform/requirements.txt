@@ -21,7 +21,7 @@ pypdf>=6.16.1           # auditor: merges PDFs into one package
 # pointed at real S3/R2 storage) sets STORAGE_BACKEND=s3, so it's not truly
 # optional — Render's build only runs this file, with no conditional install
 # step, so leaving it out here means every upload 500s in production.
-boto3>=1.43.78
+boto3>=1.44.22
 docxtpl==0.20.2
 pywebpush>=2.5.0      # notifications: Web Push delivery + VAPID signing
 sentry-sdk[django]>=3.0.2  # error tracking; inert unless SENTRY_DSN is set
