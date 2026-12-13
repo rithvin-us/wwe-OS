@@ -1,6 +1,6 @@
 # Base deps — the service boots and the STUB engine runs with just these.
 # Real recognition additionally needs requirements-ml.txt (see that file).
-fastapi==0.165.2
+fastapi==0.166.0
 uvicorn[standard]==0.56.0
 pydantic>=2.14.4,<3
 pydantic-settings>=2.16.3,<3
