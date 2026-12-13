@@ -2,6 +2,6 @@
 # optional at runtime and never imported by the tests).
 python-telegram-bot==22.8
 python-dotenv==1.2.4
-httpx==0.28.1  # python-telegram-bot 22.8 requires httpx<0.29
+httpx==0.29.0  # python-telegram-bot 22.8 requires httpx<0.29
 pypdf==7.3.0
 pytest>=9.2.0
