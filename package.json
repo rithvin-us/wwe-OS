@@ -22,7 +22,7 @@
     "@biomejs/biome": "^2.6.10",
     "@cloudflare/oxlint-config": "0.2.0",
     "oxlint": "^1.94.0",
-    "tsrs": "^7.1.0-beta.tsrs2",
+    "tsrs": "^7.1.0-rc.2",
     "typescript": "~6.0.3"
   },
   "pnpm": {
